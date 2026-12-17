@@ -179,7 +179,7 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 
 ## 🖼️ Galeri Tampilan Aplikasi
 
-> Galeri ini menggunakan screenshot UI aplikasi nyata yang sudah tersedia di repositori sumber. Screenshot saat ini merupakan hasil automated browser capture; belum diklaim sebagai hasil capture Google AI Studio. Ikuti [Workflow Screenshot Google AI Studio](docs/AI_STUDIO_SCREENSHOT_WORKFLOW.md) untuk mengambil screenshot terbaru dari preview dan menyimpannya ke aset distribusi.
+> Galeri ini menggunakan 10 screenshot UI aplikasi nyata yang sudah tersedia secara lokal di folder `assets/screenshots/` repository distribusi. Screenshot saat ini merupakan hasil automated browser capture; belum diklaim sebagai hasil capture Google AI Studio. Ikuti [Workflow Screenshot Google AI Studio](docs/AI_STUDIO_SCREENSHOT_WORKFLOW.md) untuk menggantinya dengan capture terbaru dari preview.
 
 <div align="center">
 
