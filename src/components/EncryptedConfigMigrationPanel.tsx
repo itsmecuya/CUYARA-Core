@@ -220,7 +220,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     try {
       const report = await controlApiClient.previewConfigMigration(
         parsed,
-        importPassphrase.trim() ? importPassphrase : undefined
+        importPassphrase.length ? importPassphrase : undefined
       );
       setPreviewReport(report);
       setSelectedImportSections(report.availableSections.map((s) => s.section));
@@ -251,7 +251,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     try {
       const summary = await controlApiClient.importConfigMigration({
         envelopeOrPayload: parsed,
-        passphrase: importPassphrase.trim() ? importPassphrase : undefined,
+        passphrase: importPassphrase.length ? importPassphrase : undefined,
         conflictStrategy,
         selectedSections: selectedImportSections,
       });
