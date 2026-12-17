@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getLocationForFeature } from '../core/onDemandLocation';
 import type {
   AutoReadStoryConfig,
@@ -56,6 +56,13 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
   const [mediaMimeType, setMediaMimeType] = useState('');
   const [mediaPreviewUrl, setMediaPreviewUrl] = useState('');
   const [mediaBase64, setMediaBase64] = useState('');
+  const [mediaLoading, setMediaLoading] = useState(false);
+  const readVersion = useRef(0);
+  const previewRef = useRef('');
+  useEffect(() => () => {
+    readVersion.current += 1;
+    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+  }, []);
 
   const [targetMode, setTargetMode] = useState<'ALL' | 'SELECTED'>('ALL');
   const [selectedNumbers, setSelectedNumbers] = useState<string[]>([]);
@@ -106,16 +113,26 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (mediaPreviewUrl.startsWith('blob:')) {
-      URL.revokeObjectURL(mediaPreviewUrl);
-    }
+    const version = ++readVersion.current;
+    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+    setMediaBase64('');
+    setMediaLoading(true);
     setMediaFileName(file.name);
     setMediaMimeType(file.type || `${storyType.toLowerCase()}/*`);
-    setMediaPreviewUrl(URL.createObjectURL(file));
+    const preview = URL.createObjectURL(file);
+    previewRef.current = preview;
+    setMediaPreviewUrl(preview);
     setSubmitError(null);
 
     const reader = new FileReader();
+    reader.onerror = () => {
+      if (version !== readVersion.current) return;
+      setMediaLoading(false);
+      setSubmitError(lang === 'id' ? 'Gagal membaca file media.' : 'Failed to read media file.');
+    };
     reader.onload = () => {
+      if (version !== readVersion.current) return;
+      setMediaLoading(false);
       const result = typeof reader.result === 'string' ? reader.result : '';
       const commaIdx = result.indexOf(',');
       setMediaBase64(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
@@ -143,6 +160,10 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
     setSubmitError(null);
     setSubmitResult(null);
 
+    if (storyType !== 'TEXT' && (mediaLoading || !mediaBase64)) {
+      setSubmitError(lang === 'id' ? 'Pilih media dan tunggu hingga selesai dibaca.' : 'Choose media and wait for it to finish loading.');
+      return;
+    }
     if (targetMode === 'SELECTED' && selectedNumbers.length === 0) {
       setSubmitError(
         lang === 'id'
@@ -230,6 +251,12 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
                       key={tab.type}
                       type="button"
                       onClick={() => {
+                        readVersion.current += 1;
+                        if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+                        previewRef.current = '';
+                        setMediaPreviewUrl('');
+                        setMediaBase64('');
+                        setMediaLoading(false);
                         setStoryType(tab.type);
                         setMediaFileName('');
                         setMediaMimeType('');
@@ -278,13 +305,13 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
               />
             </div>
 
-            <div className="space-y-1">
+            {storyType !== 'AUDIO' && <div className="space-y-1">
               <button type="button" disabled={locating || busy} onClick={addLocation}
                 className="rounded-lg border border-[#1E293B] px-3 py-2 text-xs text-[#94A3B8] disabled:opacity-50">
                 {locating ? (lang === 'id' ? 'Mengambil lokasi…' : 'Locating…') : (lang === 'id' ? 'Tambahkan lokasi ke story' : 'Add location to story')}
               </button>
               {locationError && <p role="status" className="text-xs text-rose-400">{locationError}</p>}
-            </div>
+            </div>}
 
             {/* Background Color (TEXT) or File Upload (IMAGE/VIDEO/AUDIO) */}
             {storyType === 'TEXT' ? (
