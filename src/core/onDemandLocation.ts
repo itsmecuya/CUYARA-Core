@@ -51,7 +51,8 @@ async function acquire(): Promise<DeviceLocation> {
     const handler = (reply: LocationReply) => {
       if (reply.requestId !== id) { previous?.(reply); return; }
       cleanup();
-      if (typeof reply.latitude === 'number' && typeof reply.longitude === 'number') {
+      if (typeof reply.latitude === 'number' && Number.isFinite(reply.latitude) && Math.abs(reply.latitude) <= 90 &&
+          typeof reply.longitude === 'number' && Number.isFinite(reply.longitude) && Math.abs(reply.longitude) <= 180) {
         resolve({ latitude: reply.latitude, longitude: reply.longitude, accuracyMeters: reply.accuracyMeters, timestamp: reply.timestamp });
       } else reject(new Error(reply.error || 'unavailable'));
     };
