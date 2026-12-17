@@ -45,7 +45,7 @@ Catatan pembaruan resmi **CUYARA Core** (`com.cuyara.core`) untuk pengguna.
 
 ### Status Verifikasi Kandidat (bukan pernyataan rilis stabil)
 - Perubahan remote control memiliki tes integrasi dua-node HTTP/WebSocket tersendiri (server/remoteControl.test.ts, 3/3 skenario). Hasil ini membuktikan alur reverse tunnel pada lingkungan uji, bukan dengan sendirinya bukti uji semua kombinasi operator seluler/perangkat fisik.
-- Laporan audit sumber terbaru mencatat lint tanpa error dan build web berhasil; sebagian tes Android runtime masih bergantung pada bundel aset Android yang harus dibangun ulang. Kompilasi Gradle/Kotlin, R8, verifikasi APK bertanda tangan, dan QA fisik kandidat tetap menjadi gerbang terpisah sebelum rilis stabil.
+- **Status saat ini: NOT RELEASE READY / v1.1.0 masih kandidat.** Laporan audit sumber terbaru mencatat lint tanpa error dan build web berhasil; sebagian tes Android runtime masih bergantung pada bundel aset Android yang harus dibangun ulang. Kompilasi Gradle/Kotlin, R8, verifikasi APK bertanda tangan, dan QA fisik kandidat tetap menjadi gerbang terpisah sebelum rilis stabil.
 - Angka hasil tes pada laporan lama dipertahankan sebagai catatan historis sesuai workstream dan tanggalnya; angka dari tahap berbeda tidak dijumlahkan atau dianggap satu hasil tes terkini.
 
 ### Catatan Upgrade (`v1.0.0` → `v1.1.0`)
