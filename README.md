@@ -179,7 +179,7 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 
 ## 🖼️ Galeri Tampilan Aplikasi
 
-> Galeri ini menggunakan 10 screenshot UI aplikasi nyata yang sudah tersedia secara lokal di folder `assets/screenshots/` repository distribusi. Screenshot saat ini merupakan hasil automated browser capture; belum diklaim sebagai hasil capture Google AI Studio. Ikuti [Workflow Screenshot Google AI Studio](docs/AI_STUDIO_SCREENSHOT_WORKFLOW.md) untuk menggantinya dengan capture terbaru dari preview.
+> Galeri ini menggunakan **13 screenshot PNG asli** yang diambil langsung menggunakan automated browser (headless Chromium via `playwright-cli`) dari aplikasi CUYARA Core (`v1.1.0 Build 2`) yang sedang berjalan pada preview server lokal Google AI Studio (`http://127.0.0.1:3000/`) dalam mode data kosong/dummy tanpa kredensial atau QR pairing aktif.
 
 <div align="center">
 
@@ -190,7 +190,7 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 </div>
 
 <details>
-<summary><strong>📸 Buka Galeri Lengkap: Pairing, Automation, Business Center, POS, Inventori, Printer & Setelan</strong></summary>
+<summary><strong>📸 Buka Galeri Lengkap: Pairing, Automation, Business Center, POS, Inventori, Printer, Setelan, Remote Internet, QR Maker &amp; Forward</strong></summary>
 
 | Pairing WhatsApp | Fitur Bot |
 | :---: | :---: |
@@ -207,6 +207,14 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 | Printer & Invoice | Pengaturan Sistem |
 | :---: | :---: |
 | ![Printer](assets/screenshots/business-printer.png) | ![Pengaturan Sistem](assets/screenshots/system-settings.png) |
+
+| Remote Control Internet | QR Maker & Hosting |
+| :---: | :---: |
+| ![Remote Control Internet](assets/screenshots/remote-control-internet.png) | ![QR Maker & Hosting](assets/screenshots/qr-maker-hosting.png) |
+
+| Format Forward WhatsApp | |
+| :---: | :---: |
+| ![Format Forward WhatsApp](assets/screenshots/forward-format.png) | |
 
 </details>
 
