@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -92,8 +92,40 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     );
   };
 
-  const handleDownloadJson = (result: ConfigMigrationExportResult) => {
+  const [saveStatus, setSaveStatus] = useState('');
+  useEffect(() => {
+    const onSave = (event: Event) => {
+      const status = (event as CustomEvent<string>).detail;
+      setSaveStatus(status === 'saved' ? (isId ? 'Berkas berhasil disimpan.' : 'File saved.')
+        : status === 'cancelled' ? (isId ? 'Penyimpanan dibatalkan.' : 'Save cancelled.')
+        : (isId ? 'Gagal menyimpan berkas. Coba lagi.' : 'Could not save file. Try again.'));
+    };
+    window.addEventListener('cuyara-migration-save', onSave);
+    return () => window.removeEventListener('cuyara-migration-save', onSave);
+  }, [isId]);
+
+  const handleDownloadJson = async (result: ConfigMigrationExportResult) => {
     const json = JSON.stringify(result.envelope, null, 2);
+    const native = (window as Window & { __CuyaraMigrationFiles?: { saveEncryptedBundle: (name: string, json: string) => void } }).__CuyaraMigrationFiles;
+    setSaveStatus('');
+    if (native) {
+      try { native.saveEncryptedBundle(result.fileName, json); }
+      catch { setExportError(isId ? 'Gagal membuka pemilih lokasi.' : 'Could not open save dialog.'); }
+      return;
+    }
+    const picker = (window as Window & { showSaveFilePicker?: (options: { suggestedName: string }) => Promise<{ createWritable: () => Promise<{ write: (data: string) => Promise<void>; close: () => Promise<void> }> }> }).showSaveFilePicker;
+    if (picker) {
+      try {
+        const handle = await picker.call(window, { suggestedName: result.fileName });
+        const writer = await handle.createWritable();
+        await writer.write(json);
+        await writer.close();
+        setSaveStatus(isId ? 'Berkas berhasil disimpan.' : 'File saved.');
+      } catch (err) {
+        if (!(err instanceof Error && err.name === 'AbortError')) setExportError(isId ? 'Gagal menyimpan berkas.' : 'Could not save file.');
+      }
+      return;
+    }
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -485,6 +517,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   message={exportError}
                 />
               ) : null}
+
+              {saveStatus && <p role="status" className="text-xs text-[#94A3B8]">{saveStatus}</p>}
 
               {exportResult ? (
                 <div className="rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 p-4 space-y-3 text-xs">
