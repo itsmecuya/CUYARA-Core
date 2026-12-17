@@ -10,6 +10,11 @@ Catatan pembaruan resmi **CUYARA Core** (`com.cuyara.core`) untuk pengguna.
 - **Version:** `1.1.0` (`versionCode: 2`)
 - **Arsitektur:** Android `arm64-v8a` (API 26–36)
 
+### Remote Control Terenkripsi Lintas Jaringan
+- **Kontrol dari perangkat dan jaringan berbeda:** Memperluas remote control dari batas perangkat yang sama atau Wi-Fi/LAN lokal menjadi akses dari HP lain melalui jaringan internet yang berbeda dan lokasi berjauhan.
+- **Server tetap lokal:** Mesin/backend utama CUYARA Core tetap dapat berjalan pada perangkat atau server lokal; kemampuan remote tidak mensyaratkan seluruh backend dipindahkan ke VPS/cloud.
+- **Kanal remote aman:** Akses jarak jauh menggunakan koneksi terenkripsi dan mekanisme autentikasi untuk melindungi komunikasi serta membatasi akses ke kontrol aplikasi. Detail protokol, model relay/tunnel, dan verifikasi keamanan end-to-end tidak dinyatakan di changelog ini sebelum audit implementasi khusus dilakukan.
+
 ### Perbaikan Keamanan & Hardening Android Host
 - **Rekonstruksi `BridgeShimInjector`:** Memulihkan kelas `com.cuyara.core.webview.BridgeShimInjector` dengan pembatasan origin tepercaya (`127.0.0.1`, `localhost`, `https://appassets.androidplatform.net`), penolakan userinfo `@`, pembersihan `dispose()` di `MainActivity.onDestroy()`, dan tanpa injeksi shim legacy.
 - **Hardening `BotWebViewClient` & `MainActivity`:** Penegakan fail-closed pada `shouldOverrideUrlLoading`, `shouldInterceptRequest` (`403`/`404`), dan `onReceivedSslError` (`handler.cancel()`), pemblokiran skema berbahaya (`javascript:`, `data:`, `file:`, `intent:`, `content:`), pengalihan aman tautan eksternal `https://` ke browser sistem terpisah dari `@JavascriptInterface`, serta penonaktifan `onCreateWindow` dan pembatasan `onShowFileChooser` ke origin tepercaya.
