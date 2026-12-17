@@ -22,3 +22,4 @@ android/app/build/
 *.pem
 *.key
 *.mobileprovision
+!bun.lock
