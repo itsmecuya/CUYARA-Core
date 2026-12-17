@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { getLocationForFeature } from '../core/onDemandLocation';
 import type {
   AutoReadStoryConfig,
   BotRuntimeInfo,
@@ -59,6 +60,24 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
   const [targetMode, setTargetMode] = useState<'ALL' | 'SELECTED'>('ALL');
   const [selectedNumbers, setSelectedNumbers] = useState<string[]>([]);
   const [manualNumberInput, setManualNumberInput] = useState('');
+
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState('');
+  const addLocation = async () => {
+    setLocating(true);
+    setLocationError('');
+    try {
+      const location = await getLocationForFeature();
+      const link = 'https://maps.google.com/?q=' + location.latitude.toFixed(6) + ',' + location.longitude.toFixed(6);
+      setStoryText(previous => previous.trim() ? previous + '\n' + link : link);
+    } catch {
+      setLocationError(lang === 'id'
+        ? 'Lokasi tidak tersedia. Periksa izin lokasi dan layanan lokasi Android.'
+        : 'Location unavailable. Check Android location permission and services.');
+    } finally {
+      setLocating(false);
+    }
+  };
 
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitResult, setSubmitResult] = useState<PostStoryResult | null>(null);
@@ -257,6 +276,14 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
                 }
                 className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2.5 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
               />
+            </div>
+
+            <div className="space-y-1">
+              <button type="button" disabled={locating || busy} onClick={addLocation}
+                className="rounded-lg border border-[#1E293B] px-3 py-2 text-xs text-[#94A3B8] disabled:opacity-50">
+                {locating ? (lang === 'id' ? 'Mengambil lokasi…' : 'Locating…') : (lang === 'id' ? 'Tambahkan lokasi ke story' : 'Add location to story')}
+              </button>
+              {locationError && <p role="status" className="text-xs text-rose-400">{locationError}</p>}
             </div>
 
             {/* Background Color (TEXT) or File Upload (IMAGE/VIDEO/AUDIO) */}
