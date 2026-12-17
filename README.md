@@ -185,7 +185,7 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 
 | Dashboard Desktop | Dashboard Mobile |
 | :---: | :---: |
-| ![Dashboard CUYARA Core](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/dashboard-overview.png) | ![Dashboard Mobile CUYARA Core](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/mobile-dashboard.png) |
+| ![Dashboard CUYARA Core](assets/screenshots/dashboard-overview.png) | ![Dashboard Mobile CUYARA Core](assets/screenshots/mobile-dashboard.png) |
 
 </div>
 
@@ -194,19 +194,19 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 
 | Pairing WhatsApp | Fitur Bot |
 | :---: | :---: |
-| ![Pairing WhatsApp](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/pairing-session.png) | ![Fitur Bot](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/bot-features.png) |
+| ![Pairing WhatsApp](assets/screenshots/pairing-session.png) | ![Fitur Bot](assets/screenshots/bot-features.png) |
 
 | Automation Studio | Business Center |
 | :---: | :---: |
-| ![Automation Studio](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/automation-studio.png) | ![Business Center](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-center.png) |
+| ![Automation Studio](assets/screenshots/automation-studio.png) | ![Business Center](assets/screenshots/business-center.png) |
 
 | POS Kasir | Inventori |
 | :---: | :---: |
-| ![POS Kasir](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-pos.png) | ![Inventori](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-inventory.png) |
+| ![POS Kasir](assets/screenshots/business-pos.png) | ![Inventori](assets/screenshots/business-inventory.png) |
 
 | Printer & Invoice | Pengaturan Sistem |
 | :---: | :---: |
-| ![Printer](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-printer.png) | ![Pengaturan Sistem](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/system-settings.png) |
+| ![Printer](assets/screenshots/business-printer.png) | ![Pengaturan Sistem](assets/screenshots/system-settings.png) |
 
 </details>
 
