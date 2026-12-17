@@ -739,6 +739,12 @@ export function decryptMigrationEnvelope(
     };
   }
 
+  // Never interpret an unknown encrypted envelope as a plain configuration.
+  if (typeof raw.format === 'string' && raw.format !== 'PLAIN_PAYLOAD' ||
+      'ciphertextB64' in raw || 'authTagB64' in raw) {
+    throw new Error('Format bundel terenkripsi tidak didukung. Gunakan berkas migrasi CUYARA Core atau backup CUYARA yang valid.');
+  }
+
   // Plain JSON payload (already decrypted / exported JSON config bundle)
   const { payload, warnings } = extractNormalizedSections(raw);
   return {
