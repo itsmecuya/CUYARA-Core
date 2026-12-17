@@ -2882,38 +2882,23 @@ export class StoryAndMediaHandler {
           continue;
         }
 
-        const effectiveMaxAttempts = Math.max(1, this.maxDeferredRetries);
         if (this.callbacks.shouldDeferStoryMedia) {
           const deferral = this.callbacks.shouldDeferStoryMedia({
             isPriority,
             senderDigits: entry.senderInfo.pnDigits || entry.resolvedFilterDigits[0] || '',
           });
           if (deferral.defer) {
-            entry.attempts += 1;
+            // Resource pressure is not a failed download. Keep the entry until
+            // its existing age limit expires, without consuming send retries.
             entry.lastReason = deferral.reason || 'proteksi termal/backpressure';
             queueMutated = true;
-            if (entry.attempts >= effectiveMaxAttempts) {
+            if (Date.now() - entry.receivedAtMs >= MAX_DEFERRED_STORY_AGE_MS) {
               this.deferredStories.delete(entry.canonicalKey);
-              const rec = this.ensureLifecycleRecord(entry.msgId, entry.traceId);
-              this.transitionLifecycleState(rec, 'RETRYABLE_FAILURE', 'deferred_max_retries_exceeded', {
-                persist: true,
-              });
-              this.logger.push(
-                'ERROR',
-                'STORY',
-                `[STORY_DOWNLOAD_FAILED] Story tertunda melebihi batas retry (${entry.attempts}/${effectiveMaxAttempts}, traceId=${entry.traceId}, botId=${sanitizeSafeBotId(this.botId)}, storyKey=${safeKey}, msgId=${entry.msgId}, reason=${sanitizeStoryLogReason(entry.lastReason)}) — dibersihkan.`
-              );
+              this.logger.push('WARN', 'STORY', `[STORY_DEFERRED_EXPIRED] traceId=${entry.traceId}, msgId=${entry.msgId}`);
             } else {
-              const backoffMs = Math.min(
-                30_000,
-                this.deferredRetryDelayMs * Math.pow(2, entry.attempts - 1)
-              );
+              const backoffMs = Math.min(30_000, Math.max(1000, this.deferredRetryDelayMs) * 2 ** Math.min(5, Math.max(0, Math.floor((Date.now() - entry.deferredAtMs) / 30000))));
               entry.nextAttemptAtMs = Date.now() + backoffMs;
-              this.logger.push(
-                'WARN',
-                'STORY',
-                `[STORY_DEFERRED] Story tertunda masih menunggu kondisi pulih (traceId=${entry.traceId}, msgId=${entry.msgId}, reason=${sanitizeStoryLogReason(entry.lastReason)}, retryIn=${backoffMs}ms, attempt=${entry.attempts}/${effectiveMaxAttempts}).`
-              );
+              this.logger.push('INFO', 'STORY', `[STORY_DEFERRED] traceId=${entry.traceId}, retryIn=${backoffMs}ms`);
             }
             continue;
           }
