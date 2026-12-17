@@ -379,42 +379,40 @@ test('3. Non-priority story deferred under thermal/backpressure resumes automati
     await rt.stopBot();
     assert.equal(internal.storyHandler.getDeferredStoriesCount(), 0);
 
-    // Also verify bounded retry expiry when thermal/backpressure stays active past maxDeferredRetries
-    const internalRetry = rt as unknown as {
+    // Thermal pressure preserves the queue without consuming download retries.
+    // Entries expire at the 24-hour age limit, not the send retry limit.
+    const retryHandler = rt as unknown as {
       storyHandler: {
-        deferredRetryDelayMs: number;
-        maxDeferredRetries: number;
+        deferredStories: Map<string, { msgId: string; receivedAtMs: number; attempts: number }>;
+        resumeDeferredStories: (trigger: string, options: { ignoreBackoff: boolean }) => Promise<number>;
         getDeferredStoriesCount: () => number;
       };
     };
-    internalRetry.storyHandler.deferredRetryDelayMs = 15;
-    internalRetry.storyHandler.maxDeferredRetries = 2;
     await rt.startBot();
     harness.emitConnected();
     await new Promise((r) => setTimeout(r, 25));
     rt.applyBackpressurePolicy(makeCriticalBackpressure());
-    harness.emitUpsert([
-      {
-        key: {
-          remoteJid: 'status@broadcast',
-          id: 'DEFER_EXPIRE_1',
-          fromMe: false,
-          participant: '628555000333@s.whatsapp.net',
-        },
-        pushName: 'ExpireUser',
-        messageTimestamp: 1765188210,
-        message: { imageMessage: { mimetype: 'image/jpeg', caption: 'Should Expire' } },
+    harness.emitUpsert([{
+      key: {
+        remoteJid: 'status@broadcast',
+        id: 'DEFER_EXPIRE_1',
+        fromMe: false,
+        participant: '628555000333@s.whatsapp.net',
       },
-    ]);
-    const expiredCleanly = await waitForCondition(
-      () =>
-        rt!
-          .getLogs()
-          .some((l) => /Story tertunda melebihi batas retry.*DEFER_EXPIRE_1/.test(l.message)),
-      2000
-    );
-    assert.equal(expiredCleanly, true, 'Persistent deferral must expire safely at maxDeferredRetries');
-    assert.equal(internalRetry.storyHandler.getDeferredStoriesCount(), 0);
+      pushName: 'ExpireUser',
+      messageTimestamp: 1765188210,
+      message: { imageMessage: { mimetype: 'image/jpeg', caption: 'Should Expire' } },
+    }]);
+    assert.equal(await waitForCondition(() => retryHandler.storyHandler.getDeferredStoriesCount() === 1), true);
+    await retryHandler.storyHandler.resumeDeferredStories('thermal_check', { ignoreBackoff: true });
+    const entry = [...retryHandler.storyHandler.deferredStories.values()].find((e) => e.msgId === 'DEFER_EXPIRE_1');
+    assert.ok(entry, 'Thermal pressure must preserve the pending story');
+    assert.equal(entry.attempts, 0, 'Thermal deferral must not consume download retries');
+    entry.receivedAtMs = Date.now() - 24 * 60 * 60 * 1000 - 1;
+    await retryHandler.storyHandler.resumeDeferredStories('age_limit_check', { ignoreBackoff: true });
+    assert.equal(retryHandler.storyHandler.getDeferredStoriesCount(), 0);
+    assert.ok(rt.getLogs().some((l) => /STORY_DEFERRED_EXPIRED.*DEFER_EXPIRE_1/.test(l.message)));
+
   } finally {
     if (rt) await rt.shutdown();
     fs.rmSync(dir, { recursive: true, force: true });
