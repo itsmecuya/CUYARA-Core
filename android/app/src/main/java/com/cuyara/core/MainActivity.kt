@@ -141,6 +141,45 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+    private var pendingMigrationJson: String? = null
+    private val migrationSaveLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            val data = pendingMigrationJson
+            pendingMigrationJson = null
+            if (uri != null && data != null) {
+                try {
+                    val stream = contentResolver.openOutputStream(uri, "wt") ?: error("Cannot open destination")
+                    stream.use { it.write(data.toByteArray(Charsets.UTF_8)) }
+                    migrationSaveResult("saved")
+                } catch (_: Exception) { migrationSaveResult("error") }
+            } else migrationSaveResult("cancelled")
+        }
+
+    private fun migrationSaveResult(status: String) {
+        if (::webView.isInitialized && BotWebViewClient.isTrustedInWebViewUrl(webView.url)) {
+            webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('cuyara-migration-save', {detail:'$status'}))", null)
+        }
+    }
+
+    private val migrationFilesBridge = object {
+        @android.webkit.JavascriptInterface
+        fun saveEncryptedBundle(name: String, json: String) {
+            if (json.length > 16 * 1024 * 1024 || name.length > 160 ||
+                !name.matches(Regex("[A-Za-z0-9._-]+\\.cuyara\\.mig\\.enc"))) return
+            runOnUiThread {
+                if (!::webView.isInitialized || !BotWebViewClient.isTrustedInWebViewUrl(webView.url) ||
+                    pendingMigrationJson != null) return@runOnUiThread
+                try {
+                    pendingMigrationJson = json
+                    migrationSaveLauncher.launch(name)
+                } catch (_: Exception) {
+                    pendingMigrationJson = null
+                    migrationSaveResult("error")
+                }
+            }
+        }
+    }
+
     private val fileChooserLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val callback = filePathCallback ?: return@registerForActivityResult
@@ -218,6 +257,7 @@ class MainActivity : AppCompatActivity() {
             onRequestBluetoothPermission = { requestBluetoothPermissionsOrSettings() }
         )
         webView.addJavascriptInterface(bridgeHost, AndroidBotBridgeHost.JS_INTERFACE_NAME)
+        webView.addJavascriptInterface(migrationFilesBridge, "__CuyaraMigrationFiles")
 
         systemBridge = SystemReliabilityBridge(
             webView = webView,
@@ -647,6 +687,8 @@ class MainActivity : AppCompatActivity() {
         }
         bridgeHost.dispose()
         webView.removeJavascriptInterface(SystemReliabilityBridge.JS_INTERFACE_NAME)
+        webView.removeJavascriptInterface("__CuyaraMigrationFiles")
+        pendingMigrationJson = null
         webView.removeJavascriptInterface(AndroidBotBridgeHost.JS_INTERFACE_NAME)
         webView.destroy()
         super.onDestroy()
