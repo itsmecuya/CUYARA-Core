@@ -2793,9 +2793,10 @@ export class StoryAndMediaHandler {
           queueMutated = true;
           continue;
         }
-        if (now - entry.receivedAtMs > MAX_DEFERRED_STORY_AGE_MS) {
+        if (now - entry.receivedAtMs >= MAX_DEFERRED_STORY_AGE_MS) {
           this.deferredStories.delete(entry.canonicalKey);
           queueMutated = true;
+          this.logger.push('WARN', 'STORY', `[STORY_DEFERRED_EXPIRED] traceId=${entry.traceId}, msgId=${entry.msgId}`);
           continue;
         }
         if (!options?.ignoreBackoff && entry.nextAttemptAtMs > now) {
