@@ -165,7 +165,7 @@ class MainActivity : AppCompatActivity() {
         @android.webkit.JavascriptInterface
         fun saveEncryptedBundle(name: String, json: String) {
             if (json.length > 16 * 1024 * 1024 || name.length > 160 ||
-                !name.matches(Regex("[A-Za-z0-9._-]+\\.cuyara\\.mig\\.enc"))) return
+                !name.matches(Regex("[A-Za-z0-9._-]+[.]enc"))) return
             runOnUiThread {
                 if (!::webView.isInitialized || !BotWebViewClient.isTrustedInWebViewUrl(webView.url) ||
                     pendingMigrationJson != null) return@runOnUiThread
