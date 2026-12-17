@@ -38,4 +38,4 @@ Simpan hasil capture ke folder `assets/screenshots/` pada repository distribusi 
 
 ## Status sinkronisasi
 
-Screenshot lama yang saat ini dirujuk README berasal dari automated browser capture pada workspace sumber. Screenshot tersebut dipertahankan sebagai dokumentasi sementara. Setelah hasil Google AI Studio tersedia pada repository distribusi, ganti referensi sementara dengan file lokal `assets/screenshots/...` dan hapus ketergantungan gambar lintas repository.
+Sepuluh screenshot pendukung yang saat ini dipakai README sudah tersedia sebagai file lokal di `assets/screenshots/` pada repository distribusi. File tersebut berasal dari automated browser capture pada workspace sumber, bukan hasil capture Google AI Studio. Setelah capture Google AI Studio terbaru tersedia, ganti file lama dengan nama yang sama agar README otomatis menampilkan gambar terbaru; tambahkan tiga screenshot baru untuk Remote Control Internet, QR Maker Hosting, dan Forward Format. Tidak perlu lagi bergantung pada URL gambar lintas repository.
