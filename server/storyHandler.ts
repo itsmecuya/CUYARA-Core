@@ -2882,7 +2882,6 @@ export class StoryAndMediaHandler {
           continue;
         }
 
-        const effectiveMaxAttempts = Math.max(1, this.maxDeferredRetries);
         if (this.callbacks.shouldDeferStoryMedia) {
           const deferral = this.callbacks.shouldDeferStoryMedia({
             isPriority,
