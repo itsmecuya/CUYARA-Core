@@ -61,6 +61,47 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
     readAppPermissionsStatus()
   );
 
+  const [locationResult, setLocationResult] = useState<{ latitude?: number; longitude?: number; accuracyMeters?: number; error?: string } | null>(null);
+  const [locationPending, setLocationPending] = useState(false);
+  const locationTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const locationId = React.useRef('');
+  useEffect(() => {
+    const host = window as unknown as { __cuyaraOnLocationResult?: (r: { requestId: string; latitude?: number; longitude?: number; accuracyMeters?: number; error?: string }) => void };
+    const previous = host.__cuyaraOnLocationResult;
+    host.__cuyaraOnLocationResult = (result) => {
+      if (result.requestId !== locationId.current) return;
+      if (locationTimer.current) clearTimeout(locationTimer.current);
+      setLocationPending(false);
+      setLocationResult(result);
+    };
+    return () => {
+      if (locationTimer.current) clearTimeout(locationTimer.current);
+      host.__cuyaraOnLocationResult = previous;
+    };
+  }, []);
+  const testLocation = () => {
+    const native = (window as unknown as { __CuyaraCoreSystemBridge?: { requestCurrentLocation?: (id: string) => void } }).__CuyaraCoreSystemBridge;
+    if (!native?.requestCurrentLocation) {
+      setLocationResult({ error: 'unavailable' });
+      return;
+    }
+    if (locationTimer.current) clearTimeout(locationTimer.current);
+    locationId.current = 'gps-' + Date.now();
+    setLocationResult(null);
+    setLocationPending(true);
+    locationTimer.current = setTimeout(() => {
+      locationId.current = '';
+      setLocationPending(false);
+      setLocationResult({ error: 'timeout' });
+    }, 25000);
+    try { native.requestCurrentLocation(locationId.current); }
+    catch {
+      clearTimeout(locationTimer.current);
+      setLocationPending(false);
+      setLocationResult({ error: 'unavailable' });
+    }
+  };
+
   const refresh = useCallback(() => {
     setSnapshot(readAppPermissionsStatus());
   }, []);
@@ -222,6 +263,19 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
                 <p className="text-xs leading-relaxed text-[#94A3B8]">{item.purpose}</p>
               </div>
 
+              {item.key === 'location' && isGranted && snapshot.isNativeAndroid && (
+                <div className="space-y-2">
+                  <button type="button" disabled={locationPending} onClick={testLocation}
+                    className="rounded-lg border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-300 disabled:opacity-50">
+                    {locationPending ? (isId ? 'Mencari lokasi…' : 'Locating…') : (isId ? 'Uji GPS sekali' : 'Test location once')}
+                  </button>
+                  {locationResult && <p role="status" className="text-xs text-[#CBD5E1]">
+                    {locationResult.latitude != null && locationResult.longitude != null
+                      ? `${locationResult.latitude.toFixed(5)}, ${locationResult.longitude.toFixed(5)} · ±${Math.round(locationResult.accuracyMeters ?? 0)} m`
+                      : isId ? 'Lokasi gagal dibaca. Periksa izin dan layanan lokasi perangkat, lalu coba lagi.' : 'Location unavailable. Check permissions and device location services, then retry.'}
+                  </p>}
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {isGranted ? (
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
