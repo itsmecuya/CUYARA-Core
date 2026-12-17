@@ -4,8 +4,8 @@ import {
   type KeyValueStorage,
 } from './githubReadme';
 
-export const APP_CURRENT_VERSION = '1.0.0';
-export const APP_CURRENT_VERSION_CODE = 1;
+export const APP_CURRENT_VERSION = '1.1.0';
+export const APP_CURRENT_VERSION_CODE = 2;
 export const APP_PACKAGE_ID = 'com.cuyara.core';
 export const PUBLIC_RELEASES_REPO_SLUG = 'itsmecuya/CUYARA-Core';
 export const GITHUB_REPO_PAGE_URL = `https://github.com/${PUBLIC_RELEASES_REPO_SLUG}`;
@@ -579,7 +579,7 @@ export function mergeVersionWithWelcomeFallback(
 export function buildDefaultWelcomeConfig(): GitHubWelcomeConfig {
   return {
     enabled: true,
-    version: '1.0.0',
+    version: '1.1.0',
     badge: 'CUYARA CORE · PLATFORM OTOMASI WHATSAPP',
     title: 'Selamat Datang di CUYARA Core',
     message:

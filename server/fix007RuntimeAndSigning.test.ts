@@ -424,8 +424,8 @@ test('FIX-007 Part B & C: Android Gradle, Manifest, and CI workflow preserve SDK
   assert.match(appGradle, /targetSdk\s*=\s*36/);
   assert.match(appGradle, /minSdk\s*=\s*26/);
   assert.match(appGradle, /abiFilters\s*\+=\s*listOf\("arm64-v8a"\)/);
-  assert.match(appGradle, /versionCode\s*=\s*1/);
-  assert.match(appGradle, /versionName\s*=\s*"1\.0\.0"/);
+  assert.match(appGradle, /versionCode\s*=\s*2/);
+  assert.match(appGradle, /versionName\s*=\s*"1\.1\.0"/);
   assert.match(appGradle, /applicationIdSuffix\s*=\s*"\.debug"/);
   assert.match(appGradle, /versionNameSuffix\s*=\s*"-debug"/);
   assert.match(appGradle, /CUYARA_CORE_DEBUG_STORE_FILE/);
@@ -520,30 +520,56 @@ test('FIX-009 Task G: Release signing fails fast when missing, keeps Debug indep
   assert.deepEqual(checkForbiddenFiles(rootDir), []);
 });
 
-test('CUYARA Core v1.0.0 (Build 1): Gradle metadata, welcome config, CI APK naming, and CHANGELOG.md match Core foundation requirements', () => {
+test('CUYARA Core v1.1.0 (Build 2): Gradle metadata, package.json, welcome config, Developer Hub manifest, CI APK naming, and CHANGELOG.md match Core release candidate contract', () => {
   const rootDir = process.cwd();
   const appGradle = fs.readFileSync(path.join(rootDir, 'android', 'app', 'build.gradle.kts'), 'utf8');
   const ciYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'ci-build.yml'), 'utf8');
+  const pkgJson = JSON.parse(
+    fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8')
+  ) as { version?: string };
   const welcomeJson = JSON.parse(
     fs.readFileSync(path.join(rootDir, 'cuyara-welcome.json'), 'utf8')
   ) as { version?: string; latestAppVersion?: string; latestAppVersionCode?: number };
+  const distWelcomeJson = JSON.parse(
+    fs.readFileSync(path.join(rootDir, 'docs', 'distribution', 'cuyara-welcome.json'), 'utf8')
+  ) as { version?: string; latestAppVersion?: string; latestAppVersionCode?: number };
+  const productJson = JSON.parse(
+    fs.readFileSync(path.join(rootDir, 'docs', 'distribution', 'developer-hub', 'product.json'), 'utf8')
+  ) as { packageName?: string; version?: string; versionCode?: number };
   const changelogPath = path.join(rootDir, 'CHANGELOG.md');
+  const configMigrationSrc = fs.readFileSync(
+    path.join(rootDir, 'server', 'configMigration.ts'),
+    'utf8'
+  );
 
   assert.match(appGradle, /applicationId\s*=\s*"com\.cuyara\.core"/);
-  assert.match(appGradle, /versionCode\s*=\s*1/);
-  assert.match(appGradle, /versionName\s*=\s*"1\.0\.0"/);
+  assert.match(appGradle, /versionCode\s*=\s*2/);
+  assert.match(appGradle, /versionName\s*=\s*"1\.1\.0"/);
   assert.match(appGradle, /abiFilters\s*\+=\s*listOf\("arm64-v8a"\)/);
-  assert.equal(welcomeJson.version, '1.0.0');
-  assert.equal(welcomeJson.latestAppVersion, '1.0.0');
-  assert.equal(welcomeJson.latestAppVersionCode, 1);
+  assert.equal(pkgJson.version, '1.1.0');
+  assert.equal(welcomeJson.version, '1.1.0');
+  assert.equal(welcomeJson.latestAppVersion, '1.1.0');
+  assert.equal(welcomeJson.latestAppVersionCode, 2);
+  assert.equal(distWelcomeJson.version, '1.1.0');
+  assert.equal(distWelcomeJson.latestAppVersion, '1.1.0');
+  assert.equal(distWelcomeJson.latestAppVersionCode, 2);
+  assert.equal(productJson.packageName, 'com.cuyara.core');
+  assert.equal(productJson.version, '1.1.0');
+  assert.equal(productJson.versionCode, 2);
   assert.match(ciYml, /CUYARA\.Core\.v\$\{RELEASE_VERSION_NAME\}\.\$\{RELEASE_VERSION_CODE\}\.apk/);
 
   assert.equal(fs.existsSync(changelogPath), true, 'CHANGELOG.md must exist');
   const changelog = fs.readFileSync(changelogPath, 'utf8');
-  assert.match(changelog, /v1\.0\.0/);
+  assert.match(changelog, /^## \[v1\.1\.0\]/m);
+  assert.match(changelog, /versionCode:\s*2/i);
+  assert.match(changelog, /^## \[v1\.0\.0\]/m);
   assert.match(changelog, /versionCode:\s*1/i);
   assert.match(changelog, /com\.cuyara\.core/);
   assert.match(changelog, /CUYARA_CORE_CONFIG_MIGRATION_V1/);
+  assert.match(
+    configMigrationSrc,
+    /CONFIG_MIGRATION_FORMAT\s*=\s*'CUYARA_CORE_CONFIG_MIGRATION_V1'/
+  );
   assert.equal(
     changelog.includes('2.0.1-native'),
     false,

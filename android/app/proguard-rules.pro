@@ -10,7 +10,7 @@
 }
 
 # Bridge Embedded Node.js (Javet) @V8Function / @V8Property & callback native Android
--keepclassmembers class com.cuyara.core.runtime.AndroidNativeMediaBridge {
+-keep class com.cuyara.core.runtime.AndroidNativeMediaBridge {
     @com.caoccao.javet.annotations.V8Function <methods>;
     @com.caoccao.javet.annotations.V8Property <methods>;
 }

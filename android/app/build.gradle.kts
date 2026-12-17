@@ -172,8 +172,8 @@ android {
         // (2) NotificationChannel native, SafeBrowsing, & Hardware-backed Keystore AES-GCM v26+ tersedia konsisten.
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         // Target ABI ARM64 utama (Redmi Note 8 Pro Helio G90T & perangkat Android 13-17 modern).
         ndk {

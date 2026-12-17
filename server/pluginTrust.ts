@@ -4,7 +4,7 @@ import path from 'node:path';
 import { resolveSafeSubpath } from './configManager.ts';
 import type { PluginTrustLevel } from './types.ts';
 
-export const CUYARA_CORE_VERSION = '1.0.0';
+export const CUYARA_CORE_VERSION = '1.1.0';
 
 /**
  * Canonical SHA-256 digests of the official repository-bundled external plugins

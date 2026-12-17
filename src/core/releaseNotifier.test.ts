@@ -39,9 +39,9 @@ function createMemoryStorage(): KeyValueStorage {
 }
 
 test('compareReleaseVersions compares semver and alpha tags accurately', () => {
-  assert.equal(APP_CURRENT_VERSION, '1.0.0');
-  assert.equal(APP_CURRENT_VERSION_CODE, 1);
-  assert.equal(compareReleaseVersions(APP_CURRENT_VERSION, 'v1.0.0'), 0);
+  assert.equal(APP_CURRENT_VERSION, '1.1.0');
+  assert.equal(APP_CURRENT_VERSION_CODE, 2);
+  assert.equal(compareReleaseVersions(APP_CURRENT_VERSION, 'v1.1.0'), 0);
   assert.ok(compareReleaseVersions('1.0.0', '1.1.0') > 0);
   assert.ok(compareReleaseVersions('1.1.0-rc.1', '1.1.0') > 0);
   assert.equal(compareReleaseVersions('1.0.0-alpha01', '1.0.0-alpha01'), 0);
@@ -271,7 +271,7 @@ test('CUYARA-RELEASE-VERSION-SYNC-01: native bridge & fallback resolve installed
     assert.equal(fallbackInfo.versionName, APP_CURRENT_VERSION);
     assert.equal(fallbackInfo.versionCode, APP_CURRENT_VERSION_CODE);
     assert.equal(fallbackInfo.isNativeAndroid, false);
-    assert.equal(formatInstalledVersionLabel(fallbackInfo), 'v1.0.0 (Build 1)');
+    assert.equal(formatInstalledVersionLabel(fallbackInfo), 'v1.1.0 (Build 2)');
     assert.equal(isPreReleaseVersion(fallbackInfo.versionName), false);
     assert.equal(getReleaseChannelLabel(fallbackInfo.versionName), 'Stable');
 

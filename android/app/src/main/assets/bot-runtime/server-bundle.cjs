@@ -261891,7 +261891,7 @@ function formatIndonesianDateTimeWithZone(input, options) {
 
 // server/messageFormatter.ts
 var CUYARA_ASSISTANT_FOOTER = "\u2728 CUYARA CORE \u2014 @ITSME.CUYA";
-var CUYARA_BUILD_VERSION = "1.0.0";
+var CUYARA_BUILD_VERSION = "1.1.0";
 var PERMANENT_DEVELOPER_WHATSAPP = "628172300004";
 var TONE_BADGE = {
   SUCCESS: "\u{1F7E2} SUCCESS",
@@ -313545,7 +313545,7 @@ ${reason}`
 var import_node_crypto13 = __toESM(require("node:crypto"), 1);
 var import_node_fs20 = __toESM(require("node:fs"), 1);
 var import_node_path16 = __toESM(require("node:path"), 1);
-var CUYARA_CORE_VERSION = "1.0.0";
+var CUYARA_CORE_VERSION = "1.1.0";
 var OFFICIAL_BUNDLED_PLUGIN_HASHES = Object.freeze({
   "example-greeter": "52b7e518343945e896f8dc7e0b00ff7d5f07f34484ee5b67859ac357899c63d7",
   "store-price-calc": "b8e301cbce9f3148be92ce9c1d0b6ee2fb0c657b3235b83ab9d71fe6908dffb0"

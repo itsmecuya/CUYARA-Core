@@ -274,6 +274,11 @@ jobs:
         if: steps.signing-check.outputs.release_enabled == 'true'
         uses: actions/checkout@v4
 
+      - name: Clean stale bundled web/runtime assets before restore
+        if: steps.signing-check.outputs.release_enabled == 'true'
+        run: |
+          rm -rf android/app/src/main/assets/web android/app/src/main/assets/bot-runtime android/app/src/main/assets/project.zip
+
       - name: Download bundled assets
         if: steps.signing-check.outputs.release_enabled == 'true'
         uses: actions/download-artifact@v4
