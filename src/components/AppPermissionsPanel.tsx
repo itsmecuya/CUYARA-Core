@@ -160,8 +160,8 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
       status: snapshot.location,
       icon: MapPin,
       purpose: isId
-        ? 'Opsional & hanya diminta saat Anda menekan tombol. Dipakai untuk status lokasi perangkat (opt-in) tanpa mencuri lokasi di latar belakang.'
-        : 'Optional and only requested when you tap the button. Used solely for opt-in device location status without background tracking.',
+        ? 'Opsional. Lokasi diambil sekali saat Anda menggunakan fitur yang memerlukannya; tidak dilacak di latar belakang.'
+        : 'Optional. Location is read once when a feature needs it, without background tracking.',
       actionLabel: isId ? 'Minta Izin Lokasi / GPS' : 'Request Location / GPS',
       onRequest: () => {
         requestNativeLocationPermission();
