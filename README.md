@@ -105,9 +105,9 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 
 | Status | Modul & Penjelasan Jujur |
 | :--- | :--- |
-| ✅ **TERSEDIA & TERVERIFIKASI** *(Antarmuka & Mesin Lokal)* | Antarmuka Obsidian Emerald Core (Mode Pemula & Teknis), Pairing QR & Pairing Code 8-digit, Auto-Read/Auto-Like Story, Download Media & View Once, Anti-Delete & Anti-Edit, Blacklist/Whitelist, Post Story, Personal Vault, Scheduler & Reminder, Visual Automation Studio (`IF`/`ELSE-IF`/`ELSE`), 34 Fitur Grup, Plugin Store lokal, **Business Center** (Multi-Toko, Kasir POS + Antrean Offline, Katalog HPP + Impor CSV, Order & Refund tanpa stok ganda, Toko Chat WhatsApp, CRM, Reseller, Laporan Laba Rugi, Kontrol Peran Staf, Backup/Restore JSON), Generator Struk 58mm/80mm/Custom & Invoice PDF A4, serta Integrasi AI Gemini (opsional dengan API Key Anda sendiri). |
-| 🧪 **TERIMPLEMENTASI — SEDANG UJI PERANGKAT** | Pemulihan koneksi otomatis saat internet putus-nyambung maupun setelah HP restart, notifikasi status bot kembali online, serta pencetakan langsung ke printer **Bluetooth** dan **WiFi/LAN** dari perangkat Android. Logika dan uji otomatis server sudah lulus, namun **verifikasi fisik langsung pada HP Android & printer asli masih berstatus pengujian (`TESTING`)** dan belum diklaim lulus penuh sampai rilis APK resmi diuji di perangkat nyata. |
-| 🗓️ **DIRENCANAKAN** *(Roadmap Berikutnya)* | Kompilasi & verifikasi uji perangkat fisik Android lintas merek (Redmi/Xiaomi, Samsung, OPPO, Vivo), dukungan cetak logo gambar raster tambahan pada struk thermal, serta sinkronisasi multi-kasir jarak jauh antar cabang. |
+| ✅ **TERSEDIA** *(Fitur aplikasi)* | Obsidian Emerald Core (Mode Pemula & Teknis), Pairing QR & Pairing Code 8-digit, Multi-Bot, Auto-Read/Auto-Like Story, Download Media & View Once, Anti-Delete/Anti-Edit, Blacklist/Whitelist, Post Story, Personal Vault, Scheduler & Reminder, Visual Automation Studio (IF/ELSE-IF/ELSE), 34 Fitur Grup, Plugin Store, QR Maker dengan deteksi gambar dan auto-upload ke layanan hosting, format forward WhatsApp dengan identitas pengirim/penerima, **Remote Control Internet lintas HP dan lintas jaringan**, serta Business Center (Multi-Toko, POS + antrean offline, HPP, katalog CSV, WhatsApp Commerce, CRM, reseller, Laba Rugi, RBAC, Backup/Restore), generator struk 58/80mm/custom dan Invoice PDF A4. AI Gemini bersifat opsional dengan API Key milik pengguna. |
+| 🧪 **TERIMPLEMENTASI & DIVERIFIKASI OTOMATIS — QA PERANGKAT TETAP BERJALAN** | Remote reverse tunnel memiliki tes integrasi dua-node HTTP/WebSocket dan kontrol akses; ketahanan sesi, Android WebView/native bridge, dan printer memiliki tes serta pemeriksaan implementasi masing-masing. Kompilasi APK kandidat, R8, tanda tangan rilis, serta pengujian fisik lintas perangkat tetap menjadi gerbang rilis terpisah. |
+| 🗓️ **PENYEMPURNAAN BERIKUTNYA** | Perluasan matriks QA perangkat Android/printer, pengujian soak jaringan seluler/Wi-Fi dan kondisi Doze OEM, serta pembaruan screenshot terbaru dari preview Google AI Studio. |
 
 ---
 
@@ -170,7 +170,7 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
     <td width="64" align="center"><img src="assets/icons/icon-security.svg" width="44" alt="Security" /></td>
     <td>
       <strong>Keamanan Akses, Migrasi Terenkripsi &amp; AI Opsional</strong><br />
-      Pembagian 7 peran staf toko (Owner hingga Auditor), kontrol jarak jauh dalam satu WiFi lokal dengan kode pairing sementara, cadangan pengaturan terenkripsi untuk pindah perangkat tanpa menyalin sesi WhatsApp, dan bantuan AI Gemini opsional menggunakan kunci pribadi Anda.
+      Pembagian 7 peran staf toko (Owner hingga Auditor), Remote Control Internet lintas jaringan melalui reverse WebSocket tunnel terenkripsi TLS, pairing perangkat sekali pakai, autentikasi akun/PIN Owner, dan hak akses RBAC, cadangan pengaturan terenkripsi untuk pindah perangkat tanpa menyalin sesi WhatsApp, dan bantuan AI Gemini opsional menggunakan kunci pribadi Anda.
     </td>
   </tr>
 </table>
@@ -179,36 +179,34 @@ Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagia
 
 ## 🖼️ Galeri Tampilan Aplikasi
 
-> Seluruh tangkapan layar di bawah diambil langsung dari tampilan nyata aplikasi **CUYARA Core** dalam tema **Obsidian Emerald Core** tanpa akun pribadi maupun data sensitif pengguna.
+> Galeri ini menggunakan screenshot UI aplikasi nyata yang sudah tersedia di repositori sumber. Screenshot saat ini merupakan hasil automated browser capture; belum diklaim sebagai hasil capture Google AI Studio. Galeri disiapkan agar screenshot terbaru dari preview Google AI Studio dapat menggantikan gambar lama setelah hasil capture disinkronkan ke folder aset distribusi.
 
 <div align="center">
 
-| Dashboard Utama (Desktop / Tablet) | Tampilan Mobile Responsif |
+| Dashboard Desktop | Dashboard Mobile |
 | :---: | :---: |
-| ![Dashboard CUYARA Core](assets/screenshots/dashboard-overview.png) | <img src="assets/screenshots/mobile-dashboard.png" alt="Dashboard Mobile CUYARA Core" width="240" /> |
+| ![Dashboard CUYARA Core](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/dashboard-overview.png) | ![Dashboard Mobile CUYARA Core](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/mobile-dashboard.png) |
 
 </div>
 
 <details>
-<summary><strong>📸 Buka Galeri Lengkap: Pairing, Fitur Bot, Automation Studio, Business Center, POS, Stok, Printer &amp; Setelan</strong></summary>
+<summary><strong>📸 Buka Galeri Lengkap: Pairing, Automation, Business Center, POS, Inventori, Printer & Setelan</strong></summary>
 
-<br />
-
-| Pairing QR &amp; Pairing Code | Fitur &amp; Perintah AI / Status |
+| Pairing WhatsApp | Fitur Bot |
 | :---: | :---: |
-| ![Pairing WhatsApp](assets/screenshots/pairing-session.png) | ![Fitur dan Perintah](assets/screenshots/bot-features.png) |
+| ![Pairing WhatsApp](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/pairing-session.png) | ![Fitur Bot](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/bot-features.png) |
 
-| Automation Studio Visual | Ringkasan Business Center |
+| Automation Studio | Business Center |
 | :---: | :---: |
-| ![Automation Studio](assets/screenshots/automation-studio.png) | ![Business Center Dashboard](assets/screenshots/business-center.png) |
+| ![Automation Studio](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/automation-studio.png) | ![Business Center](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-center.png) |
 
-| Kasir POS &amp; Antrean Offline | Katalog Produk, HPP &amp; Impor CSV |
+| POS Kasir | Inventori |
 | :---: | :---: |
-| ![POS Kasir](assets/screenshots/business-pos.png) | ![Produk dan Stok](assets/screenshots/business-inventory.png) |
+| ![POS Kasir](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-pos.png) | ![Inventori](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-inventory.png) |
 
-| Printer Thermal &amp; Invoice A4 | Setelan Operasional &amp; Notifikasi |
+| Printer & Invoice | Pengaturan Sistem |
 | :---: | :---: |
-| ![Printer dan Invoice](assets/screenshots/business-printer.png) | ![Setelan Sistem](assets/screenshots/system-settings.png) |
+| ![Printer](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/business-printer.png) | ![Pengaturan Sistem](https://raw.githubusercontent.com/itsmecuya/SC-CUYARA-Core/main/docs/distribution/assets/screenshots/system-settings.png) |
 
 </details>
 
@@ -397,6 +395,30 @@ Agar koneksi bot di smartphone Anda stabil sepanjang hari, pahami perilaku kondi
 
 ---
 
+## 🌐 Remote Control Internet — Beda HP, Beda Jaringan
+
+CUYARA Core kini mendukung kontrol dashboard dari HP atau komputer lain melalui internet, meskipun host dan perangkat pengendali memakai jaringan berbeda. Contoh: HP host menjalankan bot di Wi-Fi rumah, sedangkan Anda membuka dashboard dari HP lain memakai data seluler.
+
+**Yang tetap lokal:** backend utama, sesi WhatsApp, dan data aplikasi tetap berada di HP/server host. Host membuat koneksi keluar (outbound reverse WebSocket tunnel) ke relay sehingga tidak memerlukan IP publik statis atau port-forwarding. Relay bertindak sebagai penghubung jaringan, bukan tempat memindahkan seluruh backend.
+
+### Cara mengaktifkan
+1. Pada HP host, buka **Keamanan & LAN → Remote Control Internet**.
+2. Pilih transport **RELAY_TUNNEL**, aktifkan remote control, lalu tekan **Simpan & Terapkan**.
+3. Pastikan relay yang dipilih sudah dikonfigurasi: Cloudflare Workers + Durable Objects atau built-in self-hosted relay hub.
+4. Buat QR/kode pairing sekali pakai dari panel remote control.
+5. Dari HP/PC lain pada jaringan berbeda, buka tautan pairing atau pindai QR dan selesaikan autentikasi akun serta PIN Owner jika diminta.
+6. Atur hak akses perangkat remote sesuai kebutuhan: **VIEW_ONLY**, **OPERATOR**, atau **REMOTE_ADMIN**. Cabut perangkat/token yang tidak lagi digunakan.
+
+### Lapisan keamanan
+- Transport memakai HTTPS/WSS dengan TLS.
+- Pairing perangkat bersifat sekali pakai; host menggunakan identitas kriptografis ECDSA P-256, proof-of-possession, token sesi berumur pendek, dan rotasi kunci.
+- Autentikasi akun, PIN Owner, scope RBAC, rate limit, validasi tujuan koneksi, serta pencabutan sesi membatasi tindakan remote.
+- Relay tidak dimaksudkan untuk menyimpan kredensial WhatsApp, PIN Owner, atau Gemini API Key.
+- **Catatan teknis:** TLS mengenkripsi koneksi ke endpoint relay, tetapi jangan menyebutnya enkripsi end-to-end antar-HP. Relay adalah perantara transport.
+
+### Biaya dan batas relay
+Cloudflare Workers Free Plan dapat digunakan tanpa biaya sesuai kuota dan batas layanan Cloudflare yang berlaku; kuota harian dapat membatasi akses ketika terlampaui. Alternatifnya, gunakan relay hub yang Anda host sendiri. Remote control tetap bergantung pada koneksi internet host dan relay.
+
 ## 🔐 Pengelolaan Sesi & Keamanan Akun
 
 - **Jaga Kerahasiaan QR &amp; Pairing Code:** Kode QR dan Pairing Code 8-digit adalah kunci masuk ke akun WhatsApp Anda. Jangan pernah mengirim tangkapan layarnya ke orang lain atau grup publik.
@@ -408,7 +430,7 @@ Agar koneksi bot di smartphone Anda stabil sepanjang hari, pahami perilaku kondi
 
 ## 🛡️ Privasi & Pengelolaan Data
 
-- **Penyimpanan Lokal di Perangkat Anda:** Sesi WhatsApp, daftar kontak terdeteksi, media status yang diunduh, katalog barang, transaksi kasir, dan laporan laba rugi disimpan di penyimpanan internal aplikasi pada HP Anda — **tidak dikirim ke server developer**.
+- **Penyimpanan Lokal di Perangkat Anda:** Sesi WhatsApp, daftar kontak terdeteksi, media status yang diunduh, katalog barang, transaksi kasir, dan laporan laba rugi disimpan di penyimpanan internal aplikasi pada HP host — **tidak dikirim ke server developer**. Saat Remote Control Internet digunakan, perintah/status melewati relay HTTPS/WSS yang Anda konfigurasi sebagai jalur transport; relay tidak dimaksudkan menyimpan kredensial WhatsApp, PIN Owner, atau Gemini API Key.
 - **Tanpa Pelacak &amp; Tanpa Iklan:** Tidak ada pelacakan analitik iklan pihak ketiga di dalam CUYARA Core.
 - **Penggunaan AI Bersifat Opsional:** Fitur AI Gemini tidak aktif secara bawaan dan hanya berjalan jika Anda memilih memasukkan API Key Anda sendiri.
 - **Cadangan Mandiri:** Anda dapat mencadangkan aturan konfigurasi lewat **Migrasi** dan mencadangkan seluruh data toko lewat fitur **Backup &amp; Restore JSON** di Business Center kapan saja.
@@ -474,12 +496,21 @@ CUYARA Core tidak memungut biaya langganan server. Fitur AI Gemini bersifat **op
 **4. Bagaimana cara memindahkan data jika ganti HP?**  
 Gunakan menu **Migrasi** untuk mengekspor file pengaturan terenkripsi, dan gunakan **Backup JSON** di **Business Center → Multi-Toko, WA &amp; RBAC** untuk mencadangkan data produk/toko. Setelah pindah HP, cukup tautkan ulang akun WhatsApp Anda lewat QR atau Pairing Code.
 
-**5. Mengapa ukuran file APK cukup besar dibandingkan aplikasi catatan biasa?**  
+**5. Apakah remote control harus memakai Wi-Fi yang sama atau server cloud?**  
+Tidak. Perangkat pengendali dapat memakai jaringan berbeda (misalnya data seluler), sementara backend tetap berjalan di HP host. Koneksi memakai reverse tunnel melalui relay yang dikonfigurasi; bukan berarti backend utama dipindah ke cloud.  
+
+**6. Mengapa ukuran file APK cukup besar dibandingkan aplikasi catatan biasa?**  
 Karena aplikasi membundel mesin runtime bot, pemroses media/stiker, antarmuka kontrol, dan mesin toko langsung di dalam perangkat agar tidak bergantung pada internet untuk mengunduh runtime tambahan.
 
 ---
 
 ## 📝 Ringkasan Changelog
+
+### `v1.1.0` (Kandidat Pembaruan)
+- **Remote Control Internet lintas jaringan:** Kontrol dari HP/PC lain di jaringan berbeda melalui reverse WebSocket tunnel, pairing perangkat, autentikasi, TLS, dan RBAC; backend serta sesi tetap lokal pada host.
+- **QR Maker & Forwarding:** Deteksi gambar otomatis, upload media ke hosting HTTPS, dan format forward dengan informasi pengirim/penerima yang lebih akurat.
+- **Security & Android Hardening:** Penguatan autentikasi, LAN/WebSocket scoping, SSRF, plugin trust, WebView/native bridge, validasi update APK, dan migrasi konfigurasi terenkripsi.
+- **Runtime Reliability:** Perbaikan pemulihan sesi, auto-resume, multi-bot isolation, retry, memory telemetry, dan pairing/plugin registry reliability.
 
 ### `v1.0.0` (Rilis Awal CUYARA Core)
 - **Pemisahan Identitas &amp; Paket Resmi (`com.cuyara.core`):** Terpisah total dari CUYARA Lite.
