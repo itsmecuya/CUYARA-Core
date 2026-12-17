@@ -10,10 +10,21 @@ Catatan pembaruan resmi **CUYARA Core** (`com.cuyara.core`) untuk pengguna.
 - **Version:** `1.1.0` (`versionCode: 2`)
 - **Arsitektur:** Android `arm64-v8a` (API 26–36)
 
-### Remote Control Terenkripsi Lintas Jaringan
-- **Kontrol dari perangkat dan jaringan berbeda:** Memperluas remote control dari batas perangkat yang sama atau Wi-Fi/LAN lokal menjadi akses dari HP lain melalui jaringan internet yang berbeda dan lokasi berjauhan.
-- **Server tetap lokal:** Mesin/backend utama CUYARA Core tetap dapat berjalan pada perangkat atau server lokal; kemampuan remote tidak mensyaratkan seluruh backend dipindahkan ke VPS/cloud.
-- **Kanal remote aman:** Akses jarak jauh menggunakan koneksi terenkripsi dan mekanisme autentikasi untuk melindungi komunikasi serta membatasi akses ke kontrol aplikasi. Detail protokol, model relay/tunnel, dan verifikasi keamanan end-to-end tidak dinyatakan di changelog ini sebelum audit implementasi khusus dilakukan.
+### Remote Control Internet — Encrypted Cross-Network Reverse Tunnel
+- **Kontrol lintas perangkat dan lintas jaringan:** Dashboard dapat diakses dari HP/PC lain meskipun host dan perangkat pengendali berada pada jaringan berbeda (misalnya host melalui Wi-Fi rumah dan pengendali melalui data seluler), tidak lagi terbatas pada perangkat atau Wi-Fi/LAN yang sama.
+- **Backend tetap lokal:** Mesin bot, sesi WhatsApp, dan data utama tetap berjalan serta tersimpan di HP/server host lokal. Relay hanya menjadi jalur penghubung; tidak mengharuskan backend utama dipindahkan ke VPS/cloud dan tidak memerlukan IP publik statis atau port-forwarding.
+- **Reverse WebSocket Tunnel:** Host membuat koneksi keluar (outbound) melalui RemoteTunnelClient ke relay, sehingga host di balik NAT/CGNAT tetap dapat dijangkau dari luar jaringan. Tersedia Cloudflare Workers + Durable Objects relay dan opsi built-in self-hosted relay hub.
+- **Pairing & autentikasi host:** Provisioning otomatis menggunakan keypair ECDSA P-256 yang disimpan terenkripsi melalui Android Keystore, proof-of-possession bertanda tangan, token sesi HMAC berumur pendek, serta rotasi kunci yang mencabut token lama. Perangkat pengendali dipasangkan melalui QR/kode sekali pakai; token perangkat cyr_..., PIN Owner, dan autentikasi akun menjadi lapisan kontrol akses.
+- **Transport & pembatasan akses:** Komunikasi relay menggunakan HTTPS/WSS dengan TLS; scope RBAC remote (VIEW_ONLY, OPERATOR, REMOTE_ADMIN), pembatasan aksi sensitif ke host, validasi URL/SSRF, rate limit, pencabutan token, dan pengusiran WebSocket saat sesi dicabut.
+- **Batas keamanan yang dijelaskan secara transparan:** TLS melindungi transport ke endpoint relay, tetapi ini bukan klaim enkripsi end-to-end antara dua HP. Relay merupakan perantara jaringan; kredensial WhatsApp, PIN Owner, dan Gemini API Key tidak disimpan sebagai data relay.
+- **Verifikasi implementasi:** server/remoteControl.test.ts mencakup 3 skenario termasuk pairing, penyimpanan kredensial terenkripsi, autentikasi multi-user/RBAC, rotasi token, dan uji reverse tunnel HTTP/WebSocket dua-node pada proses lokal. Uji live Cloudflare Worker dan perangkat fisik lintas jaringan dicatat terpisah dari hasil uji otomatis.
+
+### Fitur Baru, Perbaikan & Penyempurnaan Fungsional
+- **QR Maker — Auto-Detection & Image Hosting:** Deteksi tipe media berbasis magic bytes, menolak file rusak/terlalu besar atau MIME palsu, lalu mengunggah gambar/PNG ke layanan hosting yang dikonfigurasi (https://cdn.zass.in/) dan menghasilkan URL HTTPS. API upload diverifikasi dengan respons HTTP 200; pengujian mencakup deduplikasi SHA-256, kegagalan jaringan/timeout, penyimpanan kunci AES-256-GCM, dan perlindungan SSRF.
+- **WhatsApp Forwarding & #forward:** Format forward menyertakan identitas pengirim dan penerima secara terpisah, resolusi JID/LID, normalisasi nomor Indonesia, serta fallback yang aman ketika nomor tidak tersedia. Data penerima tidak ditebak dari pushName.
+- **Runtime & Multi-Bot:** Peningkatan klasifikasi error sementara/permanen, retry pengiriman, akurasi metrik memori Linux/V8, isolasi workspace sementara per bot, pemulihan akun dan auto-resume, serta pembersihan resource saat server gagal atau berhenti.
+- **Plugin & Pairing Reliability:** Perbaikan timeout registri plugin saat pairing pertama, penguatan trust/permission routing, timeout eksekusi plugin, rollback konfigurasi, dan pemisahan event/telemetri berdasarkan bot serta peran.
+- **Android Bridge & Konfigurasi:** Peningkatan permission handling Bluetooth, JSON escaping pada JavaScript bridge, endpoint pengelolaan permission/aset, konfigurasi port dinamis, dan template environment NODE_ENV.
 
 ### Perbaikan Keamanan & Hardening Android Host
 - **Rekonstruksi `BridgeShimInjector`:** Memulihkan kelas `com.cuyara.core.webview.BridgeShimInjector` dengan pembatasan origin tepercaya (`127.0.0.1`, `localhost`, `https://appassets.androidplatform.net`), penolakan userinfo `@`, pembersihan `dispose()` di `MainActivity.onDestroy()`, dan tanpa injeksi shim legacy.
@@ -21,10 +32,21 @@ Catatan pembaruan resmi **CUYARA Core** (`com.cuyara.core`) untuk pengguna.
 - **Validasi URL Backend (`BackgroundReliabilityManager.setBackendUrl`):** Menolak userinfo (`@`), query/fragment, serta HTTP plaintext non-loopback dan non-LAN RFC1918.
 - **Verifikasi Integritas OTA (`AppUpdateManager` & `UpdateAvailableModal`):** Mewajibkan digest SHA-256 64-heksadesimal valid dan kecocokan sertifikat rilis resmi sebelum mengunduh atau menjalankan installer APK.
 
+### Hardening Keamanan Server, LAN & Privasi
+- **P0 server security:** Perbaikan proxy/loopback spoofing, validasi Origin WebSocket untuk mencegah CSWSH, pencabutan sesi/tiket saat logout, guard tenant webhook, SSRF redirect handling, aksi #save khusus Owner, validasi storeId staf, dan pemindaian helper plugin rekursif.
+- **P1 access control:** Autentikasi fail-closed ketika users.json rusak, pembatasan scope token LAN, pemisahan data per botId, pencabutan sesi WebSocket aktif, proteksi Owner PIN, validasi alamat IPv4/IPv6 dan blokir metadata cloud, serta DNS pinning untuk tujuan printer LAN.
+- **Privasi:** Penghapusan hak istimewa owner hardcoded; notifikasi teknis developer dan izin lokasi opt-in tetap mengikuti keputusan pemilik proyek yang tercatat pada koreksi historis CORE-FINALIZATION-01. Tidak ada klaim bahwa notifikasi opt-in tersebut dihapus.
+- **Plugin & diagnostik:** Least-privilege permission checks, sanitasi log/incident trace, pembatasan waktu eksekusi, dan pencegahan kebocoran token/secret pada log maupun frame remote.
+
 ### Perbaikan Build, Runtime & Privasi
 - **Sinkronisasi Bundel Android & Guard Gradle:** Menambahkan validasi fail-fast di `android/app/build.gradle.kts` untuk memastikan `bot-runtime/server-bundle.cjs`, `bot-runtime/build-stamp.json`, dan `web/index.html` tersedia sebelum perakitan APK, menyelaraskan Gradle Wrapper `9.3.1` / AGP `9.1.1`, serta melengkapi aturan keep defensif di `proguard-rules.pro` (`isMinifyEnabled = false` dipertahankan sementara hingga verifikasi R8 pada APK/perangkat nyata selesai).
 - **Privasi & Kontrol Konfigurasi:** Menghapus nomor telepon dari EXIF bawaan stiker publik (`server/stickerPlugin.ts`), mengganti tautan DM langsung di `AboutView.tsx` ke Developer Hub resmi, serta mengganti kontrol tidak efektif di `CoreSettingsPanel.tsx` dengan kontrol `additionalOwnerNumbers` dan ringkasan transparansi sesuai `SECURITY.md`.
 - **Migrasi Konfigurasi Terenkripsi:** Kompatibel penuh dengan format ekspor/impor terenkripsi `CUYARA_CORE_CONFIG_MIGRATION_V1` (AES-256-GCM + PBKDF2, tanpa menyalin sesi akun WhatsApp).
+
+### Status Verifikasi Kandidat (bukan pernyataan rilis stabil)
+- Perubahan remote control memiliki tes integrasi dua-node HTTP/WebSocket tersendiri (server/remoteControl.test.ts, 3/3 skenario). Hasil ini membuktikan alur reverse tunnel pada lingkungan uji, bukan dengan sendirinya bukti uji semua kombinasi operator seluler/perangkat fisik.
+- Laporan audit sumber terbaru mencatat lint tanpa error dan build web berhasil; sebagian tes Android runtime masih bergantung pada bundel aset Android yang harus dibangun ulang. Kompilasi Gradle/Kotlin, R8, verifikasi APK bertanda tangan, dan QA fisik kandidat tetap menjadi gerbang terpisah sebelum rilis stabil.
+- Angka hasil tes pada laporan lama dipertahankan sebagai catatan historis sesuai workstream dan tanggalnya; angka dari tahap berbeda tidak dijumlahkan atau dianggap satu hasil tes terkini.
 
 ### Catatan Upgrade (`v1.0.0` → `v1.1.0`)
 - Pembaruan langsung di atas `v1.0.0` (`versionCode: 1`) ke `v1.1.0` (`versionCode: 2`) mempertahankan data aplikasi (`core_data/`) dan sesi WhatsApp (`auth_info_baileys/`) tanpa uninstall, selama APK ditandatangani dengan sertifikat rilis resmi `com.cuyara.core` (`SHA-256: 5C:60:50:9C:4D:B3:A5:2F:54:55:2B:06:E0:97:96:18:03:3A:05:DE:04:7D:6E:D2:E3:F4:16:37:7F:8C:52:DE`).
