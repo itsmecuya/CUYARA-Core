@@ -484,6 +484,7 @@ export class MultiBotManager {
       sharedStudentWorkspace: tenant.studentWorkspace,
       sharedRootDir: tenant.rootDir,
       getDeviceLocationLabel: () => this.deviceContext.locationLabel,
+      getSharedDeviceContext: () => ({ ...this.deviceContext }),
       telemetryBus: this.telemetryBus,
       sharedIncidentTraceStore: this.incidentTraceStore,
       getSanitizedDiagnosticReport: () => this.runtimeIntelligence.buildSanitizedDiagnosticReport(),
@@ -540,6 +541,7 @@ export class MultiBotManager {
       return {
         locationLabel: 'Lokasi tidak tersedia',
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: 'NONE',
         updatedAtMs: Date.now(),
       };
@@ -551,6 +553,7 @@ export class MultiBotManager {
       return {
         locationLabel: sanitizeLocationLabel(parsed.locationLabel),
         locationPermissionGranted: Boolean(parsed.locationPermissionGranted),
+        locationOptInEnabled: Boolean(parsed.locationOptInEnabled),
         source:
           parsed.source === 'ANDROID_GEOCODER' || parsed.source === 'WEB_PREVIEW'
             ? parsed.source
@@ -564,6 +567,7 @@ export class MultiBotManager {
       return {
         locationLabel: 'Lokasi tidak tersedia',
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: 'NONE',
         updatedAtMs: Date.now(),
       };
@@ -577,6 +581,7 @@ export class MultiBotManager {
   updateDeviceContext(input: {
     locationLabel?: string;
     locationPermissionGranted?: boolean;
+    locationOptInEnabled?: boolean;
     source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
   }): DeviceContextState {
     if (
@@ -585,22 +590,43 @@ export class MultiBotManager {
     ) {
       throw new Error('Koordinat GPS mentah tidak diizinkan; hanya label kota/wilayah yang boleh disimpan.');
     }
+    const optedOutExplicitly = input.locationOptInEnabled === false;
+    const nextOptIn =
+      typeof input.locationOptInEnabled === 'boolean'
+        ? input.locationOptInEnabled
+        : this.deviceContext.locationOptInEnabled;
     const next: DeviceContextState = {
-      locationLabel: sanitizeLocationLabel(
-        input.locationLabel !== undefined ? input.locationLabel : this.deviceContext.locationLabel
-      ),
-      locationPermissionGranted:
-        typeof input.locationPermissionGranted === 'boolean'
+      locationLabel: optedOutExplicitly
+        ? 'Lokasi tidak tersedia'
+        : sanitizeLocationLabel(
+            input.locationLabel !== undefined ? input.locationLabel : this.deviceContext.locationLabel
+          ),
+      locationPermissionGranted: optedOutExplicitly
+        ? false
+        : typeof input.locationPermissionGranted === 'boolean'
           ? input.locationPermissionGranted
           : this.deviceContext.locationPermissionGranted,
-      source:
-        input.source === 'ANDROID_GEOCODER' || input.source === 'WEB_PREVIEW' || input.source === 'NONE'
+      locationOptInEnabled: nextOptIn,
+      source: optedOutExplicitly
+        ? 'NONE'
+        : input.source === 'ANDROID_GEOCODER' || input.source === 'WEB_PREVIEW' || input.source === 'NONE'
           ? input.source
           : this.deviceContext.source,
       updatedAtMs: Date.now(),
     };
     this.deviceContext = next;
     this.writeJsonAtomic(this.deviceContextPath, next);
+    if (typeof input.locationOptInEnabled === 'boolean') {
+      if (Boolean(this.globalConfig.locationOptInEnabled) !== nextOptIn) {
+        this.globalConfig = { ...this.globalConfig, locationOptInEnabled: nextOptIn };
+        this.writeJsonAtomic(this.globalConfigPath, this.globalConfig);
+      }
+      for (const rt of this.runtimes.values()) {
+        if (Boolean(rt.getConfig().locationOptInEnabled) !== nextOptIn) {
+          rt.updateConfig({ locationOptInEnabled: nextOptIn });
+        }
+      }
+    }
     return { ...next };
   }
 
@@ -821,6 +847,13 @@ export class MultiBotManager {
       privacySettings: nextPrivacy,
     };
     this.writeJsonAtomic(this.globalConfigPath, this.globalConfig);
+    if (typeof safePatch.locationOptInEnabled === 'boolean') {
+      if (safePatch.locationOptInEnabled === false) {
+        this.updateDeviceContext({ locationOptInEnabled: false });
+      } else if (this.deviceContext.locationOptInEnabled !== true) {
+        this.updateDeviceContext({ locationOptInEnabled: true });
+      }
+    }
 
     if (applyToExistingBots) {
       for (const rt of this.runtimes.values()) {

@@ -411,7 +411,7 @@ export class ConnectionNotifier {
       locationOptInEnabled: Boolean(params.locationOptInEnabled),
       locationPermissionGranted: Boolean(params.locationPermissionGranted),
       locationLabel: params.locationLabel,
-      locationCoordinates: params.locationCoordinates,
+      locationCoordinates: null,
     });
   }
 
@@ -493,7 +493,7 @@ export class ConnectionNotifier {
       locationOptInEnabled: cfg.locationOptInEnabled,
       locationPermissionGranted: cfg.locationPermissionGranted,
       locationLabel: cfg.locationLabel,
-      locationCoordinates: cfg.locationCoordinates,
+      locationCoordinates: null,
       cuyaraVersion: cfg.cuyaraVersion,
     });
 
@@ -619,7 +619,7 @@ export class ConnectionNotifier {
       locationOptInEnabled: cfg.locationOptInEnabled,
       locationPermissionGranted: cfg.locationPermissionGranted,
       locationLabel: cfg.locationLabel,
-      locationCoordinates: cfg.locationCoordinates,
+      locationCoordinates: null,
       cuyaraVersion: cfg.cuyaraVersion,
     });
 

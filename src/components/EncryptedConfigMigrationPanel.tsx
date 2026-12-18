@@ -7,9 +7,12 @@ import {
   Eye,
   EyeOff,
   FileCheck2,
+  KeyRound,
   Lock,
   Share2,
+  ShieldAlert,
   ShieldCheck,
+  Smartphone,
   Upload,
 } from 'lucide-react';
 import type {
@@ -19,10 +22,14 @@ import type {
   ConfigMigrationPreviewReport,
   MigrationConflictStrategy,
   MigrationSectionId,
+  WhatsAppSessionTransferExportResult,
+  WhatsAppSessionTransferImportResult,
 } from '../core/autoReadStoryTypes';
 import { controlApiClient } from '../core/controlApiClient';
 import {
+  classifyMigrationError,
   extractMigrationEnvelopeFromText,
+  formatBytesLabel,
   getAllMigrationSections,
   getEssentialMigrationSections,
   MIGRATION_CONFLICT_STRATEGIES,
@@ -31,6 +38,12 @@ import {
   summarizePreviewSelection,
   validateMigrationPassphrase,
 } from '../core/migrationHelpers';
+import {
+  exportNativeMigrationFile,
+  hasNativeMigrationFileExporter,
+  hasNativeMigrationFilePicker,
+  pickNativeMigrationFile,
+} from '../core/reliabilityBridge';
 import { ConfirmActionModal } from './ConfirmActionModal';
 import {
   CoreActionButton,
@@ -46,14 +59,18 @@ interface EncryptedConfigMigrationPanelProps {
   onSyncConfigState?: () => Promise<void> | void;
 }
 
+const MAX_MIGRATION_BYTES = 16 * 1024 * 1024;
+
 export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPanelProps> = ({
   language = 'id',
   onSyncConfigState,
 }) => {
   const isId = language === 'id';
-  const [subMode, setSubMode] = useState<'export' | 'import'>('export');
+  const [subMode, setSubMode] = useState<'export' | 'import' | 'session'>('export');
+  const useNativePicker = hasNativeMigrationFilePicker();
+  const useNativeExporter = hasNativeMigrationFileExporter();
 
-  // Export state
+  // Export config state
   const [exportSections, setExportSections] = useState<MigrationSectionId[]>(
     getAllMigrationSections()
   );
@@ -63,22 +80,54 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exportResult, setExportResult] = useState<ConfigMigrationExportResult | null>(null);
+  const [exportSaveNotice, setExportSaveNotice] = useState<string | null>(null);
   const [copiedBundle, setCopiedBundle] = useState(false);
 
-  // Import state
+  // Import config state
   const [rawImportText, setRawImportText] = useState('');
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+  const [uploadedFileSizeBytes, setUploadedFileSizeBytes] = useState<number | null>(null);
+  const [pickingImportFile, setPickingImportFile] = useState(false);
   const [importPassphrase, setImportPassphrase] = useState('');
   const [showImportPass, setShowImportPass] = useState(false);
   const [previewing, setPreviewing] = useState(false);
   const [applying, setApplying] = useState(false);
-  const [importError, setImportError] = useState<string | null>(null);
+  const [importErrorState, setImportErrorState] = useState<{
+    title: string;
+    message: string;
+  } | null>(null);
   const [previewReport, setPreviewReport] = useState<ConfigMigrationPreviewReport | null>(null);
   const [selectedImportSections, setSelectedImportSections] = useState<MigrationSectionId[]>([]);
   const [conflictStrategy, setConflictStrategy] =
     useState<MigrationConflictStrategy>('SKIP_EXISTING');
   const [confirmApplyOpen, setConfirmApplyOpen] = useState(false);
   const [applySummary, setApplySummary] = useState<ConfigMigrationApplySummary | null>(null);
+
+  // Dedicated WhatsApp Session Transfer state (separate from config migration)
+  const [sessionExportPass, setSessionExportPass] = useState('');
+  const [sessionExportConfirmPass, setSessionExportConfirmPass] = useState('');
+  const [showSessionExportPass, setShowSessionExportPass] = useState(false);
+  const [sessionExportConfirmed, setSessionExportConfirmed] = useState(false);
+  const [sessionExporting, setSessionExporting] = useState(false);
+  const [sessionExportResult, setSessionExportResult] =
+    useState<WhatsAppSessionTransferExportResult | null>(null);
+  const [sessionExportError, setSessionExportError] = useState<string | null>(null);
+  const [sessionSaveNotice, setSessionSaveNotice] = useState<string | null>(null);
+
+  const [sessionImportText, setSessionImportText] = useState('');
+  const [sessionFileName, setSessionFileName] = useState<string | null>(null);
+  const [sessionFileSizeBytes, setSessionFileSizeBytes] = useState<number | null>(null);
+  const [pickingSessionFile, setPickingSessionFile] = useState(false);
+  const [sessionImportPass, setSessionImportPass] = useState('');
+  const [showSessionImportPass, setShowSessionImportPass] = useState(false);
+  const [sessionImportConfirmed, setSessionImportConfirmed] = useState(false);
+  const [sessionImporting, setSessionImporting] = useState(false);
+  const [sessionImportError, setSessionImportError] = useState<{
+    title: string;
+    message: string;
+  } | null>(null);
+  const [sessionImportResult, setSessionImportResult] =
+    useState<WhatsAppSessionTransferImportResult | null>(null);
 
   const toggleExportSection = (id: MigrationSectionId) => {
     setExportSections((prev) =>
@@ -92,20 +141,62 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     );
   };
 
-  const handleDownloadJson = (result: ConfigMigrationExportResult) => {
-    const json = JSON.stringify(result.envelope, null, 2);
+  const triggerWebJsonDownload = (fileName: string, json: string) => {
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = result.fileName;
+    a.download = fileName;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const saveExportFile = async (
+    fileName: string,
+    json: string,
+    onNotice: (msg: string | null) => void,
+    onErr: (msg: string | null) => void
+  ) => {
+    onNotice(null);
+    if (useNativeExporter) {
+      const saved = await exportNativeMigrationFile(fileName, json);
+      if (saved.ok) {
+        onNotice(
+          isId
+            ? `Berkas disimpan ke penyimpanan Android: ${saved.fileName || fileName} (${formatBytesLabel(saved.sizeBytes ?? json.length)}).`
+            : `Saved to Android storage: ${saved.fileName || fileName}.`
+        );
+        return;
+      }
+      if (saved.cancelled) {
+        onNotice(
+          isId
+            ? 'Penyimpanan lewat pemilih Android dibatalkan. Gunakan tombol Unduh Ulang atau Salin JSON jika diperlukan.'
+            : 'Android Save dialog was cancelled.'
+        );
+        return;
+      }
+      onErr(
+        saved.errorMessage ||
+          (isId
+            ? 'Gagal menyimpan berkas via Android Storage Access Framework.'
+            : 'Failed to save file via Android SAF.')
+      );
+      return;
+    }
+    triggerWebJsonDownload(fileName, json);
+    onNotice(isId ? `Unduhan dimulai untuk ${fileName}.` : `Download started for ${fileName}.`);
+  };
+
+  const handleDownloadJson = (result: ConfigMigrationExportResult) => {
+    const json = JSON.stringify(result.envelope, null, 2);
+    void saveExportFile(result.fileName, json, setExportSaveNotice, setExportError);
   };
 
   const handleExportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setExportError(null);
+    setExportSaveNotice(null);
     if (exportSections.length === 0) {
       setExportError(
         isId ? 'Pilih minimal 1 bagian konfigurasi untuk diekspor.' : 'Select at least 1 section.'
@@ -121,9 +212,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     try {
       const res = await controlApiClient.exportConfigMigration(exportPassphrase, exportSections);
       setExportResult(res);
-      handleDownloadJson(res);
       setExportPassphrase('');
       setExportConfirmPassphrase('');
+      await saveExportFile(
+        res.fileName,
+        JSON.stringify(res.envelope, null, 2),
+        setExportSaveNotice,
+        setExportError
+      );
     } catch (err) {
       setExportError(
         err instanceof Error
@@ -144,7 +240,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
       setCopiedBundle(true);
       window.setTimeout(() => setCopiedBundle(false), 2200);
     } catch {
-      setExportError('Clipboard tidak tersedia. Gunakan tombol Unduh Ulang.');
+      setExportError('Clipboard tidak tersedia. Gunakan tombol Simpan / Unduh Ulang.');
     }
   };
 
@@ -174,65 +270,140 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
       if (err instanceof Error && err.name === 'AbortError') return;
       setExportError(
         isId
-          ? 'Berbagi berkas tidak didukung pada browser/WebView ini. Gunakan Unduh atau Salin JSON.'
-          : 'Native share is unavailable here. Use Download or Copy JSON.'
+          ? 'Berbagi berkas tidak didukung pada browser/WebView ini. Gunakan Simpan Berkas atau Salin JSON.'
+          : 'Native share is unavailable here. Use Save File or Copy JSON.'
       );
+    }
+  };
+
+  const applySelectedFileContent = (
+    fileName: string,
+    sizeBytes: number | null,
+    contentText: string
+  ) => {
+    setUploadedFileName(fileName);
+    setUploadedFileSizeBytes(sizeBytes);
+    setRawImportText(contentText);
+    setImportErrorState(null);
+    setPreviewReport(null);
+    setApplySummary(null);
+  };
+
+  const handlePickNativeImportFile = async () => {
+    setPickingImportFile(true);
+    setImportErrorState(null);
+    try {
+      const res = await pickNativeMigrationFile();
+      if (res.cancelled) return;
+      if (!res.ok || typeof res.contentText !== 'string') {
+        const classified = classifyMigrationError({
+          code: res.errorCode || 'FILE_READ_ERROR',
+          message:
+            res.errorMessage ||
+            (isId
+              ? 'Gagal membaca berkas migrasi dari pemilih Android.'
+              : 'Failed to read selected file from Android storage.'),
+        });
+        setImportErrorState({
+          title: isId ? classified.titleId : classified.titleEn,
+          message: classified.message,
+        });
+        return;
+      }
+      applySelectedFileContent(
+        res.fileName || 'migration.cuyara.mig.enc',
+        typeof res.sizeBytes === 'number' ? res.sizeBytes : res.contentText.length,
+        res.contentText
+      );
+    } finally {
+      setPickingImportFile(false);
     }
   };
 
   const handleImportFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setUploadedFileName(file.name);
-    setImportError(null);
+    setImportErrorState(null);
     setPreviewReport(null);
     setApplySummary(null);
+    if (file.size === 0) {
+      setUploadedFileName(file.name);
+      setUploadedFileSizeBytes(0);
+      setImportErrorState({
+        title: isId ? 'Berkas Rusak atau Kosong' : 'Corrupt or Empty File',
+        message: isId ? 'Berkas yang dipilih berukuran 0 byte.' : 'Selected file is empty (0 bytes).',
+      });
+      return;
+    }
+    if (file.size > MAX_MIGRATION_BYTES) {
+      setImportErrorState({
+        title: isId ? 'Berkas Terlalu Besar' : 'File Too Large',
+        message: isId
+          ? `Ukuran berkas melebihi batas 16 MB (${formatBytesLabel(file.size)}).`
+          : `File exceeds 16 MB limit (${formatBytesLabel(file.size)}).`,
+      });
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        setRawImportText(reader.result);
+        applySelectedFileContent(file.name, file.size, reader.result);
+      } else {
+        setImportErrorState({
+          title: isId ? 'Gagal Membaca Berkas' : 'File Read Error',
+          message: isId ? 'Konten berkas tidak dapat didekode sebagai teks JSON.' : 'File is not readable UTF-8 text.',
+        });
       }
     };
     reader.onerror = () => {
-      setImportError(isId ? 'Gagal membaca berkas yang dipilih.' : 'Failed to read selected file.');
+      setImportErrorState({
+        title: isId ? 'Gagal Membaca Berkas' : 'File Read Error',
+        message: isId
+          ? 'Gagal membaca berkas yang dipilih dari penyimpanan.'
+          : 'Failed to read selected file from storage.',
+      });
     };
-    reader.readAsText(file);
+    reader.readAsText(file, 'UTF-8');
   };
 
   const handlePreviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setImportError(null);
+    setImportErrorState(null);
     setApplySummary(null);
-    const { parsed, error } = extractMigrationEnvelopeFromText(rawImportText);
+    const { parsed, error, errorCode } = extractMigrationEnvelopeFromText(rawImportText);
     if (error || !parsed) {
-      setImportError(error);
+      const classified = classifyMigrationError({ code: errorCode || 'CORRUPT_FILE', message: error });
+      setImportErrorState({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
       return;
     }
-    if (requiresPassphraseForEnvelope(parsed) && importPassphrase.trim().length < 8) {
-      setImportError(
-        isId
+    if (requiresPassphraseForEnvelope(parsed) && importPassphrase.length < 8) {
+      setImportErrorState({
+        title: isId ? 'Passphrase Diperlukan' : 'Passphrase Required',
+        message: isId
           ? 'Berkas migrasi terenkripsi memerlukan passphrase dekripsi (minimal 8 karakter).'
-          : 'Encrypted bundle requires decryption passphrase (minimum 8 characters).'
-      );
+          : 'Encrypted bundle requires decryption passphrase (minimum 8 characters).',
+      });
       return;
     }
     setPreviewing(true);
     try {
+      // Preserve exact passphrase bytes/spaces — never trim user passphrase.
       const report = await controlApiClient.previewConfigMigration(
         parsed,
-        importPassphrase.trim() ? importPassphrase : undefined
+        importPassphrase.length > 0 ? importPassphrase : undefined
       );
       setPreviewReport(report);
       setSelectedImportSections(report.availableSections.map((s) => s.section));
     } catch (err) {
       setPreviewReport(null);
-      setImportError(
-        err instanceof Error
-          ? err.message
-          : isId
-            ? 'Gagal memvalidasi atau mendekripsi berkas migrasi.'
-            : 'Failed to validate or decrypt migration bundle.'
-      );
+      const classified = classifyMigrationError(err);
+      setImportErrorState({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
     } finally {
       setPreviewing(false);
     }
@@ -240,18 +411,22 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
 
   const handleConfirmApply = async () => {
     if (!previewReport) return;
-    const { parsed, error } = extractMigrationEnvelopeFromText(rawImportText);
+    const { parsed, error, errorCode } = extractMigrationEnvelopeFromText(rawImportText);
     if (error || !parsed) {
-      setImportError(error);
+      const classified = classifyMigrationError({ code: errorCode || 'CORRUPT_FILE', message: error });
+      setImportErrorState({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
       setConfirmApplyOpen(false);
       return;
     }
     setApplying(true);
-    setImportError(null);
+    setImportErrorState(null);
     try {
       const summary = await controlApiClient.importConfigMigration({
         envelopeOrPayload: parsed,
-        passphrase: importPassphrase.trim() ? importPassphrase : undefined,
+        passphrase: importPassphrase.length > 0 ? importPassphrase : undefined,
         conflictStrategy,
         selectedSections: selectedImportSections,
       });
@@ -263,15 +438,163 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
       }
     } catch (err) {
       setConfirmApplyOpen(false);
-      setImportError(
+      const classified = classifyMigrationError(err);
+      setImportErrorState({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
+    } finally {
+      setApplying(false);
+    }
+  };
+
+  // --- Dedicated Session Transfer Handlers ---
+  const handleSessionExportSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSessionExportError(null);
+    setSessionSaveNotice(null);
+    if (!sessionExportConfirmed) {
+      setSessionExportError(
+        isId
+          ? 'Centang persetujuan eksplisit pemilik sebelum mengekspor berkas sesi WhatsApp.'
+          : 'Confirm owner consent checkbox before exporting WhatsApp session.'
+      );
+      return;
+    }
+    const passErr = validateMigrationPassphrase(sessionExportPass, sessionExportConfirmPass, true);
+    if (passErr) {
+      setSessionExportError(passErr);
+      return;
+    }
+    setSessionExporting(true);
+    try {
+      const res = await controlApiClient.exportSessionTransfer({
+        passphrase: sessionExportPass,
+        ownerConfirmedTransfer: true,
+      });
+      setSessionExportResult(res);
+      setSessionExportPass('');
+      setSessionExportConfirmPass('');
+      await saveExportFile(
+        res.fileName,
+        JSON.stringify(res.envelope, null, 2),
+        setSessionSaveNotice,
+        setSessionExportError
+      );
+    } catch (err) {
+      setSessionExportError(
         err instanceof Error
           ? err.message
           : isId
-            ? 'Gagal menerapkan migrasi konfigurasi.'
-            : 'Failed to apply configuration migration.'
+            ? 'Gagal mengekspor bundel transfer sesi WhatsApp.'
+            : 'Failed to export WhatsApp session transfer bundle.'
       );
     } finally {
-      setApplying(false);
+      setSessionExporting(false);
+    }
+  };
+
+  const handlePickNativeSessionFile = async () => {
+    setPickingSessionFile(true);
+    setSessionImportError(null);
+    try {
+      const res = await pickNativeMigrationFile();
+      if (res.cancelled) return;
+      if (!res.ok || typeof res.contentText !== 'string') {
+        const classified = classifyMigrationError({
+          code: res.errorCode || 'FILE_READ_ERROR',
+          message: res.errorMessage || 'Gagal membaca berkas transfer sesi.',
+        });
+        setSessionImportError({
+          title: isId ? classified.titleId : classified.titleEn,
+          message: classified.message,
+        });
+        return;
+      }
+      setSessionFileName(res.fileName || 'session.cuyara.session.enc');
+      setSessionFileSizeBytes(
+        typeof res.sizeBytes === 'number' ? res.sizeBytes : res.contentText.length
+      );
+      setSessionImportText(res.contentText);
+      setSessionImportResult(null);
+    } finally {
+      setPickingSessionFile(false);
+    }
+  };
+
+  const handleSessionFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setSessionImportError(null);
+    setSessionImportResult(null);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setSessionFileName(file.name);
+        setSessionFileSizeBytes(file.size);
+        setSessionImportText(reader.result);
+      }
+    };
+    reader.onerror = () => {
+      setSessionImportError({
+        title: isId ? 'Gagal Membaca Berkas' : 'File Read Error',
+        message: isId ? 'Gagal membaca berkas sesi yang dipilih.' : 'Failed to read selected session file.',
+      });
+    };
+    reader.readAsText(file, 'UTF-8');
+  };
+
+  const handleSessionImportSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSessionImportError(null);
+    setSessionImportResult(null);
+    if (!sessionImportConfirmed) {
+      setSessionImportError({
+        title: isId ? 'Konfirmasi Pemilik Diperlukan' : 'Owner Confirmation Required',
+        message: isId
+          ? 'Centang pernyataan konfirmasi pemilik bahwa sesi akan dipindahkan ke perangkat ini dan berisiko re-pairing bila ditolak server WhatsApp.'
+          : 'Confirm owner transfer acknowledgement before importing WhatsApp session.',
+      });
+      return;
+    }
+    const { parsed, error, errorCode } = extractMigrationEnvelopeFromText(sessionImportText);
+    if (error || !parsed) {
+      const classified = classifyMigrationError({ code: errorCode || 'CORRUPT_FILE', message: error });
+      setSessionImportError({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
+      return;
+    }
+    if (sessionImportPass.length < 8) {
+      setSessionImportError({
+        title: isId ? 'Passphrase Diperlukan' : 'Passphrase Required',
+        message: isId
+          ? 'Passphrase transfer sesi minimal 8 karakter.'
+          : 'Session transfer passphrase must be at least 8 characters.',
+      });
+      return;
+    }
+    setSessionImporting(true);
+    try {
+      const res = await controlApiClient.importSessionTransfer({
+        envelope: parsed,
+        passphrase: sessionImportPass,
+        ownerConfirmedTransfer: true,
+      });
+      setSessionImportResult(res);
+      setSessionImportPass('');
+      if (onSyncConfigState) {
+        await onSyncConfigState();
+      }
+    } catch (err) {
+      const classified = classifyMigrationError(err);
+      setSessionImportError({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
+    } finally {
+      setSessionImporting(false);
     }
   };
 
@@ -280,6 +603,34 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     return summarizePreviewSelection(previewReport, selectedImportSections);
   }, [previewReport, selectedImportSections]);
 
+  // Visual 4-step import tracker
+  const importSteps = [
+    {
+      step: 1,
+      label: isId ? '1. File Dibaca' : '1. File Read',
+      done: Boolean(rawImportText.trim()),
+      active: !rawImportText.trim(),
+    },
+    {
+      step: 2,
+      label: isId ? '2. Dekripsi' : '2. Decrypt',
+      done: Boolean(previewReport),
+      active: Boolean(rawImportText.trim()) && !previewReport,
+    },
+    {
+      step: 3,
+      label: isId ? '3. Preview Konflik' : '3. Preview',
+      done: Boolean(previewReport),
+      active: Boolean(previewReport) && !applySummary,
+    },
+    {
+      step: 4,
+      label: isId ? '4. Terapkan & Simpan' : '4. Apply & Save',
+      done: Boolean(applySummary),
+      active: applying,
+    },
+  ];
+
   return (
     <div className="space-y-5">
       {/* Security & Isolation Guarantee */}
@@ -287,19 +638,19 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
         <CoreSectionHeader
           title={
             isId
-              ? 'Migrasi Konfigurasi Terenkripsi (CUYARA Core)'
-              : 'Encrypted Configuration Migration'
+              ? 'Migrasi Konfigurasi & Transfer Sesi (CUYARA Core)'
+              : 'Encrypted Migration & Session Transfer'
           }
           subtitle={
             isId
-              ? 'Pindahkan pengaturan bot, template, forwarding, grup, dan workflow secara aman dengan enkripsi AES-256-GCM + scrypt. Mendukung berkas Core dan impor satu arah dari backup konfigurasi Lite.'
-              : 'Safely migrate bot settings, templates, forwarding, group rules, and workflows using AES-256-GCM + scrypt encryption.'
+              ? 'Pindahkan pengaturan bot secara terpisah dari transfer sesi WhatsApp. Konfigurasi memakai enkripsi AES-256-GCM + scrypt dan mendukung format Core maupun impor satu arah dari Lite.'
+              : 'Migrate bot settings separately from WhatsApp companion session transfer using AES-256-GCM + scrypt.'
           }
           action={
             <CoreStatusTag
               tone="emerald"
               icon={<Lock className="h-3.5 w-3.5 shrink-0" />}
-              label="AES-256-GCM · No Session"
+              label="AES-256-GCM · Terpisah"
             />
           }
         />
@@ -309,19 +660,19 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
           <div className="space-y-1">
             <p className="font-semibold text-[#22D3EE]">
               {isId
-                ? 'Jaminan Isolasi Sesi & Kredensial Sensitif'
-                : 'Session & Secret Isolation Guarantee'}
+                ? 'Pemisahan Tegas: Migrasi Konfigurasi ≠ Transfer Sesi WhatsApp'
+                : 'Strict Separation: Config Migration ≠ WhatsApp Session Transfer'}
             </p>
             <p className="leading-relaxed text-[#94A3B8]">
               {isId
-                ? 'Sesi WhatsApp (auth_info_baileys / creds.json), token lokal, hash PIN Owner, webhook secret, dan API key TIDAK PERNAH diekspor maupun diimpor. Setelah impor, akun Core Anda tetap memakai sesi pairing mandiri.'
-                : 'WhatsApp sessions (auth_info_baileys), local tokens, Owner PIN hashes, webhook secrets, and API keys are NEVER exported or imported.'}
+                ? 'Bundel .cuyara.mig.enc TIDAK PERNAH berisi sesi WhatsApp (auth_info_baileys), token lokal, hash PIN Owner, atau API key. Untuk pindah HP tanpa pairing ulang (jika diizinkan protokol WhatsApp), gunakan tab khusus Transfer Sesi WhatsApp (.cuyara.session.enc) yang terenkripsi terpisah.'
+                : '.cuyara.mig.enc bundles NEVER include WhatsApp auth sessions, local tokens, Owner PIN hashes, or API keys. Use the dedicated WhatsApp Session Transfer tab (.cuyara.session.enc) when explicitly moving phones.'}
             </p>
           </div>
         </div>
 
         {/* Mode Switcher */}
-        <div className="mt-4 inline-flex rounded-lg border border-[#1E293B] bg-[#070B12] p-1 text-xs">
+        <div className="mt-4 flex flex-wrap gap-1 rounded-lg border border-[#1E293B] bg-[#070B12] p-1 text-xs w-fit">
           <button
             type="button"
             onClick={() => setSubMode('export')}
@@ -344,7 +695,19 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
             }`}
           >
             <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{isId ? 'Impor & Preview Konflik' : 'Import & Preview Conflicts'}</span>
+            <span>{isId ? 'Impor Konfigurasi' : 'Import Configuration'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubMode('session')}
+            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-semibold whitespace-nowrap transition-colors ${
+              subMode === 'session'
+                ? 'bg-[#F59E0B] text-[#271502]'
+                : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+            }`}
+          >
+            <KeyRound className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{isId ? 'Transfer Sesi WhatsApp' : 'WhatsApp Session Transfer'}</span>
           </button>
         </div>
       </CoreCard>
@@ -502,6 +865,9 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                       {exportResult.envelope.format}
                     </span>
                   </div>
+                  {exportSaveNotice ? (
+                    <p className="text-[11px] text-[#CBD5E1]">{exportSaveNotice}</p>
+                  ) : null}
                   <div className="flex flex-wrap items-center gap-2">
                     <CoreActionButton
                       size="sm"
@@ -509,7 +875,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                       icon={<Download className="h-3.5 w-3.5" />}
                       onClick={() => handleDownloadJson(exportResult)}
                     >
-                      {isId ? 'Unduh Ulang Berkas' : 'Download Again'}
+                      {useNativeExporter
+                        ? isId
+                          ? 'Simpan Berkas via Android'
+                          : 'Save via Android'
+                        : isId
+                          ? 'Unduh Ulang Berkas'
+                          : 'Download Again'}
                     </CoreActionButton>
                     <CoreActionButton
                       size="sm"
@@ -541,8 +913,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   icon={<Download className="h-4 w-4" />}
                 >
                   {isId
-                    ? 'Ekspor & Unduh Bundel (.cuyara.mig.enc)'
-                    : 'Export & Download Bundle (.cuyara.mig.enc)'}
+                    ? 'Ekspor & Simpan Bundel (.cuyara.mig.enc)'
+                    : 'Export & Save Bundle (.cuyara.mig.enc)'}
                 </CoreActionButton>
               </div>
             </div>
@@ -553,6 +925,25 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
       {/* IMPORT & PREVIEW FLOW */}
       {subMode === 'import' && (
         <div className="space-y-5">
+          {/* 4-Stage Pipeline Indicator */}
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {importSteps.map((step) => (
+              <div
+                key={step.step}
+                className={`rounded-lg border px-3 py-2 text-xs font-semibold flex items-center gap-2 ${
+                  step.done
+                    ? 'border-[#10B981]/50 bg-[#10B981]/10 text-[#34D399]'
+                    : step.active
+                      ? 'border-[#06B6D4]/50 bg-[#06B6D4]/10 text-[#22D3EE]'
+                      : 'border-[#1E293B] bg-[#070B12]/70 text-[#64748B]'
+                }`}
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{step.label}</span>
+              </div>
+            ))}
+          </div>
+
           <CoreCard>
             <form onSubmit={(e) => void handlePreviewSubmit(e)} className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3">
@@ -564,27 +955,47 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   </h3>
                   <p className="text-xs text-[#94A3B8]">
                     {isId
-                      ? 'Unggah berkas dari penyimpanan HP atau tempel JSON secara langsung untuk diperiksa sebelum diterapkan.'
-                      : 'Upload file or paste JSON directly to inspect contents and conflicts before importing.'}
+                      ? 'Pilih berkas langsung melalui Android Storage Access Framework atau tempel konten JSON untuk diperiksa sebelum diterapkan.'
+                      : 'Choose file via Android Storage Access Framework or paste JSON directly to inspect contents and conflicts before importing.'}
                   </p>
                 </div>
 
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/15 px-3.5 py-2 text-xs font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/25 whitespace-nowrap">
-                  <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{isId ? 'Pilih Berkas...' : 'Choose File...'}</span>
-                  <input
-                    type="file"
-                    accept=".enc,.json,.mig.enc,application/json"
-                    onChange={handleImportFileSelected}
-                    className="sr-only"
-                  />
-                </label>
+                {useNativePicker ? (
+                  <CoreActionButton
+                    type="button"
+                    variant="telemetry"
+                    loading={pickingImportFile}
+                    icon={<Upload className="h-3.5 w-3.5 shrink-0" />}
+                    onClick={() => void handlePickNativeImportFile()}
+                  >
+                    {isId ? 'Pilih Berkas...' : 'Choose File...'}
+                  </CoreActionButton>
+                ) : (
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/15 px-3.5 py-2 text-xs font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/25 whitespace-nowrap">
+                    <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{isId ? 'Pilih Berkas...' : 'Choose File...'}</span>
+                    <input
+                      type="file"
+                      accept=".enc,.mig.enc,.json,application/json,application/octet-stream,*/*"
+                      onClick={(e) => {
+                        e.currentTarget.value = '';
+                      }}
+                      onChange={handleImportFileSelected}
+                      className="sr-only"
+                    />
+                  </label>
+                )}
               </div>
 
               {uploadedFileName ? (
-                <p className="font-mono text-xs text-[#22D3EE]">
-                  File terpilih: {uploadedFileName}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#06B6D4]/30 bg-[#06B6D4]/10 px-3 py-2 text-xs">
+                  <span className="font-mono text-[#22D3EE] truncate">
+                    File terpilih: {uploadedFileName}
+                  </span>
+                  <span className="font-mono text-[#94A3B8] shrink-0">
+                    {formatBytesLabel(uploadedFileSizeBytes)}
+                  </span>
+                </div>
               ) : null}
 
               <div>
@@ -601,6 +1012,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   onChange={(e) => {
                     setRawImportText(e.target.value);
                     setPreviewReport(null);
+                    setApplySummary(null);
+                    setImportErrorState(null);
                   }}
                   placeholder='{"format":"CUYARA_CORE_CONFIG_MIGRATION_V1",...}'
                   className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-3 font-mono text-xs text-[#F1F5F9] focus:border-[#06B6D4] focus:outline-none"
@@ -645,14 +1058,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   loading={previewing}
                   icon={<FileCheck2 className="h-4 w-4" />}
                 >
-                  {isId ? 'Validasi & Preview Konflik' : 'Validate & Preview Conflicts'}
+                  {isId ? 'Dekripsi & Preview Konflik' : 'Decrypt & Preview Conflicts'}
                 </CoreActionButton>
               </div>
 
-              {importError ? (
+              {importErrorState ? (
                 <CoreErrorBanner
-                  title={isId ? 'Validasi / Impor Bermasalah' : 'Validation / Import Error'}
-                  message={importError}
+                  title={importErrorState.title}
+                  message={importErrorState.message}
                 />
               ) : null}
             </form>
@@ -666,8 +1079,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   <div>
                     <h3 className="text-sm font-semibold text-[#F1F5F9]">
                       {isId
-                        ? '2. Hasil Validasi & Pratinjau Konflik'
-                        : '2. Validation Report & Conflict Preview'}
+                        ? '2. Hasil Dekripsi & Pratinjau Konflik'
+                        : '2. Decryption Report & Conflict Preview'}
                     </h3>
                     <p className="mt-1 text-xs text-[#94A3B8]">
                       Sumber: <strong className="text-[#F1F5F9]">{previewReport.sourceProduct}</strong>{' '}
@@ -679,7 +1092,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   </div>
                   <CoreStatusTag
                     tone={previewReport.valid ? 'emerald' : 'error'}
-                    label={previewReport.valid ? 'Payload Terverifikasi' : 'Tidak Valid'}
+                    label={previewReport.valid ? 'Terdekripsi & Valid' : 'Tidak Valid'}
                   />
                 </div>
 
@@ -881,8 +1294,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>
                       {isId
-                        ? 'Migrasi Konfigurasi Berhasil Diterapkan'
-                        : 'Configuration Migration Applied'}
+                        ? 'Migrasi Konfigurasi Berhasil Diterapkan & Disimpan'
+                        : 'Configuration Migration Applied & Saved'}
                     </span>
                   </p>
                   <span className="font-mono text-xs text-[#94A3B8]">
@@ -906,6 +1319,306 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
         </div>
       )}
 
+      {/* DEDICATED WHATSAPP SESSION TRANSFER FLOW */}
+      {subMode === 'session' && (
+        <div className="space-y-5">
+          <CoreCard className="border-[#F59E0B]/35 bg-[#F59E0B]/5">
+            <div className="flex items-start gap-3 text-xs">
+              <ShieldAlert className="h-5 w-5 text-[#FBBF24] shrink-0 mt-0.5" />
+              <div className="space-y-1.5 text-[#CBD5E1]">
+                <p className="text-sm font-semibold text-[#FBBF24]">
+                  {isId
+                    ? 'Alur Khusus Transfer Sesi WhatsApp Terenkripsi (.cuyara.session.enc)'
+                    : 'Dedicated Encrypted WhatsApp Session Transfer (.cuyara.session.enc)'}
+                </p>
+                <ul className="list-disc pl-4 space-y-1 text-[#94A3B8] leading-relaxed">
+                  <li>
+                    {isId
+                      ? 'Hanya mengekspor kredensial sesi pendamping Baileys (creds.json & kunci Signal) untuk pindah HP atau instal ulang tanpa pairing ulang bila protokol mengizinkan.'
+                      : 'Exports only Baileys companion session credentials (creds.json & Signal keys).'}
+                  </li>
+                  <li>
+                    {isId
+                      ? 'Kunci master Android Keystore bersifat hardware-bound dan TIDAK PERNAH disalin atau diekspor.'
+                      : 'Android Keystore master keys stay hardware-bound and are NEVER exported.'}
+                  </li>
+                  <li>
+                    {isId
+                      ? 'Sesi di HP lama TIDAK dihapus otomatis. Matikan bot di HP lama agar tidak bentrok multi-perangkat.'
+                      : 'Old device session is NOT deleted automatically. Stop the old bot before connecting here.'}
+                  </li>
+                  <li>
+                    {isId
+                      ? 'Server WhatsApp tetap dapat menolak sesi hasil transfer karena deteksi kloning perangkat. Jika ditolak (Logged Out / 401), lakukan pairing ulang via QR / Pairing Code.'
+                      : 'WhatsApp servers may reject transferred companion sessions; fallback is QR / Pairing Code re-pairing.'}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </CoreCard>
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {/* Export Session Card */}
+            <CoreCard>
+              <form onSubmit={(e) => void handleSessionExportSubmit(e)} className="space-y-4">
+                <div className="flex items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
+                  <div className="flex items-center gap-2">
+                    <Smartphone className="h-4 w-4 text-[#FBBF24]" />
+                    <h3 className="text-sm font-semibold text-[#F1F5F9]">
+                      {isId ? 'Ekspor Sesi Perangkat Ini' : 'Export This Device Session'}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowSessionExportPass((v) => !v)}
+                    className="inline-flex items-center gap-1 text-xs text-[#94A3B8] hover:text-[#F1F5F9]"
+                  >
+                    {showSessionExportPass ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                    <span>{showSessionExportPass ? 'Tutup' : 'Lihat'}</span>
+                  </button>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <label
+                      htmlFor="cuyara-session-export-pass"
+                      className="mb-1 block text-xs font-medium text-[#94A3B8]"
+                    >
+                      Passphrase Transfer Sesi (Min. 8 karakter)
+                    </label>
+                    <input
+                      id="cuyara-session-export-pass"
+                      type={showSessionExportPass ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      maxLength={128}
+                      value={sessionExportPass}
+                      onChange={(e) => setSessionExportPass(e.target.value)}
+                      placeholder="Gunakan passphrase berbeda dari konfigurasi"
+                      className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-sm text-[#F1F5F9] focus:border-[#F59E0B] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="cuyara-session-export-confirm"
+                      className="mb-1 block text-xs font-medium text-[#94A3B8]"
+                    >
+                      Ulangi Passphrase
+                    </label>
+                    <input
+                      id="cuyara-session-export-confirm"
+                      type={showSessionExportPass ? 'text' : 'password'}
+                      required
+                      minLength={8}
+                      maxLength={128}
+                      value={sessionExportConfirmPass}
+                      onChange={(e) => setSessionExportConfirmPass(e.target.value)}
+                      placeholder="Ketik ulang passphrase sesi"
+                      className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-sm text-[#F1F5F9] focus:border-[#F59E0B] focus:outline-none"
+                    />
+                  </div>
+
+                  <label className="flex items-start gap-2.5 rounded-lg border border-[#1E293B] bg-[#070B12]/70 p-3 text-xs text-[#CBD5E1] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={sessionExportConfirmed}
+                      onChange={(e) => setSessionExportConfirmed(e.target.checked)}
+                      className="mt-0.5 accent-[#F59E0B]"
+                    />
+                    <span>
+                      {isId
+                        ? 'Saya sebagai Owner menyetujui ekspor berkas sesi WhatsApp terenkripsi (.cuyara.session.enc) dan memahami berkas ini harus dijaga rahasia.'
+                        : 'As Owner, I approve exporting the encrypted WhatsApp session bundle and will keep it secret.'}
+                    </span>
+                  </label>
+                </div>
+
+                {sessionExportError ? (
+                  <CoreErrorBanner
+                    title={isId ? 'Ekspor Sesi Gagal' : 'Session Export Failed'}
+                    message={sessionExportError}
+                  />
+                ) : null}
+
+                {sessionExportResult ? (
+                  <div className="rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 p-3 text-xs space-y-2">
+                    <p className="font-semibold text-[#34D399]">
+                      Sesi diekspor: <span className="font-mono">{sessionExportResult.fileName}</span> (
+                      {sessionExportResult.keyFilesCount} berkas kunci
+                      {sessionExportResult.meIdMasked ? ` · ${sessionExportResult.meIdMasked}` : ''})
+                    </p>
+                    {sessionSaveNotice ? <p className="text-[#CBD5E1]">{sessionSaveNotice}</p> : null}
+                    <CoreActionButton
+                      size="sm"
+                      variant="secondary"
+                      icon={<Download className="h-3.5 w-3.5" />}
+                      onClick={() =>
+                        void saveExportFile(
+                          sessionExportResult.fileName,
+                          JSON.stringify(sessionExportResult.envelope, null, 2),
+                          setSessionSaveNotice,
+                          setSessionExportError
+                        )
+                      }
+                    >
+                      {isId ? 'Simpan Ulang (.cuyara.session.enc)' : 'Save Again'}
+                    </CoreActionButton>
+                  </div>
+                ) : null}
+
+                <CoreActionButton
+                  type="submit"
+                  variant="primary"
+                  loading={sessionExporting}
+                  icon={<KeyRound className="h-4 w-4" />}
+                >
+                  {isId ? 'Ekspor Sesi Terenkripsi' : 'Export Encrypted Session'}
+                </CoreActionButton>
+              </form>
+            </CoreCard>
+
+            {/* Import Session Card */}
+            <CoreCard>
+              <form onSubmit={(e) => void handleSessionImportSubmit(e)} className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
+                  <h3 className="text-sm font-semibold text-[#F1F5F9]">
+                    {isId ? 'Impor Sesi Ke Perangkat Ini' : 'Import Session Into This Device'}
+                  </h3>
+                  {useNativePicker ? (
+                    <CoreActionButton
+                      size="sm"
+                      type="button"
+                      variant="telemetry"
+                      loading={pickingSessionFile}
+                      icon={<Upload className="h-3.5 w-3.5" />}
+                      onClick={() => void handlePickNativeSessionFile()}
+                    >
+                      {isId ? 'Pilih .session.enc...' : 'Pick .session.enc...'}
+                    </CoreActionButton>
+                  ) : (
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/15 px-3 py-1.5 text-xs font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/25">
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>{isId ? 'Pilih Berkas...' : 'Choose File...'}</span>
+                      <input
+                        type="file"
+                        accept=".enc,.session.enc,.json,application/json,*/*"
+                        onClick={(e) => {
+                          e.currentTarget.value = '';
+                        }}
+                        onChange={handleSessionFileSelected}
+                        className="sr-only"
+                      />
+                    </label>
+                  )}
+                </div>
+
+                {sessionFileName ? (
+                  <div className="flex items-center justify-between gap-2 rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-3 py-2 text-xs">
+                    <span className="font-mono text-[#FBBF24] truncate">{sessionFileName}</span>
+                    <span className="font-mono text-[#94A3B8] shrink-0">
+                      {formatBytesLabel(sessionFileSizeBytes)}
+                    </span>
+                  </div>
+                ) : null}
+
+                <div>
+                  <label
+                    htmlFor="cuyara-session-import-json"
+                    className="mb-1 block text-xs font-medium text-[#94A3B8]"
+                  >
+                    Konten Amplop Sesi (.cuyara.session.enc)
+                  </label>
+                  <textarea
+                    id="cuyara-session-import-json"
+                    rows={4}
+                    value={sessionImportText}
+                    onChange={(e) => {
+                      setSessionImportText(e.target.value);
+                      setSessionImportResult(null);
+                      setSessionImportError(null);
+                    }}
+                    placeholder='{"format":"CUYARA_CORE_WA_SESSION_TRANSFER_V1",...}'
+                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 font-mono text-xs text-[#F1F5F9] focus:border-[#F59E0B] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <div className="mb-1 flex items-center justify-between">
+                    <label
+                      htmlFor="cuyara-session-import-pass"
+                      className="text-xs font-medium text-[#94A3B8]"
+                    >
+                      Passphrase Dekripsi Sesi
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setShowSessionImportPass((v) => !v)}
+                      className="inline-flex items-center gap-1 text-[11px] text-[#94A3B8] hover:text-[#F1F5F9]"
+                    >
+                      {showSessionImportPass ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+                      <span>{showSessionImportPass ? 'Tutup' : 'Lihat'}</span>
+                    </button>
+                  </div>
+                  <input
+                    id="cuyara-session-import-pass"
+                    type={showSessionImportPass ? 'text' : 'password'}
+                    value={sessionImportPass}
+                    onChange={(e) => setSessionImportPass(e.target.value)}
+                    placeholder="Passphrase berkas .cuyara.session.enc"
+                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-sm text-[#F1F5F9] focus:border-[#F59E0B] focus:outline-none"
+                  />
+                </div>
+
+                <label className="flex items-start gap-2.5 rounded-lg border border-[#1E293B] bg-[#070B12]/70 p-3 text-xs text-[#CBD5E1] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={sessionImportConfirmed}
+                    onChange={(e) => setSessionImportConfirmed(e.target.checked)}
+                    className="mt-0.5 accent-[#F59E0B]"
+                  />
+                  <span>
+                    {isId
+                      ? 'Saya mengonfirmasi pemasangan sesi WhatsApp ini ke perangkat Core baru dan siap melakukan pairing ulang bila WhatsApp menolak sesi pindahan.'
+                      : 'I confirm installing this transferred WhatsApp session and understand re-pairing may still be required.'}
+                  </span>
+                </label>
+
+                {sessionImportError ? (
+                  <CoreErrorBanner
+                    title={sessionImportError.title}
+                    message={sessionImportError.message}
+                  />
+                ) : null}
+
+                {sessionImportResult ? (
+                  <div className="rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 p-3 text-xs space-y-1.5">
+                    <p className="font-semibold text-[#34D399]">
+                      Sesi berhasil dipasang ({sessionImportResult.appliedFilesCount} berkas
+                      {sessionImportResult.meIdMasked ? ` · ${sessionImportResult.meIdMasked}` : ''}).
+                    </p>
+                    <p className="text-[#CBD5E1]">{sessionImportResult.oldSessionPreservedWarning}</p>
+                    <p className="text-[#FBBF24]">
+                      {isId
+                        ? 'Langkah selanjutnya: buka tab Status / Pairing lalu tekan Mulai / Reconnect Bot untuk menguji koneksi dengan server WhatsApp.'
+                        : 'Next step: open Status / Pairing and tap Start / Reconnect Bot to test connection.'}
+                    </p>
+                  </div>
+                ) : null}
+
+                <CoreActionButton
+                  type="submit"
+                  variant="telemetry"
+                  loading={sessionImporting}
+                  icon={<Upload className="h-4 w-4" />}
+                >
+                  {isId ? 'Dekripsi & Pasang Sesi WhatsApp' : 'Decrypt & Install WhatsApp Session'}
+                </CoreActionButton>
+              </form>
+            </CoreCard>
+          </div>
+        </div>
+      )}
+
       <ConfirmActionModal
         open={confirmApplyOpen}
         confirmTone="primary"
@@ -913,7 +1626,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
         title={isId ? 'Konfirmasi Terapkan Migrasi' : 'Confirm Apply Migration'}
         description={
           previewSummary
-            ? `Anda akan menerapkan ${previewSummary.selectedCount} bagian (${previewSummary.incomingItemsTotal} entri, ${previewSummary.matchingConflictsCount} konflik) menggunakan strategi ${conflictStrategy}. Sesi WhatsApp Core saat ini TIDAK diubah.`
+            ? `Anda akan menerapkan ${previewSummary.selectedCount} bagian (${previewSummary.incomingItemsTotal} entri, ${previewSummary.matchingConflictsCount} konflik) menggunakan strategi ${conflictStrategy}. Snapshot rollback otomatis dibuat sebelum perubahan dan sesi WhatsApp Core saat ini TIDAK diubah.`
             : 'Terapkan migrasi konfigurasi terpilih?'
         }
         confirmLabel={isId ? 'Ya, Terapkan Migrasi' : 'Yes, Apply Migration'}
@@ -924,3 +1637,4 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     </div>
   );
 };
+

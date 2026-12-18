@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
+import android.provider.OpenableColumns
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
@@ -33,9 +34,12 @@ import com.cuyara.core.service.BotForegroundService
 import com.cuyara.core.storage.AppStorageLayout
 import com.cuyara.core.system.AppUpdateManager
 import com.cuyara.core.system.BackgroundReliabilityManager
+import com.cuyara.core.system.OnDemandLocationProvider
 import com.cuyara.core.webview.BotWebViewClient
 import com.cuyara.core.webview.BridgeShimInjector
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
+import java.util.concurrent.Executors
 
 /**
  * MainActivity host WebView untuk CUYARA Core (com.cuyara.core) dalam mode Full Native Local Runtime.
@@ -52,7 +56,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appUpdateManager: AppUpdateManager
     private lateinit var systemBridge: SystemReliabilityBridge
     private lateinit var shimInjector: BridgeShimInjector
+    private lateinit var onDemandLocationProvider: OnDemandLocationProvider
+    private val safIoExecutor = Executors.newSingleThreadExecutor()
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
+    @Volatile
+    private var pendingExportContent: String? = null
+    @Volatile
+    private var pendingExportFileName: String = "cuyara-core-migration.cuyara.mig.enc"
+    @Volatile
+    private var pendingLocationCaptureTimeoutMs: Long = 0L
 
     @Volatile
     private var boundService: BotForegroundService? = null
@@ -139,6 +151,11 @@ class MainActivity : AppCompatActivity() {
                 systemBridge.dispatchStatusToWeb()
                 systemBridge.dispatchPermissionsStatusToWeb()
             }
+            val pendingTimeout = pendingLocationCaptureTimeoutMs
+            pendingLocationCaptureTimeoutMs = 0L
+            if (pendingTimeout > 0L) {
+                executeOnDemandLocationCapture(pendingTimeout)
+            }
         }
 
     private val fileChooserLauncher =
@@ -147,6 +164,51 @@ class MainActivity : AppCompatActivity() {
             filePathCallback = null
             val uris = WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
             callback.onReceiveValue(uris)
+        }
+
+    private val migrationOpenDocumentLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (!::systemBridge.isInitialized) return@registerForActivityResult
+            if (uri == null) {
+                val cancelled = JSONObject().apply {
+                    put("ok", false)
+                    put("cancelled", true)
+                    put("errorCode", "CANCELLED")
+                    put("errorMessage", "Pemilihan berkas dibatalkan.")
+                }
+                systemBridge.dispatchMigrationFilePickedToWeb(cancelled.toString())
+                return@registerForActivityResult
+            }
+            readMigrationUriAndDispatch(uri)
+        }
+
+    private val migrationCreateDocumentLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+            val contentToWrite = pendingExportContent
+            val targetName = pendingExportFileName
+            pendingExportContent = null
+            if (!::systemBridge.isInitialized) return@registerForActivityResult
+            if (uri == null) {
+                val cancelled = JSONObject().apply {
+                    put("ok", false)
+                    put("cancelled", true)
+                    put("errorCode", "CANCELLED")
+                    put("errorMessage", "Penyimpanan berkas dibatalkan.")
+                }
+                systemBridge.dispatchMigrationFileSavedToWeb(cancelled.toString())
+                return@registerForActivityResult
+            }
+            if (contentToWrite == null) {
+                val empty = JSONObject().apply {
+                    put("ok", false)
+                    put("cancelled", false)
+                    put("errorCode", "EMPTY_CONTENT")
+                    put("errorMessage", "Konten ekspor kosong.")
+                }
+                systemBridge.dispatchMigrationFileSavedToWeb(empty.toString())
+                return@registerForActivityResult
+            }
+            writeMigrationUriAndDispatch(uri, targetName, contentToWrite)
         }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -160,6 +222,7 @@ class MainActivity : AppCompatActivity() {
 
         reliabilityManager = BackgroundReliabilityManager(applicationContext, storageLayout)
         reliabilityManager.ensureNotificationChannel()
+        onDemandLocationProvider = OnDemandLocationProvider(this)
 
         appUpdateManager = AppUpdateManager(applicationContext) { progressJson ->
             if (::systemBridge.isInitialized) {
@@ -249,7 +312,10 @@ class MainActivity : AppCompatActivity() {
             onRestartLocalRuntime = { boundService?.restartLocalRuntime() },
             onGetPermissionsStatusJson = { buildPermissionsStatusJson() },
             onRequestLocationPermission = { requestLocationPermissionsOrSettings() },
-            onRequestBluetoothPermission = { requestBluetoothPermissionsOrSettings() }
+            onRequestBluetoothPermission = { requestBluetoothPermissionsOrSettings() },
+            onPickMigrationFile = { launchNativeMigrationFilePicker() },
+            onExportMigrationFile = { fileName, contentJson -> launchNativeMigrationFileExporter(fileName, contentJson) },
+            onRequestOnDemandLocation = { timeoutMs -> requestOnDemandLocationCapture(timeoutMs) }
         )
         webView.addJavascriptInterface(systemBridge, SystemReliabilityBridge.JS_INTERFACE_NAME)
 
@@ -284,7 +350,30 @@ class MainActivity : AppCompatActivity() {
                 this@MainActivity.filePathCallback?.onReceiveValue(null)
                 this@MainActivity.filePathCallback = filePathCallback
                 return try {
-                    val intent = fileChooserParams.createIntent()
+                    val rawAccepts = fileChooserParams.acceptTypes
+                        ?.map { it.trim().lowercase() }
+                        ?.filter { it.isNotEmpty() }
+                        ?: emptyList()
+                    val needsDocumentOpen = rawAccepts.any {
+                        it.contains(".enc") || it.contains(".mig") || it.contains(".json")
+                    }
+                    val intent = if (needsDocumentOpen) {
+                        Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "*/*"
+                            putExtra(
+                                Intent.EXTRA_MIME_TYPES,
+                                arrayOf(
+                                    "application/json",
+                                    "application/octet-stream",
+                                    "text/plain",
+                                    "*/*"
+                                )
+                            )
+                        }
+                    } else {
+                        fileChooserParams.createIntent()
+                    }
                     fileChooserLauncher.launch(intent)
                     true
                 } catch (_: Throwable) {
@@ -507,6 +596,229 @@ class MainActivity : AppCompatActivity() {
         reliabilityManager.openAppDetailsSettings(this)
     }
 
+    private fun launchNativeMigrationFilePicker() {
+        try {
+            migrationOpenDocumentLauncher.launch(
+                arrayOf(
+                    "application/json",
+                    "application/octet-stream",
+                    "text/plain",
+                    "*/*"
+                )
+            )
+        } catch (err: Throwable) {
+            if (::systemBridge.isInitialized) {
+                val payload = JSONObject().apply {
+                    put("ok", false)
+                    put("cancelled", false)
+                    put("errorCode", "PICKER_UNAVAILABLE")
+                    put("errorMessage", "Gagal membuka pemilih berkas Android: ${err.message ?: "unknown"}")
+                }
+                systemBridge.dispatchMigrationFilePickedToWeb(payload.toString())
+            }
+        }
+    }
+
+    private fun launchNativeMigrationFileExporter(rawFileName: String, contentJson: String) {
+        val safeName = rawFileName
+            .replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            .ifBlank { "cuyara-core-migration.cuyara.mig.enc" }
+        pendingExportFileName = safeName
+        pendingExportContent = contentJson
+        try {
+            migrationCreateDocumentLauncher.launch(safeName)
+        } catch (err: Throwable) {
+            pendingExportContent = null
+            if (::systemBridge.isInitialized) {
+                val payload = JSONObject().apply {
+                    put("ok", false)
+                    put("cancelled", false)
+                    put("errorCode", "EXPORT_PICKER_UNAVAILABLE")
+                    put("errorMessage", "Gagal membuka dialog simpan Android: ${err.message ?: "unknown"}")
+                }
+                systemBridge.dispatchMigrationFileSavedToWeb(payload.toString())
+            }
+        }
+    }
+
+    private fun readMigrationUriAndDispatch(uri: Uri) {
+        safIoExecutor.execute {
+            val resultJson = JSONObject()
+            try {
+                var displayName = "migration.cuyara.mig.enc"
+                var reportedSize = -1L
+                contentResolver.query(
+                    uri,
+                    arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
+                    null,
+                    null,
+                    null
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                        val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
+                        if (nameIdx >= 0 && !cursor.isNull(nameIdx)) {
+                            displayName = cursor.getString(nameIdx) ?: displayName
+                        }
+                        if (sizeIdx >= 0 && !cursor.isNull(sizeIdx)) {
+                            reportedSize = cursor.getLong(sizeIdx)
+                        }
+                    }
+                }
+                val maxBytes = 16 * 1024 * 1024
+                if (reportedSize > maxBytes) {
+                    resultJson.put("ok", false)
+                    resultJson.put("errorCode", "FILE_TOO_LARGE")
+                    resultJson.put("errorMessage", "Ukuran berkas melebihi batas maksimal 16 MB.")
+                    systemBridge.dispatchMigrationFilePickedToWeb(resultJson.toString())
+                    return@execute
+                }
+                val rawBytes = contentResolver.openInputStream(uri)?.use { stream ->
+                    val buffer = ByteArrayOutputStream()
+                    val chunk = ByteArray(16384)
+                    var total = 0
+                    while (true) {
+                        val read = stream.read(chunk)
+                        if (read <= 0) break
+                        total += read
+                        if (total > maxBytes) {
+                            throw IllegalStateException("FILE_TOO_LARGE")
+                        }
+                        buffer.write(chunk, 0, read)
+                    }
+                    buffer.toByteArray()
+                } ?: throw SecurityException("Stream content:// tidak dapat dibuka.")
+
+                if (rawBytes.isEmpty()) {
+                    resultJson.put("ok", false)
+                    resultJson.put("errorCode", "EMPTY_FILE")
+                    resultJson.put("errorMessage", "Berkas yang dipilih kosong (0 byte).")
+                    systemBridge.dispatchMigrationFilePickedToWeb(resultJson.toString())
+                    return@execute
+                }
+
+                val text = String(rawBytes, Charsets.UTF_8).removePrefix("\uFEFF")
+                resultJson.put("ok", true)
+                resultJson.put("cancelled", false)
+                resultJson.put("fileName", displayName)
+                resultJson.put("sizeBytes", rawBytes.size)
+                resultJson.put("contentText", text)
+            } catch (sec: SecurityException) {
+                resultJson.put("ok", false)
+                resultJson.put("errorCode", "PERMISSION_ERROR")
+                resultJson.put(
+                    "errorMessage",
+                    "Izin membaca berkas content:// ditolak sistem Android (${sec.message ?: "SecurityException"})."
+                )
+            } catch (err: Throwable) {
+                val code = if (err.message == "FILE_TOO_LARGE") "FILE_TOO_LARGE" else "FILE_READ_ERROR"
+                val msg = if (code == "FILE_TOO_LARGE") {
+                    "Ukuran berkas melebihi batas maksimal 16 MB."
+                } else {
+                    "Gagal membaca berkas migrasi dari penyimpanan Android (${err.message ?: "IO error"})."
+                }
+                resultJson.put("ok", false)
+                resultJson.put("errorCode", code)
+                resultJson.put("errorMessage", msg)
+            }
+            if (::systemBridge.isInitialized) {
+                systemBridge.dispatchMigrationFilePickedToWeb(resultJson.toString())
+            }
+        }
+    }
+
+    private fun writeMigrationUriAndDispatch(uri: Uri, targetName: String, contentJson: String) {
+        safIoExecutor.execute {
+            val resultJson = JSONObject()
+            try {
+                contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                    out.write(contentJson.toByteArray(Charsets.UTF_8))
+                    out.flush()
+                } ?: throw SecurityException("OutputStream content:// tidak tersedia.")
+                resultJson.put("ok", true)
+                resultJson.put("cancelled", false)
+                resultJson.put("fileName", targetName)
+                resultJson.put("sizeBytes", contentJson.toByteArray(Charsets.UTF_8).size)
+            } catch (sec: SecurityException) {
+                resultJson.put("ok", false)
+                resultJson.put("errorCode", "PERMISSION_ERROR")
+                resultJson.put("errorMessage", "Izin menyimpan berkas ke penyimpanan ditolak Android.")
+            } catch (err: Throwable) {
+                resultJson.put("ok", false)
+                resultJson.put("errorCode", "FILE_WRITE_ERROR")
+                resultJson.put("errorMessage", "Gagal menulis berkas ekspor: ${err.message ?: "IO error"}")
+            }
+            if (::systemBridge.isInitialized) {
+                systemBridge.dispatchMigrationFileSavedToWeb(resultJson.toString())
+            }
+        }
+    }
+
+    private fun requestOnDemandLocationCapture(rawTimeoutMs: Long) {
+        val timeoutMs = rawTimeoutMs.coerceIn(5_000L, 30_000L)
+        val hasPermission = ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+
+        if (hasPermission) {
+            executeOnDemandLocationCapture(timeoutMs)
+            return
+        }
+
+        val prefs = getSharedPreferences("cuyara_permissions_center", Context.MODE_PRIVATE)
+        val alreadyAsked = prefs.getBoolean("location_asked", false)
+        val showRationale =
+            ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.ACCESS_COARSE_LOCATION) ||
+                ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.ACCESS_FINE_LOCATION)
+
+        if (!alreadyAsked || showRationale) {
+            pendingLocationCaptureTimeoutMs = timeoutMs
+            prefs.edit().putBoolean("location_asked", true).apply()
+            locationPermissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_COARSE_LOCATION,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                )
+            )
+            return
+        }
+
+        if (::systemBridge.isInitialized) {
+            val errJson = JSONObject().apply {
+                put("ok", false)
+                put("source", "NONE")
+                put("precisionLevel", "NONE")
+                put("errorCode", "PERMANENTLY_DENIED")
+                put("errorMessage", "Izin lokasi ditolak permanen. Buka Pengaturan Aplikasi Android untuk mengaktifkan Lokasi.")
+                put("timestampMs", System.currentTimeMillis())
+            }
+            systemBridge.dispatchOnDemandLocationToWeb(errJson.toString())
+        }
+    }
+
+    private fun executeOnDemandLocationCapture(timeoutMs: Long) {
+        if (!::onDemandLocationProvider.isInitialized) return
+        onDemandLocationProvider.captureSingleFix(timeoutMs) { resultJson ->
+            if (isFinishing || isDestroyed) return@captureSingleFix
+            if (resultJson.optBoolean("ok", false) && reliabilityManager.isLocationOptInEnabled()) {
+                val cityLabel = resultJson.optString("cityRegionLabel", "").trim()
+                val precision = resultJson.optString("precisionLevel", "")
+                if (cityLabel.isNotEmpty() && cityLabel != "null") {
+                    reliabilityManager.saveOptInLocationLabel(cityLabel, precision)
+                }
+            }
+            if (::systemBridge.isInitialized) {
+                systemBridge.dispatchStatusToWeb()
+                systemBridge.dispatchOnDemandLocationToWeb(resultJson.toString())
+            }
+        }
+    }
+
     private fun buildPermissionsStatusJson(): JSONObject {
         val prefs = getSharedPreferences("cuyara_permissions_center", Context.MODE_PRIVATE)
         val notificationsGranted = reliabilityManager.isNotificationsEnabled()
@@ -639,6 +951,14 @@ class MainActivity : AppCompatActivity() {
         boundService = null
         if (::appUpdateManager.isInitialized) {
             appUpdateManager.dispose()
+        }
+        if (::onDemandLocationProvider.isInitialized) {
+            onDemandLocationProvider.dispose()
+        }
+        try {
+            safIoExecutor.shutdownNow()
+        } catch (_: Throwable) {
+            // Ignore shutdown failure
         }
         filePathCallback?.onReceiveValue(null)
         filePathCallback = null

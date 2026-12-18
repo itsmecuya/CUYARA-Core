@@ -232,12 +232,63 @@ class BackgroundReliabilityManager(
         return coarseGranted || fineGranted
     }
 
-    fun getCachedLocationLabel(): String {
-        return if (isLocationPermissionGranted()) {
-            "Izin lokasi aktif (opsional)"
-        } else {
-            "Lokasi tidak tersedia"
+    fun isLocationOptInEnabled(): Boolean {
+        return readPrefs().optBoolean("locationOptInEnabled", false)
+    }
+
+    fun setLocationOptInEnabled(enabled: Boolean) {
+        val prefs = readPrefs()
+        prefs.put("locationOptInEnabled", enabled)
+        if (!enabled) {
+            prefs.remove("lastOptInCityLabel")
+            prefs.remove("lastOptInUpdatedAtMs")
+            prefs.remove("lastOptInPrecision")
         }
+        writePrefs(prefs)
+    }
+
+    fun clearCachedLocation() {
+        val prefs = readPrefs()
+        prefs.remove("lastOptInCityLabel")
+        prefs.remove("lastOptInUpdatedAtMs")
+        prefs.remove("lastOptInPrecision")
+        writePrefs(prefs)
+    }
+
+    fun saveOptInLocationLabel(cityRegionLabel: String?, precisionLevel: String?) {
+        if (!isLocationOptInEnabled() || !isLocationPermissionGranted()) return
+        val clean = (cityRegionLabel ?: "")
+            .replace(Regex("[\\u0000-\\u001F\\u007F]"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+            .take(100)
+        if (clean.isEmpty() || Regex("-?\\d{1,3}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}").containsMatchIn(clean)) {
+            return
+        }
+        val prefs = readPrefs()
+        prefs.put("lastOptInCityLabel", clean)
+        prefs.put("lastOptInUpdatedAtMs", System.currentTimeMillis())
+        if (!precisionLevel.isNullOrBlank()) {
+            prefs.put("lastOptInPrecision", precisionLevel)
+        }
+        writePrefs(prefs)
+    }
+
+    fun getCachedLocationLabel(): String {
+        if (!isLocationOptInEnabled() || !isLocationPermissionGranted()) {
+            return "Lokasi tidak tersedia"
+        }
+        val prefs = readPrefs()
+        val label = prefs.optString("lastOptInCityLabel", "").trim()
+        val updatedAtMs = prefs.optLong("lastOptInUpdatedAtMs", 0L)
+        if (label.isEmpty() || updatedAtMs <= 0L) {
+            return "Lokasi tidak tersedia"
+        }
+        val ageMs = System.currentTimeMillis() - updatedAtMs
+        if (ageMs < 0L || ageMs > 30L * 60L * 1000L) {
+            return "Lokasi tidak tersedia"
+        }
+        return label
     }
 
     fun getBackendUrl(): String {
@@ -346,6 +397,7 @@ class BackgroundReliabilityManager(
             put("hasOemAutostartScreen", hasOemAutostartScreen())
             put("autostartConfirmedByUser", autostartConfirmed)
             put("locationPermissionGranted", locationGranted)
+            put("locationOptInEnabled", isLocationOptInEnabled())
             put("deviceLocationLabel", locationLabel)
             put("allRequiredReady", allRequired)
             put("setupCompleted", isSetupCompleted() && allRequired)

@@ -22,6 +22,25 @@ export const CONFIG_MIGRATION_SCHEMA_VERSION = 1 as const;
 const MIN_PASSPHRASE_LENGTH = 8;
 const MAX_PASSPHRASE_LENGTH = 128;
 
+export type ConfigMigrationErrorCode =
+  | 'UNSUPPORTED_FORMAT'
+  | 'CORRUPT_FILE'
+  | 'WRONG_PASSPHRASE'
+  | 'INVALID_PASSPHRASE'
+  | 'EMPTY_PAYLOAD'
+  | 'SENSITIVE_DATA_BLOCKED'
+  | 'APPLY_FAILED';
+
+export class ConfigMigrationError extends Error {
+  readonly code: ConfigMigrationErrorCode;
+
+  constructor(code: ConfigMigrationErrorCode, message: string) {
+    super(message);
+    this.name = 'ConfigMigrationError';
+    this.code = code;
+  }
+}
+
 export type MigrationSectionId =
   | 'config'
   | 'priorityEntries'
@@ -260,7 +279,8 @@ export function assertNoSensitiveSessionOrCredentialData(
   if (depth > 16 || value === null || value === undefined) return;
   if (typeof value === 'string') {
     if (FORBIDDEN_VALUE_PATTERN.test(value)) {
-      throw new Error(
+      throw new ConfigMigrationError(
+        'SENSITIVE_DATA_BLOCKED',
         `Migrasi ditolak: terdeteksi referensi sesi WhatsApp atau kunci master sensitif pada "${pathTrail}".`
       );
     }
@@ -277,7 +297,8 @@ export function assertNoSensitiveSessionOrCredentialData(
     for (const [k, v] of Object.entries(obj)) {
       const lower = k.trim().toLowerCase();
       if (FORBIDDEN_SENSITIVE_KEY_EXACT.has(lower) || FORBIDDEN_SENSITIVE_KEY_SUBSTR.test(k)) {
-        throw new Error(
+        throw new ConfigMigrationError(
+          'SENSITIVE_DATA_BLOCKED',
           `Migrasi ditolak: field sensitif "${pathTrail}.${k}" (sesi WhatsApp / kredensial / API key) tidak diizinkan dalam bundel migrasi konfigurasi.`
         );
       }
@@ -626,10 +647,16 @@ export function exportEncryptedConfigMigration(params: {
 }): { fileName: string; envelope: EncryptedConfigMigrationEnvelope } {
   const secret = String(params.passphrase ?? '');
   if (secret.length < MIN_PASSPHRASE_LENGTH) {
-    throw new Error(`Passphrase migrasi minimal ${MIN_PASSPHRASE_LENGTH} karakter.`);
+    throw new ConfigMigrationError(
+      'INVALID_PASSPHRASE',
+      `Passphrase migrasi minimal ${MIN_PASSPHRASE_LENGTH} karakter.`
+    );
   }
   if (secret.length > MAX_PASSPHRASE_LENGTH) {
-    throw new Error(`Passphrase migrasi maksimal ${MAX_PASSPHRASE_LENGTH} karakter.`);
+    throw new ConfigMigrationError(
+      'INVALID_PASSPHRASE',
+      `Passphrase migrasi maksimal ${MAX_PASSPHRASE_LENGTH} karakter.`
+    );
   }
 
   const payload = buildSafeMigrationPayload({
@@ -670,6 +697,70 @@ export function exportEncryptedConfigMigration(params: {
   };
 }
 
+function decodeStrictBase64(raw: unknown, fieldName: string): Buffer {
+  if (typeof raw !== 'string') {
+    throw new ConfigMigrationError(
+      'CORRUPT_FILE',
+      `Header kriptografi "${fieldName}" hilang atau bukan string Base64.`
+    );
+  }
+  const normalized = raw.replace(/\s+/g, '');
+  if (!normalized || normalized.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(normalized)) {
+    throw new ConfigMigrationError(
+      'CORRUPT_FILE',
+      `Struktur Base64 pada "${fieldName}" rusak atau terpotong.`
+    );
+  }
+  return Buffer.from(normalized, 'base64');
+}
+
+function parseMigrationInputObject(envelopeOrPayload: unknown): Record<string, unknown> {
+  let candidate: unknown = envelopeOrPayload;
+  if (typeof candidate === 'string') {
+    const cleaned = candidate.replace(/^\uFEFF/, '').trim();
+    if (!cleaned) {
+      throw new ConfigMigrationError('CORRUPT_FILE', 'Berkas migrasi kosong dan tidak berisi data.');
+    }
+    try {
+      candidate = JSON.parse(cleaned);
+    } catch {
+      throw new ConfigMigrationError(
+        'CORRUPT_FILE',
+        'Berkas migrasi bukan JSON yang valid (kemungkinan rusak atau terpotong).'
+      );
+    }
+  }
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+    throw new ConfigMigrationError('CORRUPT_FILE', 'Format berkas migrasi tidak valid.');
+  }
+  const obj = candidate as Record<string, unknown>;
+  if (obj.envelope && typeof obj.envelope === 'object' && !Array.isArray(obj.envelope)) {
+    return obj.envelope as Record<string, unknown>;
+  }
+  return obj;
+}
+
+function countExtractedSections(payload: ConfigMigrationPayload): number {
+  const sections: unknown[] = [
+    payload.config,
+    payload.priorityEntries,
+    payload.keywordAlerts,
+    payload.contactMonitors,
+    payload.groupSettings,
+    payload.templates,
+    payload.profiles,
+    payload.forwarding,
+    payload.workflows,
+    payload.smartResponder,
+    payload.geminiAutoReply,
+    payload.opsToolkit,
+    payload.privateForwarder,
+    payload.personalReminderTodo,
+    payload.pluginConfigs,
+  ];
+  return sections.filter((s) => s !== undefined).length;
+}
+
 export function decryptMigrationEnvelope(
   envelopeOrPayload: unknown,
   passphrase?: string
@@ -678,46 +769,76 @@ export function decryptMigrationEnvelope(
   payload: ConfigMigrationPayload;
   warnings: string[];
 } {
-  if (!envelopeOrPayload || typeof envelopeOrPayload !== 'object' || Array.isArray(envelopeOrPayload)) {
-    throw new Error('Format berkas migrasi tidak valid.');
-  }
-  const raw = envelopeOrPayload as Record<string, unknown>;
+  const raw = parseMigrationInputObject(envelopeOrPayload);
 
   if (raw.format === CONFIG_MIGRATION_FORMAT) {
+    if (
+      raw.schemaVersion !== undefined &&
+      (typeof raw.schemaVersion !== 'number' ||
+        !Number.isInteger(raw.schemaVersion) ||
+        raw.schemaVersion < 1 ||
+        raw.schemaVersion > CONFIG_MIGRATION_SCHEMA_VERSION)
+    ) {
+      throw new ConfigMigrationError(
+        'UNSUPPORTED_FORMAT',
+        `Versi schema migrasi (${String(raw.schemaVersion)}) tidak didukung oleh CUYARA Core ini.`
+      );
+    }
     const secret = String(passphrase ?? '');
     if (secret.length < MIN_PASSPHRASE_LENGTH || secret.length > MAX_PASSPHRASE_LENGTH) {
-      throw new Error('Passphrase migrasi wajib diisi (8-128 karakter).');
+      throw new ConfigMigrationError(
+        'INVALID_PASSPHRASE',
+        'Passphrase migrasi wajib diisi (8-128 karakter).'
+      );
     }
     const env = raw as Partial<EncryptedConfigMigrationEnvelope>;
-    if (
-      env.algorithm !== 'aes-256-gcm' ||
-      env.kdf !== 'scrypt' ||
-      !env.saltB64 ||
-      !env.ivB64 ||
-      !env.authTagB64 ||
-      !env.ciphertextB64
-    ) {
-      throw new Error('Header kriptografi berkas migrasi CUYARA Core tidak lengkap.');
+    if (env.algorithm !== 'aes-256-gcm' || env.kdf !== 'scrypt') {
+      throw new ConfigMigrationError(
+        'UNSUPPORTED_FORMAT',
+        `Algoritma/KDF enkripsi "${String(env.algorithm ?? '-')}/${String(env.kdf ?? '-')}" tidak didukung.`
+      );
     }
-    const salt = Buffer.from(env.saltB64, 'base64');
-    const iv = Buffer.from(env.ivB64, 'base64');
-    const authTag = Buffer.from(env.authTagB64, 'base64');
-    const ciphertext = Buffer.from(env.ciphertextB64, 'base64');
-    if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16) {
-      throw new Error('Struktur kriptografi berkas migrasi korup.');
+    const salt = decodeStrictBase64(env.saltB64, 'saltB64');
+    const iv = decodeStrictBase64(env.ivB64, 'ivB64');
+    const authTag = decodeStrictBase64(env.authTagB64, 'authTagB64');
+    const ciphertext = decodeStrictBase64(env.ciphertextB64, 'ciphertextB64');
+    if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16 || ciphertext.length === 0) {
+      throw new ConfigMigrationError('CORRUPT_FILE', 'Struktur kriptografi berkas migrasi korup.');
     }
-    let parsed: Record<string, unknown>;
+    let decryptedUtf8 = '';
     try {
       const key = crypto.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
       const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
       decipher.setAAD(Buffer.from(env.aad || CONFIG_MIGRATION_AAD, 'utf8'));
       decipher.setAuthTag(authTag);
       const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
-      parsed = JSON.parse(decrypted.toString('utf8')) as Record<string, unknown>;
+      decryptedUtf8 = decrypted.toString('utf8');
     } catch {
-      throw new Error('Gagal mendekripsi berkas migrasi. Passphrase salah atau berkas berubah.');
+      throw new ConfigMigrationError(
+        'WRONG_PASSPHRASE',
+        'Gagal mendekripsi berkas migrasi. Passphrase salah atau berkas berubah.'
+      );
+    }
+    let parsed: Record<string, unknown>;
+    try {
+      const rawParsed = JSON.parse(decryptedUtf8);
+      if (!rawParsed || typeof rawParsed !== 'object' || Array.isArray(rawParsed)) {
+        throw new Error('Invalid JSON root');
+      }
+      parsed = rawParsed as Record<string, unknown>;
+    } catch {
+      throw new ConfigMigrationError(
+        'CORRUPT_FILE',
+        'Isi payload terdekripsi rusak dan bukan objek konfigurasi yang valid.'
+      );
     }
     const { payload, warnings } = extractNormalizedSections(parsed);
+    if (countExtractedSections(payload) === 0) {
+      throw new ConfigMigrationError(
+        'EMPTY_PAYLOAD',
+        'Bundel migrasi berhasil didekripsi tetapi tidak berisi bagian konfigurasi apa pun.'
+      );
+    }
     return {
       sourceFormat: CONFIG_MIGRATION_FORMAT,
       payload,
@@ -728,10 +849,31 @@ export function decryptMigrationEnvelope(
   if (raw.format === 'CUYARA_ENC_BACKUP_V1') {
     const secret = String(passphrase ?? '');
     if (secret.length < MIN_PASSPHRASE_LENGTH || secret.length > MAX_PASSPHRASE_LENGTH) {
-      throw new Error('Passphrase backup terenkripsi wajib diisi (8-128 karakter).');
+      throw new ConfigMigrationError(
+        'INVALID_PASSPHRASE',
+        'Passphrase backup terenkripsi wajib diisi (8-128 karakter).'
+      );
     }
-    const decrypted = decryptBackupBundle(raw, secret);
+    let decrypted: Record<string, unknown>;
+    try {
+      decrypted = decryptBackupBundle(raw, secret);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Gagal mendekripsi backup CUYARA_ENC_BACKUP_V1.';
+      if (/tidak lengkap|format|korup|valid/i.test(msg)) {
+        throw new ConfigMigrationError('CORRUPT_FILE', msg);
+      }
+      throw new ConfigMigrationError(
+        'WRONG_PASSPHRASE',
+        'Passphrase backup CUYARA_ENC_BACKUP_V1 salah atau berkas telah dimodifikasi.'
+      );
+    }
     const { payload, warnings } = extractNormalizedSections(decrypted);
+    if (countExtractedSections(payload) === 0) {
+      throw new ConfigMigrationError(
+        'EMPTY_PAYLOAD',
+        'Backup terenkripsi berhasil didekripsi tetapi tidak memiliki data konfigurasi yang didukung.'
+      );
+    }
     return {
       sourceFormat: 'CUYARA_ENC_BACKUP_V1',
       payload,
@@ -739,8 +881,27 @@ export function decryptMigrationEnvelope(
     };
   }
 
+  if (typeof raw.format === 'string') {
+    if (raw.format === 'CUYARA_CORE_WA_SESSION_TRANSFER_V1') {
+      throw new ConfigMigrationError(
+        'UNSUPPORTED_FORMAT',
+        'Berkas ini adalah bundel Transfer Sesi WhatsApp terpisah (.cuyara.session.enc), bukan bundel migrasi konfigurasi. Gunakan bagian Transfer Sesi WhatsApp untuk mengimpornya.'
+      );
+    }
+    throw new ConfigMigrationError(
+      'UNSUPPORTED_FORMAT',
+      `Format berkas migrasi "${raw.format}" tidak didukung oleh CUYARA Core.`
+    );
+  }
+
   // Plain JSON payload (already decrypted / exported JSON config bundle)
   const { payload, warnings } = extractNormalizedSections(raw);
+  if (countExtractedSections(payload) === 0) {
+    throw new ConfigMigrationError(
+      'UNSUPPORTED_FORMAT',
+      'Berkas JSON tidak dikenali sebagai format migrasi konfigurasi CUYARA Core atau CUYARA Lite.'
+    );
+  }
   return {
     sourceFormat: 'PLAIN_PAYLOAD',
     payload,

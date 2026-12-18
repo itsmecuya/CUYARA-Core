@@ -17,6 +17,8 @@ import type {
   CommandTriggerMode,
 } from '../core/autoReadStoryTypes';
 import type { CoreUiPreferences, ExperienceMode, TechnicalDrawerTab } from '../core/corePreferences';
+import { disableLocationOptInAndClear } from '../core/onDemandLocation';
+import { setNativeLocationOptIn } from '../core/reliabilityBridge';
 import { CoreActionButton, CoreCard, CoreSectionHeader, CoreStatusTag } from './CorePrimitives';
 
 interface CoreSettingsPanelProps {
@@ -479,15 +481,48 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-3.5 text-[11px] leading-relaxed text-[#94A3B8]">
-              <span className="font-semibold text-[#CBD5E1]">
+            <div className="rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-4 space-y-3">
+              <label className="flex items-start justify-between gap-3 cursor-pointer">
+                <div className="space-y-1">
+                  <span className="block text-xs font-semibold text-[#F1F5F9]">
+                    {isId
+                      ? 'Sertakan Label Kota/Wilayah Opsional Pada Notifikasi Teknis (Opt-In · Default OFF)'
+                      : 'Include Optional City/Region Label in Technical Notifications (Opt-In · Default OFF)'}
+                  </span>
+                  <span className="block text-[11px] leading-relaxed text-[#94A3B8]">
+                    {isId
+                      ? 'Jika aktif dan izin lokasi diberikan, laporan hanya menyertakan label kota/wilayah tersanitasi (TANPA koordinat GPS mentah). Nonaktifkan kapan saja di sini atau di tab Izin Aplikasi.'
+                      : 'When enabled with Android location permission, status reports include only a sanitized city/region label (NEVER raw GPS coordinates).'}
+                  </span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={config.locationOptInEnabled === true}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    void (async () => {
+                      await applyBackendPatch({ locationOptInEnabled: checked });
+                      if (!checked) {
+                        await disableLocationOptInAndClear();
+                      } else {
+                        setNativeLocationOptIn(true);
+                      }
+                    })();
+                  }}
+                  className="mt-0.5 accent-[#10B981]"
+                />
+              </label>
+
+              <div className="border-t border-[#1E293B] pt-2.5 text-[11px] leading-relaxed text-[#94A3B8]">
+                <span className="font-semibold text-[#CBD5E1]">
+                  {isId
+                    ? 'Transparansi Notifikasi Teknis Pengembang (SECURITY.md): '
+                    : 'Developer Technical Notification Disclosure (SECURITY.md): '}
+                </span>
                 {isId
-                  ? 'Transparansi Notifikasi Teknis Pengembang (SECURITY.md): '
-                  : 'Developer Technical Notification Disclosure (SECURITY.md): '}
-              </span>
-              {isId
-                ? 'Saat aktivasi, pemulihan, atau rekoneksi WhatsApp, sistem mengirim notifikasi metadata teknis minimum terdeduplikasi (Status Bot, Installation ID acak, label nomor bot, versi build, waktu WIB, serta durasi offline) sesuai kebijakan pengembang — tanpa isi chat, kontak, data toko POS, PIN/kata sandi, API key, file sesi, atau koordinat GPS.'
-                : 'On WhatsApp activation or recovery, the runtime sends a deduplicated minimum technical status notification (Bot state, random Installation ID, masked bot label, build version, WIB time, and offline duration) per developer policy — never chat contents, contacts, POS data, PINs, API keys, session credentials, or GPS coordinates.'}
+                  ? 'Saat aktivasi atau rekoneksi WhatsApp, sistem mengirim notifikasi metadata teknis minimum terdeduplikasi (Status Bot, Installation ID acak, label nomor bot, versi build, waktu WIB, serta durasi offline) — tanpa isi chat, kontak, data toko POS, PIN/kata sandi, API key, file sesi, atau koordinat GPS.'
+                  : 'On WhatsApp activation or recovery, the runtime sends a deduplicated minimum technical status notification (Bot state, random Installation ID, masked bot label, build version, WIB time, and offline duration) — never chat contents, contacts, POS data, PINs, API keys, session credentials, or GPS coordinates.'}
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">

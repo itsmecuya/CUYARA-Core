@@ -45,10 +45,10 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // node_modules/dotenv/lib/main.js
 var require_main = __commonJS({
   "node_modules/dotenv/lib/main.js"(exports2, module2) {
-    var fs54 = require("fs");
-    var path45 = require("path");
+    var fs55 = require("fs");
+    var path46 = require("path");
     var os5 = require("os");
-    var crypto36 = require("crypto");
+    var crypto37 = require("crypto");
     var TIPS = [
       "\u25C8 encrypted .env [www.dotenvx.com]",
       "\u25C8 secrets for agents [www.dotenvx.com]",
@@ -177,7 +177,7 @@ var require_main = __commonJS({
       if (options && options.path && options.path.length > 0) {
         if (Array.isArray(options.path)) {
           for (const filepath of options.path) {
-            if (fs54.existsSync(filepath)) {
+            if (fs55.existsSync(filepath)) {
               possibleVaultPath = filepath.endsWith(".vault") ? filepath : `${filepath}.vault`;
             }
           }
@@ -185,15 +185,15 @@ var require_main = __commonJS({
           possibleVaultPath = options.path.endsWith(".vault") ? options.path : `${options.path}.vault`;
         }
       } else {
-        possibleVaultPath = path45.resolve(process.cwd(), ".env.vault");
+        possibleVaultPath = path46.resolve(process.cwd(), ".env.vault");
       }
-      if (fs54.existsSync(possibleVaultPath)) {
+      if (fs55.existsSync(possibleVaultPath)) {
         return possibleVaultPath;
       }
       return null;
     }
     function _resolveHome(envPath) {
-      return envPath[0] === "~" ? path45.join(os5.homedir(), envPath.slice(1)) : envPath;
+      return envPath[0] === "~" ? path46.join(os5.homedir(), envPath.slice(1)) : envPath;
     }
     function _configVault(options) {
       const debug31 = parseBoolean2(process.env.DOTENV_CONFIG_DEBUG || options && options.debug);
@@ -210,7 +210,7 @@ var require_main = __commonJS({
       return { parsed };
     }
     function configDotenv(options) {
-      const dotenvPath = path45.resolve(process.cwd(), ".env");
+      const dotenvPath = path46.resolve(process.cwd(), ".env");
       let encoding = "utf8";
       let processEnv = process.env;
       if (options && options.processEnv != null) {
@@ -238,13 +238,13 @@ var require_main = __commonJS({
       }
       let lastError;
       const parsedAll = {};
-      for (const path46 of optionPaths) {
+      for (const path47 of optionPaths) {
         try {
-          const parsed = DotenvModule.parse(fs54.readFileSync(path46, { encoding }));
+          const parsed = DotenvModule.parse(fs55.readFileSync(path47, { encoding }));
           DotenvModule.populate(parsedAll, parsed, options);
         } catch (e2) {
           if (debug31) {
-            _debug(`failed to load ${path46} ${e2.message}`);
+            _debug(`failed to load ${path47} ${e2.message}`);
           }
           lastError = e2;
         }
@@ -257,7 +257,7 @@ var require_main = __commonJS({
         const shortPaths = [];
         for (const filePath of optionPaths) {
           try {
-            const relative = path45.relative(process.cwd(), filePath);
+            const relative = path46.relative(process.cwd(), filePath);
             shortPaths.push(relative);
           } catch (e2) {
             if (debug31) {
@@ -292,7 +292,7 @@ var require_main = __commonJS({
       const authTag = ciphertext.subarray(-16);
       ciphertext = ciphertext.subarray(12, -16);
       try {
-        const aesgcm = crypto36.createDecipheriv("aes-256-gcm", key, nonce);
+        const aesgcm = crypto37.createDecipheriv("aes-256-gcm", key, nonce);
         aesgcm.setAuthTag(authTag);
         return `${aesgcm.update(ciphertext)}${aesgcm.final()}`;
       } catch (error) {
@@ -1667,8 +1667,8 @@ var require_node = __commonJS({
           }
           break;
         case "FILE":
-          var fs54 = require("fs");
-          stream2 = new fs54.SyncWriteStream(fd3, { autoClose: false });
+          var fs55 = require("fs");
+          stream2 = new fs55.SyncWriteStream(fd3, { autoClose: false });
           stream2._type = "fs";
           break;
         case "PIPE":
@@ -14470,11 +14470,11 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path45) {
-      if (!path45 || typeof path45 !== "string") {
+    function lookup(path46) {
+      if (!path46 || typeof path46 !== "string") {
         return false;
       }
-      var extension3 = extname("x." + path45).toLowerCase().substr(1);
+      var extension3 = extname("x." + path46).toLowerCase().substr(1);
       if (!extension3) {
         return false;
       }
@@ -18875,7 +18875,7 @@ var require_path_to_regexp = __commonJS({
   "node_modules/path-to-regexp/index.js"(exports2, module2) {
     module2.exports = pathToRegexp;
     var MATCHING_GROUP_REGEXP = /\\.|\((?:\?<(.*?)>)?(?!\?)/g;
-    function pathToRegexp(path45, keys, options) {
+    function pathToRegexp(path46, keys, options) {
       options = options || {};
       keys = keys || [];
       var strict = options.strict;
@@ -18889,8 +18889,8 @@ var require_path_to_regexp = __commonJS({
       var pos = 0;
       var backtrack = "";
       var m2;
-      if (path45 instanceof RegExp) {
-        while (m2 = MATCHING_GROUP_REGEXP.exec(path45.source)) {
+      if (path46 instanceof RegExp) {
+        while (m2 = MATCHING_GROUP_REGEXP.exec(path46.source)) {
           if (m2[0][0] === "\\") continue;
           keys.push({
             name: m2[1] || name++,
@@ -18898,18 +18898,18 @@ var require_path_to_regexp = __commonJS({
             offset: m2.index
           });
         }
-        return path45;
+        return path46;
       }
-      if (Array.isArray(path45)) {
-        path45 = path45.map(function(value) {
+      if (Array.isArray(path46)) {
+        path46 = path46.map(function(value) {
           return pathToRegexp(value, keys, options).source;
         });
-        return new RegExp(path45.join("|"), flags);
+        return new RegExp(path46.join("|"), flags);
       }
-      if (typeof path45 !== "string") {
+      if (typeof path46 !== "string") {
         throw new TypeError("path must be a string, array of strings, or regular expression");
       }
-      path45 = path45.replace(
+      path46 = path46.replace(
         /\\.|(\/)?(\.)?:(\w+)(\(.*?\))?(\*)?(\?)?|[.*]|\/\(/g,
         function(match2, slash, format, key, capture, star, optional, offset) {
           if (match2[0] === "\\") {
@@ -18926,7 +18926,7 @@ var require_path_to_regexp = __commonJS({
           if (slash || format) {
             backtrack = "";
           } else {
-            backtrack += path45.slice(pos, offset);
+            backtrack += path46.slice(pos, offset);
           }
           pos = offset + match2.length;
           if (match2 === "*") {
@@ -18956,7 +18956,7 @@ var require_path_to_regexp = __commonJS({
           return result;
         }
       );
-      while (m2 = MATCHING_GROUP_REGEXP.exec(path45)) {
+      while (m2 = MATCHING_GROUP_REGEXP.exec(path46)) {
         if (m2[0][0] === "\\") continue;
         if (keysOffset + i3 === keys.length || keys[keysOffset + i3].offset > m2.index) {
           keys.splice(keysOffset + i3, 0, {
@@ -18968,13 +18968,13 @@ var require_path_to_regexp = __commonJS({
         }
         i3++;
       }
-      path45 += strict ? "" : path45[path45.length - 1] === "/" ? "?" : "/?";
+      path46 += strict ? "" : path46[path46.length - 1] === "/" ? "?" : "/?";
       if (end) {
-        path45 += "$";
-      } else if (path45[path45.length - 1] !== "/") {
-        path45 += lookahead ? "(?=/|$)" : "(?:/|$)";
+        path46 += "$";
+      } else if (path46[path46.length - 1] !== "/") {
+        path46 += lookahead ? "(?=/|$)" : "(?:/|$)";
       }
-      return new RegExp("^" + path45, flags);
+      return new RegExp("^" + path46, flags);
     }
   }
 });
@@ -18987,19 +18987,19 @@ var require_layer = __commonJS({
     var debug31 = require_src()("express:router:layer");
     var hasOwnProperty = Object.prototype.hasOwnProperty;
     module2.exports = Layer;
-    function Layer(path45, options, fn) {
+    function Layer(path46, options, fn) {
       if (!(this instanceof Layer)) {
-        return new Layer(path45, options, fn);
+        return new Layer(path46, options, fn);
       }
-      debug31("new %o", path45);
+      debug31("new %o", path46);
       var opts = options || {};
       this.handle = fn;
       this.name = fn.name || "<anonymous>";
       this.params = void 0;
       this.path = void 0;
-      this.regexp = pathRegexp(path45, this.keys = [], opts);
-      this.regexp.fast_star = path45 === "*";
-      this.regexp.fast_slash = path45 === "/" && opts.end === false;
+      this.regexp = pathRegexp(path46, this.keys = [], opts);
+      this.regexp.fast_star = path46 === "*";
+      this.regexp.fast_slash = path46 === "/" && opts.end === false;
     }
     Layer.prototype.handle_error = function handle_error(error, req, res, next) {
       var fn = this.handle;
@@ -19023,20 +19023,20 @@ var require_layer = __commonJS({
         next(err2);
       }
     };
-    Layer.prototype.match = function match2(path45) {
+    Layer.prototype.match = function match2(path46) {
       var match3;
-      if (path45 != null) {
+      if (path46 != null) {
         if (this.regexp.fast_slash) {
           this.params = {};
           this.path = "";
           return true;
         }
         if (this.regexp.fast_star) {
-          this.params = { "0": decode_param(path45) };
-          this.path = path45;
+          this.params = { "0": decode_param(path46) };
+          this.path = path46;
           return true;
         }
-        match3 = this.regexp.exec(path45);
+        match3 = this.regexp.exec(path46);
       }
       if (!match3) {
         this.params = void 0;
@@ -19129,10 +19129,10 @@ var require_route = __commonJS({
     var slice = Array.prototype.slice;
     var toString3 = Object.prototype.toString;
     module2.exports = Route;
-    function Route(path45) {
-      this.path = path45;
+    function Route(path46) {
+      this.path = path46;
       this.stack = [];
-      debug31("new %o", path45);
+      debug31("new %o", path46);
       this.methods = {};
     }
     Route.prototype._handles_method = function _handles_method(method) {
@@ -19344,8 +19344,8 @@ var require_router = __commonJS({
         if (++sync > 100) {
           return setImmediate(next, err2);
         }
-        var path45 = getPathname(req);
-        if (path45 == null) {
+        var path46 = getPathname(req);
+        if (path46 == null) {
           return done(layerError);
         }
         var layer;
@@ -19353,7 +19353,7 @@ var require_router = __commonJS({
         var route;
         while (match2 !== true && idx < stack.length) {
           layer = stack[idx++];
-          match2 = matchLayer(layer, path45);
+          match2 = matchLayer(layer, path46);
           route = layer.route;
           if (typeof match2 !== "boolean") {
             layerError = layerError || match2;
@@ -19391,18 +19391,18 @@ var require_router = __commonJS({
           } else if (route) {
             layer.handle_request(req, res, next);
           } else {
-            trim_prefix(layer, layerError, layerPath, path45);
+            trim_prefix(layer, layerError, layerPath, path46);
           }
           sync = 0;
         });
       }
-      function trim_prefix(layer, layerError, layerPath, path45) {
+      function trim_prefix(layer, layerError, layerPath, path46) {
         if (layerPath.length !== 0) {
-          if (layerPath !== path45.slice(0, layerPath.length)) {
+          if (layerPath !== path46.slice(0, layerPath.length)) {
             next(layerError);
             return;
           }
-          var c = path45[layerPath.length];
+          var c = path46[layerPath.length];
           if (c && c !== "/" && c !== ".") return next(layerError);
           debug31("trim prefix (%s) from url %s", layerPath, req.url);
           removed = layerPath;
@@ -19480,7 +19480,7 @@ var require_router = __commonJS({
     };
     proto2.use = function use(fn) {
       var offset = 0;
-      var path45 = "/";
+      var path46 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -19488,7 +19488,7 @@ var require_router = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path45 = fn;
+          path46 = fn;
         }
       }
       var callbacks = flatten(slice.call(arguments, offset));
@@ -19500,8 +19500,8 @@ var require_router = __commonJS({
         if (typeof fn !== "function") {
           throw new TypeError("Router.use() requires a middleware function but got a " + gettype(fn));
         }
-        debug31("use %o %s", path45, fn.name || "<anonymous>");
-        var layer = new Layer(path45, {
+        debug31("use %o %s", path46, fn.name || "<anonymous>");
+        var layer = new Layer(path46, {
           sensitive: this.caseSensitive,
           strict: false,
           end: false
@@ -19511,9 +19511,9 @@ var require_router = __commonJS({
       }
       return this;
     };
-    proto2.route = function route(path45) {
-      var route2 = new Route(path45);
-      var layer = new Layer(path45, {
+    proto2.route = function route(path46) {
+      var route2 = new Route(path46);
+      var layer = new Layer(path46, {
         sensitive: this.caseSensitive,
         strict: this.strict,
         end: true
@@ -19523,8 +19523,8 @@ var require_router = __commonJS({
       return route2;
     };
     methods.concat("all").forEach(function(method) {
-      proto2[method] = function(path45) {
-        var route = this.route(path45);
+      proto2[method] = function(path46) {
+        var route = this.route(path46);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
@@ -19560,9 +19560,9 @@ var require_router = __commonJS({
       }
       return toString3.call(obj).replace(objectRegExp, "$1");
     }
-    function matchLayer(layer, path45) {
+    function matchLayer(layer, path46) {
       try {
-        return layer.match(path45);
+        return layer.match(path46);
       } catch (err2) {
         return err2;
       }
@@ -19680,13 +19680,13 @@ var require_view = __commonJS({
   "node_modules/express/lib/view.js"(exports2, module2) {
     "use strict";
     var debug31 = require_src()("express:view");
-    var path45 = require("path");
-    var fs54 = require("fs");
-    var dirname = path45.dirname;
-    var basename3 = path45.basename;
-    var extname = path45.extname;
-    var join4 = path45.join;
-    var resolve = path45.resolve;
+    var path46 = require("path");
+    var fs55 = require("fs");
+    var dirname = path46.dirname;
+    var basename3 = path46.basename;
+    var extname = path46.extname;
+    var join4 = path46.join;
+    var resolve = path46.resolve;
     module2.exports = View;
     function View(name, options) {
       var opts = options || {};
@@ -19715,17 +19715,17 @@ var require_view = __commonJS({
       this.path = this.lookup(fileName);
     }
     View.prototype.lookup = function lookup(name) {
-      var path46;
+      var path47;
       var roots = [].concat(this.root);
       debug31('lookup "%s"', name);
-      for (var i3 = 0; i3 < roots.length && !path46; i3++) {
+      for (var i3 = 0; i3 < roots.length && !path47; i3++) {
         var root = roots[i3];
         var loc = resolve(root, name);
         var dir = dirname(loc);
         var file = basename3(loc);
-        path46 = this.resolve(dir, file);
+        path47 = this.resolve(dir, file);
       }
-      return path46;
+      return path47;
     };
     View.prototype.render = function render(options, callback) {
       debug31('render "%s"', this.path);
@@ -19733,21 +19733,21 @@ var require_view = __commonJS({
     };
     View.prototype.resolve = function resolve2(dir, file) {
       var ext = this.ext;
-      var path46 = join4(dir, file);
-      var stat4 = tryStat(path46);
+      var path47 = join4(dir, file);
+      var stat4 = tryStat(path47);
       if (stat4 && stat4.isFile()) {
-        return path46;
+        return path47;
       }
-      path46 = join4(dir, basename3(file, ext), "index" + ext);
-      stat4 = tryStat(path46);
+      path47 = join4(dir, basename3(file, ext), "index" + ext);
+      stat4 = tryStat(path47);
       if (stat4 && stat4.isFile()) {
-        return path46;
+        return path47;
       }
     };
-    function tryStat(path46) {
-      debug31('stat "%s"', path46);
+    function tryStat(path47) {
+      debug31('stat "%s"', path47);
       try {
-        return fs54.statSync(path46);
+        return fs55.statSync(path47);
       } catch (e2) {
         return void 0;
       }
@@ -19981,14 +19981,14 @@ var require_etag = __commonJS({
   "node_modules/etag/index.js"(exports2, module2) {
     "use strict";
     module2.exports = etag;
-    var crypto36 = require("crypto");
+    var crypto37 = require("crypto");
     var Stats2 = require("fs").Stats;
     var toString3 = Object.prototype.toString;
     function entitytag(entity) {
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash2 = crypto36.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash2 = crypto37.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
       return '"' + len.toString(16) + "-" + hash2 + '"';
     }
@@ -20101,8 +20101,8 @@ var require_types = __commonJS({
 // node_modules/mime/mime.js
 var require_mime = __commonJS({
   "node_modules/mime/mime.js"(exports2, module2) {
-    var path45 = require("path");
-    var fs54 = require("fs");
+    var path46 = require("path");
+    var fs55 = require("fs");
     function Mime() {
       this.types = /* @__PURE__ */ Object.create(null);
       this.extensions = /* @__PURE__ */ Object.create(null);
@@ -20123,7 +20123,7 @@ var require_mime = __commonJS({
     };
     Mime.prototype.load = function(file) {
       this._loading = file;
-      var map = {}, content = fs54.readFileSync(file, "ascii"), lines = content.split(/[\r\n]+/);
+      var map = {}, content = fs55.readFileSync(file, "ascii"), lines = content.split(/[\r\n]+/);
       lines.forEach(function(line) {
         var fields = line.replace(/\s*#.*|^\s*|\s*$/g, "").split(/\s+/);
         map[fields.shift()] = fields;
@@ -20131,8 +20131,8 @@ var require_mime = __commonJS({
       this.define(map);
       this._loading = null;
     };
-    Mime.prototype.lookup = function(path46, fallback) {
-      var ext = path46.replace(/^.*[\.\/\\]/, "").toLowerCase();
+    Mime.prototype.lookup = function(path47, fallback) {
+      var ext = path47.replace(/^.*[\.\/\\]/, "").toLowerCase();
       return this.types[ext] || fallback || this.default_type;
     };
     Mime.prototype.extension = function(mimeType) {
@@ -20361,33 +20361,33 @@ var require_send = __commonJS({
     var escapeHtml2 = require_escape_html();
     var etag = require_etag();
     var fresh = require_fresh();
-    var fs54 = require("fs");
+    var fs55 = require("fs");
     var mime = require_mime();
     var ms = require_ms2();
     var onFinished = require_on_finished();
     var parseRange = require_range_parser();
-    var path45 = require("path");
+    var path46 = require("path");
     var statuses = require_statuses();
     var Stream4 = require("stream");
     var util = require("util");
-    var extname = path45.extname;
-    var join4 = path45.join;
-    var normalize = path45.normalize;
-    var resolve = path45.resolve;
-    var sep = path45.sep;
+    var extname = path46.extname;
+    var join4 = path46.join;
+    var normalize = path46.normalize;
+    var resolve = path46.resolve;
+    var sep = path46.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
     module2.exports = send;
     module2.exports.mime = mime;
-    function send(req, path46, options) {
-      return new SendStream(req, path46, options);
+    function send(req, path47, options) {
+      return new SendStream(req, path47, options);
     }
-    function SendStream(req, path46, options) {
+    function SendStream(req, path47, options) {
       Stream4.call(this);
       var opts = options || {};
       this.options = opts;
-      this.path = path46;
+      this.path = path47;
       this.req = req;
       this._acceptRanges = opts.acceptRanges !== void 0 ? Boolean(opts.acceptRanges) : true;
       this._cacheControl = opts.cacheControl !== void 0 ? Boolean(opts.cacheControl) : true;
@@ -20433,8 +20433,8 @@ var require_send = __commonJS({
       this._index = index2;
       return this;
     }, "send.index: pass index as option");
-    SendStream.prototype.root = function root(path46) {
-      this._root = resolve(String(path46));
+    SendStream.prototype.root = function root(path47) {
+      this._root = resolve(String(path47));
       debug31("root %s", this._root);
       return this;
     };
@@ -20547,10 +20547,10 @@ var require_send = __commonJS({
       var lastModified = this.res.getHeader("Last-Modified");
       return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
     };
-    SendStream.prototype.redirect = function redirect(path46) {
+    SendStream.prototype.redirect = function redirect(path47) {
       var res = this.res;
       if (hasListeners(this, "directory")) {
-        this.emit("directory", res, path46);
+        this.emit("directory", res, path47);
         return;
       }
       if (this.hasTrailingSlash()) {
@@ -20570,42 +20570,42 @@ var require_send = __commonJS({
     SendStream.prototype.pipe = function pipe(res) {
       var root = this._root;
       this.res = res;
-      var path46 = decode(this.path);
-      if (path46 === -1) {
+      var path47 = decode(this.path);
+      if (path47 === -1) {
         this.error(400);
         return res;
       }
-      if (~path46.indexOf("\0")) {
+      if (~path47.indexOf("\0")) {
         this.error(400);
         return res;
       }
       var parts;
       if (root !== null) {
-        if (path46) {
-          path46 = normalize("." + sep + path46);
+        if (path47) {
+          path47 = normalize("." + sep + path47);
         }
-        if (UP_PATH_REGEXP.test(path46)) {
-          debug31('malicious path "%s"', path46);
+        if (UP_PATH_REGEXP.test(path47)) {
+          debug31('malicious path "%s"', path47);
           this.error(403);
           return res;
         }
-        parts = path46.split(sep);
-        path46 = normalize(join4(root, path46));
+        parts = path47.split(sep);
+        path47 = normalize(join4(root, path47));
       } else {
-        if (UP_PATH_REGEXP.test(path46)) {
-          debug31('malicious path "%s"', path46);
+        if (UP_PATH_REGEXP.test(path47)) {
+          debug31('malicious path "%s"', path47);
           this.error(403);
           return res;
         }
-        parts = normalize(path46).split(sep);
-        path46 = resolve(path46);
+        parts = normalize(path47).split(sep);
+        path47 = resolve(path47);
       }
       if (containsDotFile(parts)) {
         var access = this._dotfiles;
         if (access === void 0) {
           access = parts[parts.length - 1][0] === "." ? this._hidden ? "allow" : "ignore" : "allow";
         }
-        debug31('%s dotfile "%s"', access, path46);
+        debug31('%s dotfile "%s"', access, path47);
         switch (access) {
           case "allow":
             break;
@@ -20619,13 +20619,13 @@ var require_send = __commonJS({
         }
       }
       if (this._index.length && this.hasTrailingSlash()) {
-        this.sendIndex(path46);
+        this.sendIndex(path47);
         return res;
       }
-      this.sendFile(path46);
+      this.sendFile(path47);
       return res;
     };
-    SendStream.prototype.send = function send2(path46, stat4) {
+    SendStream.prototype.send = function send2(path47, stat4) {
       var len = stat4.size;
       var options = this.options;
       var opts = {};
@@ -20637,9 +20637,9 @@ var require_send = __commonJS({
         this.headersAlreadySent();
         return;
       }
-      debug31('pipe "%s"', path46);
-      this.setHeader(path46, stat4);
-      this.type(path46);
+      debug31('pipe "%s"', path47);
+      this.setHeader(path47, stat4);
+      this.type(path47);
       if (this.isConditionalGET()) {
         if (this.isPreconditionFailure()) {
           this.error(412);
@@ -20688,28 +20688,28 @@ var require_send = __commonJS({
         res.end();
         return;
       }
-      this.stream(path46, opts);
+      this.stream(path47, opts);
     };
-    SendStream.prototype.sendFile = function sendFile(path46) {
+    SendStream.prototype.sendFile = function sendFile(path47) {
       var i3 = 0;
       var self2 = this;
-      debug31('stat "%s"', path46);
-      fs54.stat(path46, function onstat(err2, stat4) {
-        if (err2 && err2.code === "ENOENT" && !extname(path46) && path46[path46.length - 1] !== sep) {
+      debug31('stat "%s"', path47);
+      fs55.stat(path47, function onstat(err2, stat4) {
+        if (err2 && err2.code === "ENOENT" && !extname(path47) && path47[path47.length - 1] !== sep) {
           return next(err2);
         }
         if (err2) return self2.onStatError(err2);
-        if (stat4.isDirectory()) return self2.redirect(path46);
-        self2.emit("file", path46, stat4);
-        self2.send(path46, stat4);
+        if (stat4.isDirectory()) return self2.redirect(path47);
+        self2.emit("file", path47, stat4);
+        self2.send(path47, stat4);
       });
       function next(err2) {
         if (self2._extensions.length <= i3) {
           return err2 ? self2.onStatError(err2) : self2.error(404);
         }
-        var p = path46 + "." + self2._extensions[i3++];
+        var p = path47 + "." + self2._extensions[i3++];
         debug31('stat "%s"', p);
-        fs54.stat(p, function(err3, stat4) {
+        fs55.stat(p, function(err3, stat4) {
           if (err3) return next(err3);
           if (stat4.isDirectory()) return next();
           self2.emit("file", p, stat4);
@@ -20717,7 +20717,7 @@ var require_send = __commonJS({
         });
       }
     };
-    SendStream.prototype.sendIndex = function sendIndex(path46) {
+    SendStream.prototype.sendIndex = function sendIndex(path47) {
       var i3 = -1;
       var self2 = this;
       function next(err2) {
@@ -20725,9 +20725,9 @@ var require_send = __commonJS({
           if (err2) return self2.onStatError(err2);
           return self2.error(404);
         }
-        var p = join4(path46, self2._index[i3]);
+        var p = join4(path47, self2._index[i3]);
         debug31('stat "%s"', p);
-        fs54.stat(p, function(err3, stat4) {
+        fs55.stat(p, function(err3, stat4) {
           if (err3) return next(err3);
           if (stat4.isDirectory()) return next();
           self2.emit("file", p, stat4);
@@ -20736,10 +20736,10 @@ var require_send = __commonJS({
       }
       next();
     };
-    SendStream.prototype.stream = function stream(path46, options) {
+    SendStream.prototype.stream = function stream(path47, options) {
       var self2 = this;
       var res = this.res;
-      var stream2 = fs54.createReadStream(path46, options);
+      var stream2 = fs55.createReadStream(path47, options);
       this.emit("stream", stream2);
       stream2.pipe(res);
       function cleanup() {
@@ -20754,10 +20754,10 @@ var require_send = __commonJS({
         self2.emit("end");
       });
     };
-    SendStream.prototype.type = function type(path46) {
+    SendStream.prototype.type = function type(path47) {
       var res = this.res;
       if (res.getHeader("Content-Type")) return;
-      var type2 = mime.lookup(path46);
+      var type2 = mime.lookup(path47);
       if (!type2) {
         debug31("no content-type");
         return;
@@ -20766,9 +20766,9 @@ var require_send = __commonJS({
       debug31("content-type %s", type2);
       res.setHeader("Content-Type", type2 + (charset ? "; charset=" + charset : ""));
     };
-    SendStream.prototype.setHeader = function setHeader2(path46, stat4) {
+    SendStream.prototype.setHeader = function setHeader2(path47, stat4) {
       var res = this.res;
-      this.emit("headers", res, path46, stat4);
+      this.emit("headers", res, path47, stat4);
       if (this._acceptRanges && !res.getHeader("Accept-Ranges")) {
         debug31("accept ranges");
         res.setHeader("Accept-Ranges", "bytes");
@@ -20827,9 +20827,9 @@ var require_send = __commonJS({
       }
       return err2 instanceof Error ? createError(status, err2, { expose: false }) : createError(status, err2);
     }
-    function decode(path46) {
+    function decode(path47) {
       try {
-        return decodeURIComponent(path46);
+        return decodeURIComponent(path47);
       } catch (err2) {
         return -1;
       }
@@ -21754,10 +21754,10 @@ var require_utils2 = __commonJS({
     var querystring = require("querystring");
     exports2.etag = createETagGenerator({ weak: false });
     exports2.wetag = createETagGenerator({ weak: true });
-    exports2.isAbsolute = function(path45) {
-      if ("/" === path45[0]) return true;
-      if (":" === path45[1] && ("\\" === path45[2] || "/" === path45[2])) return true;
-      if ("\\\\" === path45.substring(0, 2)) return true;
+    exports2.isAbsolute = function(path46) {
+      if ("/" === path46[0]) return true;
+      if (":" === path46[1] && ("\\" === path46[2] || "/" === path46[2])) return true;
+      if ("\\\\" === path46.substring(0, 2)) return true;
     };
     exports2.flatten = deprecate3.function(
       flatten,
@@ -21969,7 +21969,7 @@ var require_application = __commonJS({
     };
     app.use = function use(fn) {
       var offset = 0;
-      var path45 = "/";
+      var path46 = "/";
       if (typeof fn !== "function") {
         var arg = fn;
         while (Array.isArray(arg) && arg.length !== 0) {
@@ -21977,7 +21977,7 @@ var require_application = __commonJS({
         }
         if (typeof arg !== "function") {
           offset = 1;
-          path45 = fn;
+          path46 = fn;
         }
       }
       var fns = flatten(slice.call(arguments, offset));
@@ -21988,12 +21988,12 @@ var require_application = __commonJS({
       var router = this._router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router.use(path45, fn2);
+          return router.use(path46, fn2);
         }
-        debug31(".use app under %s", path45);
-        fn2.mountpath = path45;
+        debug31(".use app under %s", path46);
+        fn2.mountpath = path46;
         fn2.parent = this;
-        router.use(path45, function mounted_app(req, res, next) {
+        router.use(path46, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err2) {
             setPrototypeOf(req, orig.request);
@@ -22005,9 +22005,9 @@ var require_application = __commonJS({
       }, this);
       return this;
     };
-    app.route = function route(path45) {
+    app.route = function route(path46) {
       this.lazyrouter();
-      return this._router.route(path45);
+      return this._router.route(path46);
     };
     app.engine = function engine(ext, fn) {
       if (typeof fn !== "function") {
@@ -22058,7 +22058,7 @@ var require_application = __commonJS({
       }
       return this;
     };
-    app.path = function path45() {
+    app.path = function path46() {
       return this.parent ? this.parent.path() + this.mountpath : "";
     };
     app.enabled = function enabled(setting) {
@@ -22074,19 +22074,19 @@ var require_application = __commonJS({
       return this.set(setting, false);
     };
     methods.forEach(function(method) {
-      app[method] = function(path45) {
+      app[method] = function(path46) {
         if (method === "get" && arguments.length === 1) {
-          return this.set(path45);
+          return this.set(path46);
         }
         this.lazyrouter();
-        var route = this._router.route(path45);
+        var route = this._router.route(path46);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
     });
-    app.all = function all(path45) {
+    app.all = function all(path46) {
       this.lazyrouter();
-      var route = this._router.route(path45);
+      var route = this._router.route(path46);
       var args = slice.call(arguments, 1);
       for (var i3 = 0; i3 < methods.length; i3++) {
         route[methods[i3]].apply(route, args);
@@ -22854,7 +22854,7 @@ var require_request = __commonJS({
       var subdomains2 = !isIP3(hostname) ? hostname.split(".").reverse() : [hostname];
       return subdomains2.slice(offset);
     });
-    defineGetter(req, "path", function path45() {
+    defineGetter(req, "path", function path46() {
       return parse2(this).pathname;
     });
     defineGetter(req, "hostname", function hostname() {
@@ -22906,11 +22906,11 @@ var require_request = __commonJS({
 // node_modules/cookie-signature/index.js
 var require_cookie_signature = __commonJS({
   "node_modules/cookie-signature/index.js"(exports2) {
-    var crypto36 = require("crypto");
+    var crypto37 = require("crypto");
     exports2.sign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Cookie value must be provided as a string.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
-      return val + "." + crypto36.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
+      return val + "." + crypto37.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
     };
     exports2.unsign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Signed cookie string must be provided.");
@@ -22919,7 +22919,7 @@ var require_cookie_signature = __commonJS({
       return sha1(mac) == sha1(val) ? str : false;
     };
     function sha1(str) {
-      return crypto36.createHash("sha1").update(str).digest("hex");
+      return crypto37.createHash("sha1").update(str).digest("hex");
     }
   }
 });
@@ -23176,7 +23176,7 @@ var require_response = __commonJS({
     var http6 = require("http");
     var isAbsolute = require_utils2().isAbsolute;
     var onFinished = require_on_finished();
-    var path45 = require("path");
+    var path46 = require("path");
     var statuses = require_statuses();
     var merge = require_utils_merge();
     var sign = require_cookie_signature().sign;
@@ -23185,9 +23185,9 @@ var require_response = __commonJS({
     var setCharset = require_utils2().setCharset;
     var cookie = require_cookie();
     var send = require_send();
-    var extname = path45.extname;
+    var extname = path46.extname;
     var mime = send.mime;
-    var resolve = path45.resolve;
+    var resolve = path46.resolve;
     var vary = require_vary();
     var res = Object.create(http6.ServerResponse.prototype);
     module2.exports = res;
@@ -23364,26 +23364,26 @@ var require_response = __commonJS({
       this.type("txt");
       return this.send(body);
     };
-    res.sendFile = function sendFile(path46, options, callback) {
+    res.sendFile = function sendFile(path47, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
       var next = req.next;
       var opts = options || {};
-      if (!path46) {
+      if (!path47) {
         throw new TypeError("path argument is required to res.sendFile");
       }
-      if (typeof path46 !== "string") {
+      if (typeof path47 !== "string") {
         throw new TypeError("path must be a string to res.sendFile");
       }
       if (typeof options === "function") {
         done = options;
         opts = {};
       }
-      if (!opts.root && !isAbsolute(path46)) {
+      if (!opts.root && !isAbsolute(path47)) {
         throw new TypeError("path must be absolute or specify root to res.sendFile");
       }
-      var pathname = encodeURI(path46);
+      var pathname = encodeURI(path47);
       var file = send(req, pathname, opts);
       sendfile(res2, file, opts, function(err2) {
         if (done) return done(err2);
@@ -23393,7 +23393,7 @@ var require_response = __commonJS({
         }
       });
     };
-    res.sendfile = function(path46, options, callback) {
+    res.sendfile = function(path47, options, callback) {
       var done = callback;
       var req = this.req;
       var res2 = this;
@@ -23403,7 +23403,7 @@ var require_response = __commonJS({
         done = options;
         opts = {};
       }
-      var file = send(req, path46, opts);
+      var file = send(req, path47, opts);
       sendfile(res2, file, opts, function(err2) {
         if (done) return done(err2);
         if (err2 && err2.code === "EISDIR") return next();
@@ -23416,7 +23416,7 @@ var require_response = __commonJS({
       res.sendfile,
       "res.sendfile: Use res.sendFile instead"
     );
-    res.download = function download(path46, filename, options, callback) {
+    res.download = function download(path47, filename, options, callback) {
       var done = callback;
       var name = filename;
       var opts = options || null;
@@ -23433,7 +23433,7 @@ var require_response = __commonJS({
         opts = filename;
       }
       var headers = {
-        "Content-Disposition": contentDisposition(name || path46)
+        "Content-Disposition": contentDisposition(name || path47)
       };
       if (opts && opts.headers) {
         var keys = Object.keys(opts.headers);
@@ -23446,7 +23446,7 @@ var require_response = __commonJS({
       }
       opts = Object.create(opts);
       opts.headers = headers;
-      var fullPath = !opts.root ? resolve(path46) : path46;
+      var fullPath = !opts.root ? resolve(path47) : path47;
       return this.sendFile(fullPath, opts, done);
     };
     res.contentType = res.type = function contentType(type) {
@@ -23747,11 +23747,11 @@ var require_serve_static = __commonJS({
         }
         var forwardError = !fallthrough;
         var originalUrl = parseUrl2.original(req);
-        var path45 = parseUrl2(req).pathname;
-        if (path45 === "/" && originalUrl.pathname.substr(-1) !== "/") {
-          path45 = "";
+        var path46 = parseUrl2(req).pathname;
+        if (path46 === "/" && originalUrl.pathname.substr(-1) !== "/") {
+          path46 = "";
         }
-        var stream = send(req, path45, opts);
+        var stream = send(req, path46, opts);
         stream.on("directory", onDirectory);
         if (setHeaders) {
           stream.on("headers", setHeaders);
@@ -32398,7 +32398,7 @@ var require_session_builder = __commonJS({
     var BaseKeyType = require_base_key_type();
     var ChainType = require_chain_type();
     var SessionRecord3 = require_session_record();
-    var crypto36 = require_crypto();
+    var crypto37 = require_crypto();
     var curve2 = require_curve();
     var errors = require_errors();
     var queueJob = require_queue_job();
@@ -32519,7 +32519,7 @@ var require_session_builder = __commonJS({
           const a4 = curve2.calculateAgreement(theirEphemeralPubKey, ourEphemeralKey.privKey);
           sharedSecret.set(new Uint8Array(a4), 32 * 4);
         }
-        const masterKey = crypto36.deriveSecrets(
+        const masterKey = crypto37.deriveSecrets(
           Buffer.from(sharedSecret),
           Buffer.alloc(32),
           Buffer.from("WhisperText")
@@ -32548,7 +32548,7 @@ var require_session_builder = __commonJS({
       calculateSendingRatchet(session, remoteKey) {
         const ratchet = session.currentRatchet;
         const sharedSecret = curve2.calculateAgreement(remoteKey, ratchet.ephemeralKeyPair.privKey);
-        const masterKey = crypto36.deriveSecrets(sharedSecret, ratchet.rootKey, Buffer.from("WhisperRatchet"));
+        const masterKey = crypto37.deriveSecrets(sharedSecret, ratchet.rootKey, Buffer.from("WhisperRatchet"));
         session.addChain(ratchet.ephemeralKeyPair.pubKey, {
           messageKeys: {},
           chainKey: {
@@ -33148,7 +33148,7 @@ var require_session_cipher = __commonJS({
     var ProtocolAddress3 = require_protocol_address();
     var SessionBuilder3 = require_session_builder();
     var SessionRecord3 = require_session_record();
-    var crypto36 = require_crypto();
+    var crypto37 = require_crypto();
     var curve2 = require_curve();
     var errors = require_errors();
     var protobufs = require_protobufs();
@@ -33215,7 +33215,7 @@ var require_session_cipher = __commonJS({
             throw new Error("Tried to encrypt on a receiving chain");
           }
           this.fillMessageKeys(chain, chain.chainKey.counter + 1);
-          const keys = crypto36.deriveSecrets(
+          const keys = crypto37.deriveSecrets(
             chain.messageKeys[chain.chainKey.counter],
             Buffer.alloc(32),
             Buffer.from("WhisperMessageKeys")
@@ -33225,14 +33225,14 @@ var require_session_cipher = __commonJS({
           msg.ephemeralKey = session.currentRatchet.ephemeralKeyPair.pubKey;
           msg.counter = chain.chainKey.counter;
           msg.previousCounter = session.currentRatchet.previousCounter;
-          msg.ciphertext = crypto36.encrypt(keys[0], data, keys[2].slice(0, 16));
+          msg.ciphertext = crypto37.encrypt(keys[0], data, keys[2].slice(0, 16));
           const msgBuf = protobufs.WhisperMessage.encode(msg).finish();
           const macInput = Buffer.alloc(msgBuf.byteLength + 33 * 2 + 1);
           macInput.set(ourIdentityKey.pubKey);
           macInput.set(session.indexInfo.remoteIdentityKey, 33);
           macInput[33 * 2] = this._encodeTupleByte(VERSION, VERSION);
           macInput.set(msgBuf, 33 * 2 + 1);
-          const mac = crypto36.calculateMAC(keys[1], macInput);
+          const mac = crypto37.calculateMAC(keys[1], macInput);
           const result = Buffer.alloc(msgBuf.byteLength + 9);
           result[0] = this._encodeTupleByte(VERSION, VERSION);
           result.set(msgBuf, 1);
@@ -33359,7 +33359,7 @@ var require_session_cipher = __commonJS({
         }
         const messageKey = chain.messageKeys[message.counter];
         delete chain.messageKeys[message.counter];
-        const keys = crypto36.deriveSecrets(
+        const keys = crypto37.deriveSecrets(
           messageKey,
           Buffer.alloc(32),
           Buffer.from("WhisperMessageKeys")
@@ -33370,8 +33370,8 @@ var require_session_cipher = __commonJS({
         macInput.set(ourIdentityKey.pubKey, 33);
         macInput[33 * 2] = this._encodeTupleByte(VERSION, VERSION);
         macInput.set(messageProto, 33 * 2 + 1);
-        crypto36.verifyMAC(macInput, keys[1], messageBuffer.slice(-8), 8);
-        const plaintext = crypto36.decrypt(keys[0], message.ciphertext, keys[2].slice(0, 16));
+        crypto37.verifyMAC(macInput, keys[1], messageBuffer.slice(-8), 8);
+        const plaintext = crypto37.decrypt(keys[0], message.ciphertext, keys[2].slice(0, 16));
         delete session.pendingPreKey;
         return plaintext;
       }
@@ -33386,8 +33386,8 @@ var require_session_cipher = __commonJS({
           throw new errors.SessionError("Chain closed");
         }
         const key = chain.chainKey.key;
-        chain.messageKeys[chain.chainKey.counter + 1] = crypto36.calculateMAC(key, Buffer.from([1]));
-        chain.chainKey.key = crypto36.calculateMAC(key, Buffer.from([2]));
+        chain.messageKeys[chain.chainKey.counter + 1] = crypto37.calculateMAC(key, Buffer.from([1]));
+        chain.chainKey.key = crypto37.calculateMAC(key, Buffer.from([2]));
         chain.chainKey.counter += 1;
         return this.fillMessageKeys(chain, counter);
       }
@@ -33414,7 +33414,7 @@ var require_session_cipher = __commonJS({
       calculateRatchet(session, remoteKey, sending) {
         let ratchet = session.currentRatchet;
         const sharedSecret = curve2.calculateAgreement(remoteKey, ratchet.ephemeralKeyPair.privKey);
-        const masterKey = crypto36.deriveSecrets(
+        const masterKey = crypto37.deriveSecrets(
           sharedSecret,
           ratchet.rootKey,
           Buffer.from("WhisperRatchet"),
@@ -33539,10 +33539,10 @@ var require_reach = __commonJS({
       }
       const isChainArray = Array.isArray(chain);
       Assert(!isChainArray || !options.separator, "Separator option is not valid for array-based chain");
-      const path45 = isChainArray ? chain : chain.split(options.separator || ".");
+      const path46 = isChainArray ? chain : chain.split(options.separator || ".");
       let ref = obj;
-      for (let i3 = 0; i3 < path45.length; ++i3) {
-        let key = path45[i3];
+      for (let i3 = 0; i3 < path46.length; ++i3) {
+        let key = path46[i3];
         const type = options.iterables && internals.iterables(ref);
         if (Array.isArray(ref) || type === "set") {
           const number = Number(key);
@@ -33552,7 +33552,7 @@ var require_reach = __commonJS({
         }
         if (!ref || typeof ref === "function" && options.functions === false || // Defaults to true
         !type && ref[key] === void 0) {
-          Assert(!options.strict || i3 + 1 === path45.length, "Missing segment", key, "in reach path ", chain);
+          Assert(!options.strict || i3 + 1 === path46.length, "Missing segment", key, "in reach path ", chain);
           Assert(typeof ref === "object" || options.functions === true || typeof ref !== "function", "Invalid segment", key, "in reach path ", chain);
           ref = options.default;
           break;
@@ -33869,8 +33869,8 @@ var require_applyToDefaults = __commonJS({
       const nullOverride = options.nullOverride !== void 0 ? options.nullOverride : false;
       return Merge(copy, source, { nullOverride, mergeArrays: false });
     };
-    internals.reachCopy = function(dst, src, path45) {
-      for (const segment of path45) {
+    internals.reachCopy = function(dst, src, path46) {
+      for (const segment of path46) {
         if (!(segment in src)) {
           return;
         }
@@ -33882,14 +33882,14 @@ var require_applyToDefaults = __commonJS({
       }
       const value = src;
       let ref = dst;
-      for (let i3 = 0; i3 < path45.length - 1; ++i3) {
-        const segment = path45[i3];
+      for (let i3 = 0; i3 < path46.length - 1; ++i3) {
+        const segment = path46[i3];
         if (typeof ref[segment] !== "object") {
           ref[segment] = {};
         }
         ref = ref[segment];
       }
-      ref[path45[path45.length - 1]] = value;
+      ref[path46[path46.length - 1]] = value;
     };
   }
 });
@@ -36523,9 +36523,9 @@ var NotRegularFileError;
 var init_NotRegularFileError = __esm({
   "node_modules/strtok3/lib/NotRegularFileError.js"() {
     NotRegularFileError = class extends Error {
-      constructor(path45) {
-        super(`Not a regular file: ${path45}`);
-        this.path = path45;
+      constructor(path46) {
+        super(`Not a regular file: ${path46}`);
+        this.path = path46;
         this.name = "NotRegularFileError";
       }
     };
@@ -46582,11 +46582,11 @@ function linkParents(element) {
   return element;
 }
 function getElementPath(element) {
-  let path45 = "";
+  let path46 = "";
   if (element.parent && element.parent.name !== "dtd") {
-    path45 += `${getElementPath(element.parent)}/`;
+    path46 += `${getElementPath(element.parent)}/`;
   }
-  return path45 + element.name;
+  return path46 + element.name;
 }
 var import_debug13, debug13, EbmlContentError, ParseAction, EbmlIterator;
 var init_EbmlIterator = __esm({
@@ -51385,8 +51385,8 @@ var require_req = __commonJS({
       if (req.originalUrl) {
         _req.url = req.originalUrl;
       } else {
-        const path45 = req.path;
-        _req.url = typeof path45 === "string" ? path45 : req.url ? req.url.path || req.url : void 0;
+        const path46 = req.path;
+        _req.url = typeof path46 === "string" ? path46 : req.url ? req.url.path || req.url : void 0;
       }
       if (req.query) {
         _req.query = req.query;
@@ -51551,14 +51551,14 @@ var require_redact = __commonJS({
       }
       return obj;
     }
-    function parsePath(path45) {
+    function parsePath(path46) {
       const parts = [];
       let current = "";
       let inBrackets = false;
       let inQuotes = false;
       let quoteChar = "";
-      for (let i3 = 0; i3 < path45.length; i3++) {
-        const char = path45[i3];
+      for (let i3 = 0; i3 < path46.length; i3++) {
+        const char = path46[i3];
         if (!inBrackets && char === ".") {
           if (current) {
             parts.push(current);
@@ -51689,10 +51689,10 @@ var require_redact = __commonJS({
       return current;
     }
     function redactPaths(obj, paths, censor, remove = false) {
-      for (const path45 of paths) {
-        const parts = parsePath(path45);
+      for (const path46 of paths) {
+        const parts = parsePath(path46);
         if (parts.includes("*")) {
-          redactWildcardPath(obj, parts, censor, path45, remove);
+          redactWildcardPath(obj, parts, censor, path46, remove);
         } else {
           if (remove) {
             removeKey(obj, parts);
@@ -51777,8 +51777,8 @@ var require_redact = __commonJS({
           }
         } else {
           if (afterWildcard.includes("*")) {
-            const wrappedCensor = typeof censor === "function" ? (value, path45) => {
-              const fullPath = [...pathArray.slice(0, pathLength), ...path45];
+            const wrappedCensor = typeof censor === "function" ? (value, path46) => {
+              const fullPath = [...pathArray.slice(0, pathLength), ...path46];
               return censor(value, fullPath);
             } : censor;
             redactWildcardPath(current, afterWildcard, wrappedCensor, originalPath, remove);
@@ -51813,8 +51813,8 @@ var require_redact = __commonJS({
         return null;
       }
       const pathStructure = /* @__PURE__ */ new Map();
-      for (const path45 of pathsToClone) {
-        const parts = parsePath(path45);
+      for (const path46 of pathsToClone) {
+        const parts = parsePath(path46);
         let current = pathStructure;
         for (let i3 = 0; i3 < parts.length; i3++) {
           const part = parts[i3];
@@ -51866,24 +51866,24 @@ var require_redact = __commonJS({
       }
       return cloneSelectively(obj, pathStructure);
     }
-    function validatePath(path45) {
-      if (typeof path45 !== "string") {
+    function validatePath(path46) {
+      if (typeof path46 !== "string") {
         throw new Error("Paths must be (non-empty) strings");
       }
-      if (path45 === "") {
+      if (path46 === "") {
         throw new Error("Invalid redaction path ()");
       }
-      if (path45.includes("..")) {
-        throw new Error(`Invalid redaction path (${path45})`);
+      if (path46.includes("..")) {
+        throw new Error(`Invalid redaction path (${path46})`);
       }
-      if (path45.includes(",")) {
-        throw new Error(`Invalid redaction path (${path45})`);
+      if (path46.includes(",")) {
+        throw new Error(`Invalid redaction path (${path46})`);
       }
       let bracketCount = 0;
       let inQuotes = false;
       let quoteChar = "";
-      for (let i3 = 0; i3 < path45.length; i3++) {
-        const char = path45[i3];
+      for (let i3 = 0; i3 < path46.length; i3++) {
+        const char = path46[i3];
         if ((char === '"' || char === "'") && bracketCount > 0) {
           if (!inQuotes) {
             inQuotes = true;
@@ -51897,20 +51897,20 @@ var require_redact = __commonJS({
         } else if (char === "]" && !inQuotes) {
           bracketCount--;
           if (bracketCount < 0) {
-            throw new Error(`Invalid redaction path (${path45})`);
+            throw new Error(`Invalid redaction path (${path46})`);
           }
         }
       }
       if (bracketCount !== 0) {
-        throw new Error(`Invalid redaction path (${path45})`);
+        throw new Error(`Invalid redaction path (${path46})`);
       }
     }
     function validatePaths(paths) {
       if (!Array.isArray(paths)) {
         throw new TypeError("paths must be an array");
       }
-      for (const path45 of paths) {
-        validatePath(path45);
+      for (const path46 of paths) {
+        validatePath(path46);
       }
     }
     function slowRedact(options = {}) {
@@ -52078,8 +52078,8 @@ var require_redaction = __commonJS({
         if (shape[k2] === null) {
           o[k2] = (value) => topCensor(value, [k2]);
         } else {
-          const wrappedCensor = typeof censor === "function" ? (value, path45) => {
-            return censor(value, [k2, ...path45]);
+          const wrappedCensor = typeof censor === "function" ? (value, path46) => {
+            return censor(value, [k2, ...path46]);
           } : censor;
           o[k2] = Redact({
             paths: shape[k2],
@@ -52297,10 +52297,10 @@ var require_atomic_sleep = __commonJS({
 var require_sonic_boom = __commonJS({
   "node_modules/sonic-boom/index.js"(exports2, module2) {
     "use strict";
-    var fs54 = require("fs");
+    var fs55 = require("fs");
     var EventEmitter4 = require("events");
     var inherits = require("util").inherits;
-    var path45 = require("path");
+    var path46 = require("path");
     var sleep2 = require_atomic_sleep();
     var assert = require("assert");
     var BUSY_WRITE_TIMEOUT = 100;
@@ -52354,20 +52354,20 @@ var require_sonic_boom = __commonJS({
       const mode = sonic.mode;
       if (sonic.sync) {
         try {
-          if (sonic.mkdir) fs54.mkdirSync(path45.dirname(file), { recursive: true });
-          const fd2 = fs54.openSync(file, flags, mode);
+          if (sonic.mkdir) fs55.mkdirSync(path46.dirname(file), { recursive: true });
+          const fd2 = fs55.openSync(file, flags, mode);
           fileOpened(null, fd2);
         } catch (err2) {
           fileOpened(err2);
           throw err2;
         }
       } else if (sonic.mkdir) {
-        fs54.mkdir(path45.dirname(file), { recursive: true }, (err2) => {
+        fs55.mkdir(path46.dirname(file), { recursive: true }, (err2) => {
           if (err2) return fileOpened(err2);
-          fs54.open(file, flags, mode, fileOpened);
+          fs55.open(file, flags, mode, fileOpened);
         });
       } else {
-        fs54.open(file, flags, mode, fileOpened);
+        fs55.open(file, flags, mode, fileOpened);
       }
     }
     function SonicBoom(opts) {
@@ -52408,8 +52408,8 @@ var require_sonic_boom = __commonJS({
         this.flush = flushBuffer;
         this.flushSync = flushBufferSync;
         this._actualWrite = actualWriteBuffer;
-        fsWriteSync = () => fs54.writeSync(this.fd, this._writingBuf);
-        fsWrite = () => fs54.write(this.fd, this._writingBuf, this.release);
+        fsWriteSync = () => fs55.writeSync(this.fd, this._writingBuf);
+        fsWrite = () => fs55.write(this.fd, this._writingBuf, this.release);
       } else if (contentMode === void 0 || contentMode === kContentModeUtf8) {
         this._writingBuf = "";
         this.write = write;
@@ -52418,15 +52418,15 @@ var require_sonic_boom = __commonJS({
         this._actualWrite = actualWrite;
         fsWriteSync = () => {
           if (Buffer.isBuffer(this._writingBuf)) {
-            return fs54.writeSync(this.fd, this._writingBuf);
+            return fs55.writeSync(this.fd, this._writingBuf);
           }
-          return fs54.writeSync(this.fd, this._writingBuf, "utf8");
+          return fs55.writeSync(this.fd, this._writingBuf, "utf8");
         };
         fsWrite = () => {
           if (Buffer.isBuffer(this._writingBuf)) {
-            return fs54.write(this.fd, this._writingBuf, this.release);
+            return fs55.write(this.fd, this._writingBuf, this.release);
           }
-          return fs54.write(this.fd, this._writingBuf, "utf8", this.release);
+          return fs55.write(this.fd, this._writingBuf, "utf8", this.release);
         };
       } else {
         throw new Error(`SonicBoom supports "${kContentModeUtf8}" and "${kContentModeBuffer}", but passed ${contentMode}`);
@@ -52483,7 +52483,7 @@ var require_sonic_boom = __commonJS({
           }
         }
         if (this._fsync) {
-          fs54.fsyncSync(this.fd);
+          fs55.fsyncSync(this.fd);
         }
         const len = this._len;
         if (this._reopening) {
@@ -52597,7 +52597,7 @@ var require_sonic_boom = __commonJS({
       const onDrain = () => {
         if (!this._fsync) {
           try {
-            fs54.fsync(this.fd, (err2) => {
+            fs55.fsync(this.fd, (err2) => {
               this._flushPending = false;
               cb(err2);
             });
@@ -52699,7 +52699,7 @@ var require_sonic_boom = __commonJS({
       const fd2 = this.fd;
       this.once("ready", () => {
         if (fd2 !== this.fd) {
-          fs54.close(fd2, (err2) => {
+          fs55.close(fd2, (err2) => {
             if (err2) {
               return this.emit("error", err2);
             }
@@ -52748,7 +52748,7 @@ var require_sonic_boom = __commonJS({
           buf = this._bufs[0];
         }
         try {
-          const n = Buffer.isBuffer(buf) ? fs54.writeSync(this.fd, buf) : fs54.writeSync(this.fd, buf, "utf8");
+          const n = Buffer.isBuffer(buf) ? fs55.writeSync(this.fd, buf) : fs55.writeSync(this.fd, buf, "utf8");
           const releasedBufObj = releaseWritingBuf(buf, this._len, n);
           buf = releasedBufObj.writingBuf;
           this._len = releasedBufObj.len;
@@ -52764,7 +52764,7 @@ var require_sonic_boom = __commonJS({
         }
       }
       try {
-        fs54.fsyncSync(this.fd);
+        fs55.fsyncSync(this.fd);
       } catch {
       }
     }
@@ -52785,7 +52785,7 @@ var require_sonic_boom = __commonJS({
           buf = mergeBuf(this._bufs[0], this._lens[0]);
         }
         try {
-          const n = fs54.writeSync(this.fd, buf);
+          const n = fs55.writeSync(this.fd, buf);
           buf = buf.subarray(n);
           this._len = Math.max(this._len - n, 0);
           if (buf.length <= 0) {
@@ -52813,13 +52813,13 @@ var require_sonic_boom = __commonJS({
       this._writingBuf = this._writingBuf.length ? this._writingBuf : this._bufs.shift() || "";
       if (this.sync) {
         try {
-          const written = Buffer.isBuffer(this._writingBuf) ? fs54.writeSync(this.fd, this._writingBuf) : fs54.writeSync(this.fd, this._writingBuf, "utf8");
+          const written = Buffer.isBuffer(this._writingBuf) ? fs55.writeSync(this.fd, this._writingBuf) : fs55.writeSync(this.fd, this._writingBuf, "utf8");
           release2(null, written);
         } catch (err2) {
           release2(err2);
         }
       } else {
-        fs54.write(this.fd, this._writingBuf, release2);
+        fs55.write(this.fd, this._writingBuf, release2);
       }
     }
     function actualWriteBuffer() {
@@ -52828,7 +52828,7 @@ var require_sonic_boom = __commonJS({
       this._writingBuf = this._writingBuf.length ? this._writingBuf : mergeBuf(this._bufs.shift(), this._lens.shift());
       if (this.sync) {
         try {
-          const written = fs54.writeSync(this.fd, this._writingBuf);
+          const written = fs55.writeSync(this.fd, this._writingBuf);
           release2(null, written);
         } catch (err2) {
           release2(err2);
@@ -52837,7 +52837,7 @@ var require_sonic_boom = __commonJS({
         if (kCopyBuffer) {
           this._writingBuf = Buffer.from(this._writingBuf);
         }
-        fs54.write(this.fd, this._writingBuf, release2);
+        fs55.write(this.fd, this._writingBuf, release2);
       }
     }
     function actualClose(sonic) {
@@ -52853,12 +52853,12 @@ var require_sonic_boom = __commonJS({
       sonic._lens = [];
       assert(typeof sonic.fd === "number", `sonic.fd must be a number, got ${typeof sonic.fd}`);
       try {
-        fs54.fsync(sonic.fd, closeWrapped);
+        fs55.fsync(sonic.fd, closeWrapped);
       } catch {
       }
       function closeWrapped() {
         if (sonic.fd !== 1 && sonic.fd !== 2) {
-          fs54.close(sonic.fd, done);
+          fs55.close(sonic.fd, done);
         } else {
           done();
         }
@@ -55611,8 +55611,8 @@ var require_redaction2 = __commonJS({
         if (shape[k2] === null) {
           o[k2] = (value) => topCensor(value, [k2]);
         } else {
-          const wrappedCensor = typeof censor === "function" ? (value, path45) => {
-            return censor(value, [k2, ...path45]);
+          const wrappedCensor = typeof censor === "function" ? (value, path46) => {
+            return censor(value, [k2, ...path46]);
           } : censor;
           o[k2] = Redact({
             paths: shape[k2],
@@ -56455,15 +56455,15 @@ var require_transport2 = __commonJS({
       if (!unquoted) {
         return false;
       }
-      let path45 = unquoted;
-      if (path45.startsWith("file://")) {
+      let path46 = unquoted;
+      if (path46.startsWith("file://")) {
         try {
-          path45 = fileURLToPath2(path45);
+          path46 = fileURLToPath2(path46);
         } catch {
           return false;
         }
       }
-      return isAbsolute(path45) && !existsSync(path45);
+      return isAbsolute(path46) && !existsSync(path46);
     }
     function stripQuotes(value) {
       const first = value[0];
@@ -64590,31 +64590,31 @@ var require_node_domexception = __commonJS({
 });
 
 // node_modules/fetch-blob/from.js
-var import_node_fs14, import_node_path11, import_node_domexception, stat2, blobFromSync, blobFrom, fileFrom, fileFromSync, fromBlob2, fromFile2, BlobDataItem;
+var import_node_fs16, import_node_path13, import_node_domexception, stat2, blobFromSync, blobFrom, fileFrom, fileFromSync, fromBlob2, fromFile2, BlobDataItem;
 var init_from = __esm({
   "node_modules/fetch-blob/from.js"() {
-    import_node_fs14 = require("node:fs");
-    import_node_path11 = require("node:path");
+    import_node_fs16 = require("node:fs");
+    import_node_path13 = require("node:path");
     import_node_domexception = __toESM(require_node_domexception(), 1);
     init_file();
     init_fetch_blob();
-    ({ stat: stat2 } = import_node_fs14.promises);
-    blobFromSync = (path45, type) => fromBlob2((0, import_node_fs14.statSync)(path45), path45, type);
-    blobFrom = (path45, type) => stat2(path45).then((stat4) => fromBlob2(stat4, path45, type));
-    fileFrom = (path45, type) => stat2(path45).then((stat4) => fromFile2(stat4, path45, type));
-    fileFromSync = (path45, type) => fromFile2((0, import_node_fs14.statSync)(path45), path45, type);
-    fromBlob2 = (stat4, path45, type = "") => new fetch_blob_default([new BlobDataItem({
-      path: path45,
+    ({ stat: stat2 } = import_node_fs16.promises);
+    blobFromSync = (path46, type) => fromBlob2((0, import_node_fs16.statSync)(path46), path46, type);
+    blobFrom = (path46, type) => stat2(path46).then((stat4) => fromBlob2(stat4, path46, type));
+    fileFrom = (path46, type) => stat2(path46).then((stat4) => fromFile2(stat4, path46, type));
+    fileFromSync = (path46, type) => fromFile2((0, import_node_fs16.statSync)(path46), path46, type);
+    fromBlob2 = (stat4, path46, type = "") => new fetch_blob_default([new BlobDataItem({
+      path: path46,
       size: stat4.size,
       lastModified: stat4.mtimeMs,
       start: 0
     })], { type });
-    fromFile2 = (stat4, path45, type = "") => new file_default([new BlobDataItem({
-      path: path45,
+    fromFile2 = (stat4, path46, type = "") => new file_default([new BlobDataItem({
+      path: path46,
       size: stat4.size,
       lastModified: stat4.mtimeMs,
       start: 0
-    })], (0, import_node_path11.basename)(path45), { type, lastModified: stat4.mtimeMs });
+    })], (0, import_node_path13.basename)(path46), { type, lastModified: stat4.mtimeMs });
     BlobDataItem = class _BlobDataItem {
       #path;
       #start;
@@ -64641,7 +64641,7 @@ var init_from = __esm({
         if (mtimeMs > this.lastModified) {
           throw new import_node_domexception.default("The requested file could not be read, typically due to permission problems that have occurred after a reference to a file was acquired.", "NotReadableError");
         }
-        yield* (0, import_node_fs14.createReadStream)(this.#path, {
+        yield* (0, import_node_fs16.createReadStream)(this.#path, {
           start: this.#start,
           end: this.#start + this.size - 1
         });
@@ -69459,22 +69459,22 @@ var require_crypto3 = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.NodeCrypto = void 0;
-    var crypto36 = require("crypto");
+    var crypto37 = require("crypto");
     var NodeCrypto = class {
       async sha256DigestBase64(str) {
-        return crypto36.createHash("sha256").update(str).digest("base64");
+        return crypto37.createHash("sha256").update(str).digest("base64");
       }
       randomBytesBase64(count) {
-        return crypto36.randomBytes(count).toString("base64");
+        return crypto37.randomBytes(count).toString("base64");
       }
       async verify(pubkey, data, signature) {
-        const verifier = crypto36.createVerify("RSA-SHA256");
+        const verifier = crypto37.createVerify("RSA-SHA256");
         verifier.update(data);
         verifier.end();
         return verifier.verify(pubkey, signature, "base64");
       }
       async sign(privateKey, data) {
-        const signer = crypto36.createSign("RSA-SHA256");
+        const signer = crypto37.createSign("RSA-SHA256");
         signer.update(data);
         signer.end();
         return signer.sign(privateKey, "base64");
@@ -69492,7 +69492,7 @@ var require_crypto3 = __commonJS({
        *   string in hexadecimal encoding.
        */
       async sha256DigestHex(str) {
-        return crypto36.createHash("sha256").update(str).digest("hex");
+        return crypto37.createHash("sha256").update(str).digest("hex");
       }
       /**
        * Computes the HMAC hash of a message using the provided crypto key and the
@@ -69504,7 +69504,7 @@ var require_crypto3 = __commonJS({
        */
       async signWithHmacSha256(key, msg) {
         const cryptoKey = typeof key === "string" ? key : toBuffer2(key);
-        return toArrayBuffer(crypto36.createHmac("sha256", cryptoKey).update(msg).digest());
+        return toArrayBuffer(crypto37.createHmac("sha256", cryptoKey).update(msg).digest());
       }
     };
     exports2.NodeCrypto = NodeCrypto;
@@ -69735,9 +69735,9 @@ var require_util2 = __commonJS({
     exports2.removeUndefinedValuesInObject = removeUndefinedValuesInObject;
     exports2.isValidFile = isValidFile;
     exports2.getWellKnownCertificateConfigFileLocation = getWellKnownCertificateConfigFileLocation;
-    var fs54 = require("fs");
+    var fs55 = require("fs");
     var os5 = require("os");
-    var path45 = require("path");
+    var path46 = require("path");
     var WELL_KNOWN_CERTIFICATE_CONFIG_FILE = "certificate_config.json";
     var CLOUDSDK_CONFIG_DIRECTORY = "gcloud";
     function snakeToCamel(str) {
@@ -69823,15 +69823,15 @@ var require_util2 = __commonJS({
     }
     async function isValidFile(filePath) {
       try {
-        const stats = await fs54.promises.lstat(filePath);
+        const stats = await fs55.promises.lstat(filePath);
         return stats.isFile();
       } catch (e2) {
         return false;
       }
     }
     function getWellKnownCertificateConfigFileLocation() {
-      const configDir = process.env.CLOUDSDK_CONFIG || (_isWindows() ? path45.join(process.env.APPDATA || "", CLOUDSDK_CONFIG_DIRECTORY) : path45.join(process.env.HOME || "", ".config", CLOUDSDK_CONFIG_DIRECTORY));
-      return path45.join(configDir, WELL_KNOWN_CERTIFICATE_CONFIG_FILE);
+      const configDir = process.env.CLOUDSDK_CONFIG || (_isWindows() ? path46.join(process.env.APPDATA || "", CLOUDSDK_CONFIG_DIRECTORY) : path46.join(process.env.HOME || "", ".config", CLOUDSDK_CONFIG_DIRECTORY));
+      return path46.join(configDir, WELL_KNOWN_CERTIFICATE_CONFIG_FILE);
     }
     function _isWindows() {
       return os5.platform().startsWith("win");
@@ -70359,10 +70359,10 @@ var require_oauth2client = __commonJS({
        * https://github.com/googleapis/google-auth-library-nodejs/blob/main/samples/oauth2-codeVerifier.js
        */
       async generateCodeVerifierAsync() {
-        const crypto36 = (0, crypto_1.createCrypto)();
-        const randomString = crypto36.randomBytesBase64(96);
+        const crypto37 = (0, crypto_1.createCrypto)();
+        const randomString = crypto37.randomBytesBase64(96);
         const codeVerifier = randomString.replace(/\+/g, "~").replace(/=/g, "_").replace(/\//g, "-");
-        const unencodedCodeChallenge = await crypto36.sha256DigestBase64(codeVerifier);
+        const unencodedCodeChallenge = await crypto37.sha256DigestBase64(codeVerifier);
         const codeChallenge = unencodedCodeChallenge.split("=")[0].replace(/\+/g, "-").replace(/\//g, "_");
         return { codeVerifier, codeChallenge };
       }
@@ -70803,7 +70803,7 @@ var require_oauth2client = __commonJS({
        * @return Returns a promise resolving to LoginTicket on verification.
        */
       async verifySignedJwtWithCertsAsync(jwt, certs, requiredAudience, issuers, maxExpiry) {
-        const crypto36 = (0, crypto_1.createCrypto)();
+        const crypto37 = (0, crypto_1.createCrypto)();
         if (!maxExpiry) {
           maxExpiry = _OAuth2Client.DEFAULT_MAX_TOKEN_LIFETIME_SECS_;
         }
@@ -70816,7 +70816,7 @@ var require_oauth2client = __commonJS({
         let envelope;
         let payload;
         try {
-          envelope = JSON.parse(crypto36.decodeBase64StringUtf8(segments[0]));
+          envelope = JSON.parse(crypto37.decodeBase64StringUtf8(segments[0]));
         } catch (err2) {
           if (err2 instanceof Error) {
             err2.message = `Can't parse token envelope: ${segments[0]}': ${err2.message}`;
@@ -70827,7 +70827,7 @@ var require_oauth2client = __commonJS({
           throw new Error("Can't parse token envelope: " + segments[0]);
         }
         try {
-          payload = JSON.parse(crypto36.decodeBase64StringUtf8(segments[1]));
+          payload = JSON.parse(crypto37.decodeBase64StringUtf8(segments[1]));
         } catch (err2) {
           if (err2 instanceof Error) {
             err2.message = `Can't parse token payload '${segments[0]}`;
@@ -70844,7 +70844,7 @@ var require_oauth2client = __commonJS({
         if (envelope.alg === "ES256") {
           signature = formatEcdsa.joseToDer(signature, "ES256").toString("base64");
         }
-        const verified = await crypto36.verify(cert, signed, signature);
+        const verified = await crypto37.verify(cert, signed, signature);
         if (!verified) {
           throw new Error("Invalid token signature: " + jwt);
         }
@@ -71219,14 +71219,14 @@ var require_buffer_equal_constant_time = __commonJS({
 var require_jwa = __commonJS({
   "node_modules/jwa/index.js"(exports2, module2) {
     var Buffer4 = require_safe_buffer().Buffer;
-    var crypto36 = require("crypto");
+    var crypto37 = require("crypto");
     var formatEcdsa = require_ecdsa_sig_formatter();
     var util = require("util");
     var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".';
     var MSG_INVALID_SECRET = "secret must be a string or buffer";
     var MSG_INVALID_VERIFIER_KEY = "key must be a string or a buffer";
     var MSG_INVALID_SIGNER_KEY = "key must be a string, a buffer or an object";
-    var supportsKeyObjects = typeof crypto36.createPublicKey === "function";
+    var supportsKeyObjects = typeof crypto37.createPublicKey === "function";
     if (supportsKeyObjects) {
       MSG_INVALID_VERIFIER_KEY += " or a KeyObject";
       MSG_INVALID_SECRET += "or a KeyObject";
@@ -71316,17 +71316,17 @@ var require_jwa = __commonJS({
       return function sign(thing, secret) {
         checkIsSecretKey(secret);
         thing = normalizeInput(thing);
-        var hmac = crypto36.createHmac("sha" + bits2, secret);
+        var hmac = crypto37.createHmac("sha" + bits2, secret);
         var sig = (hmac.update(thing), hmac.digest("base64"));
         return fromBase64(sig);
       };
     }
     var bufferEqual;
-    var timingSafeEqual2 = "timingSafeEqual" in crypto36 ? function timingSafeEqual3(a, b) {
+    var timingSafeEqual2 = "timingSafeEqual" in crypto37 ? function timingSafeEqual3(a, b) {
       if (a.byteLength !== b.byteLength) {
         return false;
       }
-      return crypto36.timingSafeEqual(a, b);
+      return crypto37.timingSafeEqual(a, b);
     } : function timingSafeEqual3(a, b) {
       if (!bufferEqual) {
         bufferEqual = require_buffer_equal_constant_time();
@@ -71343,7 +71343,7 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto36.createSign("RSA-SHA" + bits2);
+        var signer = crypto37.createSign("RSA-SHA" + bits2);
         var sig = (signer.update(thing), signer.sign(privateKey, "base64"));
         return fromBase64(sig);
       };
@@ -71353,7 +71353,7 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto36.createVerify("RSA-SHA" + bits2);
+        var verifier = crypto37.createVerify("RSA-SHA" + bits2);
         verifier.update(thing);
         return verifier.verify(publicKey, signature, "base64");
       };
@@ -71362,11 +71362,11 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto36.createSign("RSA-SHA" + bits2);
+        var signer = crypto37.createSign("RSA-SHA" + bits2);
         var sig = (signer.update(thing), signer.sign({
           key: privateKey,
-          padding: crypto36.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto36.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto37.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto37.constants.RSA_PSS_SALTLEN_DIGEST
         }, "base64"));
         return fromBase64(sig);
       };
@@ -71376,12 +71376,12 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto36.createVerify("RSA-SHA" + bits2);
+        var verifier = crypto37.createVerify("RSA-SHA" + bits2);
         verifier.update(thing);
         return verifier.verify({
           key: publicKey,
-          padding: crypto36.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto36.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto37.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto37.constants.RSA_PSS_SALTLEN_DIGEST
         }, signature, "base64");
       };
     }
@@ -71777,11 +71777,11 @@ var require_getCredentials = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getCredentials = getCredentials;
-    var path45 = require("path");
-    var fs54 = require("fs");
+    var path46 = require("path");
+    var fs55 = require("fs");
     var util_1 = require("util");
     var errorWithCode_1 = require_errorWithCode();
-    var readFile2 = fs54.readFile ? (0, util_1.promisify)(fs54.readFile) : async () => {
+    var readFile2 = fs55.readFile ? (0, util_1.promisify)(fs55.readFile) : async () => {
       throw new errorWithCode_1.ErrorWithCode("use key rather than keyFile.", "MISSING_CREDENTIALS");
     };
     var ExtensionFiles;
@@ -71849,7 +71849,7 @@ var require_getCredentials = __commonJS({
        * @returns An instance of a class that implements ICredentialsProvider.
        */
       static create(keyFilePath) {
-        const keyFileExtension = path45.extname(keyFilePath);
+        const keyFileExtension = path46.extname(keyFilePath);
         switch (keyFileExtension) {
           case ExtensionFiles.JSON:
             return new JsonCredentialsProvider(keyFilePath);
@@ -73458,12 +73458,12 @@ var require_filesubjecttokensupplier = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.FileSubjectTokenSupplier = void 0;
     var util_1 = require("util");
-    var fs54 = require("fs");
-    var readFile2 = (0, util_1.promisify)(fs54.readFile ?? (() => {
+    var fs55 = require("fs");
+    var readFile2 = (0, util_1.promisify)(fs55.readFile ?? (() => {
     }));
-    var realpath = (0, util_1.promisify)(fs54.realpath ?? (() => {
+    var realpath = (0, util_1.promisify)(fs55.realpath ?? (() => {
     }));
-    var lstat = (0, util_1.promisify)(fs54.lstat ?? (() => {
+    var lstat = (0, util_1.promisify)(fs55.lstat ?? (() => {
     }));
     var FileSubjectTokenSupplier = class {
       filePath;
@@ -73581,7 +73581,7 @@ var require_certificatesubjecttokensupplier = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CertificateSubjectTokenSupplier = exports2.InvalidConfigurationError = exports2.CertificateSourceUnavailableError = exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = void 0;
     var util_1 = require_util2();
-    var fs54 = require("fs");
+    var fs55 = require("fs");
     var crypto_1 = require("crypto");
     var https3 = require("https");
     exports2.CERTIFICATE_CONFIGURATION_ENV_VARIABLE = "GOOGLE_API_CERTIFICATE_CONFIG";
@@ -73675,7 +73675,7 @@ var require_certificatesubjecttokensupplier = __commonJS({
         const configPath = this.certificateConfigPath;
         let fileContents;
         try {
-          fileContents = await fs54.promises.readFile(configPath, "utf8");
+          fileContents = await fs55.promises.readFile(configPath, "utf8");
         } catch (err2) {
           throw new CertificateSourceUnavailableError(`Failed to read certificate config file at: ${configPath}`);
         }
@@ -73700,14 +73700,14 @@ var require_certificatesubjecttokensupplier = __commonJS({
       async #getKeyAndCert(certPath, keyPath) {
         let cert, key;
         try {
-          cert = await fs54.promises.readFile(certPath);
+          cert = await fs55.promises.readFile(certPath);
           new crypto_1.X509Certificate(cert);
         } catch (err2) {
           const message = err2 instanceof Error ? err2.message : String(err2);
           throw new CertificateSourceUnavailableError(`Failed to read certificate file at ${certPath}: ${message}`);
         }
         try {
-          key = await fs54.promises.readFile(keyPath);
+          key = await fs55.promises.readFile(keyPath);
           (0, crypto_1.createPrivateKey)(key);
         } catch (err2) {
           const message = err2 instanceof Error ? err2.message : String(err2);
@@ -73726,7 +73726,7 @@ var require_certificatesubjecttokensupplier = __commonJS({
           return JSON.stringify([leafCert.raw.toString("base64")]);
         }
         try {
-          const chainPems = await fs54.promises.readFile(this.trustChainPath, "utf8");
+          const chainPems = await fs55.promises.readFile(this.trustChainPath, "utf8");
           const pemBlocks = chainPems.match(/-----BEGIN CERTIFICATE-----[^-]+-----END CERTIFICATE-----/g) ?? [];
           const chainCerts = pemBlocks.map((pem, index) => {
             try {
@@ -73957,14 +73957,14 @@ var require_awsrequestsigner = __commonJS({
       }
     };
     exports2.AwsRequestSigner = AwsRequestSigner;
-    async function sign(crypto36, key, msg) {
-      return await crypto36.signWithHmacSha256(key, msg);
+    async function sign(crypto37, key, msg) {
+      return await crypto37.signWithHmacSha256(key, msg);
     }
-    async function getSigningKey(crypto36, key, dateStamp, region, serviceName) {
-      const kDate = await sign(crypto36, `AWS4${key}`, dateStamp);
-      const kRegion = await sign(crypto36, kDate, region);
-      const kService = await sign(crypto36, kRegion, serviceName);
-      const kSigning = await sign(crypto36, kService, "aws4_request");
+    async function getSigningKey(crypto37, key, dateStamp, region, serviceName) {
+      const kDate = await sign(crypto37, `AWS4${key}`, dateStamp);
+      const kRegion = await sign(crypto37, kDate, region);
+      const kService = await sign(crypto37, kRegion, serviceName);
+      const kSigning = await sign(crypto37, kService, "aws4_request");
       return kSigning;
     }
     async function generateAuthenticationHeaderMap(options) {
@@ -74428,7 +74428,7 @@ var require_pluggable_auth_handler = __commonJS({
     exports2.PluggableAuthHandler = exports2.ExecutableError = void 0;
     var executable_response_1 = require_executable_response();
     var childProcess = require("child_process");
-    var fs54 = require("fs");
+    var fs55 = require("fs");
     var ExecutableError = class extends Error {
       /**
        * The exit code returned by the executable.
@@ -74513,14 +74513,14 @@ var require_pluggable_auth_handler = __commonJS({
         }
         let filePath;
         try {
-          filePath = await fs54.promises.realpath(this.outputFile);
+          filePath = await fs55.promises.realpath(this.outputFile);
         } catch {
           return void 0;
         }
-        if (!(await fs54.promises.lstat(filePath)).isFile()) {
+        if (!(await fs55.promises.lstat(filePath)).isFile()) {
           return void 0;
         }
-        const responseString = await fs54.promises.readFile(filePath, {
+        const responseString = await fs55.promises.readFile(filePath, {
           encoding: "utf8"
         });
         if (responseString === "") {
@@ -74930,8 +74930,8 @@ var require_gdchclient = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.GdchClient = exports2.GDCH_SERVICE_ACCOUNT_TYPE = void 0;
-    var crypto36 = require("crypto");
-    var fs54 = require("fs");
+    var crypto37 = require("crypto");
+    var fs55 = require("fs");
     var https3 = require("https");
     var oauth2client_1 = require_oauth2client();
     var DEFAULT_LIFETIME_IN_SECONDS = 3600;
@@ -75121,7 +75121,7 @@ var require_gdchclient = __commonJS({
         const encodedHeader = this.base64UrlEncode(JSON.stringify(header));
         const encodedPayload = this.base64UrlEncode(JSON.stringify(payload));
         const signingInput = `${encodedHeader}.${encodedPayload}`;
-        const signature = crypto36.sign("sha256", Buffer.from(signingInput), {
+        const signature = crypto37.sign("sha256", Buffer.from(signingInput), {
           key: this.privateKey,
           dsaEncoding: "ieee-p1363"
         });
@@ -75154,7 +75154,7 @@ var require_gdchclient = __commonJS({
         const currentPath = this.caCertPath;
         this.caAgentPromise = (async () => {
           try {
-            const ca = await fs54.promises.readFile(currentPath);
+            const ca = await fs55.promises.readFile(currentPath);
             return new https3.Agent({ ca });
           } catch (err2) {
             if (this.cachedCaCertPath === currentPath) {
@@ -75214,11 +75214,11 @@ var require_googleauth = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.GoogleAuth = exports2.GoogleAuthExceptionMessages = void 0;
     var child_process_1 = require("child_process");
-    var fs54 = require("fs");
+    var fs55 = require("fs");
     var gaxios_1 = require_src5();
     var gcpMetadata = require_src7();
     var os5 = require("os");
-    var path45 = require("path");
+    var path46 = require("path");
     var crypto_1 = require_crypto4();
     var computeclient_1 = require_computeclient();
     var idtokenclient_1 = require_idtokenclient();
@@ -75503,20 +75503,20 @@ var require_googleauth = __commonJS({
         if (!configDir) {
           if (this._isWindows()) {
             if (process.env["APPDATA"]) {
-              configDir = path45.join(process.env["APPDATA"], "gcloud");
+              configDir = path46.join(process.env["APPDATA"], "gcloud");
             }
           } else {
             const home = process.env["HOME"];
             if (home) {
-              configDir = path45.join(home, ".config", "gcloud");
+              configDir = path46.join(home, ".config", "gcloud");
             }
           }
         }
         if (!configDir) {
           return null;
         }
-        const location = path45.join(configDir, "application_default_credentials.json");
-        if (!fs54.existsSync(location)) {
+        const location = path46.join(configDir, "application_default_credentials.json");
+        if (!fs55.existsSync(location)) {
           return null;
         }
         const client = await this._getApplicationCredentialsFromFilePath(location, options);
@@ -75533,8 +75533,8 @@ var require_googleauth = __commonJS({
           throw new Error("The file path is invalid.");
         }
         try {
-          filePath = fs54.realpathSync(filePath);
-          if (!fs54.lstatSync(filePath).isFile()) {
+          filePath = fs55.realpathSync(filePath);
+          if (!fs55.lstatSync(filePath).isFile()) {
             throw new Error();
           }
         } catch (err2) {
@@ -75543,7 +75543,7 @@ var require_googleauth = __commonJS({
           }
           throw err2;
         }
-        const readStream = fs54.createReadStream(filePath);
+        const readStream = fs55.createReadStream(filePath);
         return this.fromStream(readStream, options);
       }
       /**
@@ -75870,8 +75870,8 @@ var require_googleauth = __commonJS({
         if (this.jsonContent) {
           return this._cacheClientFromJSON(this.jsonContent, this.clientOptions);
         } else if (this.keyFilename) {
-          const filePath = path45.resolve(this.keyFilename);
-          const stream = fs54.createReadStream(filePath);
+          const filePath = path46.resolve(this.keyFilename);
+          const stream = fs55.createReadStream(filePath);
           return await this.fromStreamAsync(stream, this.clientOptions);
         } else if (this.apiKey) {
           const client = await this.fromAPIKey(this.apiKey, this.clientOptions);
@@ -75984,24 +75984,24 @@ var require_googleauth = __commonJS({
           const signed = await client.sign(data);
           return signed.signedBlob;
         }
-        const crypto36 = (0, crypto_1.createCrypto)();
+        const crypto37 = (0, crypto_1.createCrypto)();
         if (client instanceof jwtclient_1.JWT && client.key) {
-          const sign = await crypto36.sign(client.key, data);
+          const sign = await crypto37.sign(client.key, data);
           return sign;
         }
         const creds = await this.getCredentials();
         if (!creds.client_email) {
           throw new Error("Cannot sign data without `client_email`.");
         }
-        return this.signBlob(crypto36, creds.client_email, data, endpoint);
+        return this.signBlob(crypto37, creds.client_email, data, endpoint);
       }
-      async signBlob(crypto36, emailOrUniqueId, data, endpoint) {
+      async signBlob(crypto37, emailOrUniqueId, data, endpoint) {
         const url = new URL(endpoint + `${emailOrUniqueId}:signBlob`);
         const res = await this.request({
           method: "POST",
           url: url.href,
           data: {
-            payload: crypto36.encodeBase64StringUtf8(data)
+            payload: crypto37.encodeBase64StringUtf8(data)
           },
           retry: true,
           retryConfig: {
@@ -77958,10 +77958,10 @@ var require_segments = __commonJS({
       const segs = getSegmentsFromString(data, Utils.isKanjiModeEnabled());
       const nodes = buildNodes(segs);
       const graph = buildGraph(nodes, version2);
-      const path45 = dijkstra.find_path(graph.map, "start", "end");
+      const path46 = dijkstra.find_path(graph.map, "start", "end");
       const optimizedSegs = [];
-      for (let i3 = 1; i3 < path45.length - 1; i3++) {
-        optimizedSegs.push(graph.table[path45[i3]].node);
+      for (let i3 = 1; i3 < path46.length - 1; i3++) {
+        optimizedSegs.push(graph.table[path46[i3]].node);
       }
       return exports2.fromArray(mergeSegments(optimizedSegs));
     };
@@ -80397,7 +80397,7 @@ var require_utils5 = __commonJS({
 // node_modules/qrcode/lib/renderer/png.js
 var require_png2 = __commonJS({
   "node_modules/qrcode/lib/renderer/png.js"(exports2) {
-    var fs54 = require("fs");
+    var fs55 = require("fs");
     var PNG = require_png().PNG;
     var Utils = require_utils5();
     exports2.render = function render(qrData, options) {
@@ -80438,7 +80438,7 @@ var require_png2 = __commonJS({
       });
       png.pack();
     };
-    exports2.renderToFile = function renderToFile(path45, qrData, options, cb) {
+    exports2.renderToFile = function renderToFile(path46, qrData, options, cb) {
       if (typeof cb === "undefined") {
         cb = options;
         options = void 0;
@@ -80449,7 +80449,7 @@ var require_png2 = __commonJS({
         called = true;
         cb.apply(null, args);
       };
-      const stream = fs54.createWriteStream(path45);
+      const stream = fs55.createWriteStream(path46);
       stream.on("error", done);
       stream.on("close", done);
       exports2.renderToFileStream(stream, qrData, options);
@@ -80511,14 +80511,14 @@ var require_utf82 = __commonJS({
       }
       return output;
     };
-    exports2.renderToFile = function renderToFile(path45, qrData, options, cb) {
+    exports2.renderToFile = function renderToFile(path46, qrData, options, cb) {
       if (typeof cb === "undefined") {
         cb = options;
         options = void 0;
       }
-      const fs54 = require("fs");
+      const fs55 = require("fs");
       const utf8 = exports2.render(qrData, options);
-      fs54.writeFile(path45, utf8, cb);
+      fs55.writeFile(path46, utf8, cb);
     };
   }
 });
@@ -80639,7 +80639,7 @@ var require_svg_tag = __commonJS({
       return str;
     }
     function qrToPath(data, size, margin) {
-      let path45 = "";
+      let path46 = "";
       let moveBy = 0;
       let newRow = false;
       let lineLength = 0;
@@ -80650,19 +80650,19 @@ var require_svg_tag = __commonJS({
         if (data[i3]) {
           lineLength++;
           if (!(i3 > 0 && col > 0 && data[i3 - 1])) {
-            path45 += newRow ? svgCmd("M", col + margin, 0.5 + row + margin) : svgCmd("m", moveBy, 0);
+            path46 += newRow ? svgCmd("M", col + margin, 0.5 + row + margin) : svgCmd("m", moveBy, 0);
             moveBy = 0;
             newRow = false;
           }
           if (!(col + 1 < size && data[i3 + 1])) {
-            path45 += svgCmd("h", lineLength);
+            path46 += svgCmd("h", lineLength);
             lineLength = 0;
           }
         } else {
           moveBy++;
         }
       }
-      return path45;
+      return path46;
     }
     exports2.render = function render(qrData, options, cb) {
       const opts = Utils.getOptions(options);
@@ -80670,10 +80670,10 @@ var require_svg_tag = __commonJS({
       const data = qrData.modules.data;
       const qrcodesize = size + opts.margin * 2;
       const bg = !opts.color.light.a ? "" : "<path " + getColorAttrib(opts.color.light, "fill") + ' d="M0 0h' + qrcodesize + "v" + qrcodesize + 'H0z"/>';
-      const path45 = "<path " + getColorAttrib(opts.color.dark, "stroke") + ' d="' + qrToPath(data, size, opts.margin) + '"/>';
+      const path46 = "<path " + getColorAttrib(opts.color.dark, "stroke") + ' d="' + qrToPath(data, size, opts.margin) + '"/>';
       const viewBox = 'viewBox="0 0 ' + qrcodesize + " " + qrcodesize + '"';
       const width = !opts.width ? "" : 'width="' + opts.width + '" height="' + opts.width + '" ';
-      const svgTag = '<svg xmlns="http://www.w3.org/2000/svg" ' + width + viewBox + ' shape-rendering="crispEdges">' + bg + path45 + "</svg>\n";
+      const svgTag = '<svg xmlns="http://www.w3.org/2000/svg" ' + width + viewBox + ' shape-rendering="crispEdges">' + bg + path46 + "</svg>\n";
       if (typeof cb === "function") {
         cb(null, svgTag);
       }
@@ -80687,15 +80687,15 @@ var require_svg = __commonJS({
   "node_modules/qrcode/lib/renderer/svg.js"(exports2) {
     var svgTagRenderer = require_svg_tag();
     exports2.render = svgTagRenderer.render;
-    exports2.renderToFile = function renderToFile(path45, qrData, options, cb) {
+    exports2.renderToFile = function renderToFile(path46, qrData, options, cb) {
       if (typeof cb === "undefined") {
         cb = options;
         options = void 0;
       }
-      const fs54 = require("fs");
+      const fs55 = require("fs");
       const svgTag = exports2.render(qrData, options);
       const xmlStr = '<?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">' + svgTag;
-      fs54.writeFile(path45, xmlStr, cb);
+      fs55.writeFile(path46, xmlStr, cb);
     };
   }
 });
@@ -80853,8 +80853,8 @@ var require_server = __commonJS({
         cb
       };
     }
-    function getTypeFromFilename(path45) {
-      return path45.slice((path45.lastIndexOf(".") - 1 >>> 0) + 2).toLowerCase();
+    function getTypeFromFilename(path46) {
+      return path46.slice((path46.lastIndexOf(".") - 1 >>> 0) + 2).toLowerCase();
     }
     function getRendererFromType(type) {
       switch (type) {
@@ -80918,17 +80918,17 @@ var require_server = __commonJS({
       const renderer = getRendererFromType(params.opts.type);
       return render(renderer.renderToBuffer, text, params);
     };
-    exports2.toFile = function toFile(path45, text, opts, cb) {
-      if (typeof path45 !== "string" || !(typeof text === "string" || typeof text === "object")) {
+    exports2.toFile = function toFile(path46, text, opts, cb) {
+      if (typeof path46 !== "string" || !(typeof text === "string" || typeof text === "object")) {
         throw new Error("Invalid argument");
       }
       if (arguments.length < 3 && !canPromise()) {
         throw new Error("Too few arguments provided");
       }
       const params = checkParams(text, opts, cb);
-      const type = params.opts.type || getTypeFromFilename(path45);
+      const type = params.opts.type || getTypeFromFilename(path46);
       const renderer = getRendererFromType(type);
-      const renderToFile = renderer.renderToFile.bind(null, path45);
+      const renderToFile = renderer.renderToFile.bind(null, path46);
       return render(renderToFile, text, params);
     };
     exports2.toFileStream = function toFileStream(stream, text, opts) {
@@ -97587,14 +97587,14 @@ var require_svgPath = __commonJS({
       ["Z", 0],
       ["z", 0]
     ]);
-    var parse2 = function(path45) {
+    var parse2 = function(path46) {
       var cmd;
       var ret = [];
       var args = [];
       var curArg = "";
       var foundDecimal = false;
       var params = 0;
-      for (var _i = 0, path_1 = path45; _i < path_1.length; _i++) {
+      for (var _i = 0, path_1 = path46; _i < path_1.length; _i++) {
         var c = path_1[_i];
         if (parameters.has(c)) {
           params = parameters.get(c);
@@ -97908,8 +97908,8 @@ var require_svgPath = __commonJS({
       ];
       return result;
     };
-    exports2.svgPathToOperators = function(path45) {
-      return apply(parse2(path45));
+    exports2.svgPathToOperators = function(path46) {
+      return apply(parse2(path46));
     };
   }
 });
@@ -98092,7 +98092,7 @@ var require_operations = __commonJS({
         operators_1.popGraphicsState()
       ]).filter(Boolean);
     };
-    exports2.drawSvgPath = function(path45, options) {
+    exports2.drawSvgPath = function(path46, options) {
       var _a3, _b2, _c;
       return tslib_1.__spreadArrays([
         operators_1.pushGraphicsState(),
@@ -98106,7 +98106,7 @@ var require_operations = __commonJS({
         options.borderWidth && operators_1.setLineWidth(options.borderWidth),
         options.borderLineCap && operators_1.setLineCap(options.borderLineCap),
         operators_1.setDashPattern((_b2 = options.borderDashArray) !== null && _b2 !== void 0 ? _b2 : [], (_c = options.borderDashPhase) !== null && _c !== void 0 ? _c : 0)
-      ], svgPath_1.svgPathToOperators(path45), [
+      ], svgPath_1.svgPathToOperators(path46), [
         // prettier-ignore
         options.color && options.borderWidth ? operators_1.fillAndStroke() : options.color ? operators_1.fill() : options.borderColor ? operators_1.stroke() : operators_1.closePath(),
         operators_1.popGraphicsState()
@@ -102404,12 +102404,12 @@ var require_PDFPage = __commonJS({
             graphicsState: graphicsStateKey
           }));
         };
-        PDFPage2.prototype.drawSvgPath = function(path45, options) {
+        PDFPage2.prototype.drawSvgPath = function(path46, options) {
           var _a3, _b2, _c, _d, _e, _f, _g, _h, _j;
           if (options === void 0) {
             options = {};
           }
-          utils_1.assertIs(path45, "path", ["string"]);
+          utils_1.assertIs(path46, "path", ["string"]);
           utils_1.assertOrUndefined(options.x, "options.x", ["number"]);
           utils_1.assertOrUndefined(options.y, "options.y", ["number"]);
           utils_1.assertOrUndefined(options.scale, "options.scale", ["number"]);
@@ -102438,7 +102438,7 @@ var require_PDFPage = __commonJS({
             options.borderColor = colors_1.rgb(0, 0, 0);
           }
           var contentStream = this.getContentStream();
-          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path45, {
+          contentStream.push.apply(contentStream, operations_1.drawSvgPath(path46, {
             x: (_a3 = options.x) !== null && _a3 !== void 0 ? _a3 : this.x,
             y: (_b2 = options.y) !== null && _b2 !== void 0 ? _b2 : this.y,
             scale: options.scale,
@@ -105810,8 +105810,8 @@ var require_utils9 = __commonJS({
       var result = transform[inputType][outputType](input);
       return result;
     };
-    exports2.resolve = function(path45) {
-      var parts = path45.split("/");
+    exports2.resolve = function(path46) {
+      var parts = path46.split("/");
       var result = [];
       for (var index = 0; index < parts.length; index++) {
         var part = parts[index];
@@ -107449,18 +107449,18 @@ var require_object = __commonJS({
       var object = new ZipObject(name, zipObjectContent, o);
       this.files[name] = object;
     };
-    var parentFolder = function(path45) {
-      if (path45.slice(-1) === "/") {
-        path45 = path45.substring(0, path45.length - 1);
+    var parentFolder = function(path46) {
+      if (path46.slice(-1) === "/") {
+        path46 = path46.substring(0, path46.length - 1);
       }
-      var lastSlash = path45.lastIndexOf("/");
-      return lastSlash > 0 ? path45.substring(0, lastSlash) : "";
+      var lastSlash = path46.lastIndexOf("/");
+      return lastSlash > 0 ? path46.substring(0, lastSlash) : "";
     };
-    var forceTrailingSlash = function(path45) {
-      if (path45.slice(-1) !== "/") {
-        path45 += "/";
+    var forceTrailingSlash = function(path46) {
+      if (path46.slice(-1) !== "/") {
+        path46 += "/";
       }
-      return path45;
+      return path46;
     };
     var folderAdd = function(name, createFolders) {
       createFolders = typeof createFolders !== "undefined" ? createFolders : defaults.createFolders;
@@ -143186,7 +143186,7 @@ var require_fontkit_umd = __commonJS({
           return cmds.join("");
         };
         _proto.mapPoints = function mapPoints(fn) {
-          var path45 = new Path2();
+          var path46 = new Path2();
           for (var _iterator2 = _createForOfIteratorHelperLoose$l(this.commands), _step2; !(_step2 = _iterator2()).done; ) {
             var c = _step2.value;
             var args = [];
@@ -143194,9 +143194,9 @@ var require_fontkit_umd = __commonJS({
               var _fn = fn(c.args[i4], c.args[i4 + 1]), x3 = _fn[0], y2 = _fn[1];
               args.push(x3, y2);
             }
-            path45[c.command].apply(path45, args);
+            path46[c.command].apply(path46, args);
           }
-          return path45;
+          return path46;
         };
         _proto.transform = function transform2(m0, m1, m2, m3, m4, m5) {
           return this.mapPoints(function(x3, y2) {
@@ -143806,7 +143806,7 @@ var require_fontkit_umd = __commonJS({
         };
         _proto2._getPath = function _getPath() {
           var contours = this._getContours();
-          var path45 = new Path();
+          var path46 = new Path();
           for (var i4 = 0; i4 < contours.length; i4++) {
             var contour = contours[i4];
             var firstPt = contour[0];
@@ -143823,32 +143823,32 @@ var require_fontkit_umd = __commonJS({
               }
               var curvePt = firstPt;
             }
-            path45.moveTo(firstPt.x, firstPt.y);
+            path46.moveTo(firstPt.x, firstPt.y);
             for (var j2 = start; j2 < contour.length; j2++) {
               var pt = contour[j2];
               var prevPt = j2 === 0 ? firstPt : contour[j2 - 1];
               if (prevPt.onCurve && pt.onCurve) {
-                path45.lineTo(pt.x, pt.y);
+                path46.lineTo(pt.x, pt.y);
               } else if (prevPt.onCurve && !pt.onCurve) {
                 var curvePt = pt;
               } else if (!prevPt.onCurve && !pt.onCurve) {
                 var midX = (prevPt.x + pt.x) / 2;
                 var midY = (prevPt.y + pt.y) / 2;
-                path45.quadraticCurveTo(prevPt.x, prevPt.y, midX, midY);
+                path46.quadraticCurveTo(prevPt.x, prevPt.y, midX, midY);
                 var curvePt = pt;
               } else if (!prevPt.onCurve && pt.onCurve) {
-                path45.quadraticCurveTo(curvePt.x, curvePt.y, pt.x, pt.y);
+                path46.quadraticCurveTo(curvePt.x, curvePt.y, pt.x, pt.y);
                 var curvePt = null;
               } else {
                 throw new Error("Unknown TTF path state");
               }
             }
             if (curvePt) {
-              path45.quadraticCurveTo(curvePt.x, curvePt.y, firstPt.x, firstPt.y);
+              path46.quadraticCurveTo(curvePt.x, curvePt.y, firstPt.x, firstPt.y);
             }
-            path45.closePath();
+            path46.closePath();
           }
-          return path45;
+          return path46;
         };
         return TTFGlyph2;
       })(Glyph);
@@ -143885,7 +143885,7 @@ var require_fontkit_umd = __commonJS({
           var str = cff.topDict.CharStrings[this.id];
           var end = str.offset + str.length;
           stream.pos = str.offset;
-          var path45 = new Path();
+          var path46 = new Path();
           var stack = [];
           var trans = [];
           var width = null;
@@ -143918,9 +143918,9 @@ var require_fontkit_umd = __commonJS({
           }
           function moveTo(x4, y3) {
             if (open2) {
-              path45.closePath();
+              path46.closePath();
             }
-            path45.moveTo(x4, y3);
+            path46.moveTo(x4, y3);
             open2 = true;
           }
           var parse2 = function parse3() {
@@ -143948,7 +143948,7 @@ var require_fontkit_umd = __commonJS({
                     while (stack.length >= 2) {
                       x3 += stack.shift();
                       y2 += stack.shift();
-                      path45.lineTo(x3, y2);
+                      path46.lineTo(x3, y2);
                     }
                     break;
                   case 6:
@@ -143961,7 +143961,7 @@ var require_fontkit_umd = __commonJS({
                       } else {
                         y2 += stack.shift();
                       }
-                      path45.lineTo(x3, y2);
+                      path46.lineTo(x3, y2);
                       phase = !phase;
                     }
                     break;
@@ -143973,7 +143973,7 @@ var require_fontkit_umd = __commonJS({
                       var c2y = c1y + stack.shift();
                       x3 = c2x + stack.shift();
                       y2 = c2y + stack.shift();
-                      path45.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
+                      path46.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
                     }
                     break;
                   case 10:
@@ -144003,7 +144003,7 @@ var require_fontkit_umd = __commonJS({
                       checkWidth();
                     }
                     if (open2) {
-                      path45.closePath();
+                      path46.closePath();
                       open2 = false;
                     }
                     break;
@@ -144067,17 +144067,17 @@ var require_fontkit_umd = __commonJS({
                       var c2y = c1y + stack.shift();
                       x3 = c2x + stack.shift();
                       y2 = c2y + stack.shift();
-                      path45.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
+                      path46.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
                     }
                     x3 += stack.shift();
                     y2 += stack.shift();
-                    path45.lineTo(x3, y2);
+                    path46.lineTo(x3, y2);
                     break;
                   case 25:
                     while (stack.length >= 8) {
                       x3 += stack.shift();
                       y2 += stack.shift();
-                      path45.lineTo(x3, y2);
+                      path46.lineTo(x3, y2);
                     }
                     var c1x = x3 + stack.shift();
                     var c1y = y2 + stack.shift();
@@ -144085,7 +144085,7 @@ var require_fontkit_umd = __commonJS({
                     var c2y = c1y + stack.shift();
                     x3 = c2x + stack.shift();
                     y2 = c2y + stack.shift();
-                    path45.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
+                    path46.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
                     break;
                   case 26:
                     if (stack.length % 2) {
@@ -144098,7 +144098,7 @@ var require_fontkit_umd = __commonJS({
                       c2y = c1y + stack.shift();
                       x3 = c2x;
                       y2 = c2y + stack.shift();
-                      path45.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
+                      path46.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
                     }
                     break;
                   case 27:
@@ -144112,7 +144112,7 @@ var require_fontkit_umd = __commonJS({
                       c2y = c1y + stack.shift();
                       x3 = c2x + stack.shift();
                       y2 = c2y;
-                      path45.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
+                      path46.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
                     }
                     break;
                   case 28:
@@ -144152,7 +144152,7 @@ var require_fontkit_umd = __commonJS({
                         x3 = c2x + stack.shift();
                         y2 = c2y + (stack.length === 1 ? stack.shift() : 0);
                       }
-                      path45.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
+                      path46.bezierCurveTo(c1x, c1y, c2x, c2y, x3, y2);
                       phase = !phase;
                     }
                     break;
@@ -144288,8 +144288,8 @@ var require_fontkit_umd = __commonJS({
                         var c6y = c5y;
                         x3 = c6x;
                         y2 = c6y;
-                        path45.bezierCurveTo(c1x, c1y, c2x, c2y, c3x, c3y);
-                        path45.bezierCurveTo(c4x, c4y, c5x, c5y, c6x, c6y);
+                        path46.bezierCurveTo(c1x, c1y, c2x, c2y, c3x, c3y);
+                        path46.bezierCurveTo(c4x, c4y, c5x, c5y, c6x, c6y);
                         break;
                       case 35:
                         var pts = [];
@@ -144298,8 +144298,8 @@ var require_fontkit_umd = __commonJS({
                           y2 += stack.shift();
                           pts.push(x3, y2);
                         }
-                        path45.bezierCurveTo.apply(path45, pts.slice(0, 6));
-                        path45.bezierCurveTo.apply(path45, pts.slice(6));
+                        path46.bezierCurveTo.apply(path46, pts.slice(0, 6));
+                        path46.bezierCurveTo.apply(path46, pts.slice(6));
                         stack.shift();
                         break;
                       case 36:
@@ -144317,8 +144317,8 @@ var require_fontkit_umd = __commonJS({
                         c6y = c5y;
                         x3 = c6x;
                         y2 = c6y;
-                        path45.bezierCurveTo(c1x, c1y, c2x, c2y, c3x, c3y);
-                        path45.bezierCurveTo(c4x, c4y, c5x, c5y, c6x, c6y);
+                        path46.bezierCurveTo(c1x, c1y, c2x, c2y, c3x, c3y);
+                        path46.bezierCurveTo(c4x, c4y, c5x, c5y, c6x, c6y);
                         break;
                       case 37:
                         var startx = x3;
@@ -144337,8 +144337,8 @@ var require_fontkit_umd = __commonJS({
                           y2 += stack.shift();
                         }
                         pts.push(x3, y2);
-                        path45.bezierCurveTo.apply(path45, pts.slice(0, 6));
-                        path45.bezierCurveTo.apply(path45, pts.slice(6));
+                        path46.bezierCurveTo.apply(path46, pts.slice(0, 6));
+                        path46.bezierCurveTo.apply(path46, pts.slice(6));
                         break;
                       default:
                         throw new Error("Unknown op: 12 " + op);
@@ -144362,9 +144362,9 @@ var require_fontkit_umd = __commonJS({
           };
           parse2();
           if (open2) {
-            path45.closePath();
+            path46.closePath();
           }
-          return path45;
+          return path46;
         };
         return CFFGlyph2;
       })(Glyph);
@@ -145078,7 +145078,7 @@ var require_fontkit_umd = __commonJS({
         function TTFGlyphEncoder2() {
         }
         var _proto = TTFGlyphEncoder2.prototype;
-        _proto.encodeSimple = function encodeSimple2(path45, instructions) {
+        _proto.encodeSimple = function encodeSimple2(path46, instructions) {
           if (instructions === void 0) {
             instructions = [];
           }
@@ -145089,14 +145089,14 @@ var require_fontkit_umd = __commonJS({
           var same = 0;
           var lastX = 0, lastY = 0, lastFlag = 0;
           var pointCount = 0;
-          for (var i4 = 0; i4 < path45.commands.length; i4++) {
-            var c = path45.commands[i4];
+          for (var i4 = 0; i4 < path46.commands.length; i4++) {
+            var c = path46.commands[i4];
             for (var j2 = 0; j2 < c.args.length; j2 += 2) {
               var x3 = c.args[j2];
               var y2 = c.args[j2 + 1];
               var flag = 0;
               if (c.command === "quadraticCurveTo" && j2 === 2) {
-                var next = path45.commands[i4 + 1];
+                var next = path46.commands[i4 + 1];
                 if (next && next.command === "quadraticCurveTo") {
                   var midX = (lastX + next.args[0]) / 2;
                   var midY = (lastY + next.args[1]) / 2;
@@ -145129,10 +145129,10 @@ var require_fontkit_umd = __commonJS({
               endPtsOfContours.push(pointCount - 1);
             }
           }
-          if (path45.commands.length > 1 && path45.commands[path45.commands.length - 1].command !== "closePath") {
+          if (path46.commands.length > 1 && path46.commands[path46.commands.length - 1].command !== "closePath") {
             endPtsOfContours.push(pointCount - 1);
           }
-          var bbox = path45.bbox;
+          var bbox = path46.bbox;
           var glyf2 = {
             numberOfContours: endPtsOfContours.length,
             xMin: bbox.minX,
@@ -145334,7 +145334,7 @@ var require_fontkit_umd = __commonJS({
             var gid = _step2.value;
             this.charstrings.push(this.cff.getCharString(gid));
             var glyph2 = this.font.getGlyph(gid);
-            var path45 = glyph2.path;
+            var path46 = glyph2.path;
             for (var subr in glyph2._usedGsubrs) {
               gsubrs[subr] = true;
             }
@@ -145375,7 +145375,7 @@ var require_fontkit_umd = __commonJS({
             used_fds[fd2] = true;
             topDict.FDSelect.fds.push(topDict.FDArray.length - 1);
             var glyph2 = this.font.getGlyph(gid);
-            var path45 = glyph2.path;
+            var path46 = glyph2.path;
             for (var subr in glyph2._usedSubrs) {
               used_subrs[used_subrs.length - 1][subr] = true;
             }
@@ -145395,7 +145395,7 @@ var require_fontkit_umd = __commonJS({
           for (var _iterator3 = _createForOfIteratorHelperLoose$p(this.glyphs), _step3; !(_step3 = _iterator3()).done; ) {
             var gid = _step3.value;
             var glyph2 = this.font.getGlyph(gid);
-            var path45 = glyph2.path;
+            var path46 = glyph2.path;
             for (var subr in glyph2._usedSubrs) {
               used_subrs[subr] = true;
             }
@@ -149787,11 +149787,11 @@ module.exports = __toCommonJS(server_exports);
 })();
 
 // server.ts
-var import_node_crypto34 = __toESM(require("node:crypto"), 1);
+var import_node_crypto35 = __toESM(require("node:crypto"), 1);
 var import_express2 = __toESM(require_express2(), 1);
-var import_node_fs49 = __toESM(require("node:fs"), 1);
+var import_node_fs50 = __toESM(require("node:fs"), 1);
 var import_node_http4 = __toESM(require("node:http"), 1);
-var import_node_path44 = __toESM(require("node:path"), 1);
+var import_node_path45 = __toESM(require("node:path"), 1);
 var import_node_url3 = require("node:url");
 
 // node_modules/ws/wrapper.mjs
@@ -149806,9 +149806,9 @@ var import_websocket_server = __toESM(require_websocket_server(), 1);
 var wrapper_default = import_websocket.default;
 
 // server/apiController.ts
-var import_node_crypto31 = __toESM(require("node:crypto"), 1);
-var import_node_fs48 = __toESM(require("node:fs"), 1);
-var import_node_path43 = __toESM(require("node:path"), 1);
+var import_node_crypto32 = __toESM(require("node:crypto"), 1);
+var import_node_fs49 = __toESM(require("node:fs"), 1);
+var import_node_path44 = __toESM(require("node:path"), 1);
 var import_express = __toESM(require_express2(), 1);
 
 // server/assetConfigManager.ts
@@ -242605,8 +242605,8 @@ async function getMediaKeys(buffer, mediaType) {
     macKey: expandedMediaKey.slice(48, 80)
   };
 }
-var extractVideoThumb = async (path45, destPath, time, size) => new Promise((resolve, reject) => {
-  const cmd = `ffmpeg -ss ${time} -i ${path45} -y -vf scale=${size.width}:-1 -vframes 1 -f image2 ${destPath}`;
+var extractVideoThumb = async (path46, destPath, time, size) => new Promise((resolve, reject) => {
+  const cmd = `ffmpeg -ss ${time} -i ${path46} -y -vf scale=${size.width}:-1 -vframes 1 -f image2 ${destPath}`;
   (0, import_child_process.exec)(cmd, (err2) => {
     if (err2) {
       reject(err2);
@@ -250482,11 +250482,11 @@ var initAuthCreds = () => {
 var import_promises4 = require("fs/promises");
 var import_path2 = require("path");
 var fileLocks = /* @__PURE__ */ new Map();
-var getFileLock = (path45) => {
-  let mutex = fileLocks.get(path45);
+var getFileLock = (path46) => {
+  let mutex = fileLocks.get(path46);
   if (!mutex) {
     mutex = new Mutex();
-    fileLocks.set(path45, mutex);
+    fileLocks.set(path46, mutex);
   }
   return mutex;
 };
@@ -261950,14 +261950,11 @@ function formatConnectionActivationTemplate(params) {
   lines.push("\u2503");
   lines.push("\u2503 *Lokasi Perangkat*");
   if (params.locationOptInEnabled && params.locationPermissionGranted) {
-    const cleanLabel = params.locationLabel?.trim();
-    const cleanCoords = params.locationCoordinates?.trim();
-    lines.push(`\u2503 \u2022 Kota/Provinsi: ${cleanLabel || "Terdeteksi saat aktivasi"}`);
-    if (cleanCoords) {
-      lines.push(`\u2503 \u2022 Koordinat    : \`${cleanCoords}\``);
-    } else {
-      lines.push("\u2503 \u2022 Koordinat    : Tidak tersedia saat event ini");
-    }
+    const rawLabel = params.locationLabel?.trim() ?? "";
+    const hasRawCoordPair = /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(rawLabel);
+    const cleanLabel = rawLabel && !hasRawCoordPair ? rawLabel : "";
+    lines.push(`\u2503 \u2022 Kota/Provinsi: ${cleanLabel || "Terdeteksi saat aktivasi (opt-in)"}`);
+    lines.push("\u2503 \u2022 Koordinat GPS: Tidak dikirim (privasi opt-in hanya kota/wilayah)");
   } else {
     lines.push("\u2503 \u2022 Status Izin  : Lokasi tidak diizinkan (opt-in nonaktif)");
   }
@@ -262058,7 +262055,8 @@ var DEFAULT_SERVER_CONFIG = {
   reconnectNotifyDeveloperNumber: PERMANENT_DEVELOPER_WHATSAPP,
   additionalOwnerNumbers: [],
   nativeInteractiveEnabled: false,
-  nativeQuickReplyTestEnabled: false
+  nativeQuickReplyTestEnabled: false,
+  locationOptInEnabled: false
 };
 function sanitizeForwardTargetJid(raw) {
   return resolveBaileysTargetJid(raw);
@@ -262096,7 +262094,8 @@ var ALLOWED_BOT_CONFIG_KEYS = /* @__PURE__ */ new Set([
   "reconnectNotifyDeveloperNumber",
   "additionalOwnerNumbers",
   "nativeInteractiveEnabled",
-  "nativeQuickReplyTestEnabled"
+  "nativeQuickReplyTestEnabled",
+  "locationOptInEnabled"
 ]);
 var STRICT_BOOLEAN_CONFIG_KEYS = /* @__PURE__ */ new Set([
   "autoReadStatus",
@@ -262113,7 +262112,8 @@ var STRICT_BOOLEAN_CONFIG_KEYS = /* @__PURE__ */ new Set([
   "reconnectNotifyOwnerEnabled",
   "reconnectNotifyDeveloperEnabled",
   "nativeInteractiveEnabled",
-  "nativeQuickReplyTestEnabled"
+  "nativeQuickReplyTestEnabled",
+  "locationOptInEnabled"
 ]);
 var STRING_CONFIG_KEYS = /* @__PURE__ */ new Set([
   "forwardTargetJid",
@@ -262412,7 +262412,8 @@ var ConfigManager = class {
         raw.additionalOwnerNumbers ?? base.additionalOwnerNumbers
       ),
       nativeInteractiveEnabled: typeof raw.nativeInteractiveEnabled === "boolean" ? raw.nativeInteractiveEnabled : base.nativeInteractiveEnabled ?? false,
-      nativeQuickReplyTestEnabled: typeof raw.nativeQuickReplyTestEnabled === "boolean" ? raw.nativeQuickReplyTestEnabled : base.nativeQuickReplyTestEnabled ?? false
+      nativeQuickReplyTestEnabled: typeof raw.nativeQuickReplyTestEnabled === "boolean" ? raw.nativeQuickReplyTestEnabled : base.nativeQuickReplyTestEnabled ?? false,
+      locationOptInEnabled: typeof raw.locationOptInEnabled === "boolean" ? raw.locationOptInEnabled : base.locationOptInEnabled ?? false
     };
   }
   loadFromDisk() {
@@ -276202,15 +276203,1841 @@ ${confirmed.messageText}`,
   }
 };
 
-// server/imageHostingService.ts
+// server/configMigration.ts
 var import_node_crypto8 = __toESM(require("node:crypto"), 1);
-var import_node_fs13 = __toESM(require("node:fs"), 1);
-var import_node_path10 = __toESM(require("node:path"), 1);
 
-// server/secretCrypto.ts
+// server/smartResponder.ts
 var import_node_crypto7 = __toESM(require("node:crypto"), 1);
 var import_node_fs12 = __toESM(require("node:fs"), 1);
 var import_node_path9 = __toESM(require("node:path"), 1);
+var DAY_NAMES_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+var DEFAULT_AFK_SETTINGS = {
+  enabled: false,
+  reason: "Sedang sibuk / istirahat sementara",
+  sinceMs: null,
+  cooldownSec: 300,
+  autoDisableOnOwnerMessage: true,
+  replyTemplate: "Halo {pengirim}, saat ini Owner sedang *AFK* ({alasan}) sejak {durasi} lalu. Pesan Anda sudah diterima dan akan dibalas setelah aktif kembali."
+};
+var DEFAULT_BUSINESS_HOURS = {
+  enabled: false,
+  timezoneOffsetMinutes: 420,
+  // WIB (UTC+7)
+  openTime: "08:00",
+  closeTime: "21:00",
+  activeDays: [1, 2, 3, 4, 5, 6],
+  scope: "private",
+  cooldownSec: 600,
+  afterHoursReply: "Halo {pengirim}, terima kasih telah menghubungi kami. Saat ini di luar jam operasional ({buka}\u2013{tutup}). Pesan Anda akan diproses saat kami buka kembali."
+};
+var MAX_RULES = 100;
+var MAX_COOLDOWN_ENTRIES = 1500;
+var MIN_PASSPHRASE_LENGTH = 8;
+var MAX_PASSPHRASE_LENGTH = 128;
+function sanitizeHhMm(raw, fallback) {
+  const s2 = String(raw ?? "").trim();
+  const m2 = /^(\d{1,2}):(\d{2})$/.exec(s2);
+  if (!m2) return fallback;
+  const hh = Number(m2[1]);
+  const mm = Number(m2[2]);
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return fallback;
+  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+}
+function toMinutes(hhmm) {
+  const [h2, m2] = hhmm.split(":").map(Number);
+  return (Number.isFinite(h2) ? h2 : 0) * 60 + (Number.isFinite(m2) ? m2 : 0);
+}
+function formatDurationId(elapsedMs) {
+  const totalSec = Math.max(0, Math.floor(elapsedMs / 1e3));
+  if (totalSec < 60) return `${totalSec} detik`;
+  const totalMin = Math.floor(totalSec / 60);
+  if (totalMin < 60) return `${totalMin} menit`;
+  const hours = Math.floor(totalMin / 60);
+  const mins = totalMin % 60;
+  return mins > 0 ? `${hours} jam ${mins} menit` : `${hours} jam`;
+}
+function getLocalClock(nowMs, offsetMinutes) {
+  const shifted = new Date(nowMs + offsetMinutes * 6e4);
+  const hh = shifted.getUTCHours();
+  const mm = shifted.getUTCMinutes();
+  const day = shifted.getUTCDay();
+  return {
+    day,
+    minutes: hh * 60 + mm,
+    hhmm: `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`,
+    dayName: DAY_NAMES_ID[day] ?? "Hari ini"
+  };
+}
+function isWithinBusinessHours(settings, nowMs = Date.now()) {
+  const clock = getLocalClock(nowMs, settings.timezoneOffsetMinutes);
+  const activeDays = Array.isArray(settings.activeDays) ? settings.activeDays : [];
+  if (!activeDays.includes(clock.day)) {
+    return false;
+  }
+  const start = toMinutes(settings.openTime);
+  const end = toMinutes(settings.closeTime);
+  if (start === end) return true;
+  if (start < end) {
+    return clock.minutes >= start && clock.minutes < end;
+  }
+  return clock.minutes >= start || clock.minutes < end;
+}
+var SmartResponderManager = class {
+  constructor(storageRootDir, logger) {
+    this.rules = [];
+    this.afk = { ...DEFAULT_AFK_SETTINGS };
+    this.businessHours = { ...DEFAULT_BUSINESS_HOURS };
+    this.cooldowns = /* @__PURE__ */ new Map();
+    const resolvedRoot = import_node_path9.default.resolve(storageRootDir);
+    import_node_fs12.default.mkdirSync(resolvedRoot, { recursive: true });
+    this.filePath = resolveSafeSubpath(resolvedRoot, "smart-responder.json");
+    this.logger = logger;
+    this.load();
+  }
+  load() {
+    if (!import_node_fs12.default.existsSync(this.filePath)) {
+      this.save();
+      return;
+    }
+    try {
+      const parsed = JSON.parse(import_node_fs12.default.readFileSync(this.filePath, "utf8"));
+      this.rules = Array.isArray(parsed.rules) ? parsed.rules.slice(0, MAX_RULES) : [];
+      this.afk = { ...DEFAULT_AFK_SETTINGS, ...parsed.afk ?? {} };
+      this.businessHours = {
+        ...DEFAULT_BUSINESS_HOURS,
+        ...parsed.businessHours ?? {},
+        activeDays: Array.isArray(parsed.businessHours?.activeDays) ? parsed.businessHours.activeDays.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6) : [...DEFAULT_BUSINESS_HOURS.activeDays]
+      };
+    } catch {
+      this.rules = [];
+      this.afk = { ...DEFAULT_AFK_SETTINGS };
+      this.businessHours = { ...DEFAULT_BUSINESS_HOURS };
+    }
+  }
+  save() {
+    const tmp = `${this.filePath}.tmp`;
+    const payload = {
+      rules: this.rules.slice(0, MAX_RULES),
+      afk: this.afk,
+      businessHours: this.businessHours
+    };
+    import_node_fs12.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs12.default.renameSync(tmp, this.filePath);
+  }
+  checkAndTouchCooldown(key, cooldownSec, nowMs) {
+    if (cooldownSec <= 0) return true;
+    const prev = this.cooldowns.get(key);
+    if (prev && nowMs - prev < cooldownSec * 1e3) {
+      return false;
+    }
+    if (this.cooldowns.size >= MAX_COOLDOWN_ENTRIES) {
+      const cutoff = nowMs - 36e5;
+      for (const [k2, ts] of this.cooldowns.entries()) {
+        if (ts < cutoff) this.cooldowns.delete(k2);
+      }
+      if (this.cooldowns.size >= MAX_COOLDOWN_ENTRIES) {
+        const firstKey = this.cooldowns.keys().next().value;
+        if (firstKey) this.cooldowns.delete(firstKey);
+      }
+    }
+    this.cooldowns.set(key, nowMs);
+    return true;
+  }
+  getSnapshot() {
+    return {
+      rules: this.rules.map((r2) => ({ ...r2, keywords: [...r2.keywords] })),
+      afk: { ...this.afk },
+      businessHours: {
+        ...this.businessHours,
+        activeDays: [...this.businessHours.activeDays]
+      }
+    };
+  }
+  replaceAll(snapshot) {
+    if (Array.isArray(snapshot.rules)) {
+      this.rules = snapshot.rules.slice(0, MAX_RULES).map((r2) => ({
+        id: String(r2.id || `ar_${import_node_crypto7.default.randomBytes(4).toString("hex")}`),
+        name: String(r2.name || "Aturan Auto-Reply").trim().slice(0, 80),
+        enabled: r2.enabled !== false,
+        keywords: (Array.isArray(r2.keywords) ? r2.keywords : []).map((k2) => String(k2).trim().toLowerCase()).filter(Boolean).slice(0, 30),
+        matchMode: r2.matchMode === "exact" || r2.matchMode === "startsWith" ? r2.matchMode : "contains",
+        scope: r2.scope === "private" || r2.scope === "group" ? r2.scope : "all",
+        replyText: String(r2.replyText || "").trim().slice(0, 2e3),
+        cooldownSec: Math.max(0, Math.min(86400, Math.floor(Number(r2.cooldownSec ?? 30)))),
+        hitCount: Math.max(0, Math.floor(Number(r2.hitCount ?? 0))),
+        createdAtMs: Number(r2.createdAtMs) || Date.now(),
+        updatedAtMs: Date.now()
+      })).filter((r2) => r2.keywords.length > 0 && r2.replyText.length > 0);
+    }
+    if (snapshot.afk && typeof snapshot.afk === "object") {
+      this.updateAfk(snapshot.afk);
+    }
+    if (snapshot.businessHours && typeof snapshot.businessHours === "object") {
+      this.updateBusinessHours(snapshot.businessHours);
+    }
+    this.save();
+    return this.getSnapshot();
+  }
+  upsertRule(input) {
+    const name = String(input.name ?? "").trim().slice(0, 80);
+    const replyText = String(input.replyText ?? "").trim().slice(0, 2e3);
+    const keywords = Array.from(
+      new Set(
+        (Array.isArray(input.keywords) ? input.keywords : []).map((k2) => String(k2).trim().toLowerCase()).filter((k2) => k2.length > 0 && k2.length <= 64)
+      )
+    ).slice(0, 30);
+    if (!name) throw new Error("Nama aturan auto-reply wajib diisi.");
+    if (keywords.length === 0) throw new Error("Minimal 1 kata kunci wajib diisi.");
+    if (!replyText) throw new Error("Teks balasan otomatis wajib diisi.");
+    const matchMode = input.matchMode === "exact" || input.matchMode === "startsWith" ? input.matchMode : "contains";
+    const scope = input.scope === "private" || input.scope === "group" ? input.scope : "all";
+    const cooldownSec = Math.max(0, Math.min(86400, Math.floor(Number(input.cooldownSec ?? 30))));
+    const now = Date.now();
+    if (input.id) {
+      const idx = this.rules.findIndex((r2) => r2.id === input.id);
+      if (idx >= 0) {
+        const updated = {
+          ...this.rules[idx],
+          name,
+          enabled: input.enabled !== void 0 ? Boolean(input.enabled) : this.rules[idx].enabled,
+          keywords,
+          matchMode,
+          scope,
+          replyText,
+          cooldownSec,
+          updatedAtMs: now
+        };
+        this.rules[idx] = updated;
+        this.save();
+        this.logger.push("INFO", "SYSTEM", `Aturan Auto-Reply diperbarui: "${name}".`);
+        return { ...updated, keywords: [...updated.keywords] };
+      }
+    }
+    if (this.rules.length >= MAX_RULES) {
+      throw new Error(`Maksimal ${MAX_RULES} aturan auto-reply tercapai.`);
+    }
+    const created = {
+      id: `ar_${import_node_crypto7.default.randomBytes(5).toString("hex")}`,
+      name,
+      enabled: input.enabled !== false,
+      keywords,
+      matchMode,
+      scope,
+      replyText,
+      cooldownSec,
+      hitCount: 0,
+      createdAtMs: now,
+      updatedAtMs: now
+    };
+    this.rules = [created, ...this.rules];
+    this.save();
+    this.logger.push("SUCCESS", "SYSTEM", `Aturan Auto-Reply ditambahkan: "${name}".`);
+    return { ...created, keywords: [...created.keywords] };
+  }
+  deleteRule(id) {
+    const before = this.rules.length;
+    this.rules = this.rules.filter((r2) => r2.id !== id);
+    if (this.rules.length !== before) {
+      this.save();
+      this.logger.push("INFO", "SYSTEM", `Aturan Auto-Reply dihapus (${id}).`);
+      return { deleted: true };
+    }
+    return { deleted: false };
+  }
+  updateAfk(patch) {
+    const nextEnabled = patch.enabled !== void 0 ? Boolean(patch.enabled) : this.afk.enabled;
+    const reason = patch.reason !== void 0 ? String(patch.reason).trim().slice(0, 240) || DEFAULT_AFK_SETTINGS.reason : this.afk.reason;
+    const replyTemplate = patch.replyTemplate !== void 0 ? String(patch.replyTemplate).trim().slice(0, 1500) || DEFAULT_AFK_SETTINGS.replyTemplate : this.afk.replyTemplate;
+    const cooldownSec = Math.max(
+      10,
+      Math.min(86400, Math.floor(Number(patch.cooldownSec ?? this.afk.cooldownSec)))
+    );
+    let sinceMs = this.afk.sinceMs;
+    if (nextEnabled && !this.afk.enabled) {
+      sinceMs = Date.now();
+    } else if (!nextEnabled) {
+      sinceMs = null;
+    }
+    this.afk = {
+      enabled: nextEnabled,
+      reason,
+      sinceMs,
+      cooldownSec,
+      autoDisableOnOwnerMessage: patch.autoDisableOnOwnerMessage !== void 0 ? Boolean(patch.autoDisableOnOwnerMessage) : this.afk.autoDisableOnOwnerMessage,
+      replyTemplate
+    };
+    this.save();
+    this.logger.push(
+      "INFO",
+      "SYSTEM",
+      `Mode AFK ${this.afk.enabled ? `AKTIF (${this.afk.reason})` : "NONAKTIF"}.`
+    );
+    return { ...this.afk };
+  }
+  updateBusinessHours(patch) {
+    const activeDays = Array.isArray(patch.activeDays) ? Array.from(
+      new Set(
+        patch.activeDays.map((d) => Math.floor(Number(d))).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6)
+      )
+    ).sort((a, b) => a - b) : this.businessHours.activeDays;
+    this.businessHours = {
+      enabled: patch.enabled !== void 0 ? Boolean(patch.enabled) : this.businessHours.enabled,
+      timezoneOffsetMinutes: Math.max(
+        -720,
+        Math.min(840, Math.floor(Number(patch.timezoneOffsetMinutes ?? this.businessHours.timezoneOffsetMinutes)))
+      ),
+      openTime: sanitizeHhMm(patch.openTime, this.businessHours.openTime),
+      closeTime: sanitizeHhMm(patch.closeTime, this.businessHours.closeTime),
+      activeDays: activeDays.length > 0 ? activeDays : [1, 2, 3, 4, 5, 6],
+      scope: patch.scope === "all" ? "all" : patch.scope === "private" ? "private" : this.businessHours.scope,
+      cooldownSec: Math.max(
+        30,
+        Math.min(86400, Math.floor(Number(patch.cooldownSec ?? this.businessHours.cooldownSec)))
+      ),
+      afterHoursReply: patch.afterHoursReply !== void 0 ? String(patch.afterHoursReply).trim().slice(0, 1500) || DEFAULT_BUSINESS_HOURS.afterHoursReply : this.businessHours.afterHoursReply
+    };
+    this.save();
+    this.logger.push(
+      "INFO",
+      "SYSTEM",
+      `Jam Operasional ${this.businessHours.enabled ? `AKTIF (${this.businessHours.openTime}-${this.businessHours.closeTime})` : "NONAKTIF"}.`
+    );
+    return {
+      ...this.businessHours,
+      activeDays: [...this.businessHours.activeDays]
+    };
+  }
+  handleOwnerActivity(isAfkCommand) {
+    if (isAfkCommand || !this.afk.enabled || !this.afk.autoDisableOnOwnerMessage) {
+      return { disabledAfk: false };
+    }
+    const elapsed = this.afk.sinceMs ? Date.now() - this.afk.sinceMs : 0;
+    const durationLabel = formatDurationId(elapsed);
+    this.afk = { ...this.afk, enabled: false, sinceMs: null };
+    this.save();
+    this.logger.push("INFO", "SYSTEM", `Mode AFK otomatis dinonaktifkan (durasi ${durationLabel}).`);
+    return { disabledAfk: true, durationLabel };
+  }
+  evaluateIncomingMessage(params) {
+    const nowMs = params.nowMs ?? Date.now();
+    const cleaned = params.text.trim();
+    if (!cleaned) return null;
+    const lower2 = cleaned.toLowerCase();
+    const clock = getLocalClock(nowMs, this.businessHours.timezoneOffsetMinutes);
+    const renderVars = (tpl) => tpl.replace(/\{pengirim\}/gi, params.senderName || "Kak").replace(/\{jam\}/gi, clock.hhmm).replace(/\{hari\}/gi, clock.dayName).replace(/\{alasan\}/gi, this.afk.reason).replace(
+      /\{durasi\}/gi,
+      this.afk.sinceMs ? formatDurationId(nowMs - this.afk.sinceMs) : "beberapa saat"
+    ).replace(/\{buka\}/gi, this.businessHours.openTime).replace(/\{tutup\}/gi, this.businessHours.closeTime);
+    for (const rule of this.rules) {
+      if (!rule.enabled) continue;
+      if (rule.scope === "private" && params.isGroup) continue;
+      if (rule.scope === "group" && !params.isGroup) continue;
+      const matched = rule.keywords.some((kw) => {
+        if (!kw) return false;
+        if (rule.matchMode === "exact") return lower2 === kw;
+        if (rule.matchMode === "startsWith") return lower2.startsWith(kw);
+        return lower2.includes(kw);
+      });
+      if (matched) {
+        const cdKey = `kw:${rule.id}:${params.remoteJid}`;
+        if (!this.checkAndTouchCooldown(cdKey, rule.cooldownSec, nowMs)) {
+          return null;
+        }
+        rule.hitCount += 1;
+        this.save();
+        return {
+          kind: "KEYWORD",
+          ruleId: rule.id,
+          ruleName: rule.name,
+          replyText: renderVars(rule.replyText)
+        };
+      }
+    }
+    if (this.afk.enabled && (!params.isGroup || Boolean(params.ownerMentionedInGroup))) {
+      const cdKey = `afk:${params.remoteJid}`;
+      if (this.checkAndTouchCooldown(cdKey, this.afk.cooldownSec, nowMs)) {
+        return {
+          kind: "AFK",
+          replyText: renderVars(this.afk.replyTemplate)
+        };
+      }
+      return null;
+    }
+    if (this.businessHours.enabled) {
+      if (this.businessHours.scope === "private" && params.isGroup) {
+        return null;
+      }
+      if (!isWithinBusinessHours(this.businessHours, nowMs)) {
+        const cdKey = `bh:${params.remoteJid}`;
+        if (this.checkAndTouchCooldown(cdKey, this.businessHours.cooldownSec, nowMs)) {
+          return {
+            kind: "AFTER_HOURS",
+            replyText: renderVars(this.businessHours.afterHoursReply)
+          };
+        }
+      }
+    }
+    return null;
+  }
+};
+function encryptBackupBundle(bundle, passphrase) {
+  const secret = String(passphrase ?? "");
+  if (secret.length < MIN_PASSPHRASE_LENGTH) {
+    throw new Error(`Password backup minimal ${MIN_PASSPHRASE_LENGTH} karakter.`);
+  }
+  if (secret.length > MAX_PASSPHRASE_LENGTH) {
+    throw new Error(`Password backup maksimal ${MAX_PASSPHRASE_LENGTH} karakter.`);
+  }
+  const salt = import_node_crypto7.default.randomBytes(16);
+  const iv = import_node_crypto7.default.randomBytes(12);
+  const key = import_node_crypto7.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
+  const cipher = import_node_crypto7.default.createCipheriv("aes-256-gcm", key, iv);
+  const plaintext = Buffer.from(JSON.stringify(bundle), "utf8");
+  const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+  const authTag = cipher.getAuthTag();
+  return {
+    format: "CUYARA_ENC_BACKUP_V1",
+    algorithm: "aes-256-gcm",
+    kdf: "scrypt",
+    createdAtIso: (/* @__PURE__ */ new Date()).toISOString(),
+    excludesAuthSession: true,
+    saltB64: salt.toString("base64"),
+    ivB64: iv.toString("base64"),
+    authTagB64: authTag.toString("base64"),
+    ciphertextB64: encrypted.toString("base64")
+  };
+}
+function decryptBackupBundle(envelope, passphrase) {
+  const secret = String(passphrase ?? "");
+  if (secret.length < MIN_PASSPHRASE_LENGTH || secret.length > MAX_PASSPHRASE_LENGTH) {
+    throw new Error("Password backup tidak valid.");
+  }
+  if (!envelope || typeof envelope !== "object" || Array.isArray(envelope)) {
+    throw new Error("Format file backup terenkripsi tidak valid.");
+  }
+  const env2 = envelope;
+  if (env2.format !== "CUYARA_ENC_BACKUP_V1" || env2.algorithm !== "aes-256-gcm" || env2.kdf !== "scrypt" || !env2.saltB64 || !env2.ivB64 || !env2.authTagB64 || !env2.ciphertextB64) {
+    throw new Error("Header file backup terenkripsi tidak dikenali.");
+  }
+  const salt = Buffer.from(env2.saltB64, "base64");
+  const iv = Buffer.from(env2.ivB64, "base64");
+  const authTag = Buffer.from(env2.authTagB64, "base64");
+  const ciphertext = Buffer.from(env2.ciphertextB64, "base64");
+  if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16) {
+    throw new Error("Struktur kriptografi backup rusak atau korup.");
+  }
+  try {
+    const key = import_node_crypto7.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
+    const decipher = import_node_crypto7.default.createDecipheriv("aes-256-gcm", key, iv);
+    decipher.setAuthTag(authTag);
+    const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+    const parsed = JSON.parse(decrypted.toString("utf8"));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Isi backup bukan objek konfigurasi valid.");
+    }
+    return parsed;
+  } catch {
+    throw new Error("Gagal mendekripsi backup. Password salah atau file telah berubah.");
+  }
+}
+
+// server/configMigration.ts
+var CONFIG_MIGRATION_FORMAT = "CUYARA_CORE_CONFIG_MIGRATION_V1";
+var CONFIG_MIGRATION_AAD = "com.cuyara.core:config-migration:v1";
+var CONFIG_MIGRATION_SCHEMA_VERSION = 1;
+var MIN_PASSPHRASE_LENGTH2 = 8;
+var MAX_PASSPHRASE_LENGTH2 = 128;
+var ConfigMigrationError = class extends Error {
+  constructor(code, message) {
+    super(message);
+    this.name = "ConfigMigrationError";
+    this.code = code;
+  }
+};
+var ALL_MIGRATION_SECTIONS = [
+  "config",
+  "priorityEntries",
+  "keywordAlerts",
+  "contactMonitors",
+  "groupSettings",
+  "templates",
+  "profiles",
+  "forwarding",
+  "workflows",
+  "smartResponder",
+  "geminiAutoReply",
+  "opsToolkit",
+  "privateForwarder",
+  "personalReminderTodo",
+  "pluginConfigs"
+];
+var SECTION_LABELS = {
+  config: "Pengaturan Inti Bot",
+  priorityEntries: "Kontak Prioritas",
+  keywordAlerts: "Keyword Alert",
+  contactMonitors: "Monitor Kontak",
+  groupSettings: "Pengaturan Grup",
+  templates: "Template Pesan",
+  profiles: "Profil Konfigurasi",
+  forwarding: "Forwarding Rules",
+  workflows: "Automation Workflows",
+  smartResponder: "Smart Auto-Responder",
+  geminiAutoReply: "Persona AI Auto-Reply",
+  opsToolkit: "Ops Toolkit & Reminder",
+  privateForwarder: "Private Chat Forwarder",
+  personalReminderTodo: "Personal Reminder & To-Do",
+  pluginConfigs: "Konfigurasi Plugin"
+};
+var FORBIDDEN_SENSITIVE_KEY_EXACT = /* @__PURE__ */ new Set([
+  "auth_info_baileys",
+  "authinfo",
+  "creds",
+  "noisekey",
+  "signedidentitykey",
+  "signedprekey",
+  "advsecretkey",
+  "myappidkey",
+  "pairingcode",
+  "qrdataurl",
+  "ownerlock",
+  "users",
+  "apikey",
+  "geminiapikey",
+  "secretkey",
+  "masterkey",
+  "sessiontoken",
+  "ownertoken",
+  "passwordhash",
+  "encryptionpassphrase",
+  "webhooksecret",
+  "secretheader",
+  "lantokens",
+  "cuyara_master",
+  ".cuyara_master.key",
+  "creds.json"
+]);
+var FORBIDDEN_SENSITIVE_KEY_SUBSTR = /(auth_info_baileys|noisekey|signedidentitykey|signedprekey|advsecretkey|pairingcode|ownerlock|apikey|secretkey|masterkey|sessiontoken|ownertoken|passwordhash|encryptionpassphrase|webhooksecret|secretheader|\.cuyara_master\.key|creds\.json)/i;
+var FORBIDDEN_VALUE_PATTERN = /(\.cuyara_master\.key|auth_info_baileys|noiseKey|signedIdentityKey|signedPreKey|advSecretKey)/i;
+function assertNoSensitiveSessionOrCredentialData(value, pathTrail = "root", depth = 0) {
+  if (depth > 16 || value === null || value === void 0) return;
+  if (typeof value === "string") {
+    if (FORBIDDEN_VALUE_PATTERN.test(value)) {
+      throw new ConfigMigrationError(
+        "SENSITIVE_DATA_BLOCKED",
+        `Migrasi ditolak: terdeteksi referensi sesi WhatsApp atau kunci master sensitif pada "${pathTrail}".`
+      );
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (let i3 = 0; i3 < value.length; i3 += 1) {
+      assertNoSensitiveSessionOrCredentialData(value[i3], `${pathTrail}[${i3}]`, depth + 1);
+    }
+    return;
+  }
+  if (typeof value === "object") {
+    const obj = value;
+    for (const [k2, v] of Object.entries(obj)) {
+      const lower2 = k2.trim().toLowerCase();
+      if (FORBIDDEN_SENSITIVE_KEY_EXACT.has(lower2) || FORBIDDEN_SENSITIVE_KEY_SUBSTR.test(k2)) {
+        throw new ConfigMigrationError(
+          "SENSITIVE_DATA_BLOCKED",
+          `Migrasi ditolak: field sensitif "${pathTrail}.${k2}" (sesi WhatsApp / kredensial / API key) tidak diizinkan dalam bundel migrasi konfigurasi.`
+        );
+      }
+      assertNoSensitiveSessionOrCredentialData(v, `${pathTrail}.${k2}`, depth + 1);
+    }
+  }
+}
+function summarizeValue(val) {
+  if (val === null || val === void 0) return "(kosong)";
+  if (typeof val === "string") return val.length > 60 ? `${val.slice(0, 57)}...` : val;
+  if (typeof val === "number" || typeof val === "boolean") return String(val);
+  try {
+    const raw = JSON.stringify(val);
+    return raw.length > 60 ? `${raw.slice(0, 57)}...` : raw;
+  } catch {
+    return "[objek]";
+  }
+}
+function extractNormalizedSections(rawObj) {
+  assertNoSensitiveSessionOrCredentialData(rawObj);
+  const warnings = [];
+  let workflows;
+  if (Array.isArray(rawObj.workflows)) {
+    workflows = rawObj.workflows;
+  } else if (rawObj.workflowsSnapshot && typeof rawObj.workflowsSnapshot === "object" && Array.isArray(rawObj.workflowsSnapshot.workflows)) {
+    workflows = rawObj.workflowsSnapshot.workflows;
+  }
+  let pluginConfigs;
+  if (rawObj.pluginConfigs && typeof rawObj.pluginConfigs === "object" && !Array.isArray(rawObj.pluginConfigs)) {
+    pluginConfigs = rawObj.pluginConfigs;
+  } else if (rawObj.pluginsSnapshot && typeof rawObj.pluginsSnapshot === "object" && Array.isArray(rawObj.pluginsSnapshot.plugins)) {
+    const map = {};
+    for (const p of rawObj.pluginsSnapshot.plugins) {
+      const id = String(p?.id ?? "").trim();
+      if (!id) continue;
+      map[id] = {
+        enabled: typeof p.enabled === "boolean" ? p.enabled : void 0,
+        config: p.config && typeof p.config === "object" && !Array.isArray(p.config) ? p.config : {}
+      };
+    }
+    pluginConfigs = map;
+  }
+  let forwarding;
+  if (rawObj.forwarding && typeof rawObj.forwarding === "object" && !Array.isArray(rawObj.forwarding)) {
+    const fw = rawObj.forwarding;
+    forwarding = {
+      defaultMode: fw.defaultMode === "NUMBER" || fw.defaultMode === "GROUP" || fw.defaultMode === "OWNER" ? fw.defaultMode : void 0,
+      defaultTargetJid: typeof fw.defaultTargetJid === "string" ? fw.defaultTargetJid : void 0,
+      rules: Array.isArray(fw.rules) ? fw.rules : void 0
+    };
+  }
+  let geminiAutoReply;
+  if (rawObj.geminiAutoReply && typeof rawObj.geminiAutoReply === "object" && !Array.isArray(rawObj.geminiAutoReply)) {
+    const g3 = rawObj.geminiAutoReply;
+    geminiAutoReply = {
+      enabled: typeof g3.enabled === "boolean" ? g3.enabled : void 0,
+      tone: typeof g3.tone === "string" ? g3.tone : void 0,
+      customPersona: typeof g3.customPersona === "string" ? g3.customPersona : void 0,
+      businessContext: typeof g3.businessContext === "string" ? g3.businessContext : void 0,
+      scope: g3.scope === "all" || g3.scope === "group" || g3.scope === "private" ? g3.scope : void 0,
+      cooldownSec: typeof g3.cooldownSec === "number" ? g3.cooldownSec : void 0,
+      maxReplySentences: typeof g3.maxReplySentences === "number" ? g3.maxReplySentences : void 0,
+      language: g3.language === "auto" || g3.language === "id" || g3.language === "en" ? g3.language : void 0,
+      includeSenderName: typeof g3.includeSenderName === "boolean" ? g3.includeSenderName : void 0,
+      skipOwner: typeof g3.skipOwner === "boolean" ? g3.skipOwner : void 0,
+      excludedNumbers: Array.isArray(g3.excludedNumbers) ? g3.excludedNumbers.map((x3) => String(x3)) : void 0
+    };
+  }
+  let privateForwarder;
+  if (rawObj.privateForwarder && typeof rawObj.privateForwarder === "object" && !Array.isArray(rawObj.privateForwarder)) {
+    const pf = rawObj.privateForwarder;
+    privateForwarder = {
+      enabled: typeof pf.enabled === "boolean" ? pf.enabled : void 0,
+      destinations: Array.isArray(pf.destinations) ? pf.destinations : void 0,
+      mediaFilter: pf.mediaFilter && typeof pf.mediaFilter === "object" ? pf.mediaFilter : void 0,
+      excludedDigits: Array.isArray(pf.excludedDigits) ? pf.excludedDigits.map((x3) => String(x3)) : void 0
+    };
+  }
+  let personalReminderTodo;
+  if (rawObj.personalReminderTodo && typeof rawObj.personalReminderTodo === "object" && !Array.isArray(rawObj.personalReminderTodo)) {
+    const pr = rawObj.personalReminderTodo;
+    personalReminderTodo = {
+      ownerNotificationJid: typeof pr.ownerNotificationJid === "string" ? pr.ownerNotificationJid : void 0,
+      defaultChannel: pr.defaultChannel === "WHATSAPP_OWNER" || pr.defaultChannel === "ANDROID_LOCAL" || pr.defaultChannel === "BOTH" ? pr.defaultChannel : void 0,
+      timeZone: typeof pr.timeZone === "string" ? pr.timeZone : void 0,
+      reminders: Array.isArray(pr.reminders) ? pr.reminders : void 0,
+      todos: Array.isArray(pr.todos) ? pr.todos : void 0
+    };
+  }
+  let opsToolkit;
+  if (rawObj.opsToolkit && typeof rawObj.opsToolkit === "object" && !Array.isArray(rawObj.opsToolkit)) {
+    const ops = rawObj.opsToolkit;
+    opsToolkit = {
+      deviceHealthSettings: ops.deviceHealthSettings && typeof ops.deviceHealthSettings === "object" ? ops.deviceHealthSettings : void 0,
+      reminders: Array.isArray(ops.reminders) ? ops.reminders : void 0,
+      cashEntries: Array.isArray(ops.cashEntries) ? ops.cashEntries : void 0
+    };
+  }
+  const sourceProduct = String(
+    rawObj.sourceProduct ?? (rawObj.workflowsSnapshot ? "CUYARA Lite Backup" : "CUYARA Core")
+  ).trim();
+  if (/lite/i.test(sourceProduct) || rawObj.workflowsSnapshot !== void 0) {
+    warnings.push(
+      "Arsip berasal dari CUYARA Lite / format backup v1-v2. Hanya konfigurasi dan workflow yang diizinkan yang dimigrasikan; sesi WhatsApp dan kredensial tetap terisolasi."
+    );
+  }
+  const payload = {
+    schemaVersion: Number(rawObj.schemaVersion ?? CONFIG_MIGRATION_SCHEMA_VERSION) || 1,
+    sourceProduct,
+    targetPackage: "com.cuyara.core",
+    exportedAtMs: Number(rawObj.exportedAtMs ?? Date.now()) || Date.now(),
+    excludesAuthSession: true,
+    excludesSecrets: true,
+    config: rawObj.config && typeof rawObj.config === "object" && !Array.isArray(rawObj.config) ? rawObj.config : void 0,
+    priorityEntries: Array.isArray(rawObj.priorityEntries) ? rawObj.priorityEntries : void 0,
+    keywordAlerts: Array.isArray(rawObj.keywordAlerts) ? rawObj.keywordAlerts : void 0,
+    contactMonitors: Array.isArray(rawObj.contactMonitors) ? rawObj.contactMonitors : void 0,
+    groupSettings: rawObj.groupSettings && typeof rawObj.groupSettings === "object" && !Array.isArray(rawObj.groupSettings) ? rawObj.groupSettings : void 0,
+    templates: Array.isArray(rawObj.templates) ? rawObj.templates : void 0,
+    profiles: Array.isArray(rawObj.profiles) ? rawObj.profiles : void 0,
+    forwarding,
+    workflows,
+    smartResponder: rawObj.smartResponder && typeof rawObj.smartResponder === "object" && !Array.isArray(rawObj.smartResponder) ? rawObj.smartResponder : void 0,
+    geminiAutoReply,
+    opsToolkit,
+    privateForwarder,
+    personalReminderTodo,
+    pluginConfigs
+  };
+  return { payload, warnings };
+}
+function buildSafeMigrationPayload(params) {
+  const allowedSet = new Set(
+    Array.isArray(params.includeSections) && params.includeSections.length > 0 ? params.includeSections.filter((s3) => ALL_MIGRATION_SECTIONS.includes(s3)) : ALL_MIGRATION_SECTIONS
+  );
+  const s2 = params.currentState;
+  const payload = {
+    schemaVersion: CONFIG_MIGRATION_SCHEMA_VERSION,
+    sourceProduct: params.sourceProduct?.trim() || "CUYARA Core",
+    targetPackage: "com.cuyara.core",
+    exportedAtMs: Date.now(),
+    excludesAuthSession: true,
+    excludesSecrets: true
+  };
+  if (allowedSet.has("config")) payload.config = { ...s2.config };
+  if (allowedSet.has("priorityEntries")) payload.priorityEntries = s2.priorityEntries.map((e2) => ({ ...e2 }));
+  if (allowedSet.has("keywordAlerts")) payload.keywordAlerts = s2.keywordAlerts.map((k2) => ({ ...k2 }));
+  if (allowedSet.has("contactMonitors")) payload.contactMonitors = s2.contactMonitors.map((m2) => ({ ...m2 }));
+  if (allowedSet.has("groupSettings")) payload.groupSettings = { ...s2.groupSettings };
+  if (allowedSet.has("templates")) payload.templates = s2.templates.map((t2) => ({ ...t2 }));
+  if (allowedSet.has("profiles")) payload.profiles = s2.profiles.map((p) => ({ ...p, config: { ...p.config } }));
+  if (allowedSet.has("forwarding")) {
+    payload.forwarding = {
+      defaultMode: s2.forwarding.defaultMode,
+      defaultTargetJid: s2.forwarding.defaultTargetJid,
+      rules: s2.forwarding.rules.map((r2) => ({ ...r2 }))
+    };
+  }
+  if (allowedSet.has("workflows")) {
+    payload.workflows = s2.workflows.map((w) => ({
+      ...w,
+      conditions: w.conditions.map((c) => ({ ...c })),
+      actions: w.actions.map((a) => ({ ...a }))
+    }));
+  }
+  if (allowedSet.has("smartResponder")) {
+    payload.smartResponder = {
+      rules: s2.smartResponder.rules.map((r2) => ({ ...r2, keywords: [...r2.keywords] })),
+      afk: { ...s2.smartResponder.afk },
+      businessHours: {
+        ...s2.smartResponder.businessHours,
+        activeDays: [...s2.smartResponder.businessHours.activeDays]
+      }
+    };
+  }
+  if (allowedSet.has("geminiAutoReply")) {
+    payload.geminiAutoReply = {
+      enabled: s2.geminiAutoReply.enabled,
+      tone: s2.geminiAutoReply.tone,
+      customPersona: s2.geminiAutoReply.customPersona,
+      businessContext: s2.geminiAutoReply.businessContext,
+      scope: s2.geminiAutoReply.scope,
+      cooldownSec: s2.geminiAutoReply.cooldownSec,
+      maxReplySentences: s2.geminiAutoReply.maxReplySentences,
+      language: s2.geminiAutoReply.language,
+      includeSenderName: s2.geminiAutoReply.includeSenderName,
+      skipOwner: s2.geminiAutoReply.skipOwner,
+      excludedNumbers: Array.isArray(s2.geminiAutoReply.excludedNumbers) ? [...s2.geminiAutoReply.excludedNumbers] : []
+    };
+  }
+  if (allowedSet.has("opsToolkit")) {
+    payload.opsToolkit = {
+      deviceHealthSettings: s2.opsToolkit.deviceHealthSettings ? { ...s2.opsToolkit.deviceHealthSettings } : void 0,
+      reminders: Array.isArray(s2.opsToolkit.reminders) ? s2.opsToolkit.reminders.map((r2) => ({ ...r2 })) : [],
+      cashEntries: Array.isArray(s2.opsToolkit.cashEntries) ? s2.opsToolkit.cashEntries.map((c) => ({ ...c })) : []
+    };
+  }
+  if (allowedSet.has("privateForwarder")) {
+    payload.privateForwarder = {
+      enabled: s2.privateForwarder.enabled,
+      destinations: s2.privateForwarder.destinations.map((d) => ({ ...d })),
+      mediaFilter: { ...s2.privateForwarder.mediaFilter },
+      excludedDigits: [...s2.privateForwarder.excludedDigits]
+    };
+  }
+  if (allowedSet.has("personalReminderTodo")) {
+    payload.personalReminderTodo = {
+      ownerNotificationJid: s2.personalReminderTodo.ownerNotificationJid,
+      defaultChannel: s2.personalReminderTodo.defaultChannel,
+      timeZone: s2.personalReminderTodo.timeZone,
+      reminders: s2.personalReminderTodo.reminders.map((r2) => ({ ...r2 })),
+      todos: s2.personalReminderTodo.todos.map((t2) => ({ ...t2 }))
+    };
+  }
+  if (allowedSet.has("pluginConfigs")) {
+    const cleanMap = {};
+    for (const [id, entry] of Object.entries(s2.pluginConfigs)) {
+      cleanMap[id] = {
+        enabled: entry.enabled,
+        config: entry.config ? { ...entry.config } : {}
+      };
+    }
+    payload.pluginConfigs = cleanMap;
+  }
+  assertNoSensitiveSessionOrCredentialData(payload);
+  return payload;
+}
+function exportEncryptedConfigMigration(params) {
+  const secret = String(params.passphrase ?? "");
+  if (secret.length < MIN_PASSPHRASE_LENGTH2) {
+    throw new ConfigMigrationError(
+      "INVALID_PASSPHRASE",
+      `Passphrase migrasi minimal ${MIN_PASSPHRASE_LENGTH2} karakter.`
+    );
+  }
+  if (secret.length > MAX_PASSPHRASE_LENGTH2) {
+    throw new ConfigMigrationError(
+      "INVALID_PASSPHRASE",
+      `Passphrase migrasi maksimal ${MAX_PASSPHRASE_LENGTH2} karakter.`
+    );
+  }
+  const payload = buildSafeMigrationPayload({
+    currentState: params.currentState,
+    sourceProduct: params.sourceProduct,
+    includeSections: params.includeSections
+  });
+  const salt = import_node_crypto8.default.randomBytes(16);
+  const iv = import_node_crypto8.default.randomBytes(12);
+  const key = import_node_crypto8.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
+  const cipher = import_node_crypto8.default.createCipheriv("aes-256-gcm", key, iv);
+  cipher.setAAD(Buffer.from(CONFIG_MIGRATION_AAD, "utf8"));
+  const plaintext = Buffer.from(JSON.stringify(payload), "utf8");
+  const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+  const authTag = cipher.getAuthTag();
+  const stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  return {
+    fileName: `cuyara-core-migration-${stamp}.cuyara.mig.enc`,
+    envelope: {
+      format: CONFIG_MIGRATION_FORMAT,
+      schemaVersion: CONFIG_MIGRATION_SCHEMA_VERSION,
+      algorithm: "aes-256-gcm",
+      kdf: "scrypt",
+      aad: CONFIG_MIGRATION_AAD,
+      sourceProduct: payload.sourceProduct,
+      targetPackage: "com.cuyara.core",
+      createdAtIso: (/* @__PURE__ */ new Date()).toISOString(),
+      excludesAuthSession: true,
+      excludesSecrets: true,
+      saltB64: salt.toString("base64"),
+      ivB64: iv.toString("base64"),
+      authTagB64: authTag.toString("base64"),
+      ciphertextB64: encrypted.toString("base64")
+    }
+  };
+}
+function decodeStrictBase64(raw, fieldName) {
+  if (typeof raw !== "string") {
+    throw new ConfigMigrationError(
+      "CORRUPT_FILE",
+      `Header kriptografi "${fieldName}" hilang atau bukan string Base64.`
+    );
+  }
+  const normalized = raw.replace(/\s+/g, "");
+  if (!normalized || normalized.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(normalized)) {
+    throw new ConfigMigrationError(
+      "CORRUPT_FILE",
+      `Struktur Base64 pada "${fieldName}" rusak atau terpotong.`
+    );
+  }
+  return Buffer.from(normalized, "base64");
+}
+function parseMigrationInputObject(envelopeOrPayload) {
+  let candidate = envelopeOrPayload;
+  if (typeof candidate === "string") {
+    const cleaned = candidate.replace(/^\uFEFF/, "").trim();
+    if (!cleaned) {
+      throw new ConfigMigrationError("CORRUPT_FILE", "Berkas migrasi kosong dan tidak berisi data.");
+    }
+    try {
+      candidate = JSON.parse(cleaned);
+    } catch {
+      throw new ConfigMigrationError(
+        "CORRUPT_FILE",
+        "Berkas migrasi bukan JSON yang valid (kemungkinan rusak atau terpotong)."
+      );
+    }
+  }
+  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
+    throw new ConfigMigrationError("CORRUPT_FILE", "Format berkas migrasi tidak valid.");
+  }
+  const obj = candidate;
+  if (obj.envelope && typeof obj.envelope === "object" && !Array.isArray(obj.envelope)) {
+    return obj.envelope;
+  }
+  return obj;
+}
+function countExtractedSections(payload) {
+  const sections = [
+    payload.config,
+    payload.priorityEntries,
+    payload.keywordAlerts,
+    payload.contactMonitors,
+    payload.groupSettings,
+    payload.templates,
+    payload.profiles,
+    payload.forwarding,
+    payload.workflows,
+    payload.smartResponder,
+    payload.geminiAutoReply,
+    payload.opsToolkit,
+    payload.privateForwarder,
+    payload.personalReminderTodo,
+    payload.pluginConfigs
+  ];
+  return sections.filter((s2) => s2 !== void 0).length;
+}
+function decryptMigrationEnvelope(envelopeOrPayload, passphrase) {
+  const raw = parseMigrationInputObject(envelopeOrPayload);
+  if (raw.format === CONFIG_MIGRATION_FORMAT) {
+    if (raw.schemaVersion !== void 0 && (typeof raw.schemaVersion !== "number" || !Number.isInteger(raw.schemaVersion) || raw.schemaVersion < 1 || raw.schemaVersion > CONFIG_MIGRATION_SCHEMA_VERSION)) {
+      throw new ConfigMigrationError(
+        "UNSUPPORTED_FORMAT",
+        `Versi schema migrasi (${String(raw.schemaVersion)}) tidak didukung oleh CUYARA Core ini.`
+      );
+    }
+    const secret = String(passphrase ?? "");
+    if (secret.length < MIN_PASSPHRASE_LENGTH2 || secret.length > MAX_PASSPHRASE_LENGTH2) {
+      throw new ConfigMigrationError(
+        "INVALID_PASSPHRASE",
+        "Passphrase migrasi wajib diisi (8-128 karakter)."
+      );
+    }
+    const env2 = raw;
+    if (env2.algorithm !== "aes-256-gcm" || env2.kdf !== "scrypt") {
+      throw new ConfigMigrationError(
+        "UNSUPPORTED_FORMAT",
+        `Algoritma/KDF enkripsi "${String(env2.algorithm ?? "-")}/${String(env2.kdf ?? "-")}" tidak didukung.`
+      );
+    }
+    const salt = decodeStrictBase64(env2.saltB64, "saltB64");
+    const iv = decodeStrictBase64(env2.ivB64, "ivB64");
+    const authTag = decodeStrictBase64(env2.authTagB64, "authTagB64");
+    const ciphertext = decodeStrictBase64(env2.ciphertextB64, "ciphertextB64");
+    if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16 || ciphertext.length === 0) {
+      throw new ConfigMigrationError("CORRUPT_FILE", "Struktur kriptografi berkas migrasi korup.");
+    }
+    let decryptedUtf8 = "";
+    try {
+      const key = import_node_crypto8.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
+      const decipher = import_node_crypto8.default.createDecipheriv("aes-256-gcm", key, iv);
+      decipher.setAAD(Buffer.from(env2.aad || CONFIG_MIGRATION_AAD, "utf8"));
+      decipher.setAuthTag(authTag);
+      const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+      decryptedUtf8 = decrypted.toString("utf8");
+    } catch {
+      throw new ConfigMigrationError(
+        "WRONG_PASSPHRASE",
+        "Gagal mendekripsi berkas migrasi. Passphrase salah atau berkas berubah."
+      );
+    }
+    let parsed;
+    try {
+      const rawParsed = JSON.parse(decryptedUtf8);
+      if (!rawParsed || typeof rawParsed !== "object" || Array.isArray(rawParsed)) {
+        throw new Error("Invalid JSON root");
+      }
+      parsed = rawParsed;
+    } catch {
+      throw new ConfigMigrationError(
+        "CORRUPT_FILE",
+        "Isi payload terdekripsi rusak dan bukan objek konfigurasi yang valid."
+      );
+    }
+    const { payload: payload2, warnings: warnings2 } = extractNormalizedSections(parsed);
+    if (countExtractedSections(payload2) === 0) {
+      throw new ConfigMigrationError(
+        "EMPTY_PAYLOAD",
+        "Bundel migrasi berhasil didekripsi tetapi tidak berisi bagian konfigurasi apa pun."
+      );
+    }
+    return {
+      sourceFormat: CONFIG_MIGRATION_FORMAT,
+      payload: payload2,
+      warnings: warnings2
+    };
+  }
+  if (raw.format === "CUYARA_ENC_BACKUP_V1") {
+    const secret = String(passphrase ?? "");
+    if (secret.length < MIN_PASSPHRASE_LENGTH2 || secret.length > MAX_PASSPHRASE_LENGTH2) {
+      throw new ConfigMigrationError(
+        "INVALID_PASSPHRASE",
+        "Passphrase backup terenkripsi wajib diisi (8-128 karakter)."
+      );
+    }
+    let decrypted;
+    try {
+      decrypted = decryptBackupBundle(raw, secret);
+    } catch (err2) {
+      const msg = err2 instanceof Error ? err2.message : "Gagal mendekripsi backup CUYARA_ENC_BACKUP_V1.";
+      if (/tidak lengkap|format|korup|valid/i.test(msg)) {
+        throw new ConfigMigrationError("CORRUPT_FILE", msg);
+      }
+      throw new ConfigMigrationError(
+        "WRONG_PASSPHRASE",
+        "Passphrase backup CUYARA_ENC_BACKUP_V1 salah atau berkas telah dimodifikasi."
+      );
+    }
+    const { payload: payload2, warnings: warnings2 } = extractNormalizedSections(decrypted);
+    if (countExtractedSections(payload2) === 0) {
+      throw new ConfigMigrationError(
+        "EMPTY_PAYLOAD",
+        "Backup terenkripsi berhasil didekripsi tetapi tidak memiliki data konfigurasi yang didukung."
+      );
+    }
+    return {
+      sourceFormat: "CUYARA_ENC_BACKUP_V1",
+      payload: payload2,
+      warnings: warnings2
+    };
+  }
+  if (typeof raw.format === "string") {
+    if (raw.format === "CUYARA_CORE_WA_SESSION_TRANSFER_V1") {
+      throw new ConfigMigrationError(
+        "UNSUPPORTED_FORMAT",
+        "Berkas ini adalah bundel Transfer Sesi WhatsApp terpisah (.cuyara.session.enc), bukan bundel migrasi konfigurasi. Gunakan bagian Transfer Sesi WhatsApp untuk mengimpornya."
+      );
+    }
+    throw new ConfigMigrationError(
+      "UNSUPPORTED_FORMAT",
+      `Format berkas migrasi "${raw.format}" tidak didukung oleh CUYARA Core.`
+    );
+  }
+  const { payload, warnings } = extractNormalizedSections(raw);
+  if (countExtractedSections(payload) === 0) {
+    throw new ConfigMigrationError(
+      "UNSUPPORTED_FORMAT",
+      "Berkas JSON tidak dikenali sebagai format migrasi konfigurasi CUYARA Core atau CUYARA Lite."
+    );
+  }
+  return {
+    sourceFormat: "PLAIN_PAYLOAD",
+    payload,
+    warnings
+  };
+}
+function detectConflicts(payload, currentState) {
+  const sectionPreviews = [];
+  const conflicts = [];
+  const pushConflict = (section, key, label, curVal, incVal) => {
+    conflicts.push({
+      section,
+      sectionLabel: SECTION_LABELS[section],
+      key,
+      label,
+      currentSummary: summarizeValue(curVal),
+      incomingSummary: summarizeValue(incVal)
+    });
+  };
+  if (payload.config) {
+    const entries = Object.entries(payload.config);
+    let cCount = 0;
+    const curCfg = currentState.config;
+    for (const [k2, v] of entries) {
+      if (v === void 0) continue;
+      if (JSON.stringify(curCfg[k2]) !== JSON.stringify(v)) {
+        cCount += 1;
+        pushConflict("config", k2, `config.${k2}`, curCfg[k2], v);
+      }
+    }
+    sectionPreviews.push({
+      section: "config",
+      label: SECTION_LABELS.config,
+      incomingCount: entries.length,
+      currentCount: Object.keys(currentState.config).length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.priorityEntries) {
+    const curMap = new Map(currentState.priorityEntries.map((e2) => [e2.phoneNumber, e2]));
+    let cCount = 0;
+    for (const item of payload.priorityEntries) {
+      const existing = curMap.get(item.phoneNumber);
+      if (existing) {
+        cCount += 1;
+        pushConflict(
+          "priorityEntries",
+          item.phoneNumber,
+          item.alias ? `${item.alias} (${item.phoneNumber})` : item.phoneNumber,
+          existing.alias || existing.phoneNumber,
+          item.alias || item.phoneNumber
+        );
+      }
+    }
+    sectionPreviews.push({
+      section: "priorityEntries",
+      label: SECTION_LABELS.priorityEntries,
+      incomingCount: payload.priorityEntries.length,
+      currentCount: currentState.priorityEntries.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.keywordAlerts) {
+    const curByKw = new Map(currentState.keywordAlerts.map((k2) => [k2.keyword.toLowerCase(), k2]));
+    let cCount = 0;
+    for (const item of payload.keywordAlerts) {
+      const existing = curByKw.get(String(item.keyword ?? "").toLowerCase());
+      if (existing) {
+        cCount += 1;
+        pushConflict("keywordAlerts", item.keyword, `Alert "${item.keyword}"`, existing.targetScope, item.targetScope);
+      }
+    }
+    sectionPreviews.push({
+      section: "keywordAlerts",
+      label: SECTION_LABELS.keywordAlerts,
+      incomingCount: payload.keywordAlerts.length,
+      currentCount: currentState.keywordAlerts.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.contactMonitors) {
+    const curMap = new Map(currentState.contactMonitors.map((m2) => [m2.phoneNumber, m2]));
+    let cCount = 0;
+    for (const item of payload.contactMonitors) {
+      const existing = curMap.get(item.phoneNumber);
+      if (existing) {
+        cCount += 1;
+        pushConflict("contactMonitors", item.phoneNumber, item.label || item.phoneNumber, existing.label, item.label);
+      }
+    }
+    sectionPreviews.push({
+      section: "contactMonitors",
+      label: SECTION_LABELS.contactMonitors,
+      incomingCount: payload.contactMonitors.length,
+      currentCount: currentState.contactMonitors.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.groupSettings) {
+    const entries = Object.entries(payload.groupSettings);
+    let cCount = 0;
+    const curGrp = currentState.groupSettings;
+    for (const [k2, v] of entries) {
+      if (v === void 0) continue;
+      if (JSON.stringify(curGrp[k2]) !== JSON.stringify(v)) {
+        cCount += 1;
+        pushConflict("groupSettings", k2, `group.${k2}`, curGrp[k2], v);
+      }
+    }
+    sectionPreviews.push({
+      section: "groupSettings",
+      label: SECTION_LABELS.groupSettings,
+      incomingCount: entries.length,
+      currentCount: Object.keys(currentState.groupSettings).length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.templates) {
+    const byName = new Map(currentState.templates.map((t2) => [t2.name.toLowerCase(), t2]));
+    const byId = new Map(currentState.templates.map((t2) => [t2.id, t2]));
+    let cCount = 0;
+    for (const item of payload.templates) {
+      const existing = byId.get(item.id) ?? byName.get(item.name.toLowerCase());
+      if (existing) {
+        cCount += 1;
+        pushConflict("templates", item.name, `Template "${item.name}"`, existing.content, item.content);
+      }
+    }
+    sectionPreviews.push({
+      section: "templates",
+      label: SECTION_LABELS.templates,
+      incomingCount: payload.templates.length,
+      currentCount: currentState.templates.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.profiles) {
+    const byName = new Map(currentState.profiles.map((p) => [p.name.toLowerCase(), p]));
+    const byId = new Map(currentState.profiles.map((p) => [p.id, p]));
+    let cCount = 0;
+    for (const item of payload.profiles) {
+      const existing = byId.get(item.id) ?? byName.get(item.name.toLowerCase());
+      if (existing) {
+        cCount += 1;
+        pushConflict("profiles", item.name, `Profil "${item.name}"`, existing.description || existing.name, item.description || item.name);
+      }
+    }
+    sectionPreviews.push({
+      section: "profiles",
+      label: SECTION_LABELS.profiles,
+      incomingCount: payload.profiles.length,
+      currentCount: currentState.profiles.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.forwarding) {
+    const incRules = payload.forwarding.rules ?? [];
+    const byScopeKey = new Map(
+      currentState.forwarding.rules.map((r2) => [`${r2.scope}:${r2.key.toLowerCase()}`, r2])
+    );
+    let cCount = 0;
+    if (payload.forwarding.defaultMode && (payload.forwarding.defaultMode !== currentState.forwarding.defaultMode || (payload.forwarding.defaultTargetJid ?? "") !== currentState.forwarding.defaultTargetJid)) {
+      cCount += 1;
+      pushConflict(
+        "forwarding",
+        "defaultTarget",
+        "Default Forwarding Target",
+        `${currentState.forwarding.defaultMode}:${currentState.forwarding.defaultTargetJid}`,
+        `${payload.forwarding.defaultMode}:${payload.forwarding.defaultTargetJid ?? ""}`
+      );
+    }
+    for (const r2 of incRules) {
+      const existing = byScopeKey.get(`${r2.scope}:${r2.key.toLowerCase()}`);
+      if (existing) {
+        cCount += 1;
+        pushConflict(
+          "forwarding",
+          `${r2.scope}:${r2.key}`,
+          `Forward Rule ${r2.scope}:${r2.key}`,
+          `${existing.mode}:${existing.targetJid}`,
+          `${r2.mode}:${r2.targetJid}`
+        );
+      }
+    }
+    sectionPreviews.push({
+      section: "forwarding",
+      label: SECTION_LABELS.forwarding,
+      incomingCount: incRules.length,
+      currentCount: currentState.forwarding.rules.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.workflows) {
+    const byId = new Map(currentState.workflows.map((w) => [w.id, w]));
+    const byName = new Map(currentState.workflows.map((w) => [w.name.toLowerCase(), w]));
+    let cCount = 0;
+    for (const wf of payload.workflows) {
+      const existing = byId.get(wf.id) ?? byName.get(wf.name.toLowerCase());
+      if (existing) {
+        cCount += 1;
+        pushConflict(
+          "workflows",
+          wf.name,
+          `Workflow "${wf.name}"`,
+          `${existing.trigger} (${existing.actions.length} aksi)`,
+          `${wf.trigger} (${wf.actions.length} aksi)`
+        );
+      }
+    }
+    sectionPreviews.push({
+      section: "workflows",
+      label: SECTION_LABELS.workflows,
+      incomingCount: payload.workflows.length,
+      currentCount: currentState.workflows.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.smartResponder) {
+    const incRules = payload.smartResponder.rules ?? [];
+    const byName = new Map(
+      currentState.smartResponder.rules.map((r2) => [r2.name.toLowerCase(), r2])
+    );
+    const byId = new Map(currentState.smartResponder.rules.map((r2) => [r2.id, r2]));
+    let cCount = 0;
+    for (const r2 of incRules) {
+      const existing = byId.get(r2.id) ?? byName.get(r2.name.toLowerCase());
+      if (existing) {
+        cCount += 1;
+        pushConflict("smartResponder", r2.name, `Responder "${r2.name}"`, existing.replyText, r2.replyText);
+      }
+    }
+    sectionPreviews.push({
+      section: "smartResponder",
+      label: SECTION_LABELS.smartResponder,
+      incomingCount: incRules.length,
+      currentCount: currentState.smartResponder.rules.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.geminiAutoReply) {
+    const entries = Object.entries(payload.geminiAutoReply).filter(([, v]) => v !== void 0);
+    let cCount = 0;
+    const curG = currentState.geminiAutoReply;
+    for (const [k2, v] of entries) {
+      if (JSON.stringify(curG[k2]) !== JSON.stringify(v)) {
+        cCount += 1;
+        pushConflict("geminiAutoReply", k2, `gemini.${k2}`, curG[k2], v);
+      }
+    }
+    sectionPreviews.push({
+      section: "geminiAutoReply",
+      label: SECTION_LABELS.geminiAutoReply,
+      incomingCount: entries.length,
+      currentCount: Object.keys(currentState.geminiAutoReply).length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.opsToolkit) {
+    const incRem = payload.opsToolkit.reminders ?? [];
+    const curRem = currentState.opsToolkit.reminders ?? [];
+    const curIds = new Set(curRem.map((r2) => String(r2.id ?? "")));
+    let cCount = 0;
+    for (const r2 of incRem) {
+      const id = String(r2.id ?? "");
+      if (id && curIds.has(id)) {
+        cCount += 1;
+        pushConflict("opsToolkit", id, `Ops Reminder "${String(r2.title ?? id)}"`, id, id);
+      }
+    }
+    sectionPreviews.push({
+      section: "opsToolkit",
+      label: SECTION_LABELS.opsToolkit,
+      incomingCount: incRem.length + (payload.opsToolkit.cashEntries?.length ?? 0),
+      currentCount: curRem.length + (currentState.opsToolkit.cashEntries?.length ?? 0),
+      conflictCount: cCount
+    });
+  }
+  if (payload.privateForwarder) {
+    const incDests = payload.privateForwarder.destinations ?? [];
+    const curByKey = new Map(
+      currentState.privateForwarder.destinations.map((d) => [`${d.mode}:${d.targetJid}`, d])
+    );
+    let cCount = 0;
+    for (const d of incDests) {
+      const existing = curByKey.get(`${d.mode}:${d.targetJid}`);
+      if (existing) {
+        cCount += 1;
+        pushConflict("privateForwarder", `${d.mode}:${d.targetJid}`, `Tujuan "${d.label}"`, existing.label, d.label);
+      }
+    }
+    sectionPreviews.push({
+      section: "privateForwarder",
+      label: SECTION_LABELS.privateForwarder,
+      incomingCount: incDests.length,
+      currentCount: currentState.privateForwarder.destinations.length,
+      conflictCount: cCount
+    });
+  }
+  if (payload.personalReminderTodo) {
+    const incCount = (payload.personalReminderTodo.reminders?.length ?? 0) + (payload.personalReminderTodo.todos?.length ?? 0);
+    const curCount = currentState.personalReminderTodo.reminders.length + currentState.personalReminderTodo.todos.length;
+    const curRemIds = new Set(currentState.personalReminderTodo.reminders.map((r2) => String(r2.id ?? "")));
+    let cCount = 0;
+    for (const r2 of payload.personalReminderTodo.reminders ?? []) {
+      const id = String(r2.id ?? "");
+      if (id && curRemIds.has(id)) {
+        cCount += 1;
+        pushConflict("personalReminderTodo", id, `Reminder ${id}`, id, id);
+      }
+    }
+    sectionPreviews.push({
+      section: "personalReminderTodo",
+      label: SECTION_LABELS.personalReminderTodo,
+      incomingCount: incCount,
+      currentCount: curCount,
+      conflictCount: cCount
+    });
+  }
+  if (payload.pluginConfigs) {
+    const entries = Object.entries(payload.pluginConfigs);
+    let cCount = 0;
+    for (const [id, inc] of entries) {
+      const cur = currentState.pluginConfigs[id];
+      if (cur && JSON.stringify(cur) !== JSON.stringify(inc)) {
+        cCount += 1;
+        pushConflict("pluginConfigs", id, `Plugin "${id}"`, cur, inc);
+      }
+    }
+    sectionPreviews.push({
+      section: "pluginConfigs",
+      label: SECTION_LABELS.pluginConfigs,
+      incomingCount: entries.length,
+      currentCount: Object.keys(currentState.pluginConfigs).length,
+      conflictCount: cCount
+    });
+  }
+  return { sectionPreviews, conflicts };
+}
+function previewConfigMigration(params) {
+  const decrypted = decryptMigrationEnvelope(params.envelopeOrPayload, params.passphrase);
+  const { sectionPreviews, conflicts } = detectConflicts(decrypted.payload, params.currentState);
+  return {
+    report: {
+      valid: true,
+      sourceFormat: decrypted.sourceFormat,
+      sourceProduct: decrypted.payload.sourceProduct,
+      schemaVersion: decrypted.payload.schemaVersion,
+      exportedAtMs: decrypted.payload.exportedAtMs,
+      excludesAuthSession: true,
+      excludesSecrets: true,
+      availableSections: sectionPreviews,
+      conflicts,
+      warnings: decrypted.warnings
+    },
+    payload: decrypted.payload
+  };
+}
+function mergeArrayByKey(params) {
+  const { current, incoming, strategy, getKey, renameDuplicate } = params;
+  if (strategy === "REPLACE_ALL") {
+    return {
+      items: incoming.map((x3) => ({ ...x3 })),
+      addedCount: incoming.length,
+      overwrittenCount: 0,
+      skippedCount: 0,
+      renamedCount: 0
+    };
+  }
+  const out = current.map((x3) => ({ ...x3 }));
+  const indexByKey = /* @__PURE__ */ new Map();
+  out.forEach((item, idx) => {
+    const k2 = getKey(item);
+    if (k2) indexByKey.set(k2, idx);
+  });
+  let addedCount = 0;
+  let overwrittenCount = 0;
+  let skippedCount = 0;
+  let renamedCount = 0;
+  for (let i3 = 0; i3 < incoming.length; i3 += 1) {
+    const inc = { ...incoming[i3] };
+    const k2 = getKey(inc);
+    const hitIdx = k2 ? indexByKey.get(k2) : void 0;
+    if (hitIdx === void 0) {
+      out.push(inc);
+      if (k2) indexByKey.set(k2, out.length - 1);
+      addedCount += 1;
+      continue;
+    }
+    if (strategy === "SKIP_EXISTING") {
+      skippedCount += 1;
+    } else if (strategy === "OVERWRITE") {
+      out[hitIdx] = inc;
+      overwrittenCount += 1;
+    } else if (strategy === "RENAME_DUPLICATES") {
+      if (renameDuplicate) {
+        const cloned = renameDuplicate(inc, i3 + 1);
+        out.push(cloned);
+        renamedCount += 1;
+      } else {
+        skippedCount += 1;
+      }
+    }
+  }
+  return { items: out, addedCount, overwrittenCount, skippedCount, renamedCount };
+}
+function applyConfigMigration(params) {
+  const decrypted = decryptMigrationEnvelope(params.envelopeOrPayload, params.passphrase);
+  const payload = decrypted.payload;
+  const strategy = params.conflictStrategy;
+  const selectedSet = new Set(
+    Array.isArray(params.selectedSections) && params.selectedSections.length > 0 ? params.selectedSections.filter((s2) => ALL_MIGRATION_SECTIONS.includes(s2)) : ALL_MIGRATION_SECTIONS
+  );
+  const cur = params.currentState;
+  const next = {
+    config: { ...cur.config },
+    priorityEntries: cur.priorityEntries.map((e2) => ({ ...e2 })),
+    keywordAlerts: cur.keywordAlerts.map((k2) => ({ ...k2 })),
+    contactMonitors: cur.contactMonitors.map((m2) => ({ ...m2 })),
+    groupSettings: { ...cur.groupSettings },
+    templates: cur.templates.map((t2) => ({ ...t2 })),
+    profiles: cur.profiles.map((p) => ({ ...p, config: { ...p.config } })),
+    forwarding: {
+      defaultMode: cur.forwarding.defaultMode,
+      defaultTargetJid: cur.forwarding.defaultTargetJid,
+      rules: cur.forwarding.rules.map((r2) => ({ ...r2 }))
+    },
+    workflows: cur.workflows.map((w) => ({
+      ...w,
+      conditions: w.conditions.map((c) => ({ ...c })),
+      actions: w.actions.map((a) => ({ ...a }))
+    })),
+    smartResponder: {
+      rules: cur.smartResponder.rules.map((r2) => ({ ...r2, keywords: [...r2.keywords] })),
+      afk: { ...cur.smartResponder.afk },
+      businessHours: {
+        ...cur.smartResponder.businessHours,
+        activeDays: [...cur.smartResponder.businessHours.activeDays]
+      }
+    },
+    geminiAutoReply: { ...cur.geminiAutoReply },
+    opsToolkit: {
+      deviceHealthSettings: cur.opsToolkit.deviceHealthSettings ? { ...cur.opsToolkit.deviceHealthSettings } : void 0,
+      reminders: (cur.opsToolkit.reminders ?? []).map((r2) => ({ ...r2 })),
+      cashEntries: (cur.opsToolkit.cashEntries ?? []).map((c) => ({ ...c }))
+    },
+    privateForwarder: {
+      enabled: cur.privateForwarder.enabled,
+      destinations: cur.privateForwarder.destinations.map((d) => ({ ...d })),
+      mediaFilter: { ...cur.privateForwarder.mediaFilter },
+      excludedDigits: [...cur.privateForwarder.excludedDigits]
+    },
+    personalReminderTodo: {
+      ownerNotificationJid: cur.personalReminderTodo.ownerNotificationJid,
+      defaultChannel: cur.personalReminderTodo.defaultChannel,
+      timeZone: cur.personalReminderTodo.timeZone,
+      reminders: cur.personalReminderTodo.reminders.map((r2) => ({ ...r2 })),
+      todos: cur.personalReminderTodo.todos.map((t2) => ({ ...t2 }))
+    },
+    pluginConfigs: { ...cur.pluginConfigs }
+  };
+  const appliedSections = [];
+  let addedCount = 0;
+  let overwrittenCount = 0;
+  let skippedCount = 0;
+  let renamedCount = 0;
+  if (selectedSet.has("config") && payload.config) {
+    const curRec = next.config;
+    for (const [k2, v] of Object.entries(payload.config)) {
+      if (v === void 0) continue;
+      if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
+        if (curRec[k2] === void 0) {
+          curRec[k2] = v;
+          addedCount += 1;
+        } else if (JSON.stringify(curRec[k2]) !== JSON.stringify(v)) {
+          skippedCount += 1;
+        }
+      } else {
+        if (JSON.stringify(curRec[k2]) !== JSON.stringify(v)) overwrittenCount += 1;
+        curRec[k2] = v;
+      }
+    }
+    appliedSections.push("config");
+  }
+  if (selectedSet.has("priorityEntries") && payload.priorityEntries) {
+    const merged = mergeArrayByKey({
+      current: next.priorityEntries,
+      incoming: payload.priorityEntries,
+      strategy,
+      getKey: (e2) => e2.phoneNumber
+    });
+    next.priorityEntries = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("priorityEntries");
+  }
+  if (selectedSet.has("keywordAlerts") && payload.keywordAlerts) {
+    const merged = mergeArrayByKey({
+      current: next.keywordAlerts,
+      incoming: payload.keywordAlerts,
+      strategy,
+      getKey: (k2) => String(k2.keyword ?? "").toLowerCase(),
+      renameDuplicate: (k2, seq) => ({
+        ...k2,
+        id: `${k2.id || "alr"}_imp_${seq}_${Date.now().toString(36)}`,
+        keyword: `${k2.keyword} (Imported)`
+      })
+    });
+    next.keywordAlerts = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("keywordAlerts");
+  }
+  if (selectedSet.has("contactMonitors") && payload.contactMonitors) {
+    const merged = mergeArrayByKey({
+      current: next.contactMonitors,
+      incoming: payload.contactMonitors,
+      strategy,
+      getKey: (m2) => m2.phoneNumber
+    });
+    next.contactMonitors = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("contactMonitors");
+  }
+  if (selectedSet.has("groupSettings") && payload.groupSettings) {
+    const curGrp = next.groupSettings;
+    for (const [k2, v] of Object.entries(payload.groupSettings)) {
+      if (v === void 0) continue;
+      if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
+        if (curGrp[k2] === void 0) {
+          curGrp[k2] = v;
+          addedCount += 1;
+        } else if (JSON.stringify(curGrp[k2]) !== JSON.stringify(v)) {
+          skippedCount += 1;
+        }
+      } else {
+        if (JSON.stringify(curGrp[k2]) !== JSON.stringify(v)) overwrittenCount += 1;
+        curGrp[k2] = v;
+      }
+    }
+    appliedSections.push("groupSettings");
+  }
+  if (selectedSet.has("templates") && payload.templates) {
+    const merged = mergeArrayByKey({
+      current: next.templates,
+      incoming: payload.templates,
+      strategy,
+      getKey: (t2) => t2.name.toLowerCase(),
+      renameDuplicate: (t2, seq) => ({
+        ...t2,
+        id: `tpl_imp_${seq}_${Date.now().toString(36)}`,
+        name: `${t2.name} (Imported)`,
+        updatedAtMs: Date.now()
+      })
+    });
+    next.templates = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("templates");
+  }
+  if (selectedSet.has("profiles") && payload.profiles) {
+    const merged = mergeArrayByKey({
+      current: next.profiles,
+      incoming: payload.profiles,
+      strategy,
+      getKey: (p) => p.name.toLowerCase(),
+      renameDuplicate: (p, seq) => ({
+        ...p,
+        id: `prof_imp_${seq}_${Date.now().toString(36)}`,
+        name: `${p.name} (Imported)`
+      })
+    });
+    next.profiles = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("profiles");
+  }
+  if (selectedSet.has("forwarding") && payload.forwarding) {
+    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
+      if (payload.forwarding.defaultMode) {
+        next.forwarding.defaultMode = payload.forwarding.defaultMode;
+        next.forwarding.defaultTargetJid = payload.forwarding.defaultTargetJid ?? "";
+      }
+    }
+    const merged = mergeArrayByKey({
+      current: next.forwarding.rules,
+      incoming: payload.forwarding.rules ?? [],
+      strategy,
+      getKey: (r2) => `${r2.scope}:${r2.key.toLowerCase()}`,
+      renameDuplicate: (r2, seq) => ({
+        ...r2,
+        id: `fwd_imp_${seq}_${Date.now().toString(36)}`,
+        key: `${r2.key} (Imported)`
+      })
+    });
+    next.forwarding.rules = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("forwarding");
+  }
+  if (selectedSet.has("workflows") && payload.workflows) {
+    const merged = mergeArrayByKey({
+      current: next.workflows,
+      incoming: payload.workflows,
+      strategy,
+      getKey: (w) => w.name.toLowerCase(),
+      renameDuplicate: (w, seq) => ({
+        ...w,
+        id: `wf_imp_${seq}_${Date.now().toString(36)}`,
+        name: `${w.name} (Imported)`,
+        updatedAtMs: Date.now()
+      })
+    });
+    next.workflows = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("workflows");
+  }
+  if (selectedSet.has("smartResponder") && payload.smartResponder) {
+    const merged = mergeArrayByKey({
+      current: next.smartResponder.rules,
+      incoming: payload.smartResponder.rules ?? [],
+      strategy,
+      getKey: (r2) => r2.name.toLowerCase(),
+      renameDuplicate: (r2, seq) => ({
+        ...r2,
+        id: `ar_imp_${seq}_${Date.now().toString(36)}`,
+        name: `${r2.name} (Imported)`,
+        updatedAtMs: Date.now()
+      })
+    });
+    next.smartResponder.rules = merged.items;
+    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
+      if (payload.smartResponder.afk) next.smartResponder.afk = { ...payload.smartResponder.afk };
+      if (payload.smartResponder.businessHours) {
+        next.smartResponder.businessHours = { ...payload.smartResponder.businessHours };
+      }
+    }
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("smartResponder");
+  }
+  if (selectedSet.has("geminiAutoReply") && payload.geminiAutoReply) {
+    const curG = next.geminiAutoReply;
+    for (const [k2, v] of Object.entries(payload.geminiAutoReply)) {
+      if (v === void 0) continue;
+      if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
+        if (curG[k2] === void 0) {
+          curG[k2] = v;
+          addedCount += 1;
+        } else if (JSON.stringify(curG[k2]) !== JSON.stringify(v)) {
+          skippedCount += 1;
+        }
+      } else {
+        if (JSON.stringify(curG[k2]) !== JSON.stringify(v)) overwrittenCount += 1;
+        curG[k2] = v;
+      }
+    }
+    appliedSections.push("geminiAutoReply");
+  }
+  if (selectedSet.has("opsToolkit") && payload.opsToolkit) {
+    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
+      if (payload.opsToolkit.deviceHealthSettings) {
+        next.opsToolkit.deviceHealthSettings = { ...payload.opsToolkit.deviceHealthSettings };
+      }
+    }
+    if (Array.isArray(payload.opsToolkit.reminders)) {
+      const mergedRem = mergeArrayByKey({
+        current: next.opsToolkit.reminders ?? [],
+        incoming: payload.opsToolkit.reminders,
+        strategy,
+        getKey: (r2) => String(r2.id ?? ""),
+        renameDuplicate: (r2, seq) => ({
+          ...r2,
+          id: `rem_imp_${seq}_${Date.now().toString(36)}`,
+          title: `${String(r2.title ?? "Reminder")} (Imported)`
+        })
+      });
+      next.opsToolkit.reminders = mergedRem.items;
+      addedCount += mergedRem.addedCount;
+      overwrittenCount += mergedRem.overwrittenCount;
+      skippedCount += mergedRem.skippedCount;
+      renamedCount += mergedRem.renamedCount;
+    }
+    if (Array.isArray(payload.opsToolkit.cashEntries)) {
+      const mergedCash = mergeArrayByKey({
+        current: next.opsToolkit.cashEntries ?? [],
+        incoming: payload.opsToolkit.cashEntries,
+        strategy,
+        getKey: (c) => String(c.id ?? ""),
+        renameDuplicate: (c, seq) => ({
+          ...c,
+          id: `cash_imp_${seq}_${Date.now().toString(36)}`
+        })
+      });
+      next.opsToolkit.cashEntries = mergedCash.items;
+      addedCount += mergedCash.addedCount;
+      overwrittenCount += mergedCash.overwrittenCount;
+      skippedCount += mergedCash.skippedCount;
+      renamedCount += mergedCash.renamedCount;
+    }
+    appliedSections.push("opsToolkit");
+  }
+  if (selectedSet.has("privateForwarder") && payload.privateForwarder) {
+    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
+      if (typeof payload.privateForwarder.enabled === "boolean") {
+        next.privateForwarder.enabled = payload.privateForwarder.enabled;
+      }
+      if (payload.privateForwarder.mediaFilter) {
+        next.privateForwarder.mediaFilter = { ...payload.privateForwarder.mediaFilter };
+      }
+      if (Array.isArray(payload.privateForwarder.excludedDigits)) {
+        next.privateForwarder.excludedDigits = [...payload.privateForwarder.excludedDigits];
+      }
+    }
+    const merged = mergeArrayByKey({
+      current: next.privateForwarder.destinations,
+      incoming: payload.privateForwarder.destinations ?? [],
+      strategy,
+      getKey: (d) => `${d.mode}:${d.targetJid}`,
+      renameDuplicate: (d, seq) => ({
+        ...d,
+        id: `pf_imp_${seq}_${Date.now().toString(36)}`,
+        label: `${d.label} (Imported)`
+      })
+    });
+    next.privateForwarder.destinations = merged.items;
+    addedCount += merged.addedCount;
+    overwrittenCount += merged.overwrittenCount;
+    skippedCount += merged.skippedCount;
+    renamedCount += merged.renamedCount;
+    appliedSections.push("privateForwarder");
+  }
+  if (selectedSet.has("personalReminderTodo") && payload.personalReminderTodo) {
+    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
+      if (payload.personalReminderTodo.ownerNotificationJid !== void 0) {
+        next.personalReminderTodo.ownerNotificationJid = payload.personalReminderTodo.ownerNotificationJid;
+      }
+      if (payload.personalReminderTodo.defaultChannel) {
+        next.personalReminderTodo.defaultChannel = payload.personalReminderTodo.defaultChannel;
+      }
+      if (payload.personalReminderTodo.timeZone) {
+        next.personalReminderTodo.timeZone = payload.personalReminderTodo.timeZone;
+      }
+    }
+    const mergedRem = mergeArrayByKey({
+      current: next.personalReminderTodo.reminders,
+      incoming: payload.personalReminderTodo.reminders ?? [],
+      strategy,
+      getKey: (r2) => String(r2.id ?? ""),
+      renameDuplicate: (r2, seq) => ({
+        ...r2,
+        id: `pr_imp_${seq}_${Date.now().toString(36)}`
+      })
+    });
+    const mergedTodos = mergeArrayByKey({
+      current: next.personalReminderTodo.todos,
+      incoming: payload.personalReminderTodo.todos ?? [],
+      strategy,
+      getKey: (t2) => String(t2.id ?? ""),
+      renameDuplicate: (t2, seq) => ({
+        ...t2,
+        id: `td_imp_${seq}_${Date.now().toString(36)}`
+      })
+    });
+    next.personalReminderTodo.reminders = mergedRem.items;
+    next.personalReminderTodo.todos = mergedTodos.items;
+    addedCount += mergedRem.addedCount + mergedTodos.addedCount;
+    overwrittenCount += mergedRem.overwrittenCount + mergedTodos.overwrittenCount;
+    skippedCount += mergedRem.skippedCount + mergedTodos.skippedCount;
+    renamedCount += mergedRem.renamedCount + mergedTodos.renamedCount;
+    appliedSections.push("personalReminderTodo");
+  }
+  if (selectedSet.has("pluginConfigs") && payload.pluginConfigs) {
+    if (strategy === "REPLACE_ALL") {
+      next.pluginConfigs = { ...payload.pluginConfigs };
+      overwrittenCount += Object.keys(payload.pluginConfigs).length;
+    } else {
+      for (const [id, inc] of Object.entries(payload.pluginConfigs)) {
+        const curEntry = next.pluginConfigs[id];
+        if (!curEntry) {
+          next.pluginConfigs[id] = { ...inc };
+          addedCount += 1;
+        } else if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
+          skippedCount += 1;
+        } else {
+          next.pluginConfigs[id] = {
+            enabled: inc.enabled !== void 0 ? inc.enabled : curEntry.enabled,
+            config: { ...curEntry.config ?? {}, ...inc.config ?? {} }
+          };
+          overwrittenCount += 1;
+        }
+      }
+    }
+    appliedSections.push("pluginConfigs");
+  }
+  return {
+    nextState: next,
+    summary: {
+      strategy,
+      sourceFormat: decrypted.sourceFormat,
+      appliedSections,
+      addedCount,
+      overwrittenCount,
+      skippedCount,
+      renamedCount,
+      conflictsResolved: overwrittenCount + skippedCount + renamedCount,
+      warnings: decrypted.warnings
+    }
+  };
+}
+
+// server/imageHostingService.ts
+var import_node_crypto10 = __toESM(require("node:crypto"), 1);
+var import_node_fs14 = __toESM(require("node:fs"), 1);
+var import_node_path11 = __toESM(require("node:path"), 1);
+
+// server/secretCrypto.ts
+var import_node_crypto9 = __toESM(require("node:crypto"), 1);
+var import_node_fs13 = __toESM(require("node:fs"), 1);
+var import_node_path10 = __toESM(require("node:path"), 1);
 var MASTER_KEY_FILE = ".cuyara_master.key";
 var SecretCryptoUnavailableError = class extends Error {
   constructor(message, code = "KEYSTORE_UNAVAILABLE", storageMode = "KEYSTORE_FAILED") {
@@ -276254,8 +278081,8 @@ function isStrictBase64Key32(raw) {
 }
 var SecretCrypto = class {
   constructor(storageRootDir) {
-    const resolvedRoot = import_node_path9.default.resolve(storageRootDir);
-    import_node_fs12.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path10.default.resolve(storageRootDir);
+    import_node_fs13.default.mkdirSync(resolvedRoot, { recursive: true });
     const strictKeystore = process.env.CUYARA_STRICT_KEYSTORE === "1" || process.env.CUYARA_STRICT_KEYSTORE === "true";
     const keystoreStatus = String(process.env.CUYARA_KEYSTORE_STATUS || "").trim().toUpperCase();
     const envErrorCode = process.env.CUYARA_KEYSTORE_ERROR_CODE;
@@ -276306,7 +278133,7 @@ var SecretCrypto = class {
     }
     const envSecret = (process.env.CUYARA_SECRET_KEY || "").trim();
     if (envSecret.length > 0) {
-      this.keyBuffer = import_node_crypto7.default.scryptSync(envSecret, "cuyara-core-secret-salt-v1", 32);
+      this.keyBuffer = import_node_crypto9.default.scryptSync(envSecret, "cuyara-core-secret-salt-v1", 32);
       this.storageMode = "ENV_SECRET";
       this.available = true;
       this.errorCode = "NONE";
@@ -276315,9 +278142,9 @@ var SecretCrypto = class {
       return;
     }
     const keyFilePath = resolveSafeSubpath(resolvedRoot, MASTER_KEY_FILE);
-    if (import_node_fs12.default.existsSync(keyFilePath)) {
+    if (import_node_fs13.default.existsSync(keyFilePath)) {
       try {
-        const raw = import_node_fs12.default.readFileSync(keyFilePath, "utf8").trim();
+        const raw = import_node_fs13.default.readFileSync(keyFilePath, "utf8").trim();
         const decoded = isStrictBase64Key32(raw);
         if (decoded) {
           this.keyBuffer = decoded;
@@ -276338,12 +278165,12 @@ var SecretCrypto = class {
       this.warning = this.diagnostic;
       return;
     }
-    const generated = import_node_crypto7.default.randomBytes(32);
+    const generated = import_node_crypto9.default.randomBytes(32);
     const tmpPath = `${keyFilePath}.tmp`;
-    import_node_fs12.default.writeFileSync(tmpPath, generated.toString("base64"), { encoding: "utf8", mode: 384 });
-    import_node_fs12.default.renameSync(tmpPath, keyFilePath);
+    import_node_fs13.default.writeFileSync(tmpPath, generated.toString("base64"), { encoding: "utf8", mode: 384 });
+    import_node_fs13.default.renameSync(tmpPath, keyFilePath);
     try {
-      import_node_fs12.default.chmodSync(keyFilePath, 384);
+      import_node_fs13.default.chmodSync(keyFilePath, 384);
     } catch {
     }
     this.keyBuffer = generated;
@@ -276385,9 +278212,9 @@ var SecretCrypto = class {
   }
   static decryptWithFallbackKeyFile(storageRootDir, payload) {
     try {
-      const keyFilePath = resolveSafeSubpath(import_node_path9.default.resolve(storageRootDir), MASTER_KEY_FILE);
-      if (!import_node_fs12.default.existsSync(keyFilePath)) return null;
-      const raw = import_node_fs12.default.readFileSync(keyFilePath, "utf8").trim();
+      const keyFilePath = resolveSafeSubpath(import_node_path10.default.resolve(storageRootDir), MASTER_KEY_FILE);
+      if (!import_node_fs13.default.existsSync(keyFilePath)) return null;
+      const raw = import_node_fs13.default.readFileSync(keyFilePath, "utf8").trim();
       const decoded = isStrictBase64Key32(raw);
       if (!decoded) return null;
       const parts = String(payload ?? "").trim().split(":");
@@ -276395,7 +278222,7 @@ var SecretCrypto = class {
       const iv = Buffer.from(parts[1], "hex");
       const tag = Buffer.from(parts[2], "hex");
       const ciphertext = Buffer.from(parts[3], "hex");
-      const decipher = import_node_crypto7.default.createDecipheriv("aes-256-gcm", decoded, iv);
+      const decipher = import_node_crypto9.default.createDecipheriv("aes-256-gcm", decoded, iv);
       decipher.setAuthTag(tag);
       const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
       return decrypted.toString("utf8");
@@ -276407,8 +278234,8 @@ var SecretCrypto = class {
     const key = this.assertAvailable();
     const clean = String(plainText ?? "");
     if (!clean) return "";
-    const iv = import_node_crypto7.default.randomBytes(12);
-    const cipher = import_node_crypto7.default.createCipheriv("aes-256-gcm", key, iv);
+    const iv = import_node_crypto9.default.randomBytes(12);
+    const cipher = import_node_crypto9.default.createCipheriv("aes-256-gcm", key, iv);
     const encrypted = Buffer.concat([cipher.update(clean, "utf8"), cipher.final()]);
     const tag = cipher.getAuthTag();
     return `v1:${iv.toString("hex")}:${tag.toString("hex")}:${encrypted.toString("hex")}`;
@@ -276424,7 +278251,7 @@ var SecretCrypto = class {
     const iv = Buffer.from(parts[1], "hex");
     const tag = Buffer.from(parts[2], "hex");
     const ciphertext = Buffer.from(parts[3], "hex");
-    const decipher = import_node_crypto7.default.createDecipheriv("aes-256-gcm", key, iv);
+    const decipher = import_node_crypto9.default.createDecipheriv("aes-256-gcm", key, iv);
     decipher.setAuthTag(tag);
     const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
     return decrypted.toString("utf8");
@@ -276754,7 +278581,7 @@ function detectNonImageSignature(buf) {
 function inspectMediaBuffer(buf, declaredFileName = "", declaredMimeType = "") {
   const sizeBytes = buf?.length ?? 0;
   const sizeLabel = formatMediaBytes(sizeBytes);
-  const declaredExt = import_node_path10.default.extname(declaredFileName || "").toLowerCase().replace(/^\./, "");
+  const declaredExt = import_node_path11.default.extname(declaredFileName || "").toLowerCase().replace(/^\./, "");
   const cleanDeclaredMime = String(declaredMimeType || "").split(";")[0].trim().toLowerCase();
   const declaredFormat = (declaredExt || cleanDeclaredMime || "unknown").toUpperCase();
   if (!Buffer.isBuffer(buf) || sizeBytes === 0) {
@@ -276934,7 +278761,7 @@ function inspectMediaBuffer(buf, declaredFileName = "", declaredMimeType = "") {
   };
 }
 function normalizeHostedFilename(originalName, canonicalExt) {
-  const baseRaw = import_node_path10.default.basename(String(originalName || "").trim() || `image.${canonicalExt}`);
+  const baseRaw = import_node_path11.default.basename(String(originalName || "").trim() || `image.${canonicalExt}`);
   const withoutExt = baseRaw.replace(/\.[^.]+$/, "");
   const slug = withoutExt.replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^\.+/, "").slice(0, 64) || "cuyara_image";
   return `${slug}.${canonicalExt}`;
@@ -277035,8 +278862,8 @@ var ImageHostingService = class {
   constructor(storageRootDir, logger, options) {
     this.uploadCache = /* @__PURE__ */ new Map();
     this.inFlightUploads = /* @__PURE__ */ new Map();
-    const resolvedRoot = import_node_path10.default.resolve(storageRootDir);
-    import_node_fs13.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path11.default.resolve(storageRootDir);
+    import_node_fs14.default.mkdirSync(resolvedRoot, { recursive: true });
     this.storageRootDir = resolvedRoot;
     this.settingsPath = resolveSafeSubpath(resolvedRoot, "image-hosting-settings.json");
     this.cachePath = resolveSafeSubpath(resolvedRoot, "image-hosting-cache.json");
@@ -277079,11 +278906,11 @@ var ImageHostingService = class {
     };
   }
   loadSettings() {
-    if (!import_node_fs13.default.existsSync(this.settingsPath)) {
+    if (!import_node_fs14.default.existsSync(this.settingsPath)) {
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs13.default.readFileSync(this.settingsPath, "utf8"));
+      const parsed = JSON.parse(import_node_fs14.default.readFileSync(this.settingsPath, "utf8"));
       const defaults = this.buildDefaultState(this.state?.dedupTtlMs);
       this.state = {
         provider: parsed.provider === "custom" ? "custom" : "zass-cdn",
@@ -277103,10 +278930,10 @@ var ImageHostingService = class {
     }
   }
   saveSettings() {
-    import_node_fs13.default.mkdirSync(this.storageRootDir, { recursive: true });
+    import_node_fs14.default.mkdirSync(this.storageRootDir, { recursive: true });
     const tmp = `${this.settingsPath}.tmp`;
-    import_node_fs13.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), { encoding: "utf8", mode: 384 });
-    import_node_fs13.default.renameSync(tmp, this.settingsPath);
+    import_node_fs14.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), { encoding: "utf8", mode: 384 });
+    import_node_fs14.default.renameSync(tmp, this.settingsPath);
   }
   isCacheEntryFresh(entry, nowMs = Date.now()) {
     if (this.state.dedupTtlMs <= 0) return false;
@@ -277124,9 +278951,9 @@ var ImageHostingService = class {
     return true;
   }
   loadUploadCache() {
-    if (!import_node_fs13.default.existsSync(this.cachePath)) return;
+    if (!import_node_fs14.default.existsSync(this.cachePath)) return;
     try {
-      const parsed = JSON.parse(import_node_fs13.default.readFileSync(this.cachePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs14.default.readFileSync(this.cachePath, "utf8"));
       const nowMs = Date.now();
       let pruned = 0;
       if (Array.isArray(parsed)) {
@@ -277146,11 +278973,11 @@ var ImageHostingService = class {
     }
   }
   saveUploadCache() {
-    import_node_fs13.default.mkdirSync(this.storageRootDir, { recursive: true });
+    import_node_fs14.default.mkdirSync(this.storageRootDir, { recursive: true });
     const entries = Array.from(this.uploadCache.values()).slice(-200);
     const tmp = `${this.cachePath}.tmp`;
-    import_node_fs13.default.writeFileSync(tmp, JSON.stringify(entries, null, 2), "utf8");
-    import_node_fs13.default.renameSync(tmp, this.cachePath);
+    import_node_fs14.default.writeFileSync(tmp, JSON.stringify(entries, null, 2), "utf8");
+    import_node_fs14.default.renameSync(tmp, this.cachePath);
   }
   clearUploadCache() {
     const count = this.uploadCache.size;
@@ -277310,7 +279137,7 @@ var ImageHostingService = class {
       );
     }
     const targetUrl = await this.assertSafeUploadUrl(this.state.uploadUrl);
-    const sha2562 = import_node_crypto8.default.createHash("sha256").update(rawBuf).digest("hex");
+    const sha2562 = import_node_crypto10.default.createHash("sha256").update(rawBuf).digest("hex");
     const dedupKey = `${this.state.provider}::${targetUrl}::${sha2562}`;
     if (!options?.forceReupload) {
       const cached = this.uploadCache.get(dedupKey);
@@ -277588,32 +279415,362 @@ var ImageHostingService = class {
   }
 };
 
+// server/sessionTransfer.ts
+var import_node_crypto11 = __toESM(require("node:crypto"), 1);
+var import_node_fs15 = __toESM(require("node:fs"), 1);
+var import_node_path12 = __toESM(require("node:path"), 1);
+var SESSION_TRANSFER_FORMAT = "CUYARA_CORE_WA_SESSION_TRANSFER_V1";
+var SESSION_TRANSFER_AAD = "com.cuyara.core:wa-session-transfer:v1";
+var SESSION_TRANSFER_SCHEMA_VERSION = 1;
+var MIN_PASSPHRASE_LENGTH3 = 8;
+var MAX_PASSPHRASE_LENGTH3 = 128;
+var MAX_KEY_FILE_BYTES = 2 * 1024 * 1024;
+var MAX_TOTAL_SESSION_BYTES = 16 * 1024 * 1024;
+var SessionTransferError = class extends Error {
+  constructor(code, message) {
+    super(message);
+    this.name = "SessionTransferError";
+    this.code = code;
+  }
+};
+var SAFE_KEY_FILENAME_REGEX = /^[a-zA-Z0-9._-]+\.json$/;
+var PROTOCOL_LIMITATIONS = [
+  "Kunci Android Keystore perangkat asal tidak pernah disalin karena terikat ke hardware masing-masing HP.",
+  "Sesi di perangkat lama tidak dihapus otomatis. Jangan jalankan dua perangkat dengan sesi Signal identik secara bersamaan agar WhatsApp tidak menolak/logged out.",
+  "Protokol WhatsApp tetap dapat menolak transfer sesi lintas perangkat jika session epoch atau pairing token sudah kedaluwarsa di server WhatsApp; jika ditolak, lakukan pairing ulang via QR atau Pairing Code."
+];
+function maskMeId(rawMeId) {
+  if (!rawMeId) return null;
+  const digits = normalizePhoneDigits(rawMeId.split(":")[0] ?? rawMeId.split("@")[0] ?? "");
+  if (!digits) return "masked";
+  return maskPhoneNumber(digits, true);
+}
+function isAllowedSignalKeyFilename(name) {
+  if (!name || name === "creds.json" || name === "session-meta.json") return false;
+  if (name.startsWith(".") || name.includes("..") || name.includes("/") || name.includes("\\")) return false;
+  if (/keystore|master|lock|corrupt|\.bak$/i.test(name)) return false;
+  return SAFE_KEY_FILENAME_REGEX.test(name);
+}
+function decodeStrictBase642(raw, fieldName) {
+  if (typeof raw !== "string") {
+    throw new SessionTransferError(
+      "CORRUPT_FILE",
+      `Header kriptografi sesi "${fieldName}" hilang atau tidak valid.`
+    );
+  }
+  const normalized = raw.replace(/\s+/g, "");
+  if (!normalized || normalized.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(normalized)) {
+    throw new SessionTransferError(
+      "CORRUPT_FILE",
+      `Data Base64 "${fieldName}" pada berkas transfer sesi rusak.`
+    );
+  }
+  return Buffer.from(normalized, "base64");
+}
+function parseEnvelopeInput(input) {
+  let candidate = input;
+  if (typeof candidate === "string") {
+    const cleaned = candidate.replace(/^\uFEFF/, "").trim();
+    if (!cleaned) {
+      throw new SessionTransferError("CORRUPT_FILE", "Berkas transfer sesi kosong.");
+    }
+    try {
+      candidate = JSON.parse(cleaned);
+    } catch {
+      throw new SessionTransferError("CORRUPT_FILE", "Berkas transfer sesi bukan JSON yang valid.");
+    }
+  }
+  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
+    throw new SessionTransferError("CORRUPT_FILE", "Struktur berkas transfer sesi tidak valid.");
+  }
+  const obj = candidate;
+  if (obj.envelope && typeof obj.envelope === "object" && !Array.isArray(obj.envelope)) {
+    return obj.envelope;
+  }
+  return obj;
+}
+function exportEncryptedWhatsAppSession(params) {
+  if (params.ownerConfirmedTransfer !== true) {
+    throw new SessionTransferError(
+      "CONFIRMATION_REQUIRED",
+      "Konfirmasi eksplisit pemilik wajib dicentang sebelum mengekspor sesi WhatsApp."
+    );
+  }
+  const secret = String(params.passphrase ?? "");
+  if (secret.length < MIN_PASSPHRASE_LENGTH3 || secret.length > MAX_PASSPHRASE_LENGTH3) {
+    throw new SessionTransferError(
+      "INVALID_PASSPHRASE",
+      `Passphrase transfer sesi wajib ${MIN_PASSPHRASE_LENGTH3}-${MAX_PASSPHRASE_LENGTH3} karakter.`
+    );
+  }
+  const resolvedDir = import_node_path12.default.resolve(params.sessionDir);
+  const credsPath = import_node_path12.default.join(resolvedDir, "creds.json");
+  if (!import_node_fs15.default.existsSync(credsPath)) {
+    throw new SessionTransferError(
+      "NO_ACTIVE_SESSION",
+      "Belum ada sesi WhatsApp terdaftar untuk diekspor."
+    );
+  }
+  const credsRaw = import_node_fs15.default.readFileSync(credsPath, "utf8");
+  const parsedCreds = parseAuthCredsJson(credsRaw);
+  if (!parsedCreds.valid || !parsedCreds.registered) {
+    throw new SessionTransferError(
+      "NO_ACTIVE_SESSION",
+      "Sesi WhatsApp belum terdaftar penuh (registered). Selesaikan pairing terlebih dahulu."
+    );
+  }
+  const keyFiles = {};
+  let totalBytes = Buffer.byteLength(credsRaw, "utf8");
+  const entries = import_node_fs15.default.readdirSync(resolvedDir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile() || entry.isSymbolicLink()) continue;
+    if (!isAllowedSignalKeyFilename(entry.name)) continue;
+    const filePath = import_node_path12.default.join(resolvedDir, entry.name);
+    const stat4 = import_node_fs15.default.statSync(filePath);
+    if (stat4.size > MAX_KEY_FILE_BYTES) continue;
+    totalBytes += stat4.size;
+    if (totalBytes > MAX_TOTAL_SESSION_BYTES) {
+      throw new SessionTransferError(
+        "APPLY_FAILED",
+        "Ukuran total kunci sesi melebihi batas aman transfer (16 MB)."
+      );
+    }
+    keyFiles[entry.name] = import_node_fs15.default.readFileSync(filePath, "utf8");
+  }
+  const meIdMasked = maskMeId(parsedCreds.meId);
+  const payload = {
+    schemaVersion: SESSION_TRANSFER_SCHEMA_VERSION,
+    sourceProduct: params.sourceProduct?.trim() || "CUYARA Core",
+    exportedAtMs: Date.now(),
+    meIdMasked,
+    credsJson: credsRaw,
+    keyFiles
+  };
+  const salt = import_node_crypto11.default.randomBytes(16);
+  const iv = import_node_crypto11.default.randomBytes(12);
+  const key = import_node_crypto11.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
+  const cipher = import_node_crypto11.default.createCipheriv("aes-256-gcm", key, iv);
+  cipher.setAAD(Buffer.from(SESSION_TRANSFER_AAD, "utf8"));
+  const plaintext = Buffer.from(JSON.stringify(payload), "utf8");
+  const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+  const authTag = cipher.getAuthTag();
+  const stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  const keyFilesCount = Object.keys(keyFiles).length;
+  const envelope = {
+    format: SESSION_TRANSFER_FORMAT,
+    schemaVersion: SESSION_TRANSFER_SCHEMA_VERSION,
+    algorithm: "aes-256-gcm",
+    kdf: "scrypt",
+    aad: SESSION_TRANSFER_AAD,
+    sourceProduct: payload.sourceProduct,
+    targetPackage: "com.cuyara.core",
+    createdAtIso: (/* @__PURE__ */ new Date()).toISOString(),
+    includesWhatsAppSession: true,
+    excludesKeystoreMasterKeys: true,
+    excludesAppCredentials: true,
+    meIdMasked,
+    keyFilesCount,
+    saltB64: salt.toString("base64"),
+    ivB64: iv.toString("base64"),
+    authTagB64: authTag.toString("base64"),
+    ciphertextB64: ciphertext.toString("base64")
+  };
+  return {
+    fileName: `cuyara-core-session-${stamp}.cuyara.session.enc`,
+    envelope,
+    meIdMasked,
+    keyFilesCount,
+    warnings: PROTOCOL_LIMITATIONS
+  };
+}
+function importEncryptedWhatsAppSession(params) {
+  if (params.ownerConfirmedTransfer !== true) {
+    throw new SessionTransferError(
+      "CONFIRMATION_REQUIRED",
+      "Konfirmasi eksplisit pemilik wajib dicentang sebelum mengimpor sesi WhatsApp."
+    );
+  }
+  const secret = String(params.passphrase ?? "");
+  if (secret.length < MIN_PASSPHRASE_LENGTH3 || secret.length > MAX_PASSPHRASE_LENGTH3) {
+    throw new SessionTransferError(
+      "INVALID_PASSPHRASE",
+      `Passphrase transfer sesi wajib ${MIN_PASSPHRASE_LENGTH3}-${MAX_PASSPHRASE_LENGTH3} karakter.`
+    );
+  }
+  const raw = parseEnvelopeInput(params.envelopeOrRaw);
+  if (raw.format !== SESSION_TRANSFER_FORMAT) {
+    if (raw.format === "CUYARA_CORE_CONFIG_MIGRATION_V1" || raw.format === "CUYARA_ENC_BACKUP_V1") {
+      throw new SessionTransferError(
+        "UNSUPPORTED_FORMAT",
+        "Berkas ini adalah bundel migrasi konfigurasi (.cuyara.mig.enc), bukan bundel transfer sesi WhatsApp (.cuyara.session.enc)."
+      );
+    }
+    throw new SessionTransferError(
+      "UNSUPPORTED_FORMAT",
+      `Format berkas transfer sesi "${String(raw.format ?? "tidak dikenal")}" tidak didukung.`
+    );
+  }
+  if (raw.schemaVersion !== void 0 && (typeof raw.schemaVersion !== "number" || !Number.isInteger(raw.schemaVersion) || raw.schemaVersion < 1 || raw.schemaVersion > SESSION_TRANSFER_SCHEMA_VERSION)) {
+    throw new SessionTransferError(
+      "UNSUPPORTED_FORMAT",
+      `Versi schema transfer sesi (${String(raw.schemaVersion)}) tidak didukung.`
+    );
+  }
+  if (raw.algorithm !== "aes-256-gcm" || raw.kdf !== "scrypt") {
+    throw new SessionTransferError(
+      "UNSUPPORTED_FORMAT",
+      "Algoritma kriptografi transfer sesi tidak didukung."
+    );
+  }
+  const salt = decodeStrictBase642(raw.saltB64, "saltB64");
+  const iv = decodeStrictBase642(raw.ivB64, "ivB64");
+  const authTag = decodeStrictBase642(raw.authTagB64, "authTagB64");
+  const ciphertext = decodeStrictBase642(raw.ciphertextB64, "ciphertextB64");
+  if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16 || ciphertext.length === 0) {
+    throw new SessionTransferError("CORRUPT_FILE", "Struktur kriptografi berkas transfer sesi korup.");
+  }
+  let decryptedUtf8 = "";
+  try {
+    const key = import_node_crypto11.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
+    const decipher = import_node_crypto11.default.createDecipheriv("aes-256-gcm", key, iv);
+    decipher.setAAD(Buffer.from(typeof raw.aad === "string" && raw.aad ? raw.aad : SESSION_TRANSFER_AAD, "utf8"));
+    decipher.setAuthTag(authTag);
+    const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+    decryptedUtf8 = decrypted.toString("utf8");
+  } catch {
+    throw new SessionTransferError(
+      "WRONG_PASSPHRASE",
+      "Gagal mendekripsi bundel transfer sesi. Passphrase salah atau berkas berubah."
+    );
+  }
+  let payload;
+  try {
+    payload = JSON.parse(decryptedUtf8);
+  } catch {
+    throw new SessionTransferError("CORRUPT_FILE", "Isi bundel transfer sesi korup.");
+  }
+  if (!payload || typeof payload !== "object" || typeof payload.credsJson !== "string") {
+    throw new SessionTransferError("INVALID_SESSION_DATA", "Bundel sesi tidak berisi creds.json yang sah.");
+  }
+  const parsedCreds = parseAuthCredsJson(payload.credsJson);
+  if (!parsedCreds.valid || !parsedCreds.registered) {
+    throw new SessionTransferError(
+      "INVALID_SESSION_DATA",
+      "Kredensial WhatsApp di dalam bundel tidak valid atau belum terdaftar."
+    );
+  }
+  const incomingKeyFiles = [];
+  if (payload.keyFiles && typeof payload.keyFiles === "object" && !Array.isArray(payload.keyFiles)) {
+    for (const [name, content] of Object.entries(payload.keyFiles)) {
+      if (!isAllowedSignalKeyFilename(name) || typeof content !== "string") {
+        throw new SessionTransferError(
+          "INVALID_SESSION_DATA",
+          `Nama berkas kunci sesi "${name}" tidak valid atau ditolak demi keamanan.`
+        );
+      }
+      incomingKeyFiles.push([name, content]);
+    }
+  }
+  const resolvedDir = import_node_path12.default.resolve(params.sessionDir);
+  import_node_fs15.default.mkdirSync(resolvedDir, { recursive: true });
+  const previousFiles = /* @__PURE__ */ new Map();
+  for (const entry of import_node_fs15.default.readdirSync(resolvedDir, { withFileTypes: true })) {
+    if (!entry.isFile() || entry.isSymbolicLink()) continue;
+    if (entry.name.endsWith(".json") || entry.name === "creds.json.bak") {
+      previousFiles.set(entry.name, import_node_fs15.default.readFileSync(import_node_path12.default.join(resolvedDir, entry.name), "utf8"));
+    }
+  }
+  try {
+    for (const name of previousFiles.keys()) {
+      if (name === "creds.json" || name === "creds.json.bak" || name === "session-meta.json" || isAllowedSignalKeyFilename(name)) {
+        const target = import_node_path12.default.join(resolvedDir, name);
+        if (import_node_fs15.default.existsSync(target)) import_node_fs15.default.unlinkSync(target);
+      }
+    }
+    atomicWriteFileWithFsync(import_node_path12.default.join(resolvedDir, "creds.json"), payload.credsJson);
+    atomicWriteFileWithFsync(import_node_path12.default.join(resolvedDir, "creds.json.bak"), payload.credsJson);
+    for (const [keyName, keyContent] of incomingKeyFiles) {
+      if (params.simulateWriteFailureForTest) {
+        throw new Error("Simulated disk write failure during session transfer");
+      }
+      const dst = import_node_path12.default.resolve(resolvedDir, keyName);
+      if (!dst.startsWith(`${resolvedDir}${import_node_path12.default.sep}`)) {
+        throw new SessionTransferError("INVALID_SESSION_DATA", "Path traversal terdeteksi pada kunci sesi.");
+      }
+      atomicWriteFileWithFsync(dst, keyContent);
+    }
+    if (params.simulateWriteFailureForTest) {
+      throw new Error("Simulated disk write failure during session transfer");
+    }
+    const meIdMasked = maskMeId(parsedCreds.meId) || payload.meIdMasked || null;
+    const now = Date.now();
+    const meta = {
+      schemaVersion: 2,
+      namespace: "transferred",
+      registered: true,
+      meIdMasked,
+      credsSha256: import_node_crypto11.default.createHash("sha256").update(payload.credsJson, "utf8").digest("hex"),
+      keysFilesCount: incomingKeyFiles.length,
+      savedAtMs: now,
+      backupUpdatedAtMs: now,
+      lastValidatedAtMs: now
+    };
+    atomicWriteFileWithFsync(import_node_path12.default.join(resolvedDir, "session-meta.json"), JSON.stringify(meta, null, 2));
+    return {
+      imported: true,
+      meIdMasked,
+      appliedFilesCount: 1 + incomingKeyFiles.length,
+      oldSessionPreservedWarning: "Sesi di perangkat lama TIDAK dihapus otomatis. Nonaktifkan bot pada perangkat lama sebelum menyambungkan sesi ini untuk menghindari bentrok.",
+      protocolLimitations: PROTOCOL_LIMITATIONS,
+      requiresReconnect: true
+    };
+  } catch (err2) {
+    try {
+      for (const entry of import_node_fs15.default.readdirSync(resolvedDir, { withFileTypes: true })) {
+        if (!entry.isFile() || entry.isSymbolicLink()) continue;
+        if (entry.name.endsWith(".json") || entry.name === "creds.json.bak") {
+          import_node_fs15.default.unlinkSync(import_node_path12.default.join(resolvedDir, entry.name));
+        }
+      }
+      for (const [prevName, prevContent] of previousFiles.entries()) {
+        atomicWriteFileWithFsync(import_node_path12.default.join(resolvedDir, prevName), prevContent);
+      }
+    } catch {
+    }
+    if (err2 instanceof SessionTransferError) throw err2;
+    throw new SessionTransferError(
+      "APPLY_FAILED",
+      err2 instanceof Error ? `Gagal menerapkan sesi WhatsApp (perubahan di-rollback): ${err2.message}` : "Gagal menerapkan sesi WhatsApp (perubahan di-rollback)."
+    );
+  }
+}
+
 // server/multiBotManager.ts
-var import_node_crypto28 = __toESM(require("node:crypto"), 1);
-var import_node_fs45 = __toESM(require("node:fs"), 1);
-var import_node_path41 = __toESM(require("node:path"), 1);
+var import_node_crypto29 = __toESM(require("node:crypto"), 1);
+var import_node_fs46 = __toESM(require("node:fs"), 1);
+var import_node_path42 = __toESM(require("node:path"), 1);
 
 // server/aiSettingsManager.ts
-var import_node_fs16 = __toESM(require("node:fs"), 1);
-var import_node_path13 = __toESM(require("node:path"), 1);
+var import_node_fs18 = __toESM(require("node:fs"), 1);
+var import_node_path15 = __toESM(require("node:path"), 1);
 
 // server/ecosystemServices.ts
-var import_node_fs15 = __toESM(require("node:fs"), 1);
+var import_node_fs17 = __toESM(require("node:fs"), 1);
 var import_node_os2 = __toESM(require("node:os"), 1);
-var import_node_path12 = __toESM(require("node:path"), 1);
+var import_node_path14 = __toESM(require("node:path"), 1);
 
 // server/geminiClient.ts
-var import_node_crypto9 = __toESM(require("node:crypto"), 1);
+var import_node_crypto12 = __toESM(require("node:crypto"), 1);
 
 // node_modules/@google/genai/dist/node/index.mjs
 var import_p_retry = __toESM(require_p_retry(), 1);
 var import_google_auth_library = __toESM(require_src8(), 1);
 var import_fs4 = require("fs");
-var fs18 = __toESM(require("fs/promises"), 1);
+var fs20 = __toESM(require("fs/promises"), 1);
 var import_promises6 = require("fs/promises");
 var import_node_stream3 = require("node:stream");
 var import_promises7 = require("node:stream/promises");
-var path11 = __toESM(require("path"), 1);
+var path13 = __toESM(require("path"), 1);
 var _defaultBaseGeminiUrl = void 0;
 var _defaultBaseVertexUrl = void 0;
 function getDefaultBaseUrls() {
@@ -282912,7 +285069,7 @@ var Batches = class extends BaseModule {
       params
     );
     const urlParams = body["_url"];
-    const path45 = formatMap("{model}:batchGenerateContent", urlParams);
+    const path46 = formatMap("{model}:batchGenerateContent", urlParams);
     const batch = body["batch"];
     const inputConfig = batch["inputConfig"];
     const requestsWrapper = inputConfig["requests"];
@@ -282933,7 +285090,7 @@ var Batches = class extends BaseModule {
     delete body["config"];
     delete body["_url"];
     delete body["_query"];
-    return { path: path45, body };
+    return { path: path46, body };
   }
   // Helper function to get the first GCS URI
   getGcsUri(src) {
@@ -282989,16 +285146,16 @@ var Batches = class extends BaseModule {
   async createInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createBatchJobParametersToVertex(this.apiClient, params);
-      path45 = formatMap("batchPredictionJobs", body["_url"]);
+      path46 = formatMap("batchPredictionJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -283013,12 +285170,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = createBatchJobParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{model}:batchGenerateContent", body["_url"]);
+      path46 = formatMap("{model}:batchGenerateContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -283043,18 +285200,18 @@ var Batches = class extends BaseModule {
   async createEmbeddingsInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createEmbeddingsBatchJobParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{model}:asyncBatchEmbedContent", body["_url"]);
+      path46 = formatMap("{model}:asyncBatchEmbedContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -283083,16 +285240,16 @@ var Batches = class extends BaseModule {
   async get(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getBatchJobParametersToVertex(this.apiClient, params);
-      path45 = formatMap("batchPredictionJobs/{name}", body["_url"]);
+      path46 = formatMap("batchPredictionJobs/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -283107,12 +285264,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = getBatchJobParametersToMldev(this.apiClient, params);
-      path45 = formatMap("batches/{name}", body["_url"]);
+      path46 = formatMap("batches/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -283140,16 +285297,16 @@ var Batches = class extends BaseModule {
    */
   async cancel(params) {
     var _a3, _b2, _c, _d;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = cancelBatchJobParametersToVertex(this.apiClient, params);
-      path45 = formatMap("batchPredictionJobs/{name}:cancel", body["_url"]);
+      path46 = formatMap("batchPredictionJobs/{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -283158,12 +285315,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = cancelBatchJobParametersToMldev(this.apiClient, params);
-      path45 = formatMap("batches/{name}:cancel", body["_url"]);
+      path46 = formatMap("batches/{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -283175,16 +285332,16 @@ var Batches = class extends BaseModule {
   async listInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listBatchJobsParametersToVertex(params);
-      path45 = formatMap("batchPredictionJobs", body["_url"]);
+      path46 = formatMap("batchPredictionJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -283207,12 +285364,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = listBatchJobsParametersToMldev(params);
-      path45 = formatMap("batches", body["_url"]);
+      path46 = formatMap("batches", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -283249,16 +285406,16 @@ var Batches = class extends BaseModule {
   async delete(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteBatchJobParametersToVertex(this.apiClient, params);
-      path45 = formatMap("batchPredictionJobs/{name}", body["_url"]);
+      path46 = formatMap("batchPredictionJobs/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -283279,12 +285436,12 @@ var Batches = class extends BaseModule {
       });
     } else {
       const body = deleteBatchJobParametersToMldev(this.apiClient, params);
-      path45 = formatMap("batches/{name}", body["_url"]);
+      path46 = formatMap("batches/{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -284237,16 +286394,16 @@ var Caches = class extends BaseModule {
   async create(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createCachedContentParametersToVertex(this.apiClient, params);
-      path45 = formatMap("cachedContents", body["_url"]);
+      path46 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -284260,12 +286417,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = createCachedContentParametersToMldev(this.apiClient, params);
-      path45 = formatMap("cachedContents", body["_url"]);
+      path46 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -284293,16 +286450,16 @@ var Caches = class extends BaseModule {
   async get(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getCachedContentParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -284316,12 +286473,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = getCachedContentParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -284349,16 +286506,16 @@ var Caches = class extends BaseModule {
   async delete(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteCachedContentParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -284381,12 +286538,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = deleteCachedContentParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -284426,16 +286583,16 @@ var Caches = class extends BaseModule {
   async update(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = updateCachedContentParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -284449,12 +286606,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = updateCachedContentParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -284471,16 +286628,16 @@ var Caches = class extends BaseModule {
   async listInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listCachedContentsParametersToVertex(params);
-      path45 = formatMap("cachedContents", body["_url"]);
+      path46 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -284503,12 +286660,12 @@ var Caches = class extends BaseModule {
       });
     } else {
       const body = listCachedContentsParametersToMldev(params);
-      path45 = formatMap("cachedContents", body["_url"]);
+      path46 = formatMap("cachedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -285048,18 +287205,18 @@ var Files$1 = class Files extends BaseModule {
   async listInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listFilesParametersToMldev(params);
-      path45 = formatMap("files", body["_url"]);
+      path46 = formatMap("files", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -285085,18 +287242,18 @@ var Files$1 = class Files extends BaseModule {
   async createInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createFileParametersToMldev(params);
-      path45 = formatMap("upload/{api_version}/files", body["_url"]);
+      path46 = formatMap("upload/{api_version}/files", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -285131,18 +287288,18 @@ var Files$1 = class Files extends BaseModule {
   async get(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getFileParametersToMldev(params);
-      path45 = formatMap("files/{file}", body["_url"]);
+      path46 = formatMap("files/{file}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -285172,18 +287329,18 @@ var Files$1 = class Files extends BaseModule {
   async delete(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteFileParametersToMldev(params);
-      path45 = formatMap("files/{file}", body["_url"]);
+      path46 = formatMap("files/{file}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -285209,18 +287366,18 @@ var Files$1 = class Files extends BaseModule {
   async registerFilesInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = internalRegisterFilesParametersToMldev(params);
-      path45 = formatMap("files:register", body["_url"]);
+      path46 = formatMap("files:register", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -285834,11 +287991,11 @@ var segmentSeparatorRE = /[/\\]/;
 var dotSegmentRE = /^(?:\.|%2e){1,2}$/i;
 var baseOverrideRE = /^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|[/\\]{2})/;
 function hasDotSegment(value) {
-  const path45 = value.replace(ignoredURLCharsRE, "").split(pathEndRE, 1)[0];
-  return (path45 !== null && path45 !== void 0 ? path45 : "").split(segmentSeparatorRE).some((part) => dotSegmentRE.test(part.replace(trimmedURLCharsRE, "")));
+  const path46 = value.replace(ignoredURLCharsRE, "").split(pathEndRE, 1)[0];
+  return (path46 !== null && path46 !== void 0 ? path46 : "").split(segmentSeparatorRE).some((part) => dotSegmentRE.test(part.replace(trimmedURLCharsRE, "")));
 }
-function overridesBaseURL(path45) {
-  return baseOverrideRE.test(path45.replace(ignoredURLCharsRE, "").replace(trimmedURLCharsRE, ""));
+function overridesBaseURL(path46) {
+  return baseOverrideRE.test(path46.replace(ignoredURLCharsRE, "").replace(trimmedURLCharsRE, ""));
 }
 function isBlankSegment(value) {
   return value.replace(trimmedURLCharsRE, "") === "";
@@ -285852,7 +288009,7 @@ function pathToFunc(pathPattern, options) {
   return function buildURLPath(params = {}) {
     const leadingContributors = [];
     let leadingSegmentFound = false;
-    const path45 = pathPattern.split("/").map((segment) => {
+    const path46 = pathPattern.split("/").map((segment) => {
       const contributors = [];
       const rendered = segment.replace(paramRE, function(_, placeholder) {
         if (!hasOwn.call(params, placeholder)) {
@@ -285880,10 +288037,10 @@ function pathToFunc(pathPattern, options) {
       }
       return rendered;
     }).join("/").replace(/^\/+/, "");
-    if ((options === null || options === void 0 ? void 0 : options.rejectDotSegments) && leadingContributors.length > 0 && overridesBaseURL(path45)) {
+    if ((options === null || options === void 0 ? void 0 : options.rejectDotSegments) && leadingContributors.length > 0 && overridesBaseURL(path46)) {
       throw parameterError(leadingContributors, "must not start the path with a URL scheme or '//'");
     }
-    return path45;
+    return path46;
   };
 }
 var ServerList = [
@@ -287241,16 +289398,16 @@ var ClientSDK = class {
   }
   _createRequest(context, conf, options) {
     var _a3, _b2, _c, _d, _e;
-    const { method, path: path45, query, headers: opHeaders, security } = conf;
+    const { method, path: path46, query, headers: opHeaders, security } = conf;
     const base = (_a3 = conf.baseURL) !== null && _a3 !== void 0 ? _a3 : this._baseURL;
     if (!base) {
       return ERR(new InvalidRequestError("No base URL provided for operation"));
     }
     const baseURL = new URL(base);
     let reqURL;
-    if (path45) {
+    if (path46) {
       baseURL.pathname = baseURL.pathname.replace(/\/+$/, "") + "/";
-      reqURL = new URL(path45, baseURL);
+      reqURL = new URL(path46, baseURL);
       if (!reqURL.search && baseURL.search) {
         reqURL.search = baseURL.search;
       }
@@ -287874,7 +290031,7 @@ async function $do$J(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -287905,7 +290062,7 @@ async function $do$J(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -287953,7 +290110,7 @@ async function $do$I(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -287983,7 +290140,7 @@ async function $do$I(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -288031,7 +290188,7 @@ async function $do$H(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -288061,7 +290218,7 @@ async function $do$H(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -288107,7 +290264,7 @@ async function $do$G(client, api_version, page_size, page_token, template, optio
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
     "page_token": payload === null || payload === void 0 ? void 0 : payload.page_token,
@@ -288142,7 +290299,7 @@ async function $do$G(client, api_version, page_size, page_token, template, optio
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -288193,7 +290350,7 @@ async function $do$F(client, id, body, api_version, update_mask, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "update_mask": payload.update_mask
   });
@@ -288227,7 +290384,7 @@ async function $do$F(client, id, body, api_version, update_mask, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body: body$,
@@ -288272,7 +290429,7 @@ async function $do$E(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -288303,7 +290460,7 @@ async function $do$E(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -288351,7 +290508,7 @@ async function $do$D(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -288381,7 +290538,7 @@ async function $do$D(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -288429,7 +290586,7 @@ async function $do$C(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -288459,7 +290616,7 @@ async function $do$C(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -288504,7 +290661,7 @@ async function $do$B(client, api_version, page_size, page_token, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
     "page_token": payload === null || payload === void 0 ? void 0 : payload.page_token
@@ -288538,7 +290695,7 @@ async function $do$B(client, api_version, page_size, page_token, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -288589,7 +290746,7 @@ async function $do$A(client, id, body, api_version, update_mask, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "update_mask": payload.update_mask
   });
@@ -288623,7 +290780,7 @@ async function $do$A(client, id, body, api_version, update_mask, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body: body$,
@@ -288740,7 +290897,7 @@ async function $do$z(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -288771,7 +290928,7 @@ async function $do$z(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -288819,7 +290976,7 @@ async function $do$y(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -288849,7 +291006,7 @@ async function $do$y(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -288897,7 +291054,7 @@ async function $do$x(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -288927,7 +291084,7 @@ async function $do$x(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -288972,7 +291129,7 @@ async function $do$w(client, api_version, page_size, page_token, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
     "page_token": payload === null || payload === void 0 ? void 0 : payload.page_token
@@ -289006,7 +291163,7 @@ async function $do$w(client, api_version, page_size, page_token, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -289057,7 +291214,7 @@ async function $do$v(client, id, body, api_version, update_mask, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "update_mask": payload.update_mask
   });
@@ -289091,7 +291248,7 @@ async function $do$v(client, id, body, api_version, update_mask, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body: body$,
@@ -289170,7 +291327,7 @@ async function $do$u(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -289201,7 +291358,7 @@ async function $do$u(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -289254,7 +291411,7 @@ async function $do$t(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -289285,7 +291442,7 @@ async function $do$t(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -289333,7 +291490,7 @@ async function $do$s(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -289363,7 +291520,7 @@ async function $do$s(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -289411,7 +291568,7 @@ async function $do$r(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -289441,7 +291598,7 @@ async function $do$r(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -289487,7 +291644,7 @@ async function $do$q(client, api_version, mode, page_size, page_token, options) 
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "mode": payload === null || payload === void 0 ? void 0 : payload.mode,
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
@@ -289522,7 +291679,7 @@ async function $do$q(client, api_version, mode, page_size, page_token, options) 
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -289549,14 +291706,14 @@ async function $do$q(client, api_version, mode, page_size, page_token, options) 
   }
   return [result, { status: "complete", request: req, response }];
 }
-function environmentsFilesList(client, environment, path45, api_version, page_size, page_token, recursive, options) {
-  return new APIPromise($do$p(client, environment, path45, api_version, page_size, page_token, recursive, options));
+function environmentsFilesList(client, environment, path46, api_version, page_size, page_token, recursive, options) {
+  return new APIPromise($do$p(client, environment, path46, api_version, page_size, page_token, recursive, options));
 }
-async function $do$p(client, environment, path45, api_version, page_size, page_token, recursive, options) {
+async function $do$p(client, environment, path46, api_version, page_size, page_token, recursive, options) {
   var _a3, _b2, _c;
   const input = {
     environment,
-    path: path45,
+    path: path46,
     api_version,
     page_size,
     page_token,
@@ -289645,18 +291802,18 @@ var Files2 = class extends ClientSDK {
   /**
    * Retrieves file metadata or directory contents from an environment's snapshot. To download file content, use the download URL returned in the response.
    */
-  list(environment, path45, params, options) {
-    return unwrapAsAPIPromise(environmentsFilesList(this, environment, path45, params === null || params === void 0 ? void 0 : params.api_version, params === null || params === void 0 ? void 0 : params.page_size, params === null || params === void 0 ? void 0 : params.page_token, params === null || params === void 0 ? void 0 : params.recursive, options));
+  list(environment, path46, params, options) {
+    return unwrapAsAPIPromise(environmentsFilesList(this, environment, path46, params === null || params === void 0 ? void 0 : params.api_version, params === null || params === void 0 ? void 0 : params.page_size, params === null || params === void 0 ? void 0 : params.page_token, params === null || params === void 0 ? void 0 : params.recursive, options));
   }
 };
-function environmentsInternalStartUpload(client, environment, path45, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
-  return new APIPromise($do$o(client, environment, path45, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options));
+function environmentsInternalStartUpload(client, environment, path46, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
+  return new APIPromise($do$o(client, environment, path46, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options));
 }
-async function $do$o(client, environment, path45, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
+async function $do$o(client, environment, path46, x_goog_upload_command, x_goog_upload_header_content_length, x_goog_upload_header_content_type, x_goog_upload_protocol, api_version, extract, overwrite, options) {
   var _a3, _b2, _c;
   const input = {
     environment,
-    path: path45,
+    path: path46,
     "X-Goog-Upload-Command": x_goog_upload_command,
     "X-Goog-Upload-Header-Content-Length": x_goog_upload_header_content_length,
     "X-Goog-Upload-Header-Content-Type": x_goog_upload_header_content_type,
@@ -289761,8 +291918,8 @@ var Internal = class extends ClientSDK {
    * Upload the file bytes to the URL returned in the `X-Goog-Upload-URL`
    * response header, using the resumable upload protocol.
    */
-  startUpload(environment, path45, params, options) {
-    return unwrapAsAPIPromise(environmentsInternalStartUpload(this, environment, path45, params["X-Goog-Upload-Command"], params["X-Goog-Upload-Header-Content-Length"], params["X-Goog-Upload-Header-Content-Type"], params["X-Goog-Upload-Protocol"], params.api_version, params.extract, params.overwrite, options));
+  startUpload(environment, path46, params, options) {
+    return unwrapAsAPIPromise(environmentsInternalStartUpload(this, environment, path46, params["X-Goog-Upload-Command"], params["X-Goog-Upload-Header-Content-Length"], params["X-Goog-Upload-Header-Content-Type"], params["X-Goog-Upload-Protocol"], params.api_version, params.extract, params.overwrite, options));
   }
 };
 var Environments = class extends ClientSDK {
@@ -289901,7 +292058,7 @@ async function $do$n(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -289931,7 +292088,7 @@ async function $do$n(client, id, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -289978,7 +292135,7 @@ async function $do$m(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: ((_b2 = input === null || input === void 0 ? void 0 : input.body) === null || _b2 === void 0 ? void 0 : _b2.stream) ? "text/event-stream" : "application/json"
@@ -290009,7 +292166,7 @@ async function $do$m(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -290063,7 +292220,7 @@ async function $do$l(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -290093,7 +292250,7 @@ async function $do$l(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -290147,7 +292304,7 @@ async function $do$k(client, id, api_version, include_input, last_event_id, stre
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "include_input": payload.include_input,
     "last_event_id": payload.last_event_id,
@@ -290182,7 +292339,7 @@ async function $do$k(client, id, api_version, include_input, last_event_id, stre
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -290238,7 +292395,7 @@ async function $do$j(client, interaction_id, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -290269,7 +292426,7 @@ async function $do$j(client, interaction_id, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -290322,7 +292479,7 @@ async function $do$i(client, interaction_id, auth_token, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -290352,7 +292509,7 @@ async function $do$i(client, interaction_id, auth_token, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -290437,7 +292594,7 @@ async function $do$h(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -290468,7 +292625,7 @@ async function $do$h(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -290516,7 +292673,7 @@ async function $do$g(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -290546,7 +292703,7 @@ async function $do$g(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -290594,7 +292751,7 @@ async function $do$f(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -290624,7 +292781,7 @@ async function $do$f(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -290674,7 +292831,7 @@ async function $do$e(client, trigger_id, api_version, page_size, page_token, opt
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "page_size": payload.page_size,
     "page_token": payload.page_token
@@ -290708,7 +292865,7 @@ async function $do$e(client, trigger_id, api_version, page_size, page_token, opt
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -290755,7 +292912,7 @@ async function $do$d(client, api_version, filter, page_size, page_token, options
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "filter": payload === null || payload === void 0 ? void 0 : payload.filter,
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
@@ -290790,7 +292947,7 @@ async function $do$d(client, api_version, filter, page_size, page_token, options
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -290839,7 +292996,7 @@ async function $do$c(client, trigger_id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -290869,7 +293026,7 @@ async function $do$c(client, trigger_id, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -290918,7 +293075,7 @@ async function $do$b(client, id, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -290949,7 +293106,7 @@ async function $do$b(client, id, body, api_version, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -291040,7 +293197,7 @@ async function $do$a(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -291071,7 +293228,7 @@ async function $do$a(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -291119,7 +293276,7 @@ async function $do$9(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -291149,7 +293306,7 @@ async function $do$9(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -291197,7 +293354,7 @@ async function $do$8(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -291227,7 +293384,7 @@ async function $do$8(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -291281,7 +293438,7 @@ async function $do$7(client, api_version, accent, contexts, gender, language_cod
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "accent": payload === null || payload === void 0 ? void 0 : payload.accent,
     "context": payload === null || payload === void 0 ? void 0 : payload.contexts,
@@ -291324,7 +293481,7 @@ async function $do$7(client, api_version, accent, contexts, gender, language_cod
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -291401,7 +293558,7 @@ async function $do$6(client, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -291432,7 +293589,7 @@ async function $do$6(client, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -291480,7 +293637,7 @@ async function $do$5(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -291510,7 +293667,7 @@ async function $do$5(client, id, api_version, options) {
     security: requestSecurity,
     method: "DELETE",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -291558,7 +293715,7 @@ async function $do$4(client, id, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     Accept: "application/json"
   }));
@@ -291588,7 +293745,7 @@ async function $do$4(client, id, api_version, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body,
     userAgent: client._options.user_agent,
@@ -291633,7 +293790,7 @@ async function $do$3(client, api_version, page_size, page_token, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "page_size": payload === null || payload === void 0 ? void 0 : payload.page_size,
     "page_token": payload === null || payload === void 0 ? void 0 : payload.page_token
@@ -291667,7 +293824,7 @@ async function $do$3(client, api_version, page_size, page_token, options) {
     security: requestSecurity,
     method: "GET",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body,
@@ -291717,7 +293874,7 @@ async function $do$2(client, id, api_version, body, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -291748,7 +293905,7 @@ async function $do$2(client, id, api_version, body, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -291797,7 +293954,7 @@ async function $do$1(client, id, body, api_version, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json"
@@ -291828,7 +293985,7 @@ async function $do$1(client, id, body, api_version, options) {
     security: requestSecurity,
     method: "POST",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     body: body$,
     userAgent: client._options.user_agent,
@@ -291878,7 +294035,7 @@ async function $do(client, id, body, api_version, update_mask, options) {
   if (!pathResult.ok) {
     return [pathResult, { status: "invalid" }];
   }
-  const path45 = pathResult.value;
+  const path46 = pathResult.value;
   const query = encodeFormQuery({
     "update_mask": payload.update_mask
   });
@@ -291912,7 +294069,7 @@ async function $do(client, id, body, api_version, update_mask, options) {
     security: requestSecurity,
     method: "PATCH",
     baseURL: options === null || options === void 0 ? void 0 : options.server_url,
-    path: path45,
+    path: path46,
     headers,
     query,
     body: body$,
@@ -292654,8 +294811,8 @@ var GeminiNextGenEnvironmentFiles = class {
       try {
         const req = globalThis.require;
         if (req) {
-          const fs54 = req("fs");
-          buffer = fs54.readFileSync(params.file);
+          const fs55 = req("fs");
+          buffer = fs55.readFileSync(params.file);
         }
       } catch (_j) {
       }
@@ -292663,8 +294820,8 @@ var GeminiNextGenEnvironmentFiles = class {
         try {
           const mod = (_b2 = (_a3 = globalThis.process.mainModule) === null || _a3 === void 0 ? void 0 : _a3.require) !== null && _b2 !== void 0 ? _b2 : globalThis.require;
           if (mod) {
-            const fs54 = mod("fs");
-            buffer = fs54.readFileSync(params.file);
+            const fs55 = mod("fs");
+            buffer = fs55.readFileSync(params.file);
           }
         } catch (_k) {
         }
@@ -298313,15 +300470,15 @@ var ApiClient = class {
       throw new Error("HTTP options are not correctly set.");
     }
   }
-  resolveApiVersionInPath(path45, apiVersion) {
+  resolveApiVersionInPath(path46, apiVersion) {
     const placeholder = "{api_version}";
     if (apiVersion !== "") {
-      return path45.replaceAll(placeholder, apiVersion);
+      return path46.replaceAll(placeholder, apiVersion);
     }
-    return path45.replaceAll(`${placeholder}/`, "").replaceAll(`/${placeholder}`, "").replaceAll(placeholder, "");
+    return path46.replaceAll(`${placeholder}/`, "").replaceAll(`/${placeholder}`, "").replaceAll(placeholder, "");
   }
-  constructUrl(path45, httpOptions, prependProjectLocation) {
-    if (path45.includes("{api_version}")) {
+  constructUrl(path46, httpOptions, prependProjectLocation) {
+    if (path46.includes("{api_version}")) {
       if (!httpOptions || httpOptions.baseUrl === void 0 || httpOptions.apiVersion === void 0) {
         throw new Error("HTTP options are not correctly set.");
       }
@@ -298330,7 +300487,7 @@ var ApiClient = class {
       if (prependProjectLocation) {
         urlElement2.push(this.getBaseResourcePath());
       }
-      const resolvedPath = this.resolveApiVersionInPath(path45, httpOptions.apiVersion);
+      const resolvedPath = this.resolveApiVersionInPath(path46, httpOptions.apiVersion);
       if (resolvedPath !== "") {
         urlElement2.push(resolvedPath);
       }
@@ -298340,8 +300497,8 @@ var ApiClient = class {
     if (prependProjectLocation) {
       urlElement.push(this.getBaseResourcePath());
     }
-    if (path45 !== "") {
-      urlElement.push(path45);
+    if (path46 !== "") {
+      urlElement.push(path46);
     }
     const url = new URL(`${urlElement.join("/")}`);
     return url;
@@ -298643,13 +300800,13 @@ var ApiClient = class {
     if (mimeType === void 0 || mimeType === "") {
       throw new Error("Can not determine mimeType. Please provide mimeType in the config.");
     }
-    const path45 = `upload/{api_version}/${fileSearchStoreName}:uploadToFileSearchStore`;
+    const path46 = `upload/{api_version}/${fileSearchStoreName}:uploadToFileSearchStore`;
     const fileName = this.getFileName(file);
     const body = {};
     if (config != null) {
       uploadToFileSearchStoreConfigToMldev(config, body);
     }
-    const uploadUrl = await this.fetchUploadUrl(path45, sizeBytes, mimeType, fileName, body, config === null || config === void 0 ? void 0 : config.httpOptions);
+    const uploadUrl = await this.fetchUploadUrl(path46, sizeBytes, mimeType, fileName, body, config === null || config === void 0 ? void 0 : config.httpOptions);
     return uploader.uploadToFileSearchStore(file, uploadUrl, this);
   }
   /**
@@ -298662,11 +300819,11 @@ var ApiClient = class {
     const downloader = this.clientOptions.downloader;
     await downloader.download(params, this);
   }
-  async fetchUploadUrl(path45, sizeBytes, mimeType, fileName, body, configHttpOptions) {
+  async fetchUploadUrl(path46, sizeBytes, mimeType, fileName, body, configHttpOptions) {
     var _a3;
     const httpOptions = Object.assign(Object.assign({}, configHttpOptions), { headers: Object.assign(Object.assign(Object.assign({}, configHttpOptions === null || configHttpOptions === void 0 ? void 0 : configHttpOptions.headers), { "Content-Type": "application/json", "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start", "X-Goog-Upload-Header-Content-Length": `${sizeBytes}`, "X-Goog-Upload-Header-Content-Type": `${mimeType}` }), fileName ? { "X-Goog-Upload-File-Name": fileName } : {}) });
     const httpResponse = await this.request({
-      path: path45,
+      path: path46,
       body: JSON.stringify(body),
       httpMethod: "POST",
       httpOptions
@@ -300283,16 +302440,16 @@ var Models = class _Models extends BaseModule {
   async generateContentInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateContentParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:generateContent", body["_url"]);
+      path46 = formatMap("{model}:generateContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300315,12 +302472,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = generateContentParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{model}:generateContent", body["_url"]);
+      path46 = formatMap("{model}:generateContent", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300346,17 +302503,17 @@ var Models = class _Models extends BaseModule {
   async generateContentStreamInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateContentParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
+      path46 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       const apiClient = this.apiClient;
       response = apiClient.requestStream({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300392,13 +302549,13 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = generateContentParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
+      path46 = formatMap("{model}:streamGenerateContent?alt=sse", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       const apiClient = this.apiClient;
       response = apiClient.requestStream({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300458,7 +302615,7 @@ var Models = class _Models extends BaseModule {
   async embedContentInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = embedContentParametersPrivateToVertex(this.apiClient, params, params);
@@ -300468,12 +302625,12 @@ var Models = class _Models extends BaseModule {
       } else if (params.embeddingApiType === EmbeddingApiType.EMBED_CONTENT) {
         endpointUrl = "{model}:embedContent";
       }
-      path45 = formatMap(endpointUrl, body["_url"]);
+      path46 = formatMap(endpointUrl, body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300496,12 +302653,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = embedContentParametersPrivateToMldev(this.apiClient, params);
-      path45 = formatMap("{model}:batchEmbedContents", body["_url"]);
+      path46 = formatMap("{model}:batchEmbedContents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300530,16 +302687,16 @@ var Models = class _Models extends BaseModule {
   async generateImagesInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateImagesParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:predict", body["_url"]);
+      path46 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300570,16 +302727,16 @@ var Models = class _Models extends BaseModule {
   async editImageInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = editImageParametersInternalToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:predict", body["_url"]);
+      path46 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300610,16 +302767,16 @@ var Models = class _Models extends BaseModule {
   async upscaleImageInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = upscaleImageAPIParametersInternalToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:predict", body["_url"]);
+      path46 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300671,16 +302828,16 @@ var Models = class _Models extends BaseModule {
   async recontextImage(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = recontextImageParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:predict", body["_url"]);
+      path46 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300722,16 +302879,16 @@ var Models = class _Models extends BaseModule {
   async segmentImage(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = segmentImageParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:predict", body["_url"]);
+      path46 = formatMap("{model}:predict", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -300761,16 +302918,16 @@ var Models = class _Models extends BaseModule {
   async get(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getModelParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -300785,12 +302942,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = getModelParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -300808,16 +302965,16 @@ var Models = class _Models extends BaseModule {
   async listInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listModelsParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{models_url}", body["_url"]);
+      path46 = formatMap("{models_url}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -300840,12 +302997,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = listModelsParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{models_url}", body["_url"]);
+      path46 = formatMap("{models_url}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -300888,16 +303045,16 @@ var Models = class _Models extends BaseModule {
   async update(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = updateModelParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}", body["_url"]);
+      path46 = formatMap("{model}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -300912,12 +303069,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = updateModelParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "PATCH",
@@ -300946,16 +303103,16 @@ var Models = class _Models extends BaseModule {
   async delete(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = deleteModelParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -300978,12 +303135,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = deleteModelParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -301025,16 +303182,16 @@ var Models = class _Models extends BaseModule {
   async countTokens(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = countTokensParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:countTokens", body["_url"]);
+      path46 = formatMap("{model}:countTokens", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -301057,12 +303214,12 @@ var Models = class _Models extends BaseModule {
       });
     } else {
       const body = countTokensParametersToMldev(this.apiClient, params);
-      path45 = formatMap("{model}:countTokens", body["_url"]);
+      path46 = formatMap("{model}:countTokens", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -301106,16 +303263,16 @@ var Models = class _Models extends BaseModule {
   async computeTokens(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = computeTokensParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:computeTokens", body["_url"]);
+      path46 = formatMap("{model}:computeTokens", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -301146,16 +303303,16 @@ var Models = class _Models extends BaseModule {
   async generateVideosInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = generateVideosParametersToVertex(this.apiClient, params);
-      path45 = formatMap("{model}:predictLongRunning", body["_url"]);
+      path46 = formatMap("{model}:predictLongRunning", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -301262,16 +303419,16 @@ var Operations = class extends BaseModule {
   async getVideosOperationInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getOperationParametersToVertex(params);
-      path45 = formatMap("{operationName}", body["_url"]);
+      path46 = formatMap("{operationName}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -301283,12 +303440,12 @@ var Operations = class extends BaseModule {
       return response;
     } else {
       const body = getOperationParametersToMldev(params);
-      path45 = formatMap("{operationName}", body["_url"]);
+      path46 = formatMap("{operationName}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -301303,16 +303460,16 @@ var Operations = class extends BaseModule {
   async fetchPredictVideosOperationInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = fetchPredictOperationParametersToVertex(params);
-      path45 = formatMap("{resourceName}:fetchPredictOperation", body["_url"]);
+      path46 = formatMap("{resourceName}:fetchPredictOperation", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -302005,20 +304162,20 @@ var Tokens = class extends BaseModule {
   async create(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("The client.tokens.create method is only supported by the Gemini Developer API.");
     } else {
       const body = createAuthTokenParametersToMldev(this.apiClient, params);
-      path45 = formatMap("auth_tokens", body["_url"]);
+      path46 = formatMap("auth_tokens", body["_url"]);
       queryParams = body["_query"];
       delete body["config"];
       delete body["_url"];
       delete body["_query"];
       const transformedBody = convertBidiSetupToTokenSetup(body, params.config);
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(transformedBody),
         httpMethod: "POST",
@@ -302128,18 +304285,18 @@ var Documents = class extends BaseModule {
   async get(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getDocumentParametersToMldev(params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -302160,18 +304317,18 @@ var Documents = class extends BaseModule {
    */
   async delete(params) {
     var _a3, _b2;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteDocumentParametersToMldev(params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -302183,18 +304340,18 @@ var Documents = class extends BaseModule {
   async listInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listDocumentsParametersToMldev(params);
-      path45 = formatMap("{parent}/documents", body["_url"]);
+      path46 = formatMap("{parent}/documents", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -302296,23 +304453,23 @@ var FileSearchStores = class extends BaseModule {
       throw new Error(`Invalid uri format (no path): ${uri}`);
     }
     validateUrlPathParameter("uri", rawPath);
-    let path45;
+    let path46;
     try {
-      path45 = decodeURIComponent(rawPath);
+      path46 = decodeURIComponent(rawPath);
     } catch (_b2) {
       throw new Error(`Invalid uri format: ${uri}`);
     }
-    validateUrlPathParameter("uri", path45);
-    if (path45.includes("%")) {
+    validateUrlPathParameter("uri", path46);
+    if (path46.includes("%")) {
       throw new Error(`Invalid uri format (disallowed character in path): ${uri}`);
     }
-    if (path45.startsWith("/")) {
-      path45 = path45.slice(1);
+    if (path46.startsWith("/")) {
+      path46 = path46.slice(1);
     }
-    if (!path45 || path45.startsWith("/") || path45.endsWith("/") || path45.includes("//") || !path45.includes("/media/")) {
+    if (!path46 || path46.startsWith("/") || path46.endsWith("/") || path46.includes("//") || !path46.includes("/media/")) {
       throw new Error(`Invalid uri format: ${uri}. Expected to contain /media/`);
     }
-    return path45;
+    return path46;
   }
   /**
    * Downloads media using a Media ID or URI.
@@ -302356,18 +304513,18 @@ var FileSearchStores = class extends BaseModule {
   async create(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createFileSearchStoreParametersToMldev(this.apiClient, params);
-      path45 = formatMap("fileSearchStores", body["_url"]);
+      path46 = formatMap("fileSearchStores", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -302390,18 +304547,18 @@ var FileSearchStores = class extends BaseModule {
   async get(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = getFileSearchStoreParametersToMldev(params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -302422,18 +304579,18 @@ var FileSearchStores = class extends BaseModule {
    */
   async delete(params) {
     var _a3, _b2;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = deleteFileSearchStoreParametersToMldev(params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       await this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "DELETE",
@@ -302445,18 +304602,18 @@ var FileSearchStores = class extends BaseModule {
   async listInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = listFileSearchStoresParametersToMldev(params);
-      path45 = formatMap("fileSearchStores", body["_url"]);
+      path46 = formatMap("fileSearchStores", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -302476,18 +304633,18 @@ var FileSearchStores = class extends BaseModule {
   async uploadToFileSearchStoreInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = uploadToFileSearchStoreParametersToMldev(params);
-      path45 = formatMap("upload/{api_version}/{file_search_store_name}:uploadToFileSearchStore", body["_url"]);
+      path46 = formatMap("upload/{api_version}/{file_search_store_name}:uploadToFileSearchStore", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -302515,18 +304672,18 @@ var FileSearchStores = class extends BaseModule {
   async importFile(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = importFileParametersToMldev(params);
-      path45 = formatMap("{file_search_store_name}:importFile", body["_url"]);
+      path46 = formatMap("{file_search_store_name}:importFile", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -304304,16 +306461,16 @@ var Tunings = class extends BaseModule {
   async getInternal(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = getTuningJobParametersToVertex(params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -304334,12 +306491,12 @@ var Tunings = class extends BaseModule {
       });
     } else {
       const body = getTuningJobParametersToMldev(params);
-      path45 = formatMap("{name}", body["_url"]);
+      path46 = formatMap("{name}", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -304363,16 +306520,16 @@ var Tunings = class extends BaseModule {
   async listInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = listTuningJobsParametersToVertex(params);
-      path45 = formatMap("tuningJobs", body["_url"]);
+      path46 = formatMap("tuningJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "GET",
@@ -304411,16 +306568,16 @@ var Tunings = class extends BaseModule {
   async cancel(params) {
     var _a3, _b2, _c, _d;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = cancelTuningJobParametersToVertex(params);
-      path45 = formatMap("{name}:cancel", body["_url"]);
+      path46 = formatMap("{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -304443,12 +306600,12 @@ var Tunings = class extends BaseModule {
       });
     } else {
       const body = cancelTuningJobParametersToMldev(params);
-      path45 = formatMap("{name}:cancel", body["_url"]);
+      path46 = formatMap("{name}:cancel", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -304474,16 +306631,16 @@ var Tunings = class extends BaseModule {
   async tuneInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = createTuningJobParametersPrivateToVertex(params, params);
-      path45 = formatMap("tuningJobs", body["_url"]);
+      path46 = formatMap("tuningJobs", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -304509,18 +306666,18 @@ var Tunings = class extends BaseModule {
   async tuneMldevInternal(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       throw new Error("This method is only supported by the Gemini Developer API.");
     } else {
       const body = createTuningJobParametersPrivateToMldev(params);
-      path45 = formatMap("tunedModels", body["_url"]);
+      path46 = formatMap("tunedModels", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -304544,16 +306701,16 @@ var Tunings = class extends BaseModule {
   async validateReward(params) {
     var _a3, _b2;
     let response;
-    let path45 = "";
+    let path46 = "";
     let queryParams = {};
     if (this.apiClient.isVertexAI()) {
       const body = validateRewardParametersToVertex(params);
-      path45 = formatMap("{parent}/tuningJobs:validateReinforcementTuningReward", body["_url"]);
+      path46 = formatMap("{parent}/tuningJobs:validateReinforcementTuningReward", body["_url"]);
       queryParams = body["_query"];
       delete body["_url"];
       delete body["_query"];
       response = this.apiClient.request({
-        path: path45,
+        path: path46,
         queryParams,
         body: JSON.stringify(body),
         httpMethod: "POST",
@@ -304666,7 +306823,7 @@ var NodeUploader = class {
   async stat(file) {
     const fileStat = { size: 0, type: void 0 };
     if (typeof file === "string") {
-      const originalStat = await fs18.stat(file);
+      const originalStat = await fs20.stat(file);
       fileStat.size = originalStat.size;
       fileStat.type = this.inferMimeType(file);
       return fileStat;
@@ -304812,9 +306969,9 @@ var NodeUploader = class {
     let response = new HttpResponse(new Response());
     let uploadCommand = "upload";
     let fileHandle;
-    const fileName = path11.basename(file);
+    const fileName = path13.basename(file);
     try {
-      fileHandle = await fs18.open(file, "r");
+      fileHandle = await fs20.open(file, "r");
       if (!fileHandle) {
         throw new Error(`Failed to open file`);
       }
@@ -305097,7 +307254,7 @@ function registerGlobalGeminiConfigResolver(resolver) {
   globalConfigResolver = resolver;
 }
 function hashApiKeyFingerprint(apiKey) {
-  return import_node_crypto9.default.createHash("sha256").update(apiKey, "utf8").digest("hex").slice(0, 24);
+  return import_node_crypto12.default.createHash("sha256").update(apiKey, "utf8").digest("hex").slice(0, 24);
 }
 function clearGeminiClientCache() {
   clientCache.clear();
@@ -305445,16 +307602,16 @@ async function validateSafeWebhookUrl(rawUrl) {
   return validateSafeExternalUrl(rawUrl, "Webhook");
 }
 function getDirectorySizeBytes(dirPath) {
-  if (!import_node_fs15.default.existsSync(dirPath)) return 0;
+  if (!import_node_fs17.default.existsSync(dirPath)) return 0;
   let total = 0;
-  const entries = import_node_fs15.default.readdirSync(dirPath, { withFileTypes: true });
+  const entries = import_node_fs17.default.readdirSync(dirPath, { withFileTypes: true });
   for (const entry of entries) {
-    const full = import_node_path12.default.join(dirPath, entry.name);
+    const full = import_node_path14.default.join(dirPath, entry.name);
     if (entry.isDirectory()) {
       total += getDirectorySizeBytes(full);
     } else if (entry.isFile()) {
       try {
-        total += import_node_fs15.default.statSync(full).size;
+        total += import_node_fs17.default.statSync(full).size;
       } catch {
       }
     }
@@ -305464,20 +307621,20 @@ function getDirectorySizeBytes(dirPath) {
 var PriorityDirectory = class {
   constructor(storageRootDir, configManager) {
     this.entries = [];
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "priority.json");
     this.configManager = configManager;
     this.load();
     this.syncFromConfig();
   }
   load() {
-    if (!import_node_fs15.default.existsSync(this.filePath)) {
+    if (!import_node_fs17.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.filePath, "utf8"));
       if (Array.isArray(parsed)) {
         this.entries = parsed;
       }
@@ -305487,8 +307644,8 @@ var PriorityDirectory = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs15.default.writeFileSync(tmp, JSON.stringify(this.entries, null, 2), "utf8");
-    import_node_fs15.default.renameSync(tmp, this.filePath);
+    import_node_fs17.default.writeFileSync(tmp, JSON.stringify(this.entries, null, 2), "utf8");
+    import_node_fs17.default.renameSync(tmp, this.filePath);
   }
   syncFromConfig() {
     const cfgNums = (this.configManager.get().priorityNumbers ?? []).map((n) => normalizePhoneDigits(n)).filter((n) => n.length >= 6);
@@ -305569,18 +307726,18 @@ var PriorityDirectory = class {
 var KeywordAlertManager = class {
   constructor(storageRootDir) {
     this.rules = [];
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "alerts.json");
     this.load();
   }
   load() {
-    if (!import_node_fs15.default.existsSync(this.filePath)) {
+    if (!import_node_fs17.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.filePath, "utf8"));
       if (Array.isArray(parsed)) this.rules = parsed;
     } catch {
       this.rules = [];
@@ -305588,8 +307745,8 @@ var KeywordAlertManager = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs15.default.writeFileSync(tmp, JSON.stringify(this.rules, null, 2), "utf8");
-    import_node_fs15.default.renameSync(tmp, this.filePath);
+    import_node_fs17.default.writeFileSync(tmp, JSON.stringify(this.rules, null, 2), "utf8");
+    import_node_fs17.default.renameSync(tmp, this.filePath);
   }
   list() {
     return this.rules.map((r2) => ({ ...r2 }));
@@ -305651,18 +307808,18 @@ var KeywordAlertManager = class {
 var ContactMonitorManager = class {
   constructor(storageRootDir) {
     this.entries = [];
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "monitors.json");
     this.load();
   }
   load() {
-    if (!import_node_fs15.default.existsSync(this.filePath)) {
+    if (!import_node_fs17.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.filePath, "utf8"));
       if (Array.isArray(parsed)) this.entries = parsed;
     } catch {
       this.entries = [];
@@ -305670,8 +307827,8 @@ var ContactMonitorManager = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs15.default.writeFileSync(tmp, JSON.stringify(this.entries, null, 2), "utf8");
-    import_node_fs15.default.renameSync(tmp, this.filePath);
+    import_node_fs17.default.writeFileSync(tmp, JSON.stringify(this.entries, null, 2), "utf8");
+    import_node_fs17.default.renameSync(tmp, this.filePath);
   }
   list() {
     return this.entries.map((e2) => ({ ...e2 }));
@@ -305794,19 +307951,19 @@ var GroupManager = class {
     this.mediaSpamBuckets = /* @__PURE__ */ new Map();
     this.warnings = /* @__PURE__ */ new Map();
     this.lastScheduleActionKey = null;
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "group-settings.json");
     this.warningsPath = resolveSafeSubpath(resolvedRoot, "group-warnings.json");
     this.logger = logger;
     this.load();
   }
   load() {
-    if (!import_node_fs15.default.existsSync(this.filePath)) {
+    if (!import_node_fs17.default.existsSync(this.filePath)) {
       this.save();
     } else {
       try {
-        const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.filePath, "utf8"));
+        const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.filePath, "utf8"));
         this.settings = {
           ...DEFAULT_GROUP_SETTINGS,
           ...parsed,
@@ -305818,9 +307975,9 @@ var GroupManager = class {
         this.settings = { ...DEFAULT_GROUP_SETTINGS };
       }
     }
-    if (import_node_fs15.default.existsSync(this.warningsPath)) {
+    if (import_node_fs17.default.existsSync(this.warningsPath)) {
       try {
-        const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.warningsPath, "utf8"));
+        const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.warningsPath, "utf8"));
         if (Array.isArray(parsed)) {
           const migrated = /* @__PURE__ */ new Map();
           let changed = false;
@@ -305860,17 +308017,17 @@ var GroupManager = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs15.default.writeFileSync(tmp, JSON.stringify(this.settings, null, 2), "utf8");
-    import_node_fs15.default.renameSync(tmp, this.filePath);
+    import_node_fs17.default.writeFileSync(tmp, JSON.stringify(this.settings, null, 2), "utf8");
+    import_node_fs17.default.renameSync(tmp, this.filePath);
   }
   saveWarnings() {
     const tmp = `${this.warningsPath}.tmp`;
-    import_node_fs15.default.writeFileSync(
+    import_node_fs17.default.writeFileSync(
       tmp,
       JSON.stringify(Array.from(this.warnings.values()).slice(0, 500), null, 2),
       "utf8"
     );
-    import_node_fs15.default.renameSync(tmp, this.warningsPath);
+    import_node_fs17.default.renameSync(tmp, this.warningsPath);
   }
   getSettings() {
     return {
@@ -306146,20 +308303,20 @@ var WebhookManager = class {
   constructor(storageRootDir, logger, onDispatchStats) {
     this.endpoints = [];
     this.logs = [];
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "webhooks.json");
     this.logger = logger;
     this.onDispatchStats = onDispatchStats;
     this.load();
   }
   load() {
-    if (!import_node_fs15.default.existsSync(this.filePath)) {
+    if (!import_node_fs17.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.filePath, "utf8"));
       this.endpoints = Array.isArray(parsed.endpoints) ? parsed.endpoints : [];
       this.logs = Array.isArray(parsed.logs) ? parsed.logs.slice(0, 120) : [];
     } catch {
@@ -306169,12 +308326,12 @@ var WebhookManager = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs15.default.writeFileSync(
+    import_node_fs17.default.writeFileSync(
       tmp,
       JSON.stringify({ endpoints: this.endpoints, logs: this.logs.slice(0, 120) }, null, 2),
       "utf8"
     );
-    import_node_fs15.default.renameSync(tmp, this.filePath);
+    import_node_fs17.default.renameSync(tmp, this.filePath);
   }
   getSnapshot() {
     return {
@@ -306290,8 +308447,8 @@ var TemplateProfileBroadcastManager = class {
     this.profiles = [];
     this.templates = [];
     this.broadcasts = [];
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "templates-profiles.json");
     this.broadcastsPath = resolveSafeSubpath(resolvedRoot, "broadcasts.json");
     this.configManager = configManager;
@@ -306299,9 +308456,9 @@ var TemplateProfileBroadcastManager = class {
     this.load();
   }
   load() {
-    if (import_node_fs15.default.existsSync(this.filePath)) {
+    if (import_node_fs17.default.existsSync(this.filePath)) {
       try {
-        const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.filePath, "utf8"));
+        const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.filePath, "utf8"));
         this.profiles = Array.isArray(parsed.profiles) ? parsed.profiles : [];
         this.templates = Array.isArray(parsed.templates) ? parsed.templates : [];
       } catch {
@@ -306309,9 +308466,9 @@ var TemplateProfileBroadcastManager = class {
         this.templates = [];
       }
     }
-    if (import_node_fs15.default.existsSync(this.broadcastsPath)) {
+    if (import_node_fs17.default.existsSync(this.broadcastsPath)) {
       try {
-        const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.broadcastsPath, "utf8"));
+        const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.broadcastsPath, "utf8"));
         this.broadcasts = Array.isArray(parsed) ? parsed.slice(0, 60) : [];
       } catch {
         this.broadcasts = [];
@@ -306320,17 +308477,17 @@ var TemplateProfileBroadcastManager = class {
   }
   saveTemplatesProfiles() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs15.default.writeFileSync(
+    import_node_fs17.default.writeFileSync(
       tmp,
       JSON.stringify({ profiles: this.profiles, templates: this.templates }, null, 2),
       "utf8"
     );
-    import_node_fs15.default.renameSync(tmp, this.filePath);
+    import_node_fs17.default.renameSync(tmp, this.filePath);
   }
   saveBroadcasts() {
     const tmp = `${this.broadcastsPath}.tmp`;
-    import_node_fs15.default.writeFileSync(tmp, JSON.stringify(this.broadcasts.slice(0, 60), null, 2), "utf8");
-    import_node_fs15.default.renameSync(tmp, this.broadcastsPath);
+    import_node_fs17.default.writeFileSync(tmp, JSON.stringify(this.broadcasts.slice(0, 60), null, 2), "utf8");
+    import_node_fs17.default.renameSync(tmp, this.broadcastsPath);
   }
   listProfiles() {
     return this.profiles.map((p) => ({ ...p, config: { ...p.config } }));
@@ -306460,18 +308617,18 @@ var TemplateProfileBroadcastManager = class {
 var SecurityAuditManager = class {
   constructor(storageRootDir) {
     this.logs = [];
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "security.json");
     this.load();
   }
   load() {
-    if (!import_node_fs15.default.existsSync(this.filePath)) {
+    if (!import_node_fs17.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.filePath, "utf8"));
       if (Array.isArray(parsed)) this.logs = parsed.slice(0, 200);
     } catch {
       this.logs = [];
@@ -306479,8 +308636,8 @@ var SecurityAuditManager = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs15.default.writeFileSync(tmp, JSON.stringify(this.logs.slice(0, 200), null, 2), "utf8");
-    import_node_fs15.default.renameSync(tmp, this.filePath);
+    import_node_fs17.default.writeFileSync(tmp, JSON.stringify(this.logs.slice(0, 200), null, 2), "utf8");
+    import_node_fs17.default.renameSync(tmp, this.filePath);
   }
   record(actor, action, allowed, detail) {
     const entry = {
@@ -306501,20 +308658,20 @@ var SecurityAuditManager = class {
 var BackupManager = class {
   constructor(storageRootDir) {
     this.records = [];
-    const resolvedRoot = import_node_path12.default.resolve(storageRootDir);
-    import_node_fs15.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
+    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
     this.backupsDir = resolveSafeSubpath(resolvedRoot, "backups");
     this.indexPath = resolveSafeSubpath(resolvedRoot, "backups_index.json");
-    import_node_fs15.default.mkdirSync(this.backupsDir, { recursive: true });
+    import_node_fs17.default.mkdirSync(this.backupsDir, { recursive: true });
     this.load();
   }
   load() {
-    if (!import_node_fs15.default.existsSync(this.indexPath)) {
+    if (!import_node_fs17.default.existsSync(this.indexPath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs15.default.readFileSync(this.indexPath, "utf8"));
+      const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.indexPath, "utf8"));
       if (Array.isArray(parsed)) this.records = parsed.slice(0, 30);
     } catch {
       this.records = [];
@@ -306522,8 +308679,8 @@ var BackupManager = class {
   }
   save() {
     const tmp = `${this.indexPath}.tmp`;
-    import_node_fs15.default.writeFileSync(tmp, JSON.stringify(this.records.slice(0, 30), null, 2), "utf8");
-    import_node_fs15.default.renameSync(tmp, this.indexPath);
+    import_node_fs17.default.writeFileSync(tmp, JSON.stringify(this.records.slice(0, 30), null, 2), "utf8");
+    import_node_fs17.default.renameSync(tmp, this.indexPath);
   }
   list() {
     return this.records.map((r2) => ({ ...r2 }));
@@ -306537,7 +308694,7 @@ var BackupManager = class {
     const id = generateId("bak");
     const fileName = `cuyara_core_backup_${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}_${id}.json`;
     const abs = resolveSafeSubpath(this.backupsDir, fileName);
-    import_node_fs15.default.writeFileSync(abs, jsonText, "utf8");
+    import_node_fs17.default.writeFileSync(abs, jsonText, "utf8");
     const record = {
       id,
       fileName,
@@ -306553,7 +308710,7 @@ var BackupManager = class {
     const record = this.records.find((r2) => r2.id === id);
     if (!record) return null;
     const absPath = resolveSafeSubpath(this.backupsDir, record.fileName);
-    if (!import_node_fs15.default.existsSync(absPath)) return null;
+    if (!import_node_fs17.default.existsSync(absPath)) return null;
     return { absPath, record };
   }
 };
@@ -306564,7 +308721,7 @@ var SystemMonitorService = class {
     this.cachedStorageAtMs = 0;
     this.watchdogRestarts = 0;
     this.lastWatchdogNote = null;
-    this.storageRootDir = import_node_path12.default.resolve(storageRootDir);
+    this.storageRootDir = import_node_path14.default.resolve(storageRootDir);
   }
   recordWatchdogRestart(note) {
     this.watchdogRestarts += 1;
@@ -306700,14 +308857,14 @@ function buildDefaultStoredSettings() {
   };
 }
 var AiSettingsManager = class {
-  constructor(storageRootDir, crypto36, logger) {
+  constructor(storageRootDir, crypto37, logger) {
     this.health = /* @__PURE__ */ new Map();
     this.decryptedKeyCache = /* @__PURE__ */ new Map();
-    const resolvedRoot = import_node_path13.default.resolve(storageRootDir);
-    import_node_fs16.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path15.default.resolve(storageRootDir);
+    import_node_fs18.default.mkdirSync(resolvedRoot, { recursive: true });
     this.storageRootDir = resolvedRoot;
     this.filePath = resolveSafeSubpath(resolvedRoot, "ai-settings.json");
-    this.crypto = crypto36;
+    this.crypto = crypto37;
     this.logger = logger;
     this.state = buildDefaultStoredSettings();
     this.load();
@@ -306724,13 +308881,13 @@ var AiSettingsManager = class {
   }
   load() {
     this.decryptedKeyCache.clear();
-    if (!import_node_fs16.default.existsSync(this.filePath)) {
+    if (!import_node_fs18.default.existsSync(this.filePath)) {
       this.save();
       this.prewarmGeminiIfConfigured();
       return;
     }
     try {
-      const raw = JSON.parse(import_node_fs16.default.readFileSync(this.filePath, "utf8"));
+      const raw = JSON.parse(import_node_fs18.default.readFileSync(this.filePath, "utf8"));
       const defaults = buildDefaultStoredSettings();
       const providers = { ...defaults.providers };
       if (raw.providers && typeof raw.providers === "object") {
@@ -306760,8 +308917,8 @@ var AiSettingsManager = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs16.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), { encoding: "utf8", mode: 384 });
-    import_node_fs16.default.renameSync(tmp, this.filePath);
+    import_node_fs18.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), { encoding: "utf8", mode: 384 });
+    import_node_fs18.default.renameSync(tmp, this.filePath);
   }
   clearHealth(providerId) {
     this.health.delete(providerId);
@@ -307307,15 +309464,15 @@ ${input.sanitizedContext}` : input.promptText;
 };
 
 // server/paymentManager.ts
-var import_node_crypto12 = __toESM(require("node:crypto"), 1);
-var import_node_fs19 = __toESM(require("node:fs"), 1);
-var import_node_path15 = __toESM(require("node:path"), 1);
+var import_node_crypto15 = __toESM(require("node:crypto"), 1);
+var import_node_fs21 = __toESM(require("node:fs"), 1);
+var import_node_path17 = __toESM(require("node:path"), 1);
 var import_qrcode = __toESM(require_lib6(), 1);
 
 // server/businessStoreEngine.ts
-var import_node_crypto10 = __toESM(require("node:crypto"), 1);
-var import_node_fs17 = __toESM(require("node:fs"), 1);
-var import_node_path14 = __toESM(require("node:path"), 1);
+var import_node_crypto13 = __toESM(require("node:crypto"), 1);
+var import_node_fs19 = __toESM(require("node:fs"), 1);
+var import_node_path16 = __toESM(require("node:path"), 1);
 
 // server/businessTypes.ts
 var BUSINESS_ROLE_RANK = {
@@ -307484,14 +309641,14 @@ var DEFAULT_STORE_SETTINGS = {
   receiptFooter: "Terima kasih telah berbelanja di CUYARA Business Center."
 };
 function genId(prefix) {
-  return `${prefix}_${Date.now().toString(36)}_${import_node_crypto10.default.randomBytes(3).toString("hex")}`;
+  return `${prefix}_${Date.now().toString(36)}_${import_node_crypto13.default.randomBytes(3).toString("hex")}`;
 }
 function genCode(prefix) {
   const now = /* @__PURE__ */ new Date();
   const ymd = `${now.getFullYear().toString().slice(-2)}${String(now.getMonth() + 1).padStart(2, "0")}${String(
     now.getDate()
   ).padStart(2, "0")}`;
-  const rand = import_node_crypto10.default.randomBytes(2).toString("hex").toUpperCase();
+  const rand = import_node_crypto13.default.randomBytes(2).toString("hex").toUpperCase();
   return `${prefix}-${ymd}-${rand}`;
 }
 function slugify(raw) {
@@ -307573,15 +309730,15 @@ var BusinessStoreEngine = class {
     this.notificationHooksByBot = /* @__PURE__ */ new Map();
     this.txQueue = Promise.resolve();
     this.recoveryWarnings = [];
-    const resolvedRoot = import_node_path14.default.resolve(storageRootDir);
-    import_node_fs17.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path16.default.resolve(storageRootDir);
+    import_node_fs19.default.mkdirSync(resolvedRoot, { recursive: true });
     this.storageRootDir = resolvedRoot;
     this.centerFilePath = resolveSafeSubpath(resolvedRoot, "business-center.json");
     this.walFilePath = resolveSafeSubpath(resolvedRoot, "business-center.wal.jsonl");
     this.bakFilePath = resolveSafeSubpath(resolvedRoot, "business-center.json.bak");
     this.legacyFilePath = resolveSafeSubpath(resolvedRoot, "business-store.json");
     this.mediaDir = resolveSafeSubpath(resolvedRoot, "store_media");
-    import_node_fs17.default.mkdirSync(this.mediaDir, { recursive: true });
+    import_node_fs19.default.mkdirSync(this.mediaDir, { recursive: true });
     this.logger = logger;
     this.telemetryBus = options?.telemetryBus ?? null;
     this.state = this.createEmptyState();
@@ -307732,15 +309889,15 @@ var BusinessStoreEngine = class {
     return hydrated;
   }
   tryReadValidWalSnapshot() {
-    if (!import_node_fs17.default.existsSync(this.walFilePath)) return null;
+    if (!import_node_fs19.default.existsSync(this.walFilePath)) return null;
     try {
-      const lines = import_node_fs17.default.readFileSync(this.walFilePath, "utf8").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const lines = import_node_fs19.default.readFileSync(this.walFilePath, "utf8").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       for (let i3 = lines.length - 1; i3 >= 0; i3 -= 1) {
         try {
           const entry = JSON.parse(lines[i3]);
           if (!entry || typeof entry.payload !== "string") continue;
           if (entry.sha256) {
-            const actualSha = import_node_crypto10.default.createHash("sha256").update(entry.payload, "utf8").digest("hex");
+            const actualSha = import_node_crypto13.default.createHash("sha256").update(entry.payload, "utf8").digest("hex");
             if (actualSha !== entry.sha256) continue;
           }
           const parsed = JSON.parse(entry.payload);
@@ -307754,30 +309911,30 @@ var BusinessStoreEngine = class {
     return null;
   }
   tryReadBackupFile() {
-    if (!import_node_fs17.default.existsSync(this.bakFilePath)) return null;
+    if (!import_node_fs19.default.existsSync(this.bakFilePath)) return null;
     try {
-      const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.bakFilePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs19.default.readFileSync(this.bakFilePath, "utf8"));
       return this.hydrateParsedState(parsed);
     } catch {
       return null;
     }
   }
   writeAtomicFsync(filePath, content) {
-    const tmp = `${filePath}.${process.pid}.${Date.now()}.${import_node_crypto10.default.randomBytes(2).toString("hex")}.tmp`;
-    const fd2 = import_node_fs17.default.openSync(tmp, "w", 384);
+    const tmp = `${filePath}.${process.pid}.${Date.now()}.${import_node_crypto13.default.randomBytes(2).toString("hex")}.tmp`;
+    const fd2 = import_node_fs19.default.openSync(tmp, "w", 384);
     try {
-      import_node_fs17.default.writeFileSync(fd2, content, "utf8");
-      import_node_fs17.default.fsyncSync(fd2);
+      import_node_fs19.default.writeFileSync(fd2, content, "utf8");
+      import_node_fs19.default.fsyncSync(fd2);
     } finally {
-      import_node_fs17.default.closeSync(fd2);
+      import_node_fs19.default.closeSync(fd2);
     }
-    import_node_fs17.default.renameSync(tmp, filePath);
+    import_node_fs19.default.renameSync(tmp, filePath);
   }
   loadOrMigrate() {
     const walRecovered = this.tryReadValidWalSnapshot();
-    if (import_node_fs17.default.existsSync(this.centerFilePath)) {
+    if (import_node_fs19.default.existsSync(this.centerFilePath)) {
       try {
-        const parsed = JSON.parse(import_node_fs17.default.readFileSync(this.centerFilePath, "utf8"));
+        const parsed = JSON.parse(import_node_fs19.default.readFileSync(this.centerFilePath, "utf8"));
         const mainState = this.hydrateParsedState(parsed);
         if (walRecovered && walRecovered.updatedAtMs > mainState.updatedAtMs) {
           this.state = walRecovered;
@@ -307792,7 +309949,7 @@ var BusinessStoreEngine = class {
         const corruptName = `business-center.corrupt-${Date.now()}.json`;
         try {
           const corruptPath = resolveSafeSubpath(this.storageRootDir, corruptName);
-          import_node_fs17.default.renameSync(this.centerFilePath, corruptPath);
+          import_node_fs19.default.renameSync(this.centerFilePath, corruptPath);
         } catch {
         }
         const errMsg = err2 instanceof Error ? err2.message : "Corrupt JSON";
@@ -307841,9 +309998,9 @@ var BusinessStoreEngine = class {
       this.save();
       return;
     }
-    if (import_node_fs17.default.existsSync(this.legacyFilePath)) {
+    if (import_node_fs19.default.existsSync(this.legacyFilePath)) {
       try {
-        const legacy = JSON.parse(import_node_fs17.default.readFileSync(this.legacyFilePath, "utf8"));
+        const legacy = JSON.parse(import_node_fs19.default.readFileSync(this.legacyFilePath, "utf8"));
         const base = this.createEmptyState();
         const now = Date.now();
         if (legacy.profile) {
@@ -307946,18 +310103,18 @@ var BusinessStoreEngine = class {
   save() {
     this.state.updatedAtMs = Date.now();
     const serialized = JSON.stringify(this.state, null, 2);
-    const sha2562 = import_node_crypto10.default.createHash("sha256").update(serialized, "utf8").digest("hex");
+    const sha2562 = import_node_crypto13.default.createHash("sha256").update(serialized, "utf8").digest("hex");
     const walLine = JSON.stringify({ ts: this.state.updatedAtMs, sha256: sha2562, payload: serialized }) + "\n";
-    const walFd = import_node_fs17.default.openSync(this.walFilePath, "a", 384);
+    const walFd = import_node_fs19.default.openSync(this.walFilePath, "a", 384);
     try {
-      import_node_fs17.default.writeFileSync(walFd, walLine, "utf8");
-      import_node_fs17.default.fsyncSync(walFd);
+      import_node_fs19.default.writeFileSync(walFd, walLine, "utf8");
+      import_node_fs19.default.fsyncSync(walFd);
     } finally {
-      import_node_fs17.default.closeSync(walFd);
+      import_node_fs19.default.closeSync(walFd);
     }
-    if (import_node_fs17.default.existsSync(this.centerFilePath)) {
+    if (import_node_fs19.default.existsSync(this.centerFilePath)) {
       try {
-        const prev = import_node_fs17.default.readFileSync(this.centerFilePath, "utf8");
+        const prev = import_node_fs19.default.readFileSync(this.centerFilePath, "utf8");
         if (prev.trim()) {
           this.writeAtomicFsync(this.bakFilePath, prev);
         }
@@ -307966,7 +310123,7 @@ var BusinessStoreEngine = class {
     }
     this.writeAtomicFsync(this.centerFilePath, serialized);
     try {
-      import_node_fs17.default.truncateSync(this.walFilePath, 0);
+      import_node_fs19.default.truncateSync(this.walFilePath, 0);
     } catch {
     }
   }
@@ -308411,15 +310568,15 @@ var BusinessStoreEngine = class {
     }
     const fileName = `${prefix}_${Date.now().toString(36)}.${detected.ext}`;
     const absPath = resolveSafeSubpath(this.mediaDir, fileName);
-    import_node_fs17.default.writeFileSync(absPath, buf);
+    import_node_fs19.default.writeFileSync(absPath, buf);
     return fileName;
   }
   getMediaFile(fileName) {
-    const clean = import_node_path14.default.basename(String(fileName ?? "").trim());
+    const clean = import_node_path16.default.basename(String(fileName ?? "").trim());
     if (!clean) return null;
     const absPath = resolveSafeSubpath(this.mediaDir, clean);
-    if (!import_node_fs17.default.existsSync(absPath)) return null;
-    const ext = import_node_path14.default.extname(clean).toLowerCase();
+    if (!import_node_fs19.default.existsSync(absPath)) return null;
+    const ext = import_node_path16.default.extname(clean).toLowerCase();
     const mimeType = ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
     return { absPath, mimeType, fileName: clean };
   }
@@ -308431,8 +310588,8 @@ var BusinessStoreEngine = class {
     store.updatedAtMs = Date.now();
     this.save();
     if (prevLogo && prevLogo !== fileName) {
-      const oldAbs = resolveSafeSubpath(this.mediaDir, import_node_path14.default.basename(prevLogo));
-      if (import_node_fs17.default.existsSync(oldAbs)) import_node_fs17.default.unlinkSync(oldAbs);
+      const oldAbs = resolveSafeSubpath(this.mediaDir, import_node_path16.default.basename(prevLogo));
+      if (import_node_fs19.default.existsSync(oldAbs)) import_node_fs19.default.unlinkSync(oldAbs);
     }
     return { ...store };
   }
@@ -308607,8 +310764,8 @@ var BusinessStoreEngine = class {
     if (!target) return;
     this.state.products = this.state.products.filter((p) => p.id !== target.id);
     if (target.imageFileName) {
-      const abs = resolveSafeSubpath(this.mediaDir, import_node_path14.default.basename(target.imageFileName));
-      if (import_node_fs17.default.existsSync(abs)) import_node_fs17.default.unlinkSync(abs);
+      const abs = resolveSafeSubpath(this.mediaDir, import_node_path16.default.basename(target.imageFileName));
+      if (import_node_fs19.default.existsSync(abs)) import_node_fs19.default.unlinkSync(abs);
     }
     this.appendAudit(target.storeId, actor, role, "PRODUCT_DELETED", "PRODUCT", target.id, `${target.sku} - ${target.name} dihapus.`);
     this.save();
@@ -310592,7 +312749,7 @@ Ref: ${tx.txCode}`
 };
 
 // server/businessPrinterEngine.ts
-var import_node_crypto11 = __toESM(require("node:crypto"), 1);
+var import_node_crypto14 = __toESM(require("node:crypto"), 1);
 var import_promises8 = __toESM(require("node:dns/promises"), 1);
 var import_node_net3 = __toESM(require("node:net"), 1);
 var DEFAULT_PRINTER_TEMPLATE = {
@@ -310611,7 +312768,7 @@ var DEFAULT_PRINTER_TEMPLATE = {
   marginCols: 0
 };
 function genPrinterId(prefix) {
-  return `${prefix}_${Date.now().toString(36)}_${import_node_crypto11.default.randomBytes(3).toString("hex")}`;
+  return `${prefix}_${Date.now().toString(36)}_${import_node_crypto14.default.randomBytes(3).toString("hex")}`;
 }
 function resolvePaperColumns(template) {
   const margin = Math.max(0, Math.min(4, Math.floor(Number(template.marginCols || 0))));
@@ -311681,7 +313838,7 @@ var BusinessPrinterEngine = class {
 };
 
 // server/businessWhatsappHandler.ts
-var import_node_fs18 = __toESM(require("node:fs"), 1);
+var import_node_fs20 = __toESM(require("node:fs"), 1);
 var BusinessWhatsappHandler = class {
   constructor(engine, logger) {
     this.carts = /* @__PURE__ */ new Map();
@@ -312197,8 +314354,8 @@ Cek detail: \`${params.prefix}pesanan <kode_pesanan>\``
       isOwner
     });
     try {
-      if (result.imageAbsPath && import_node_fs18.default.existsSync(result.imageAbsPath)) {
-        const imageBuf = import_node_fs18.default.readFileSync(result.imageAbsPath);
+      if (result.imageAbsPath && import_node_fs20.default.existsSync(result.imageAbsPath)) {
+        const imageBuf = import_node_fs20.default.readFileSync(result.imageAbsPath);
         const sent = await withScopedBaileysTempWorkspace(
           { feature: "store-media-upload", botId },
           async () => await sock.sendMessage(
@@ -312852,11 +315009,11 @@ function buildDefaultStoredPayment() {
 }
 var PaymentManager = class {
   constructor(storageRootDir, secretCrypto, logger, onOrderPaid) {
-    const resolvedRoot = import_node_path15.default.resolve(storageRootDir);
-    import_node_fs19.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path17.default.resolve(storageRootDir);
+    import_node_fs21.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "payments.json");
     this.paymentsDir = resolveSafeSubpath(resolvedRoot, "payments");
-    import_node_fs19.default.mkdirSync(this.paymentsDir, { recursive: true });
+    import_node_fs21.default.mkdirSync(this.paymentsDir, { recursive: true });
     this.crypto = secretCrypto;
     this.logger = logger;
     this.onOrderPaid = onOrderPaid;
@@ -312864,12 +315021,12 @@ var PaymentManager = class {
     this.load();
   }
   load() {
-    if (!import_node_fs19.default.existsSync(this.filePath)) {
+    if (!import_node_fs21.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs19.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs21.default.readFileSync(this.filePath, "utf8"));
       this.state = {
         ...buildDefaultStoredPayment(),
         ...parsed,
@@ -312883,8 +315040,8 @@ var PaymentManager = class {
   }
   save() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs19.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), { encoding: "utf8", mode: 384 });
-    import_node_fs19.default.renameSync(tmp, this.filePath);
+    import_node_fs21.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), { encoding: "utf8", mode: 384 });
+    import_node_fs21.default.renameSync(tmp, this.filePath);
   }
   isBotAllowed(botId) {
     if (this.state.botScope === "GLOBAL") return true;
@@ -312899,7 +315056,7 @@ var PaymentManager = class {
       paymentNote: this.state.paymentNote,
       staticQrisEnabled: this.state.staticQrisEnabled,
       staticQrisUploaded: Boolean(
-        this.state.staticQrisFileName && import_node_fs19.default.existsSync(resolveSafeSubpath(this.paymentsDir, import_node_path15.default.basename(this.state.staticQrisFileName)))
+        this.state.staticQrisFileName && import_node_fs21.default.existsSync(resolveSafeSubpath(this.paymentsDir, import_node_path17.default.basename(this.state.staticQrisFileName)))
       ),
       staticQrisFileName: this.state.staticQrisFileName,
       staticQrisMimeType: this.state.staticQrisMimeType,
@@ -312979,7 +315136,7 @@ var PaymentManager = class {
     const prevName = this.state.staticQrisFileName;
     const nextName = `static_qris_${Date.now().toString(36)}.${detected.ext}`;
     const absPath = resolveSafeSubpath(this.paymentsDir, nextName);
-    import_node_fs19.default.writeFileSync(absPath, buf);
+    import_node_fs21.default.writeFileSync(absPath, buf);
     this.state.staticQrisFileName = nextName;
     this.state.staticQrisMimeType = detected.mime;
     this.state.staticQrisEnabled = true;
@@ -312987,16 +315144,16 @@ var PaymentManager = class {
     this.state.updatedAtMs = Date.now();
     this.save();
     if (prevName && prevName !== nextName) {
-      const oldAbs = resolveSafeSubpath(this.paymentsDir, import_node_path15.default.basename(prevName));
-      if (import_node_fs19.default.existsSync(oldAbs)) import_node_fs19.default.unlinkSync(oldAbs);
+      const oldAbs = resolveSafeSubpath(this.paymentsDir, import_node_path17.default.basename(prevName));
+      if (import_node_fs21.default.existsSync(oldAbs)) import_node_fs21.default.unlinkSync(oldAbs);
     }
     this.logger.push("INFO", "PAYMENT", `Gambar Static QRIS asli diunggah (${nextName}).`);
     return this.getPublicSettings();
   }
   removeStaticQris() {
     if (this.state.staticQrisFileName) {
-      const abs = resolveSafeSubpath(this.paymentsDir, import_node_path15.default.basename(this.state.staticQrisFileName));
-      if (import_node_fs19.default.existsSync(abs)) import_node_fs19.default.unlinkSync(abs);
+      const abs = resolveSafeSubpath(this.paymentsDir, import_node_path17.default.basename(this.state.staticQrisFileName));
+      if (import_node_fs21.default.existsSync(abs)) import_node_fs21.default.unlinkSync(abs);
     }
     this.state.staticQrisFileName = null;
     this.state.staticQrisMimeType = null;
@@ -313011,9 +315168,9 @@ var PaymentManager = class {
   }
   getStaticQrisFile() {
     if (!this.state.staticQrisFileName) return null;
-    const absPath = resolveSafeSubpath(this.paymentsDir, import_node_path15.default.basename(this.state.staticQrisFileName));
-    if (!import_node_fs19.default.existsSync(absPath)) return null;
-    const buffer = import_node_fs19.default.readFileSync(absPath);
+    const absPath = resolveSafeSubpath(this.paymentsDir, import_node_path17.default.basename(this.state.staticQrisFileName));
+    if (!import_node_fs21.default.existsSync(absPath)) return null;
+    const buffer = import_node_fs21.default.readFileSync(absPath);
     if (buffer.length === 0) return null;
     return {
       absPath,
@@ -313304,13 +315461,13 @@ var PaymentManager = class {
         if (!signatureKey) {
           throw new Error("Webhook Midtrans ditolak: signature_key wajib disertakan.");
         }
-        const expected = import_node_crypto12.default.createHash("sha512").update(`${orderId}${statusCode}${grossAmount}${serverKey}`).digest("hex").toLowerCase();
-        if (expected.length !== signatureKey.length || !import_node_crypto12.default.timingSafeEqual(Buffer.from(expected), Buffer.from(signatureKey))) {
+        const expected = import_node_crypto15.default.createHash("sha512").update(`${orderId}${statusCode}${grossAmount}${serverKey}`).digest("hex").toLowerCase();
+        if (expected.length !== signatureKey.length || !import_node_crypto15.default.timingSafeEqual(Buffer.from(expected), Buffer.from(signatureKey))) {
           throw new Error("Signature webhook Midtrans tidak valid.");
         }
       } else {
         const tokenHeader = getHeader("x-callback-token") || getHeader("x-cuyara-signature");
-        if (!tokenHeader || tokenHeader.length !== webhookSecret.length || !import_node_crypto12.default.timingSafeEqual(Buffer.from(tokenHeader), Buffer.from(webhookSecret))) {
+        if (!tokenHeader || tokenHeader.length !== webhookSecret.length || !import_node_crypto15.default.timingSafeEqual(Buffer.from(tokenHeader), Buffer.from(webhookSecret))) {
           throw new Error("Token webhook pembayaran tidak valid.");
         }
       }
@@ -313319,7 +315476,7 @@ var PaymentManager = class {
         throw new Error("Webhook ditolak: Webhook Secret belum dikonfigurasi.");
       }
       const tokenHeader = getHeader("x-callback-token") || getHeader("x-cuyara-signature");
-      if (!tokenHeader || tokenHeader.length !== webhookSecret.length || !import_node_crypto12.default.timingSafeEqual(Buffer.from(tokenHeader), Buffer.from(webhookSecret))) {
+      if (!tokenHeader || tokenHeader.length !== webhookSecret.length || !import_node_crypto15.default.timingSafeEqual(Buffer.from(tokenHeader), Buffer.from(webhookSecret))) {
         throw new Error("Token webhook pembayaran tidak valid.");
       }
     }
@@ -313542,9 +315699,9 @@ ${reason}`
 };
 
 // server/pluginTrust.ts
-var import_node_crypto13 = __toESM(require("node:crypto"), 1);
-var import_node_fs20 = __toESM(require("node:fs"), 1);
-var import_node_path16 = __toESM(require("node:path"), 1);
+var import_node_crypto16 = __toESM(require("node:crypto"), 1);
+var import_node_fs22 = __toESM(require("node:fs"), 1);
+var import_node_path18 = __toESM(require("node:path"), 1);
 var CUYARA_CORE_VERSION = "1.1.0";
 var OFFICIAL_BUNDLED_PLUGIN_HASHES = Object.freeze({
   "example-greeter": "52b7e518343945e896f8dc7e0b00ff7d5f07f34484ee5b67859ac357899c63d7",
@@ -313552,7 +315709,7 @@ var OFFICIAL_BUNDLED_PLUGIN_HASHES = Object.freeze({
 });
 function computeCanonicalPluginDigest(files) {
   const sorted = [...files].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
-  const h2 = import_node_crypto13.default.createHash("sha256");
+  const h2 = import_node_crypto16.default.createHash("sha256");
   for (const [relPath, content] of sorted) {
     h2.update(`${relPath}\0${content}\0`);
   }
@@ -313579,11 +315736,11 @@ function buildExternalPluginManifest(input) {
 function listPluginHelperCodeFiles(pluginDir, excludeRelPaths = /* @__PURE__ */ new Set()) {
   const results = [];
   const walk = (dir, relPrefix) => {
-    const entries = import_node_fs20.default.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+    const entries = import_node_fs22.default.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
     for (const d of entries) {
       if (d.name === "node_modules" || d.name === "data" || d.name.startsWith(".")) continue;
       const rel = relPrefix ? `${relPrefix}/${d.name}` : d.name;
-      const abs = import_node_path16.default.join(dir, d.name);
+      const abs = import_node_path18.default.join(dir, d.name);
       if (d.isDirectory()) {
         walk(abs, rel);
       } else if (d.isFile() && /\.(?:js|mjs|cjs)$/i.test(d.name) && !excludeRelPaths.has(rel)) {
@@ -313591,7 +315748,7 @@ function listPluginHelperCodeFiles(pluginDir, excludeRelPaths = /* @__PURE__ */ 
       }
     }
   };
-  if (import_node_fs20.default.existsSync(pluginDir) && import_node_fs20.default.statSync(pluginDir).isDirectory()) {
+  if (import_node_fs22.default.existsSync(pluginDir) && import_node_fs22.default.statSync(pluginDir).isDirectory()) {
     walk(pluginDir, "");
   }
   return results;
@@ -313599,27 +315756,27 @@ function listPluginHelperCodeFiles(pluginDir, excludeRelPaths = /* @__PURE__ */ 
 function computePluginPackageDigest(params) {
   try {
     const entryAbs = resolveSafeSubpath(params.pluginDir, params.entryFileName);
-    if (!import_node_fs20.default.existsSync(entryAbs) || !import_node_fs20.default.statSync(entryAbs).isFile()) {
+    if (!import_node_fs22.default.existsSync(entryAbs) || !import_node_fs22.default.statSync(entryAbs).isFile()) {
       return null;
     }
     if (params.sourceType === "SINGLE_FILE") {
-      const source = import_node_fs20.default.readFileSync(entryAbs, "utf8");
-      return computeCanonicalPluginDigest([[import_node_path16.default.basename(entryAbs), source]]);
+      const source = import_node_fs22.default.readFileSync(entryAbs, "utf8");
+      return computeCanonicalPluginDigest([[import_node_path18.default.basename(entryAbs), source]]);
     }
     const files = [];
     const included = /* @__PURE__ */ new Set();
-    const manifestAbs = import_node_path16.default.join(params.pluginDir, "manifest.json");
-    if (import_node_fs20.default.existsSync(manifestAbs) && import_node_fs20.default.statSync(manifestAbs).isFile()) {
-      files.push(["manifest.json", import_node_fs20.default.readFileSync(manifestAbs, "utf8")]);
+    const manifestAbs = import_node_path18.default.join(params.pluginDir, "manifest.json");
+    if (import_node_fs22.default.existsSync(manifestAbs) && import_node_fs22.default.statSync(manifestAbs).isFile()) {
+      files.push(["manifest.json", import_node_fs22.default.readFileSync(manifestAbs, "utf8")]);
       included.add("manifest.json");
     }
     const entryRel = params.entryFileName.replace(/\\/g, "/").replace(/^\.\//, "");
-    files.push([entryRel, import_node_fs20.default.readFileSync(entryAbs, "utf8")]);
+    files.push([entryRel, import_node_fs22.default.readFileSync(entryAbs, "utf8")]);
     included.add(entryRel);
     const extraHelpers = listPluginHelperCodeFiles(params.pluginDir, included);
     for (const rel of extraHelpers) {
       const abs = resolveSafeSubpath(params.pluginDir, rel);
-      files.push([rel, import_node_fs20.default.readFileSync(abs, "utf8")]);
+      files.push([rel, import_node_fs22.default.readFileSync(abs, "utf8")]);
     }
     return computeCanonicalPluginDigest(files);
   } catch {
@@ -313708,17 +315865,17 @@ function parseStaticManifestObjectLiteral(sourceBlock) {
 var PluginTrustStore = class {
   constructor(storageRootDir) {
     this.approvals = {};
-    const resolvedRoot = import_node_path16.default.resolve(storageRootDir);
-    import_node_fs20.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path18.default.resolve(storageRootDir);
+    import_node_fs22.default.mkdirSync(resolvedRoot, { recursive: true });
     this.trustPath = resolveSafeSubpath(resolvedRoot, "plugins-trust.json");
     this.keyPath = resolveSafeSubpath(resolvedRoot, ".cuyara_plugin_trust.key");
     this.hmacKey = this.loadOrCreateHmacKey();
     this.loadApprovals();
   }
   loadOrCreateHmacKey() {
-    if (import_node_fs20.default.existsSync(this.keyPath)) {
+    if (import_node_fs22.default.existsSync(this.keyPath)) {
       try {
-        const raw = import_node_fs20.default.readFileSync(this.keyPath, "utf8").trim();
+        const raw = import_node_fs22.default.readFileSync(this.keyPath, "utf8").trim();
         const decoded = Buffer.from(raw, "base64");
         if (decoded.length === 32) {
           return decoded;
@@ -313726,18 +315883,18 @@ var PluginTrustStore = class {
       } catch {
       }
     }
-    const key = import_node_crypto13.default.randomBytes(32);
+    const key = import_node_crypto16.default.randomBytes(32);
     const tmp = `${this.keyPath}.tmp`;
-    import_node_fs20.default.writeFileSync(tmp, key.toString("base64"), { encoding: "utf8", mode: 384 });
-    import_node_fs20.default.renameSync(tmp, this.keyPath);
+    import_node_fs22.default.writeFileSync(tmp, key.toString("base64"), { encoding: "utf8", mode: 384 });
+    import_node_fs22.default.renameSync(tmp, this.keyPath);
     try {
-      import_node_fs20.default.chmodSync(this.keyPath, 384);
+      import_node_fs22.default.chmodSync(this.keyPath, 384);
     } catch {
     }
     return key;
   }
   sign(pluginId, digest) {
-    return import_node_crypto13.default.createHmac("sha256", this.hmacKey).update(`${pluginId}:${digest}`).digest("hex");
+    return import_node_crypto16.default.createHmac("sha256", this.hmacKey).update(`${pluginId}:${digest}`).digest("hex");
   }
   verifyRecord(rec, pluginId, digest) {
     if (!rec || rec.pluginId !== pluginId || rec.digest !== digest || typeof rec.hmac !== "string") {
@@ -313747,15 +315904,15 @@ var PluginTrustStore = class {
     const a = Buffer.from(rec.hmac, "hex");
     const b = Buffer.from(expected, "hex");
     if (a.length !== b.length || a.length === 0) return false;
-    return import_node_crypto13.default.timingSafeEqual(a, b);
+    return import_node_crypto16.default.timingSafeEqual(a, b);
   }
   loadApprovals() {
-    if (!import_node_fs20.default.existsSync(this.trustPath)) {
+    if (!import_node_fs22.default.existsSync(this.trustPath)) {
       this.approvals = {};
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs20.default.readFileSync(this.trustPath, "utf8"));
+      const parsed = JSON.parse(import_node_fs22.default.readFileSync(this.trustPath, "utf8"));
       if (parsed && parsed.approvals && typeof parsed.approvals === "object") {
         this.approvals = parsed.approvals;
       } else {
@@ -313771,8 +315928,8 @@ var PluginTrustStore = class {
       version: 1,
       approvals: this.approvals
     };
-    import_node_fs20.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs20.default.renameSync(tmp, this.trustPath);
+    import_node_fs22.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs22.default.renameSync(tmp, this.trustPath);
   }
   approveOwnerPlugin(pluginId, digest) {
     const cleanId = String(pluginId || "").trim().toLowerCase();
@@ -314096,14 +316253,14 @@ var PluginStoreManager = class {
 };
 
 // server/studentWorkspaceManager.ts
-var import_node_crypto15 = __toESM(require("node:crypto"), 1);
-var import_node_fs22 = __toESM(require("node:fs"), 1);
-var import_node_path18 = __toESM(require("node:path"), 1);
+var import_node_crypto18 = __toESM(require("node:crypto"), 1);
+var import_node_fs24 = __toESM(require("node:fs"), 1);
+var import_node_path20 = __toESM(require("node:path"), 1);
 
 // server/opsToolkitManager.ts
-var import_node_crypto14 = __toESM(require("node:crypto"), 1);
-var import_node_fs21 = __toESM(require("node:fs"), 1);
-var import_node_path17 = __toESM(require("node:path"), 1);
+var import_node_crypto17 = __toESM(require("node:crypto"), 1);
+var import_node_fs23 = __toESM(require("node:fs"), 1);
+var import_node_path19 = __toESM(require("node:path"), 1);
 function sanitizeAndroidThermalStatus(raw) {
   const upper = String(raw ?? "").trim().toUpperCase();
   if (upper === "NONE" || upper === "LIGHT" || upper === "MODERATE" || upper === "SEVERE" || upper === "CRITICAL" || upper === "EMERGENCY" || upper === "SHUTDOWN") {
@@ -314152,7 +316309,7 @@ var DEFAULT_DEVICE_HEALTH_SETTINGS = {
   lastDisconnectSpikeAlertMs: null
 };
 function makeId2(prefix) {
-  return `${prefix}_${import_node_crypto14.default.randomBytes(5).toString("hex")}`;
+  return `${prefix}_${import_node_crypto17.default.randomBytes(5).toString("hex")}`;
 }
 function clampInt2(value, min, max2, fallback) {
   const n = Math.floor(Number(value));
@@ -314215,19 +316372,19 @@ var OpsToolkitManager = class {
     this.lastDeviceHealth = null;
     this.reminders = [];
     this.disconnectTimestamps = [];
-    const resolvedRoot = import_node_path17.default.resolve(storageRootDir);
-    import_node_fs21.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path19.default.resolve(storageRootDir);
+    import_node_fs23.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "ops-toolkit.json");
     this.logger = logger;
     this.load();
   }
   load() {
-    if (!import_node_fs21.default.existsSync(this.filePath)) {
+    if (!import_node_fs23.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs21.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs23.default.readFileSync(this.filePath, "utf8"));
       this.cashEntries = Array.isArray(parsed.cashEntries) ? parsed.cashEntries.slice(0, 2e3) : [];
       this.deviceHealthSettings = {
         ...DEFAULT_DEVICE_HEALTH_SETTINGS,
@@ -314250,8 +316407,8 @@ var OpsToolkitManager = class {
       reminders: this.reminders.slice(0, 300)
     };
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs21.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs21.default.renameSync(tmp, this.filePath);
+    import_node_fs23.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs23.default.renameSync(tmp, this.filePath);
   }
   // ── Cashbook & Order Tracker ────────────────────────────────────────────────
   addCashEntry(input) {
@@ -314663,7 +316820,7 @@ Silakan balas pesan ini dengan ketik *Hadir* untuk mencatat kehadiran Anda.`,
 // server/studentWorkspaceManager.ts
 var STUDENT_SCHEMA_VERSION = 1;
 function makeId3(prefix) {
-  return `${prefix}_${import_node_crypto15.default.randomBytes(5).toString("hex")}`;
+  return `${prefix}_${import_node_crypto18.default.randomBytes(5).toString("hex")}`;
 }
 function cleanText(raw, maxLen = 500) {
   return String(raw ?? "").replace(/\0/g, "").trim().slice(0, maxLen);
@@ -314672,7 +316829,7 @@ function sanitizeYmd(raw, fallback = "") {
   const s2 = String(raw ?? "").trim();
   return /^\d{4}-\d{2}-\d{2}$/.test(s2) ? s2 : fallback;
 }
-function sanitizeHhMm(raw, fallback = "23:59") {
+function sanitizeHhMm2(raw, fallback = "23:59") {
   const m2 = /^(\d{1,2}):(\d{2})$/.exec(String(raw ?? "").trim());
   if (!m2) return fallback;
   const hh = Number(m2[1]);
@@ -314768,10 +316925,10 @@ function createDefaultTemplates() {
 var StudentWorkspaceManager = class {
   constructor(storageRootDir, logger) {
     this.quarantinedFiles = [];
-    const resolvedRoot = import_node_path18.default.resolve(storageRootDir);
-    import_node_fs22.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path20.default.resolve(storageRootDir);
+    import_node_fs24.default.mkdirSync(resolvedRoot, { recursive: true });
     this.studentDir = resolveSafeSubpath(resolvedRoot, "student");
-    import_node_fs22.default.mkdirSync(this.studentDir, { recursive: true });
+    import_node_fs24.default.mkdirSync(this.studentDir, { recursive: true });
     this.logger = logger;
     this.planner = this.loadDomain("planner", createDefaultPlanner, (d) => this.normalizePlanner(d));
     this.focus = this.loadDomain("focus", createDefaultFocus, (d) => this.normalizeFocus(d));
@@ -314839,23 +316996,23 @@ var StudentWorkspaceManager = class {
       data
     };
     const tmp = `${filePath}.${process.pid}.tmp`;
-    import_node_fs22.default.writeFileSync(tmp, JSON.stringify(envelope, null, 2), "utf8");
-    import_node_fs22.default.renameSync(tmp, filePath);
+    import_node_fs24.default.writeFileSync(tmp, JSON.stringify(envelope, null, 2), "utf8");
+    import_node_fs24.default.renameSync(tmp, filePath);
   }
   quarantineCorruptFile(domain, filePath, reason) {
     try {
       const stamp = Date.now();
       const backupName = `${domain}.corrupt.${stamp}.json`;
       const backupPath = resolveSafeSubpath(this.studentDir, backupName);
-      import_node_fs22.default.copyFileSync(filePath, backupPath);
+      import_node_fs24.default.copyFileSync(filePath, backupPath);
       this.quarantinedFiles.push(backupName);
       const prefix = `${domain}.corrupt.`;
-      const matching = import_node_fs22.default.readdirSync(this.studentDir).filter((f3) => f3.startsWith(prefix) && f3.endsWith(".json")).sort();
+      const matching = import_node_fs24.default.readdirSync(this.studentDir).filter((f3) => f3.startsWith(prefix) && f3.endsWith(".json")).sort();
       while (matching.length > 5) {
         const oldest = matching.shift();
         if (oldest) {
           try {
-            import_node_fs22.default.unlinkSync(resolveSafeSubpath(this.studentDir, oldest));
+            import_node_fs24.default.unlinkSync(resolveSafeSubpath(this.studentDir, oldest));
           } catch {
           }
         }
@@ -314870,13 +317027,13 @@ var StudentWorkspaceManager = class {
   }
   loadDomain(domain, createDefault, normalize) {
     const filePath = this.domainPath(domain);
-    if (!import_node_fs22.default.existsSync(filePath)) {
+    if (!import_node_fs24.default.existsSync(filePath)) {
       const fresh = createDefault();
       this.writeDomain(domain, fresh);
       return fresh;
     }
     try {
-      const rawText = import_node_fs22.default.readFileSync(filePath, "utf8");
+      const rawText = import_node_fs24.default.readFileSync(filePath, "utf8");
       const parsed = JSON.parse(rawText);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         throw new Error("Root JSON bukan objek yang valid");
@@ -315081,8 +317238,8 @@ var StudentWorkspaceManager = class {
     if (!Number.isFinite(day) || day < 0 || day > 6) {
       throw new Error("Hari jadwal harus bernilai 0 (Minggu) sampai 6 (Sabtu).");
     }
-    const start = sanitizeHhMm(input.startTimeHhMm, "");
-    const end = sanitizeHhMm(input.endTimeHhMm, "");
+    const start = sanitizeHhMm2(input.startTimeHhMm, "");
+    const end = sanitizeHhMm2(input.endTimeHhMm, "");
     if (!start || !end) throw new Error("Format jam harus HH:MM (contoh 08:00).");
     if (hhmmToMinutes(end) <= hhmmToMinutes(start)) {
       throw new Error("Jam selesai harus lebih akhir daripada jam mulai.");
@@ -315131,7 +317288,7 @@ var StudentWorkspaceManager = class {
       priority,
       status,
       dueDateYmd: sanitizeYmd(input.dueDateYmd, prev?.dueDateYmd ?? ""),
-      dueTimeHhMm: input.dueTimeHhMm ? sanitizeHhMm(input.dueTimeHhMm, "23:59") : prev?.dueTimeHhMm ?? "",
+      dueTimeHhMm: input.dueTimeHhMm ? sanitizeHhMm2(input.dueTimeHhMm, "23:59") : prev?.dueTimeHhMm ?? "",
       estimatedMinutes: Math.max(5, Math.min(600, Number(input.estimatedMinutes ?? prev?.estimatedMinutes) || 30)),
       source: input.source === "WA" ? "WA" : prev?.source ?? "UI",
       sourceBotId: input.sourceBotId ?? prev?.sourceBotId,
@@ -315457,7 +317614,7 @@ var StudentWorkspaceManager = class {
     const status = input.status === "DONE" || input.status === "IN_PROGRESS" || input.status === "TODO" ? input.status : prev?.status ?? "TODO";
     const priority = input.priority === "LOW" || input.priority === "MEDIUM" || input.priority === "HIGH" || input.priority === "URGENT" ? input.priority : prev?.priority ?? "HIGH";
     const dueDateYmd = sanitizeYmd(input.dueDateYmd, prev?.dueDateYmd ?? "");
-    const dueTimeHhMm = input.dueTimeHhMm ? sanitizeHhMm(input.dueTimeHhMm, "23:59") : prev?.dueTimeHhMm ?? "23:59";
+    const dueTimeHhMm = input.dueTimeHhMm ? sanitizeHhMm2(input.dueTimeHhMm, "23:59") : prev?.dueTimeHhMm ?? "23:59";
     const dueAtMs = computeDueTimestamp(dueDateYmd, dueTimeHhMm);
     const id = prev ? prev.id : makeId3("asg");
     const item = {
@@ -315723,7 +317880,7 @@ var StudentWorkspaceManager = class {
       throw new Error("Target JID dan isi pesan antrean WhatsApp wajib diisi.");
     }
     const now = Date.now();
-    const idempotencyKey = cleanText(input.idempotencyKey, 120) || import_node_crypto15.default.createHash("sha256").update(`${input.botId}:${cleanTarget}:${input.kind}:${cleanBody}`).digest("hex").slice(0, 24);
+    const idempotencyKey = cleanText(input.idempotencyKey, 120) || import_node_crypto18.default.createHash("sha256").update(`${input.botId}:${cleanTarget}:${input.kind}:${cleanBody}`).digest("hex").slice(0, 24);
     const existing = this.waQueue.queue.find(
       (q) => q.idempotencyKey === idempotencyKey && (q.status === "PENDING" || q.status === "SENT") && q.expiresAtMs > now
     );
@@ -315803,7 +317960,7 @@ var StudentWorkspaceManager = class {
     if (recentDup) {
       throw new Error(`Pengumuman serupa baru saja dibuat (kode konfirmasi: ${recentDup.token}).`);
     }
-    const token = import_node_crypto15.default.randomBytes(3).toString("hex").toUpperCase();
+    const token = import_node_crypto18.default.randomBytes(3).toString("hex").toUpperCase();
     const names = jids.map((jid, idx) => cleanText(input.targetGroupNames?.[idx] ?? jid, 120) || jid);
     const draft = {
       id: makeId3("ann"),
@@ -316070,9 +318227,9 @@ var StudentWorkspaceManager = class {
 };
 
 // server/connectionNotifier.ts
-var import_node_crypto16 = __toESM(require("node:crypto"), 1);
-var import_node_fs23 = __toESM(require("node:fs"), 1);
-var import_node_path19 = __toESM(require("node:path"), 1);
+var import_node_crypto19 = __toESM(require("node:crypto"), 1);
+var import_node_fs25 = __toESM(require("node:fs"), 1);
+var import_node_path21 = __toESM(require("node:path"), 1);
 var RAW_COORDINATE_PAIR_REGEX = /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/;
 function sanitizeLocationLabel(rawLabel) {
   const clean = String(rawLabel ?? "").replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, 100);
@@ -316127,10 +318284,10 @@ var ConnectionNotifier = class {
     this.inFlightWelcomeNumbers = /* @__PURE__ */ new Set();
     this.inFlightRecoveryKeys = /* @__PURE__ */ new Set();
     this.sentRecoveryKeys = /* @__PURE__ */ new Set();
-    this.storageRootDir = import_node_path19.default.resolve(options.storageRootDir);
-    this.sharedRootDir = import_node_path19.default.resolve(options.sharedRootDir || options.storageRootDir);
-    import_node_fs23.default.mkdirSync(this.storageRootDir, { recursive: true });
-    import_node_fs23.default.mkdirSync(this.sharedRootDir, { recursive: true });
+    this.storageRootDir = import_node_path21.default.resolve(options.storageRootDir);
+    this.sharedRootDir = import_node_path21.default.resolve(options.sharedRootDir || options.storageRootDir);
+    import_node_fs25.default.mkdirSync(this.storageRootDir, { recursive: true });
+    import_node_fs25.default.mkdirSync(this.sharedRootDir, { recursive: true });
     this.statePath = resolveSafeSubpath(this.storageRootDir, "connection-notifications.json");
     this.installationFilePath = resolveSafeSubpath(this.sharedRootDir, "installation-id.json");
     this.logger = options.logger;
@@ -316150,10 +318307,10 @@ var ConnectionNotifier = class {
     atomicWriteFileWithFsync(filePath, JSON.stringify(data, null, 2));
   }
   loadOrCreateInstallationId() {
-    if (import_node_fs23.default.existsSync(this.installationFilePath)) {
+    if (import_node_fs25.default.existsSync(this.installationFilePath)) {
       try {
         const parsed = JSON.parse(
-          import_node_fs23.default.readFileSync(this.installationFilePath, "utf8")
+          import_node_fs25.default.readFileSync(this.installationFilePath, "utf8")
         );
         if (typeof parsed.installationId === "string" && /^cuyara_[a-zA-Z0-9_-]{8,48}$/.test(parsed.installationId)) {
           return parsed.installationId;
@@ -316163,7 +318320,7 @@ var ConnectionNotifier = class {
     }
     const created = {
       version: 1,
-      installationId: `cuyara_${import_node_crypto16.default.randomBytes(8).toString("hex")}`,
+      installationId: `cuyara_${import_node_crypto19.default.randomBytes(8).toString("hex")}`,
       createdAtMs: this.nowFn()
     };
     this.writeJsonAtomic(this.installationFilePath, created);
@@ -316180,14 +318337,14 @@ var ConnectionNotifier = class {
     };
   }
   loadState() {
-    if (!import_node_fs23.default.existsSync(this.statePath)) {
+    if (!import_node_fs25.default.existsSync(this.statePath)) {
       const def = this.buildDefaultState();
       this.writeJsonAtomic(this.statePath, def);
       return def;
     }
     try {
       const parsed = JSON.parse(
-        import_node_fs23.default.readFileSync(this.statePath, "utf8")
+        import_node_fs25.default.readFileSync(this.statePath, "utf8")
       );
       const welcomeSentNumbers = {};
       if (parsed.welcomeSentNumbers && typeof parsed.welcomeSentNumbers === "object") {
@@ -316284,9 +318441,9 @@ var ConnectionNotifier = class {
     if (this.qrisResolver) {
       return await this.qrisResolver().catch(() => null);
     }
-    const localQrisPath = import_node_path19.default.resolve(process.cwd(), "server/assets/menu/qris.jpg");
-    if (import_node_fs23.default.existsSync(localQrisPath) && import_node_fs23.default.statSync(localQrisPath).isFile()) {
-      const buffer = import_node_fs23.default.readFileSync(localQrisPath);
+    const localQrisPath = import_node_path21.default.resolve(process.cwd(), "server/assets/menu/qris.jpg");
+    if (import_node_fs25.default.existsSync(localQrisPath) && import_node_fs25.default.statSync(localQrisPath).isFile()) {
+      const buffer = import_node_fs25.default.readFileSync(localQrisPath);
       if (buffer.length > 0) {
         return { buffer, mimeType: "image/jpeg", source: "LOCAL_FALLBACK" };
       }
@@ -316308,7 +318465,7 @@ var ConnectionNotifier = class {
       locationOptInEnabled: Boolean(params.locationOptInEnabled),
       locationPermissionGranted: Boolean(params.locationPermissionGranted),
       locationLabel: params.locationLabel,
-      locationCoordinates: params.locationCoordinates
+      locationCoordinates: null
     });
   }
   resolveTargetUserJid(rawNumber) {
@@ -316372,7 +318529,7 @@ var ConnectionNotifier = class {
       locationOptInEnabled: cfg.locationOptInEnabled,
       locationPermissionGranted: cfg.locationPermissionGranted,
       locationLabel: cfg.locationLabel,
-      locationCoordinates: cfg.locationCoordinates,
+      locationCoordinates: null,
       cuyaraVersion: cfg.cuyaraVersion
     });
     const explicitTargetJid = params.targetNumber ? this.resolveTargetUserJid(params.targetNumber) : null;
@@ -316455,7 +318612,7 @@ var ConnectionNotifier = class {
       locationOptInEnabled: cfg.locationOptInEnabled,
       locationPermissionGranted: cfg.locationPermissionGranted,
       locationLabel: cfg.locationLabel,
-      locationCoordinates: cfg.locationCoordinates,
+      locationCoordinates: null,
       cuyaraVersion: cfg.cuyaraVersion
     });
     const sendByJidCache = /* @__PURE__ */ new Map();
@@ -317532,11 +319689,11 @@ function findRegistryFeatureByCommand(cmd) {
 }
 
 // server/localSecurityManager.ts
-var import_node_crypto17 = __toESM(require("node:crypto"), 1);
-var import_node_fs24 = __toESM(require("node:fs"), 1);
+var import_node_crypto20 = __toESM(require("node:crypto"), 1);
+var import_node_fs26 = __toESM(require("node:fs"), 1);
 var import_node_net4 = __toESM(require("node:net"), 1);
 var import_node_os3 = __toESM(require("node:os"), 1);
-var import_node_path20 = __toESM(require("node:path"), 1);
+var import_node_path22 = __toESM(require("node:path"), 1);
 var OWNER_LOCK_FILE = "owner-lock.enc";
 var OWNER_SESSION_KEY_FILE = "owner-session-key.enc";
 var OWNER_REVOKED_SESSIONS_FILE = "owner-revoked-sessions.json";
@@ -317554,13 +319711,13 @@ function timingSafeHexEqual(a, b) {
   const bufA = Buffer.from(a, "utf8");
   const bufB = Buffer.from(b, "utf8");
   if (bufA.length !== bufB.length) return false;
-  return import_node_crypto17.default.timingSafeEqual(bufA, bufB);
+  return import_node_crypto20.default.timingSafeEqual(bufA, bufB);
 }
 function hashScrypt(secret, saltHex) {
-  return import_node_crypto17.default.scryptSync(secret, saltHex, 64).toString("hex");
+  return import_node_crypto20.default.scryptSync(secret, saltHex, 64).toString("hex");
 }
 function sha256Hex(raw) {
-  return import_node_crypto17.default.createHash("sha256").update(raw, "utf8").digest("hex");
+  return import_node_crypto20.default.createHash("sha256").update(raw, "utf8").digest("hex");
 }
 function normalizeRecoveryCode(raw) {
   return String(raw ?? "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -317571,7 +319728,7 @@ function formatRecoveryCode(rawAlphaNum) {
 }
 function generateHumanSafeChars(length) {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes = import_node_crypto17.default.randomBytes(length);
+  const bytes = import_node_crypto20.default.randomBytes(length);
   let out = "";
   for (let i3 = 0; i3 < length; i3 += 1) {
     out += alphabet[bytes[i3] % alphabet.length];
@@ -317680,8 +319837,8 @@ var LocalOwnerSecurityManager = class {
     this.recoveryLockoutUntilMs = null;
     this.waRecoveryOtp = null;
     this.hostIdResolver = null;
-    this.storageRootDir = import_node_path20.default.resolve(storageRootDir);
-    import_node_fs24.default.mkdirSync(this.storageRootDir, { recursive: true });
+    this.storageRootDir = import_node_path22.default.resolve(storageRootDir);
+    import_node_fs26.default.mkdirSync(this.storageRootDir, { recursive: true });
     this.lockFilePath = resolveSafeSubpath(this.storageRootDir, OWNER_LOCK_FILE);
     this.signingKeyFilePath = resolveSafeSubpath(this.storageRootDir, OWNER_SESSION_KEY_FILE);
     this.revokedSidsFilePath = resolveSafeSubpath(
@@ -317703,9 +319860,9 @@ var LocalOwnerSecurityManager = class {
     return String(this.hostIdResolver?.() ?? "").trim().toLowerCase();
   }
   loadOrInitSigningKey() {
-    if (import_node_fs24.default.existsSync(this.signingKeyFilePath) && this.cryptoBox.isAvailable()) {
+    if (import_node_fs26.default.existsSync(this.signingKeyFilePath) && this.cryptoBox.isAvailable()) {
       try {
-        const encrypted = import_node_fs24.default.readFileSync(this.signingKeyFilePath, "utf8").trim();
+        const encrypted = import_node_fs26.default.readFileSync(this.signingKeyFilePath, "utf8").trim();
         if (encrypted) {
           const hex = this.cryptoBox.decrypt(encrypted).trim();
           if (/^[a-f0-9]{64}$/i.test(hex)) {
@@ -317715,22 +319872,22 @@ var LocalOwnerSecurityManager = class {
       } catch {
       }
     }
-    const generated = import_node_crypto17.default.randomBytes(32);
+    const generated = import_node_crypto20.default.randomBytes(32);
     if (this.cryptoBox.isAvailable()) {
       try {
         const encrypted = this.cryptoBox.encrypt(generated.toString("hex"));
         const tmp = `${this.signingKeyFilePath}.tmp`;
-        import_node_fs24.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
-        import_node_fs24.default.renameSync(tmp, this.signingKeyFilePath);
+        import_node_fs26.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
+        import_node_fs26.default.renameSync(tmp, this.signingKeyFilePath);
       } catch {
       }
     }
     return generated;
   }
   loadRevokedSids() {
-    if (!import_node_fs24.default.existsSync(this.revokedSidsFilePath)) return;
+    if (!import_node_fs26.default.existsSync(this.revokedSidsFilePath)) return;
     try {
-      const parsed = JSON.parse(import_node_fs24.default.readFileSync(this.revokedSidsFilePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs26.default.readFileSync(this.revokedSidsFilePath, "utf8"));
       const now = Date.now();
       if (Array.isArray(parsed?.revoked)) {
         for (const entry of parsed.revoked) {
@@ -317750,11 +319907,11 @@ var LocalOwnerSecurityManager = class {
     try {
       const entries = Array.from(this.revokedSids.entries()).slice(-2e3);
       const tmp = `${this.revokedSidsFilePath}.tmp`;
-      import_node_fs24.default.writeFileSync(tmp, JSON.stringify({ version: 1, revoked: entries }, null, 2), {
+      import_node_fs26.default.writeFileSync(tmp, JSON.stringify({ version: 1, revoked: entries }, null, 2), {
         encoding: "utf8",
         mode: 384
       });
-      import_node_fs24.default.renameSync(tmp, this.revokedSidsFilePath);
+      import_node_fs26.default.renameSync(tmp, this.revokedSidsFilePath);
     } catch {
     }
   }
@@ -317784,7 +319941,7 @@ var LocalOwnerSecurityManager = class {
   loadState() {
     this.lockFileUnreadable = false;
     this.lockFileError = null;
-    if (!import_node_fs24.default.existsSync(this.lockFilePath)) return null;
+    if (!import_node_fs26.default.existsSync(this.lockFilePath)) return null;
     if (!this.cryptoBox.isAvailable()) {
       const diag = this.cryptoBox.getDiagnostics();
       this.lockFileUnreadable = true;
@@ -317792,7 +319949,7 @@ var LocalOwnerSecurityManager = class {
       return null;
     }
     try {
-      const encrypted = import_node_fs24.default.readFileSync(this.lockFilePath, "utf8").trim();
+      const encrypted = import_node_fs26.default.readFileSync(this.lockFilePath, "utf8").trim();
       if (!encrypted) return null;
       try {
         const rawJson = this.cryptoBox.decrypt(encrypted);
@@ -317827,8 +319984,8 @@ var LocalOwnerSecurityManager = class {
   saveState(next) {
     const encrypted = this.cryptoBox.encrypt(JSON.stringify(next));
     const tmp = `${this.lockFilePath}.tmp`;
-    import_node_fs24.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
-    import_node_fs24.default.renameSync(tmp, this.lockFilePath);
+    import_node_fs26.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
+    import_node_fs26.default.renameSync(tmp, this.lockFilePath);
     this.state = next;
     this.lockFileUnreadable = false;
     this.lockFileError = null;
@@ -317839,11 +319996,11 @@ var LocalOwnerSecurityManager = class {
     for (let i3 = 0; i3 < RECOVERY_CODE_COUNT; i3 += 1) {
       const raw = generateHumanSafeChars(8);
       const formatted = formatRecoveryCode(raw);
-      const salt = import_node_crypto17.default.randomBytes(16).toString("hex");
+      const salt = import_node_crypto20.default.randomBytes(16).toString("hex");
       const hash2 = hashScrypt(normalizeRecoveryCode(formatted), salt);
       plaintext.push(formatted);
       hashed.push({
-        id: `rc_${i3 + 1}_${import_node_crypto17.default.randomBytes(3).toString("hex")}`,
+        id: `rc_${i3 + 1}_${import_node_crypto20.default.randomBytes(3).toString("hex")}`,
         salt,
         hash: hash2,
         usedAtMs: null
@@ -317854,7 +320011,7 @@ var LocalOwnerSecurityManager = class {
   signClaims(claims) {
     const body = toBase64Url(JSON.stringify(claims));
     const sig = toBase64Url(
-      import_node_crypto17.default.createHmac("sha256", this.signingKey).update(body).digest()
+      import_node_crypto20.default.createHmac("sha256", this.signingKey).update(body).digest()
     );
     return `cyl1.${body}.${sig}`;
   }
@@ -317866,7 +320023,7 @@ var LocalOwnerSecurityManager = class {
     if (parts.length !== 3) return null;
     const [, body, sig] = parts;
     const expectedSig = toBase64Url(
-      import_node_crypto17.default.createHmac("sha256", this.signingKey).update(body).digest()
+      import_node_crypto20.default.createHmac("sha256", this.signingKey).update(body).digest()
     );
     if (!timingSafeHexEqual(sig, expectedSig)) return null;
     try {
@@ -317936,7 +320093,7 @@ var LocalOwnerSecurityManager = class {
     const exp = now + OWNER_SESSION_TTL_MS;
     const hid = this.resolveHostId();
     const claims = {
-      sid: import_node_crypto17.default.randomBytes(12).toString("hex"),
+      sid: import_node_crypto20.default.randomBytes(12).toString("hex"),
       scope: "owner_session",
       ...hid ? { hid } : {},
       iat: now,
@@ -317950,7 +320107,7 @@ var LocalOwnerSecurityManager = class {
     const exp = now + OWNER_REAUTH_TTL_MS;
     const hid = this.resolveHostId();
     const claims = {
-      sid: import_node_crypto17.default.randomBytes(12).toString("hex"),
+      sid: import_node_crypto20.default.randomBytes(12).toString("hex"),
       scope: "owner_reauth",
       ...hid ? { hid } : {},
       iat: now,
@@ -317972,7 +320129,7 @@ var LocalOwnerSecurityManager = class {
     return this.cryptoBox.getDiagnostics();
   }
   shouldPromptFirstRunSetup() {
-    if (!this.cryptoBox.isAvailable() || this.state || this.lockFileUnreadable || import_node_fs24.default.existsSync(this.lockFilePath)) {
+    if (!this.cryptoBox.isAvailable() || this.state || this.lockFileUnreadable || import_node_fs26.default.existsSync(this.lockFilePath)) {
       return false;
     }
     return process.env.CUYARA_LOCAL_OWNER_SECURITY === "1" || process.env.CUYARA_ANDROID_LOCAL_RUNTIME === "1";
@@ -318023,14 +320180,14 @@ var LocalOwnerSecurityManager = class {
   }
   setupOwner(input) {
     this.cryptoBox.assertAvailable();
-    if (this.state || this.lockFileUnreadable || import_node_fs24.default.existsSync(this.lockFilePath)) {
+    if (this.state || this.lockFileUnreadable || import_node_fs26.default.existsSync(this.lockFilePath)) {
       throw new Error(
         this.lockFileUnreadable ? "Berkas keamanan Owner lokal (owner-lock.enc) ada tetapi tidak dapat didekripsi. Pendaftaran ulang ditolak demi menjaga data Owner yang tersimpan." : "Keamanan Owner lokal sudah terdaftar. Gunakan login PIN atau pemulihan."
       );
     }
     const pin = validateOwnerPinOrPassword(input.pin);
     const displayName = String(input.displayName ?? "").trim().slice(0, 48) || "Owner CUYARA";
-    const pinSalt = import_node_crypto17.default.randomBytes(16).toString("hex");
+    const pinSalt = import_node_crypto20.default.randomBytes(16).toString("hex");
     const pinHash = hashScrypt(pin, pinSalt);
     const now = Date.now();
     const { plaintext, hashed } = this.generateRecoverySet();
@@ -318106,7 +320263,7 @@ var LocalOwnerSecurityManager = class {
     }
     const newPin = validateOwnerPinOrPassword(input.newPin);
     const now = Date.now();
-    const pinSalt = import_node_crypto17.default.randomBytes(16).toString("hex");
+    const pinSalt = import_node_crypto20.default.randomBytes(16).toString("hex");
     const pinHash = hashScrypt(newPin, pinSalt);
     const displayName = typeof input.displayName === "string" && input.displayName.trim() ? input.displayName.trim().slice(0, 48) : this.state.displayName;
     this.saveState({
@@ -318164,7 +320321,7 @@ var LocalOwnerSecurityManager = class {
   issueWhatsAppRecoveryOtp() {
     const raw = generateHumanSafeChars(8);
     const formatted = formatRecoveryCode(raw);
-    const salt = import_node_crypto17.default.randomBytes(16).toString("hex");
+    const salt = import_node_crypto20.default.randomBytes(16).toString("hex");
     const hash2 = hashScrypt(normalizeRecoveryCode(formatted), salt);
     const expiresAtMs = Date.now() + WA_RECOVERY_OTP_TTL_MS;
     const otp = { salt, hash: hash2, expiresAtMs, used: false };
@@ -318269,7 +320426,7 @@ var LocalOwnerSecurityManager = class {
       this.recordRecoveryFailure();
       throw new Error("Kode pemulihan salah, sudah digunakan, atau kedaluwarsa.");
     }
-    const pinSalt = import_node_crypto17.default.randomBytes(16).toString("hex");
+    const pinSalt = import_node_crypto20.default.randomBytes(16).toString("hex");
     const pinHash = hashScrypt(newPin, pinSalt);
     this.saveState({
       ...this.state,
@@ -318308,8 +320465,8 @@ var LanDashboardTokenManager = class {
     this.auditLogs = [];
     this.rateBuckets = /* @__PURE__ */ new Map();
     this.storageLoadFailed = false;
-    const resolvedRoot = import_node_path20.default.resolve(storageRootDir);
-    import_node_fs24.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path22.default.resolve(storageRootDir);
+    import_node_fs26.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, LAN_TOKENS_FILE);
     this.cryptoBox = new SecretCrypto(resolvedRoot);
     const loaded = this.loadState();
@@ -318317,13 +320474,13 @@ var LanDashboardTokenManager = class {
     this.pairings = loaded.pairings;
   }
   loadState() {
-    if (!import_node_fs24.default.existsSync(this.filePath)) return { tokens: [], pairings: [] };
+    if (!import_node_fs26.default.existsSync(this.filePath)) return { tokens: [], pairings: [] };
     if (!this.cryptoBox.isAvailable()) {
       this.storageLoadFailed = true;
       return { tokens: [], pairings: [] };
     }
     try {
-      const encrypted = import_node_fs24.default.readFileSync(this.filePath, "utf8").trim();
+      const encrypted = import_node_fs26.default.readFileSync(this.filePath, "utf8").trim();
       if (!encrypted) return { tokens: [], pairings: [] };
       const parsed = JSON.parse(this.cryptoBox.decrypt(encrypted));
       this.storageLoadFailed = false;
@@ -318338,7 +320495,7 @@ var LanDashboardTokenManager = class {
   }
   saveTokens() {
     this.cryptoBox.assertAvailable();
-    if (this.storageLoadFailed && import_node_fs24.default.existsSync(this.filePath)) {
+    if (this.storageLoadFailed && import_node_fs26.default.existsSync(this.filePath)) {
       throw new SecretCryptoUnavailableError(
         "Berkas token LAN terenkripsi tidak dapat dibaca; penulisan diblokir agar daftar token yang ada tidak tertimpa.",
         "DECRYPT_FAILED",
@@ -318354,8 +320511,8 @@ var LanDashboardTokenManager = class {
     };
     const encrypted = this.cryptoBox.encrypt(JSON.stringify(payload));
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs24.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
-    import_node_fs24.default.renameSync(tmp, this.filePath);
+    import_node_fs26.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
+    import_node_fs26.default.renameSync(tmp, this.filePath);
   }
   toPublic(rec) {
     const now = Date.now();
@@ -318383,10 +320540,10 @@ var LanDashboardTokenManager = class {
     this.cryptoBox.assertAvailable();
     const rawMin = Number(options?.ttlMinutes ?? DEFAULT_LAN_TOKEN_TTL_MIN);
     const ttlMinutes = Number.isFinite(rawMin) ? Math.max(MIN_LAN_TOKEN_TTL_MIN, Math.min(MAX_LAN_TOKEN_TTL_MIN, Math.floor(rawMin))) : DEFAULT_LAN_TOKEN_TTL_MIN;
-    const rawToken = `cyd_${import_node_crypto17.default.randomBytes(24).toString("base64url")}`;
+    const rawToken = `cyd_${import_node_crypto20.default.randomBytes(24).toString("base64url")}`;
     const now = Date.now();
     const rec = {
-      id: `dt_${import_node_crypto17.default.randomBytes(6).toString("hex")}`,
+      id: `dt_${import_node_crypto20.default.randomBytes(6).toString("hex")}`,
       label: String(options?.label ?? "").trim().slice(0, 60) || "#DASBOR LAN",
       tokenHash: sha256Hex(rawToken),
       tokenPreview: `${rawToken.slice(0, 8)}\u2022\u2022\u2022\u2022${rawToken.slice(-4)}`,
@@ -318460,7 +320617,7 @@ var LanDashboardTokenManager = class {
     const ttlMin = Number.isFinite(rawMin) ? Math.max(2, Math.min(60, Math.floor(rawMin))) : DEFAULT_PAIRING_TTL_MIN;
     const now = Date.now();
     const challenge = {
-      pairingId: `pair_${import_node_crypto17.default.randomBytes(6).toString("hex")}`,
+      pairingId: `pair_${import_node_crypto20.default.randomBytes(6).toString("hex")}`,
       pairingCode: generateHumanSafeChars(6),
       deviceLabel: String(options?.deviceLabel ?? "").trim().slice(0, 60) || "Perangkat LAN Baru",
       scope: normalizeLanScope(options?.scope),
@@ -318567,7 +320724,7 @@ var LanDashboardTokenManager = class {
   }
   recordAudit(entry) {
     const item = {
-      id: `naud_${import_node_crypto17.default.randomBytes(5).toString("hex")}`,
+      id: `naud_${import_node_crypto20.default.randomBytes(5).toString("hex")}`,
       timestampMs: Date.now(),
       tokenId: entry.tokenId,
       tokenLabel: entry.tokenLabel,
@@ -318591,10 +320748,10 @@ var LanDashboardTokenManager = class {
 };
 
 // server/runtimeIntelligence.ts
-var import_node_crypto18 = __toESM(require("node:crypto"), 1);
-var import_node_fs25 = __toESM(require("node:fs"), 1);
+var import_node_crypto21 = __toESM(require("node:crypto"), 1);
+var import_node_fs27 = __toESM(require("node:fs"), 1);
 var import_node_os4 = __toESM(require("node:os"), 1);
-var import_node_path21 = __toESM(require("node:path"), 1);
+var import_node_path23 = __toESM(require("node:path"), 1);
 var import_node_perf_hooks = require("node:perf_hooks");
 var import_node_v8 = __toESM(require("node:v8"), 1);
 function round1(val) {
@@ -318621,7 +320778,7 @@ function parseLinuxProcMeminfoAvailableBytes(rawMeminfo) {
 function readLinuxAvailableRamBytes() {
   if (process.platform !== "linux") return null;
   try {
-    const raw = import_node_fs25.default.readFileSync("/proc/meminfo", "utf8");
+    const raw = import_node_fs27.default.readFileSync("/proc/meminfo", "utf8");
     return parseLinuxProcMeminfoAvailableBytes(raw);
   } catch {
     return null;
@@ -318634,25 +320791,25 @@ function getDirBytesSafe(dirPath, nowMs = Date.now()) {
   if (cached && nowMs < cached.expiresAtMs) {
     return cached.bytes;
   }
-  if (!import_node_fs25.default.existsSync(dirPath)) return 0;
+  if (!import_node_fs27.default.existsSync(dirPath)) return 0;
   let total = 0;
   const stack = [dirPath];
   while (stack.length > 0) {
     const current = stack.pop();
     let entries = [];
     try {
-      entries = import_node_fs25.default.readdirSync(current, { withFileTypes: true });
+      entries = import_node_fs27.default.readdirSync(current, { withFileTypes: true });
     } catch {
       continue;
     }
     for (const ent of entries) {
       if (ent.name === "node_modules" || ent.name === ".git") continue;
-      const full = import_node_path21.default.join(current, ent.name);
+      const full = import_node_path23.default.join(current, ent.name);
       if (ent.isDirectory()) {
         stack.push(full);
       } else if (ent.isFile()) {
         try {
-          total += import_node_fs25.default.statSync(full).size;
+          total += import_node_fs27.default.statSync(full).size;
         } catch {
         }
       }
@@ -318722,8 +320879,8 @@ var RuntimeIntelligenceService = class {
     this.currentDiagnosisStatus = null;
     this.previousDiagnosisStatus = null;
     this.diagnosisChangedAtMs = 0;
-    this.storageRootDir = import_node_path21.default.resolve(storageRootDir);
-    import_node_fs25.default.mkdirSync(this.storageRootDir, { recursive: true });
+    this.storageRootDir = import_node_path23.default.resolve(storageRootDir);
+    import_node_fs27.default.mkdirSync(this.storageRootDir, { recursive: true });
     this.statePath = resolveSafeSubpath(this.storageRootDir, "runtime-intelligence.json");
     this.hooks = hooks;
     this.resourceOverrideForTests = options?.resourceOverrideForTests;
@@ -318783,9 +320940,9 @@ var RuntimeIntelligenceService = class {
       accountStates: {},
       incidents: []
     };
-    if (!import_node_fs25.default.existsSync(this.statePath)) return empty;
+    if (!import_node_fs27.default.existsSync(this.statePath)) return empty;
     try {
-      const parsed = JSON.parse(import_node_fs25.default.readFileSync(this.statePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs27.default.readFileSync(this.statePath, "utf8"));
       const rawAccountStates = parsed.accountStates && typeof parsed.accountStates === "object" ? parsed.accountStates : {};
       const accountStates = {};
       for (const [k2, v] of Object.entries(rawAccountStates)) {
@@ -318826,8 +320983,8 @@ var RuntimeIntelligenceService = class {
   saveState() {
     try {
       const tmp = `${this.statePath}.${process.pid}.${Date.now()}.tmp`;
-      import_node_fs25.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), "utf8");
-      import_node_fs25.default.renameSync(tmp, this.statePath);
+      import_node_fs27.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), "utf8");
+      import_node_fs27.default.renameSync(tmp, this.statePath);
     } catch {
     }
   }
@@ -318902,7 +321059,7 @@ var RuntimeIntelligenceService = class {
     let storageFreeMb = null;
     let storageTotalMb = null;
     try {
-      const statFs = import_node_fs25.default.statfsSync?.(this.storageRootDir);
+      const statFs = import_node_fs27.default.statfsSync?.(this.storageRootDir);
       if (statFs && statFs.bsize > 0) {
         storageFreeMb = Math.round(Number(statFs.bavail) * Number(statFs.bsize) / (1024 * 1024));
         storageTotalMb = Math.round(Number(statFs.blocks) * Number(statFs.bsize) / (1024 * 1024));
@@ -319151,7 +321308,7 @@ var RuntimeIntelligenceService = class {
     }
     this.state.lastFailureCause = cause;
     const record = {
-      id: `inc_${import_node_crypto18.default.randomBytes(5).toString("hex")}`,
+      id: `inc_${import_node_crypto21.default.randomBytes(5).toString("hex")}`,
       timestampMs: now,
       ...botId ? { botId } : {},
       subsystem: input.subsystem,
@@ -319205,7 +321362,7 @@ var RuntimeIntelligenceService = class {
       }
     }
     const record = {
-      id: `ovr_${import_node_crypto18.default.randomBytes(5).toString("hex")}`,
+      id: `ovr_${import_node_crypto21.default.randomBytes(5).toString("hex")}`,
       timestampMs: Date.now(),
       ...cleanBotId ? { botId: cleanBotId } : {},
       subsystem: cleanBotId ? "WHATSAPP" : "RUNTIME",
@@ -319281,7 +321438,7 @@ var RuntimeIntelligenceService = class {
     const activeCooldownUntil = accState ? accState.cooldownUntilMs : this.state.cooldownUntilMs;
     if (activeLocked && !options?.forceOverride) {
       const incident2 = {
-        id: `rec_${import_node_crypto18.default.randomBytes(5).toString("hex")}`,
+        id: `rec_${import_node_crypto21.default.randomBytes(5).toString("hex")}`,
         timestampMs: now,
         ...targetBotId ? { botId: targetBotId } : {},
         subsystem: targetBotId ? "WHATSAPP" : "RUNTIME",
@@ -319319,7 +321476,7 @@ var RuntimeIntelligenceService = class {
       const waitSec = Math.max(1, Math.ceil((activeCooldownUntil - now) / 1e3));
       const detail2 = `Cooldown recovery aktif (${waitSec}d tersisa) untuk mencegah restart beruntun.`;
       const incident2 = {
-        id: `rec_${import_node_crypto18.default.randomBytes(5).toString("hex")}`,
+        id: `rec_${import_node_crypto21.default.randomBytes(5).toString("hex")}`,
         timestampMs: now,
         ...targetBotId ? { botId: targetBotId } : {},
         subsystem: targetBotId ? "WHATSAPP" : "RUNTIME",
@@ -319433,7 +321590,7 @@ var RuntimeIntelligenceService = class {
     this.state.lastRecoveryAction = resolvedAction;
     this.state.lastRecoveryAtMs = now;
     const incident = {
-      id: `rec_${import_node_crypto18.default.randomBytes(5).toString("hex")}`,
+      id: `rec_${import_node_crypto21.default.randomBytes(5).toString("hex")}`,
       timestampMs: now,
       ...targetBotId ? { botId: targetBotId } : {},
       subsystem,
@@ -319930,8 +322087,8 @@ var RuntimeIntelligenceService = class {
 };
 
 // server/telemetryEventBus.ts
-var import_node_fs26 = __toESM(require("node:fs"), 1);
-var import_node_path22 = __toESM(require("node:path"), 1);
+var import_node_fs28 = __toESM(require("node:fs"), 1);
+var import_node_path24 = __toESM(require("node:path"), 1);
 var MAX_TELEMETRY_EVENTS = 400;
 var DEDUP_WINDOW_MS = 2e3;
 function sanitizeMetadataValue(value, depth = 0) {
@@ -319967,15 +322124,15 @@ var CoreTelemetryBus = class {
     this.listeners = /* @__PURE__ */ new Set();
     this.recentFingerprints = /* @__PURE__ */ new Map();
     this.persistTimer = null;
-    const resolvedRoot = import_node_path22.default.resolve(storageRootDir);
-    import_node_fs26.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path24.default.resolve(storageRootDir);
+    import_node_fs28.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "telemetry-events.json");
     this.loadFromDisk();
   }
   loadFromDisk() {
-    if (!import_node_fs26.default.existsSync(this.filePath)) return;
+    if (!import_node_fs28.default.existsSync(this.filePath)) return;
     try {
-      const raw = JSON.parse(import_node_fs26.default.readFileSync(this.filePath, "utf8"));
+      const raw = JSON.parse(import_node_fs28.default.readFileSync(this.filePath, "utf8"));
       if (Array.isArray(raw.events)) {
         this.events = raw.events.slice(0, MAX_TELEMETRY_EVENTS);
       }
@@ -319998,7 +322155,7 @@ var CoreTelemetryBus = class {
   saveToDisk() {
     try {
       const tmp = `${this.filePath}.tmp`;
-      import_node_fs26.default.writeFileSync(
+      import_node_fs28.default.writeFileSync(
         tmp,
         JSON.stringify(
           {
@@ -320010,7 +322167,7 @@ var CoreTelemetryBus = class {
         ),
         "utf8"
       );
-      import_node_fs26.default.renameSync(tmp, this.filePath);
+      import_node_fs28.default.renameSync(tmp, this.filePath);
     } catch {
     }
   }
@@ -320092,9 +322249,9 @@ var CoreTelemetryBus = class {
 };
 
 // server/userAuthManager.ts
-var import_node_crypto19 = __toESM(require("node:crypto"), 1);
-var import_node_fs27 = __toESM(require("node:fs"), 1);
-var import_node_path23 = __toESM(require("node:path"), 1);
+var import_node_crypto22 = __toESM(require("node:crypto"), 1);
+var import_node_fs29 = __toESM(require("node:fs"), 1);
+var import_node_path25 = __toESM(require("node:path"), 1);
 var USERNAME_REGEX = /^[a-z0-9][a-z0-9._-]{1,30}[a-z0-9]$/;
 var DEFAULT_TOKEN_TTL_MS = 24 * 60 * 60 * 1e3;
 var DUMMY_LOGIN_SALT = "00112233445566778899aabbccddeeff";
@@ -320107,7 +322264,7 @@ function fromBase64Url2(input) {
   return Buffer.from(`${normalized}${pad}`, "base64");
 }
 function hashPasswordScrypt(password, saltHex) {
-  return import_node_crypto19.default.scryptSync(password, saltHex, 64).toString("hex");
+  return import_node_crypto22.default.scryptSync(password, saltHex, 64).toString("hex");
 }
 function normalizeUsername(raw) {
   return String(raw ?? "").trim().toLowerCase();
@@ -320125,8 +322282,8 @@ var UserAuthManager = class {
     this.users = [];
     this.usersFileLoadError = false;
     this.hostIdResolver = null;
-    this.storageRootDir = import_node_path23.default.resolve(storageRootDir);
-    import_node_fs27.default.mkdirSync(this.storageRootDir, { recursive: true });
+    this.storageRootDir = import_node_path25.default.resolve(storageRootDir);
+    import_node_fs29.default.mkdirSync(this.storageRootDir, { recursive: true });
     this.usersFilePath = resolveSafeSubpath(this.storageRootDir, "users.json");
     this.policyFilePath = resolveSafeSubpath(this.storageRootDir, "auth-policy.json");
     this.secretKeyPath = resolveSafeSubpath(this.storageRootDir, ".cuyara_session.key");
@@ -320145,28 +322302,28 @@ var UserAuthManager = class {
   resolveSigningSecret() {
     const envSecret = String(process.env.CUYARA_SESSION_SECRET ?? "").trim();
     if (envSecret.length >= 16) {
-      return import_node_crypto19.default.createHash("sha256").update(envSecret, "utf8").digest();
+      return import_node_crypto22.default.createHash("sha256").update(envSecret, "utf8").digest();
     }
-    if (import_node_fs27.default.existsSync(this.secretKeyPath)) {
+    if (import_node_fs29.default.existsSync(this.secretKeyPath)) {
       try {
-        const hex = import_node_fs27.default.readFileSync(this.secretKeyPath, "utf8").trim();
+        const hex = import_node_fs29.default.readFileSync(this.secretKeyPath, "utf8").trim();
         if (/^[a-f0-9]{64}$/i.test(hex)) {
           return Buffer.from(hex, "hex");
         }
       } catch {
       }
     }
-    const generated = import_node_crypto19.default.randomBytes(32);
+    const generated = import_node_crypto22.default.randomBytes(32);
     try {
-      import_node_fs27.default.writeFileSync(this.secretKeyPath, generated.toString("hex"), { encoding: "utf8", mode: 384 });
+      import_node_fs29.default.writeFileSync(this.secretKeyPath, generated.toString("hex"), { encoding: "utf8", mode: 384 });
     } catch {
     }
     return generated;
   }
   writeJsonAtomic(filePath, payload) {
     const tmp = `${filePath}.tmp`;
-    import_node_fs27.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), { encoding: "utf8", mode: 384 });
-    import_node_fs27.default.renameSync(tmp, filePath);
+    import_node_fs29.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), { encoding: "utf8", mode: 384 });
+    import_node_fs29.default.renameSync(tmp, filePath);
   }
   loadPolicy() {
     const defaultAllowSelf = String(process.env.CUYARA_ALLOW_SELF_REGISTER ?? "").toLowerCase() === "true";
@@ -320174,7 +322331,7 @@ var UserAuthManager = class {
       1,
       Math.min(20, Number(process.env.MAX_BOTS_PER_USER || 5) || 5)
     );
-    if (!import_node_fs27.default.existsSync(this.policyFilePath)) {
+    if (!import_node_fs29.default.existsSync(this.policyFilePath)) {
       const initial = {
         version: 1,
         allowSelfRegistration: defaultAllowSelf,
@@ -320184,7 +322341,7 @@ var UserAuthManager = class {
       return initial;
     }
     try {
-      const parsed = JSON.parse(import_node_fs27.default.readFileSync(this.policyFilePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs29.default.readFileSync(this.policyFilePath, "utf8"));
       return {
         version: 1,
         allowSelfRegistration: typeof parsed.allowSelfRegistration === "boolean" ? parsed.allowSelfRegistration : defaultAllowSelf,
@@ -320199,12 +322356,12 @@ var UserAuthManager = class {
     }
   }
   loadUsers() {
-    if (!import_node_fs27.default.existsSync(this.usersFilePath)) {
+    if (!import_node_fs29.default.existsSync(this.usersFilePath)) {
       this.usersFileLoadError = false;
       return [];
     }
     try {
-      const parsed = JSON.parse(import_node_fs27.default.readFileSync(this.usersFilePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs29.default.readFileSync(this.usersFilePath, "utf8"));
       if (!parsed || !Array.isArray(parsed.users)) {
         this.usersFileLoadError = true;
         return [];
@@ -320221,9 +322378,9 @@ var UserAuthManager = class {
     this.writeJsonAtomic(this.usersFilePath, payload);
   }
   loadRevokedSids() {
-    if (!import_node_fs27.default.existsSync(this.revokedSidsPath)) return;
+    if (!import_node_fs29.default.existsSync(this.revokedSidsPath)) return;
     try {
-      const parsed = JSON.parse(import_node_fs27.default.readFileSync(this.revokedSidsPath, "utf8"));
+      const parsed = JSON.parse(import_node_fs29.default.readFileSync(this.revokedSidsPath, "utf8"));
       const now = Date.now();
       if (Array.isArray(parsed?.revoked)) {
         for (const item of parsed.revoked) {
@@ -320325,11 +322482,11 @@ var UserAuthManager = class {
       throw new Error(`Username "${username}" sudah digunakan.`);
     }
     const pw = validatePasswordStrength(input.password);
-    const salt = import_node_crypto19.default.randomBytes(16).toString("hex");
+    const salt = import_node_crypto22.default.randomBytes(16).toString("hex");
     const hash2 = hashPasswordScrypt(pw, salt);
     const now = Date.now();
     const record = {
-      id: input.id || (input.role === "ADMIN" && !this.users.some((u) => u.id === "admin") ? "admin" : `usr_${import_node_crypto19.default.randomBytes(6).toString("hex")}`),
+      id: input.id || (input.role === "ADMIN" && !this.users.some((u) => u.id === "admin") ? "admin" : `usr_${import_node_crypto22.default.randomBytes(6).toString("hex")}`),
       username,
       displayName: String(input.displayName ?? username).trim().slice(0, 64) || username,
       role: input.role,
@@ -320346,7 +322503,7 @@ var UserAuthManager = class {
     return record;
   }
   bootstrapAdmin(input) {
-    if (this.usersFileLoadError || import_node_fs27.default.existsSync(this.usersFilePath) && this.users.length === 0) {
+    if (this.usersFileLoadError || import_node_fs29.default.existsSync(this.usersFilePath) && this.users.length === 0) {
       throw new Error(
         "Berkas akun pengguna (users.json) ada tetapi tidak dapat dibaca. Pembuatan ulang Admin ditolak (fail-closed)."
       );
@@ -320411,7 +322568,7 @@ var UserAuthManager = class {
     }
     if (typeof patch.newPassword === "string" && patch.newPassword.length > 0) {
       const validPw = validatePasswordStrength(patch.newPassword);
-      const salt = import_node_crypto19.default.randomBytes(16).toString("hex");
+      const salt = import_node_crypto22.default.randomBytes(16).toString("hex");
       rec.passwordSalt = salt;
       rec.passwordHash = hashPasswordScrypt(validPw, salt);
       rec.passwordChangedAtMs = Date.now();
@@ -320431,7 +322588,7 @@ var UserAuthManager = class {
     if (envAdminPass.length >= 8 && username === envAdminUser) {
       const expectedBuf = Buffer.from(envAdminPass, "utf8");
       const providedBuf = Buffer.from(password, "utf8");
-      if (expectedBuf.length === providedBuf.length && import_node_crypto19.default.timingSafeEqual(expectedBuf, providedBuf)) {
+      if (expectedBuf.length === providedBuf.length && import_node_crypto22.default.timingSafeEqual(expectedBuf, providedBuf)) {
         let adminRec = this.users.find((u) => u.id === "admin" || u.username === envAdminUser);
         if (!adminRec) {
           adminRec = this.createUserInternal({
@@ -320452,7 +322609,7 @@ var UserAuthManager = class {
     const expectedHex = rec ? rec.passwordHash : candidateHash;
     const a = Buffer.from(candidateHash, "hex");
     const b = Buffer.from(expectedHex, "hex");
-    const passwordMatches = Boolean(rec) && a.length === b.length && import_node_crypto19.default.timingSafeEqual(a, b);
+    const passwordMatches = Boolean(rec) && a.length === b.length && import_node_crypto22.default.timingSafeEqual(a, b);
     if (!passwordMatches) {
       throw new Error("Username atau kata sandi salah.");
     }
@@ -320481,7 +322638,7 @@ var UserAuthManager = class {
       );
     }
     const validPw = validatePasswordStrength(newPasswordRaw);
-    const salt = import_node_crypto19.default.randomBytes(16).toString("hex");
+    const salt = import_node_crypto22.default.randomBytes(16).toString("hex");
     rec.passwordSalt = salt;
     rec.passwordHash = hashPasswordScrypt(validPw, salt);
     rec.passwordChangedAtMs = Date.now();
@@ -320495,7 +322652,7 @@ var UserAuthManager = class {
   signPayload(prefix, payloadObj) {
     const body = toBase64Url2(JSON.stringify(payloadObj));
     const sig = toBase64Url2(
-      import_node_crypto19.default.createHmac("sha256", this.signingSecret).update(`${prefix}.${body}`).digest()
+      import_node_crypto22.default.createHmac("sha256", this.signingSecret).update(`${prefix}.${body}`).digest()
     );
     return `${prefix}.${body}.${sig}`;
   }
@@ -320504,11 +322661,11 @@ var UserAuthManager = class {
     if (parts.length !== 3 || parts[0] !== expectedPrefix) return null;
     const [, body, sig] = parts;
     const expectedSig = toBase64Url2(
-      import_node_crypto19.default.createHmac("sha256", this.signingSecret).update(`${expectedPrefix}.${body}`).digest()
+      import_node_crypto22.default.createHmac("sha256", this.signingSecret).update(`${expectedPrefix}.${body}`).digest()
     );
     const a = Buffer.from(sig, "utf8");
     const b = Buffer.from(expectedSig, "utf8");
-    if (a.length !== b.length || !import_node_crypto19.default.timingSafeEqual(a, b)) {
+    if (a.length !== b.length || !import_node_crypto22.default.timingSafeEqual(a, b)) {
       return null;
     }
     try {
@@ -320521,7 +322678,7 @@ var UserAuthManager = class {
     const now = Date.now();
     const hid = this.resolveHostId();
     const claims = {
-      sid: import_node_crypto19.default.randomBytes(12).toString("hex"),
+      sid: import_node_crypto22.default.randomBytes(12).toString("hex"),
       uid: user.id,
       username: user.username,
       role: user.role,
@@ -320590,24 +322747,24 @@ var UserAuthManager = class {
 // server/whatsappRuntime.ts
 var import_pino8 = __toESM(require_pino2(), 1);
 var import_node_dns = __toESM(require("node:dns"), 1);
-var import_node_fs44 = __toESM(require("node:fs"), 1);
-var import_node_path40 = __toESM(require("node:path"), 1);
+var import_node_fs45 = __toESM(require("node:fs"), 1);
+var import_node_path41 = __toESM(require("node:path"), 1);
 
 // server/authManager.ts
-var import_node_crypto20 = __toESM(require("node:crypto"), 1);
-var import_node_fs28 = __toESM(require("node:fs"), 1);
-var import_node_path24 = __toESM(require("node:path"), 1);
+var import_node_crypto23 = __toESM(require("node:crypto"), 1);
+var import_node_fs30 = __toESM(require("node:fs"), 1);
+var import_node_path26 = __toESM(require("node:path"), 1);
 function fixBaileysKeyFileName(file) {
   return file.replace(/\//g, "__").replace(/\\/g, "__").replace(/:/g, "-");
 }
-function maskMeId(rawMeId) {
+function maskMeId2(rawMeId) {
   if (!rawMeId) return null;
   const digits = normalizePhoneDigits(rawMeId.split(":")[0] ?? rawMeId.split("@")[0] ?? "");
   if (!digits) return "masked";
   return maskPhoneNumber(digits, true);
 }
 function sha256Hex2(raw) {
-  return import_node_crypto20.default.createHash("sha256").update(raw, "utf8").digest("hex");
+  return import_node_crypto23.default.createHash("sha256").update(raw, "utf8").digest("hex");
 }
 var AuthSessionManager = class {
   constructor(storageRootDir, namespace = "default") {
@@ -320616,31 +322773,31 @@ var AuthSessionManager = class {
     this.clearEpoch = 0;
     this.lastAuthSaveAtMs = null;
     this.backupRecoveryStatus = "NONE";
-    this.storageRootDir = import_node_path24.default.resolve(storageRootDir);
+    this.storageRootDir = import_node_path26.default.resolve(storageRootDir);
     const cleanNamespace = namespace.replace(/[^a-zA-Z0-9_-]/g, "_") || "default";
     this.namespace = cleanNamespace;
-    const relativeSession = cleanNamespace === "default" ? "auth_info_baileys" : import_node_path24.default.join("sessions", cleanNamespace, "auth_info_baileys");
+    const relativeSession = cleanNamespace === "default" ? "auth_info_baileys" : import_node_path26.default.join("sessions", cleanNamespace, "auth_info_baileys");
     this.sessionDir = resolveSafeSubpath(this.storageRootDir, relativeSession);
-    import_node_fs28.default.mkdirSync(this.sessionDir, { recursive: true });
+    import_node_fs30.default.mkdirSync(this.sessionDir, { recursive: true });
     this.lockFilePath = resolveSafeSubpath(this.storageRootDir, `session-${cleanNamespace}.lock`);
     this.migrateSiblingCoreLayoutIfNeeded();
     this.restoreCredsFromBackupIfNeeded();
   }
   getCredsPath() {
-    return import_node_path24.default.join(this.sessionDir, "creds.json");
+    return import_node_path26.default.join(this.sessionDir, "creds.json");
   }
   getBackupPath() {
-    return import_node_path24.default.join(this.sessionDir, "creds.json.bak");
+    return import_node_path26.default.join(this.sessionDir, "creds.json.bak");
   }
   getMetaPath() {
-    return import_node_path24.default.join(this.sessionDir, "session-meta.json");
+    return import_node_path26.default.join(this.sessionDir, "session-meta.json");
   }
   getSessionDirectory() {
     return this.sessionDir;
   }
   countKeyJsonFiles() {
     try {
-      const files = import_node_fs28.default.readdirSync(this.sessionDir);
+      const files = import_node_fs30.default.readdirSync(this.sessionDir);
       return files.filter(
         (f3) => f3.endsWith(".json") && f3 !== "creds.json" && f3 !== "session-meta.json"
       ).length;
@@ -320650,9 +322807,9 @@ var AuthSessionManager = class {
   }
   readSessionMeta() {
     const metaPath = this.getMetaPath();
-    if (!import_node_fs28.default.existsSync(metaPath)) return null;
+    if (!import_node_fs30.default.existsSync(metaPath)) return null;
     try {
-      const parsed = JSON.parse(import_node_fs28.default.readFileSync(metaPath, "utf8"));
+      const parsed = JSON.parse(import_node_fs30.default.readFileSync(metaPath, "utf8"));
       if (!parsed || typeof parsed !== "object") return null;
       return {
         schemaVersion: 2,
@@ -320677,7 +322834,7 @@ var AuthSessionManager = class {
         schemaVersion: 2,
         namespace: this.namespace,
         registered: input.registered,
-        meIdMasked: input.meId ? maskMeId(input.meId) : prev?.meIdMasked ?? null,
+        meIdMasked: input.meId ? maskMeId2(input.meId) : prev?.meIdMasked ?? null,
         credsSha256: input.rawCreds ? sha256Hex2(input.rawCreds) : prev?.credsSha256 ?? null,
         keysFilesCount: this.countKeyJsonFiles(),
         savedAtMs: now,
@@ -320690,9 +322847,9 @@ var AuthSessionManager = class {
   }
   quarantineCorruptCredsFile(credsPath) {
     try {
-      if (!import_node_fs28.default.existsSync(credsPath)) return;
-      const quarantinePath = import_node_path24.default.join(this.sessionDir, `creds.json.corrupt.${Date.now()}`);
-      import_node_fs28.default.renameSync(credsPath, quarantinePath);
+      if (!import_node_fs30.default.existsSync(credsPath)) return;
+      const quarantinePath = import_node_path26.default.join(this.sessionDir, `creds.json.corrupt.${Date.now()}`);
+      import_node_fs30.default.renameSync(credsPath, quarantinePath);
     } catch {
     }
   }
@@ -320703,30 +322860,30 @@ var AuthSessionManager = class {
    */
   migrateSiblingCoreLayoutIfNeeded() {
     if (this.namespace !== "default") return;
-    if (import_node_path24.default.basename(this.storageRootDir) !== "core_data") return;
+    if (import_node_path26.default.basename(this.storageRootDir) !== "core_data") return;
     const currentCreds = this.getCredsPath();
-    if (import_node_fs28.default.existsSync(currentCreds)) {
+    if (import_node_fs30.default.existsSync(currentCreds)) {
       try {
-        const parsed = parseAuthCredsJson(import_node_fs28.default.readFileSync(currentCreds, "utf8"));
+        const parsed = parseAuthCredsJson(import_node_fs30.default.readFileSync(currentCreds, "utf8"));
         if (parsed.valid && parsed.registered) return;
       } catch {
       }
     }
-    const legacyDir = import_node_path24.default.join(import_node_path24.default.dirname(this.storageRootDir), "auth_info_baileys");
-    if (legacyDir === this.sessionDir || !import_node_fs28.default.existsSync(legacyDir)) return;
-    const legacyCreds = import_node_path24.default.join(legacyDir, "creds.json");
-    if (!import_node_fs28.default.existsSync(legacyCreds)) return;
+    const legacyDir = import_node_path26.default.join(import_node_path26.default.dirname(this.storageRootDir), "auth_info_baileys");
+    if (legacyDir === this.sessionDir || !import_node_fs30.default.existsSync(legacyDir)) return;
+    const legacyCreds = import_node_path26.default.join(legacyDir, "creds.json");
+    if (!import_node_fs30.default.existsSync(legacyCreds)) return;
     try {
-      const rawLegacy = import_node_fs28.default.readFileSync(legacyCreds, "utf8");
+      const rawLegacy = import_node_fs30.default.readFileSync(legacyCreds, "utf8");
       const parsedLegacy = parseAuthCredsJson(rawLegacy);
       if (!parsedLegacy.valid || !parsedLegacy.registered) return;
-      const entries = import_node_fs28.default.readdirSync(legacyDir, { withFileTypes: true });
+      const entries = import_node_fs30.default.readdirSync(legacyDir, { withFileTypes: true });
       for (const entry of entries) {
         if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
-        const srcPath = import_node_path24.default.join(legacyDir, entry.name);
-        const dstPath = import_node_path24.default.join(this.sessionDir, entry.name);
-        if (!import_node_fs28.default.existsSync(dstPath) || entry.name === "creds.json") {
-          const content = import_node_fs28.default.readFileSync(srcPath, "utf8");
+        const srcPath = import_node_path26.default.join(legacyDir, entry.name);
+        const dstPath = import_node_path26.default.join(this.sessionDir, entry.name);
+        if (!import_node_fs30.default.existsSync(dstPath) || entry.name === "creds.json") {
+          const content = import_node_fs30.default.readFileSync(srcPath, "utf8");
           atomicWriteFileWithFsync(dstPath, content);
         }
       }
@@ -320746,18 +322903,18 @@ var AuthSessionManager = class {
   restoreCredsFromBackupIfNeeded() {
     const credsPath = this.getCredsPath();
     const bakPath = this.getBackupPath();
-    let primaryExists = import_node_fs28.default.existsSync(credsPath);
+    let primaryExists = import_node_fs30.default.existsSync(credsPath);
     let primaryValid = false;
     let primaryRegistered = false;
     if (primaryExists) {
       try {
-        const raw = import_node_fs28.default.readFileSync(credsPath, "utf8");
+        const raw = import_node_fs30.default.readFileSync(credsPath, "utf8");
         const parsed = parseAuthCredsJson(raw);
         primaryValid = parsed.valid;
         primaryRegistered = parsed.registered;
         if (parsed.valid && parsed.registered) {
           let backupWrittenAt;
-          if (!import_node_fs28.default.existsSync(bakPath)) {
+          if (!import_node_fs30.default.existsSync(bakPath)) {
             try {
               atomicWriteFileWithFsync(bakPath, raw);
               backupWrittenAt = Date.now();
@@ -320783,9 +322940,9 @@ var AuthSessionManager = class {
         primaryRegistered = false;
       }
     }
-    if (import_node_fs28.default.existsSync(bakPath)) {
+    if (import_node_fs30.default.existsSync(bakPath)) {
       try {
-        const bakRaw = import_node_fs28.default.readFileSync(bakPath, "utf8");
+        const bakRaw = import_node_fs30.default.readFileSync(bakPath, "utf8");
         const bakParsed = parseAuthCredsJson(bakRaw);
         if (bakParsed.valid && bakParsed.registered && (!primaryExists || !primaryValid || !primaryRegistered)) {
           if (primaryExists && !primaryValid) {
@@ -320816,9 +322973,9 @@ var AuthSessionManager = class {
   hasCredsFile() {
     this.restoreCredsFromBackupIfNeeded();
     const credsPath = this.getCredsPath();
-    if (!import_node_fs28.default.existsSync(credsPath)) return false;
+    if (!import_node_fs30.default.existsSync(credsPath)) return false;
     try {
-      const stat4 = import_node_fs28.default.statSync(credsPath);
+      const stat4 = import_node_fs30.default.statSync(credsPath);
       return stat4.isFile() && stat4.size > 10;
     } catch {
       return false;
@@ -320827,9 +322984,9 @@ var AuthSessionManager = class {
   isRegisteredSession() {
     this.restoreCredsFromBackupIfNeeded();
     const credsPath = this.getCredsPath();
-    if (!import_node_fs28.default.existsSync(credsPath)) return false;
+    if (!import_node_fs30.default.existsSync(credsPath)) return false;
     try {
-      const parsed = parseAuthCredsJson(import_node_fs28.default.readFileSync(credsPath, "utf8"));
+      const parsed = parseAuthCredsJson(import_node_fs30.default.readFileSync(credsPath, "utf8"));
       return parsed.registered;
     } catch {
       return false;
@@ -320852,23 +323009,23 @@ var AuthSessionManager = class {
     let sessionRegistered = false;
     let latestMtimeMs = this.lastAuthSaveAtMs;
     try {
-      import_node_fs28.default.accessSync(this.sessionDir, import_node_fs28.default.constants.R_OK);
+      import_node_fs30.default.accessSync(this.sessionDir, import_node_fs30.default.constants.R_OK);
       readable = true;
-      const files = import_node_fs28.default.readdirSync(this.sessionDir);
+      const files = import_node_fs30.default.readdirSync(this.sessionDir);
       authFilesCount = files.filter((f3) => f3.endsWith(".json") || f3.endsWith(".bak")).length;
     } catch {
       readable = false;
     }
     try {
-      import_node_fs28.default.accessSync(this.sessionDir, import_node_fs28.default.constants.W_OK);
+      import_node_fs30.default.accessSync(this.sessionDir, import_node_fs30.default.constants.W_OK);
       writable = true;
     } catch {
       writable = false;
     }
-    if (import_node_fs28.default.existsSync(credsPath)) {
+    if (import_node_fs30.default.existsSync(credsPath)) {
       try {
-        const stat4 = import_node_fs28.default.statSync(credsPath);
-        const raw = import_node_fs28.default.readFileSync(credsPath, "utf8");
+        const stat4 = import_node_fs30.default.statSync(credsPath);
+        const raw = import_node_fs30.default.readFileSync(credsPath, "utf8");
         const parsed = parseAuthCredsJson(raw);
         if (parsed.valid) {
           sessionPersisted = true;
@@ -320882,9 +323039,9 @@ var AuthSessionManager = class {
       }
     }
     let backupStatus = this.backupRecoveryStatus;
-    if (backupStatus === "NONE" && import_node_fs28.default.existsSync(bakPath)) {
+    if (backupStatus === "NONE" && import_node_fs30.default.existsSync(bakPath)) {
       try {
-        const bakParsed = parseAuthCredsJson(import_node_fs28.default.readFileSync(bakPath, "utf8"));
+        const bakParsed = parseAuthCredsJson(import_node_fs30.default.readFileSync(bakPath, "utf8"));
         backupStatus = bakParsed.valid && bakParsed.registered ? "STANDBY" : "CORRUPT";
       } catch {
         backupStatus = "CORRUPT";
@@ -320904,9 +323061,9 @@ var AuthSessionManager = class {
     if (this.activeLockOwned) return;
     const currentBootId = getKernelBootId();
     const currentInstanceId = String(process.env.CUYARA_RUNTIME_INSTANCE_ID ?? "").trim();
-    if (import_node_fs28.default.existsSync(this.lockFilePath)) {
+    if (import_node_fs30.default.existsSync(this.lockFilePath)) {
       try {
-        const raw = import_node_fs28.default.readFileSync(this.lockFilePath, "utf8");
+        const raw = import_node_fs30.default.readFileSync(this.lockFilePath, "utf8");
         const parsed = JSON.parse(raw);
         const sameBoot = !parsed.bootId || !currentBootId || parsed.bootId === currentBootId;
         const differentExternalProcess = Boolean(parsed.pid) && parsed.pid !== process.pid && (!currentInstanceId || parsed.instanceId !== currentInstanceId);
@@ -320943,14 +323100,14 @@ var AuthSessionManager = class {
     if (!this.activeLockOwned) return;
     this.activeLockOwned = false;
     try {
-      if (import_node_fs28.default.existsSync(this.lockFilePath)) {
-        import_node_fs28.default.unlinkSync(this.lockFilePath);
+      if (import_node_fs30.default.existsSync(this.lockFilePath)) {
+        import_node_fs30.default.unlinkSync(this.lockFilePath);
       }
     } catch {
     }
   }
   async loadMultiFileAuthState() {
-    import_node_fs28.default.mkdirSync(this.sessionDir, { recursive: true });
+    import_node_fs30.default.mkdirSync(this.sessionDir, { recursive: true });
     this.restoreCredsFromBackupIfNeeded();
     const loadedEpoch = this.clearEpoch;
     const { state } = await useMultiFileAuthState(this.sessionDir);
@@ -320974,9 +323131,9 @@ var AuthSessionManager = class {
           state.creds.registered = true;
         }
         const incomingHasIdentity = incomingRegistered || memHasAccount || memHasSignals;
-        if (import_node_fs28.default.existsSync(credsPath)) {
+        if (import_node_fs30.default.existsSync(credsPath)) {
           try {
-            const diskParsed = parseAuthCredsJson(import_node_fs28.default.readFileSync(credsPath, "utf8"));
+            const diskParsed = parseAuthCredsJson(import_node_fs30.default.readFileSync(credsPath, "utf8"));
             if (diskParsed.registered && !incomingRegistered) {
               return;
             }
@@ -320988,9 +323145,9 @@ var AuthSessionManager = class {
               return;
             }
           }
-        } else if (import_node_fs28.default.existsSync(bakPath) && !incomingRegistered) {
+        } else if (import_node_fs30.default.existsSync(bakPath) && !incomingRegistered) {
           try {
-            const bakParsed = parseAuthCredsJson(import_node_fs28.default.readFileSync(bakPath, "utf8"));
+            const bakParsed = parseAuthCredsJson(import_node_fs30.default.readFileSync(bakPath, "utf8"));
             if (bakParsed.registered) {
               this.restoreCredsFromBackupIfNeeded();
               return;
@@ -321041,7 +323198,7 @@ var AuthSessionManager = class {
             for (const id of Object.keys(categoryMap)) {
               const value = categoryMap[id];
               const fileName = fixBaileysKeyFileName(`${category}-${id}.json`);
-              const targetPath = import_node_path24.default.join(this.sessionDir, fileName);
+              const targetPath = import_node_path26.default.join(this.sessionDir, fileName);
               if (value) {
                 atomicWriteFileWithFsync(
                   targetPath,
@@ -321049,8 +323206,8 @@ var AuthSessionManager = class {
                 );
               } else {
                 try {
-                  if (import_node_fs28.default.existsSync(targetPath)) {
-                    import_node_fs28.default.unlinkSync(targetPath);
+                  if (import_node_fs30.default.existsSync(targetPath)) {
+                    import_node_fs30.default.unlinkSync(targetPath);
                   }
                 } catch {
                 }
@@ -321081,10 +323238,10 @@ var AuthSessionManager = class {
     }
     const meta = this.readSessionMeta();
     const credsPath = this.getCredsPath();
-    if (!import_node_fs28.default.existsSync(credsPath)) return false;
+    if (!import_node_fs30.default.existsSync(credsPath)) return false;
     let raw = "";
     try {
-      raw = import_node_fs28.default.readFileSync(credsPath, "utf8");
+      raw = import_node_fs30.default.readFileSync(credsPath, "utf8");
     } catch {
       return false;
     }
@@ -321103,9 +323260,9 @@ var AuthSessionManager = class {
   }
   ensureOpenSessionMarkedRegistered(meIdHint) {
     const credsPath = this.getCredsPath();
-    if (!import_node_fs28.default.existsSync(credsPath)) return;
+    if (!import_node_fs30.default.existsSync(credsPath)) return;
     try {
-      const raw = import_node_fs28.default.readFileSync(credsPath, "utf8");
+      const raw = import_node_fs30.default.readFileSync(credsPath, "utf8");
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
       const existingMe = parsed.me && typeof parsed.me === "object" && !Array.isArray(parsed.me) ? parsed.me : null;
@@ -321115,7 +323272,7 @@ var AuthSessionManager = class {
       if (!existingMeId && cleanHint) {
         parsed.me = { ...existingMe ?? {}, id: cleanHint };
       }
-      const needsWrite = parsed.registered !== true || !existingMeId || !import_node_fs28.default.existsSync(this.getBackupPath());
+      const needsWrite = parsed.registered !== true || !existingMeId || !import_node_fs30.default.existsSync(this.getBackupPath());
       if (!needsWrite) {
         const meta = this.readSessionMeta();
         if (meta?.registered) return;
@@ -321143,26 +323300,26 @@ var AuthSessionManager = class {
     this.backupRecoveryStatus = "NONE";
     this.lastAuthSaveAtMs = null;
     this.releaseProcessLock();
-    if (import_node_fs28.default.existsSync(this.lockFilePath)) {
-      import_node_fs28.default.rmSync(this.lockFilePath, { force: true });
+    if (import_node_fs30.default.existsSync(this.lockFilePath)) {
+      import_node_fs30.default.rmSync(this.lockFilePath, { force: true });
     }
-    if (import_node_fs28.default.existsSync(this.sessionDir)) {
-      import_node_fs28.default.rmSync(this.sessionDir, { recursive: true, force: true });
+    if (import_node_fs30.default.existsSync(this.sessionDir)) {
+      import_node_fs30.default.rmSync(this.sessionDir, { recursive: true, force: true });
     }
-    if (this.namespace === "default" && import_node_path24.default.basename(this.storageRootDir) === "core_data") {
-      const legacyDir = import_node_path24.default.join(import_node_path24.default.dirname(this.storageRootDir), "auth_info_baileys");
-      if (legacyDir !== this.sessionDir && import_node_fs28.default.existsSync(legacyDir)) {
-        import_node_fs28.default.rmSync(legacyDir, { recursive: true, force: true });
+    if (this.namespace === "default" && import_node_path26.default.basename(this.storageRootDir) === "core_data") {
+      const legacyDir = import_node_path26.default.join(import_node_path26.default.dirname(this.storageRootDir), "auth_info_baileys");
+      if (legacyDir !== this.sessionDir && import_node_fs30.default.existsSync(legacyDir)) {
+        import_node_fs30.default.rmSync(legacyDir, { recursive: true, force: true });
       }
     }
-    if (import_node_fs28.default.existsSync(this.sessionDir)) {
+    if (import_node_fs30.default.existsSync(this.sessionDir)) {
       throw new Error(`Gagal membersihkan direktori sesi auth (${this.sessionDir}).`);
     }
-    if (import_node_fs28.default.existsSync(this.lockFilePath)) {
+    if (import_node_fs30.default.existsSync(this.lockFilePath)) {
       throw new Error(`Gagal menghapus file kunci sesi (${this.lockFilePath}).`);
     }
-    import_node_fs28.default.mkdirSync(this.sessionDir, { recursive: true });
-    const remaining = import_node_fs28.default.readdirSync(this.sessionDir);
+    import_node_fs30.default.mkdirSync(this.sessionDir, { recursive: true });
+    const remaining = import_node_fs30.default.readdirSync(this.sessionDir);
     if (remaining.length > 0) {
       throw new Error(`Direktori sesi auth masih menyisakan ${remaining.length} artefak setelah dihapus.`);
     }
@@ -321170,9 +323327,9 @@ var AuthSessionManager = class {
 };
 
 // server/automationEngine.ts
-var import_node_crypto21 = __toESM(require("node:crypto"), 1);
-var import_node_fs29 = __toESM(require("node:fs"), 1);
-var import_node_path25 = __toESM(require("node:path"), 1);
+var import_node_crypto24 = __toESM(require("node:crypto"), 1);
+var import_node_fs31 = __toESM(require("node:fs"), 1);
+var import_node_path27 = __toESM(require("node:path"), 1);
 var MAX_LOOP_DEPTH = 3;
 var ALLOWED_TRIGGERS = /* @__PURE__ */ new Set([
   "INCOMING_MESSAGE",
@@ -321320,23 +323477,23 @@ var AutomationEngine = class {
     this.runningJobs = 0;
     this.completedJobs = 0;
     this.failedJobs = 0;
-    const resolvedRoot = import_node_path25.default.resolve(storageRootDir);
-    import_node_fs29.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path27.default.resolve(storageRootDir);
+    import_node_fs31.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "workflows.json");
     this.outputFilesDir = resolveSafeSubpath(resolvedRoot, "workflow_files");
-    import_node_fs29.default.mkdirSync(this.outputFilesDir, { recursive: true });
+    import_node_fs31.default.mkdirSync(this.outputFilesDir, { recursive: true });
     this.configManager = configManager;
     this.logger = logger;
     this.callbacks = callbacks;
     this.loadFromDisk();
   }
   loadFromDisk() {
-    if (!import_node_fs29.default.existsSync(this.filePath)) {
+    if (!import_node_fs31.default.existsSync(this.filePath)) {
       this.saveToDisk();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs29.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs31.default.readFileSync(this.filePath, "utf8"));
       this.workflows = Array.isArray(parsed.workflows) ? parsed.workflows.map((w) => normalizeWorkflow(w, w)) : [];
       this.logs = Array.isArray(parsed.logs) ? parsed.logs.slice(0, 200) : [];
     } catch {
@@ -321346,12 +323503,12 @@ var AutomationEngine = class {
   }
   saveToDisk() {
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs29.default.writeFileSync(
+    import_node_fs31.default.writeFileSync(
       tmp,
       JSON.stringify({ workflows: this.workflows, logs: this.logs.slice(0, 200) }, null, 2),
       "utf8"
     );
-    import_node_fs29.default.renameSync(tmp, this.filePath);
+    import_node_fs31.default.renameSync(tmp, this.filePath);
   }
   getSnapshot() {
     return {
@@ -321619,7 +323776,7 @@ var AutomationEngine = class {
     if (!pathRes.matched || pathRes.selectedActions.length === 0) {
       return false;
     }
-    const correlationId = `wf-${import_node_crypto21.default.randomBytes(4).toString("hex")}`;
+    const correlationId = `wf-${import_node_crypto24.default.randomBytes(4).toString("hex")}`;
     const maxAttempts = clampInt3(wf.maxRetries, 0, 0, 3) + 1;
     const retryDelayMs = clampInt3(wf.retryDelayMs, 500, 100, 5e3);
     const timeoutMs = clampInt3(wf.timeoutMs, 12e3, 500, 6e4);
@@ -321757,7 +323914,7 @@ var AutomationEngine = class {
       case "CREATE_FILE": {
         const safeName = `wf_${Date.now()}_${Math.random().toString(36).slice(2, 5)}.txt`;
         const abs = resolveSafeSubpath(this.outputFilesDir, safeName);
-        import_node_fs29.default.writeFileSync(abs, text || JSON.stringify(ctx, null, 2), "utf8");
+        import_node_fs31.default.writeFileSync(abs, text || JSON.stringify(ctx, null, 2), "utf8");
         return;
       }
       case "DOWNLOAD_MEDIA":
@@ -321767,7 +323924,7 @@ var AutomationEngine = class {
         } else {
           const safeName = `media_note_${Date.now()}.json`;
           const abs = resolveSafeSubpath(this.outputFilesDir, safeName);
-          import_node_fs29.default.writeFileSync(
+          import_node_fs31.default.writeFileSync(
             abs,
             JSON.stringify(
               {
@@ -321858,1689 +324015,9 @@ var AutomationEngine = class {
   }
 };
 
-// server/configMigration.ts
-var import_node_crypto23 = __toESM(require("node:crypto"), 1);
-
-// server/smartResponder.ts
-var import_node_crypto22 = __toESM(require("node:crypto"), 1);
-var import_node_fs30 = __toESM(require("node:fs"), 1);
-var import_node_path26 = __toESM(require("node:path"), 1);
-var DAY_NAMES_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-var DEFAULT_AFK_SETTINGS = {
-  enabled: false,
-  reason: "Sedang sibuk / istirahat sementara",
-  sinceMs: null,
-  cooldownSec: 300,
-  autoDisableOnOwnerMessage: true,
-  replyTemplate: "Halo {pengirim}, saat ini Owner sedang *AFK* ({alasan}) sejak {durasi} lalu. Pesan Anda sudah diterima dan akan dibalas setelah aktif kembali."
-};
-var DEFAULT_BUSINESS_HOURS = {
-  enabled: false,
-  timezoneOffsetMinutes: 420,
-  // WIB (UTC+7)
-  openTime: "08:00",
-  closeTime: "21:00",
-  activeDays: [1, 2, 3, 4, 5, 6],
-  scope: "private",
-  cooldownSec: 600,
-  afterHoursReply: "Halo {pengirim}, terima kasih telah menghubungi kami. Saat ini di luar jam operasional ({buka}\u2013{tutup}). Pesan Anda akan diproses saat kami buka kembali."
-};
-var MAX_RULES = 100;
-var MAX_COOLDOWN_ENTRIES = 1500;
-var MIN_PASSPHRASE_LENGTH = 8;
-var MAX_PASSPHRASE_LENGTH = 128;
-function sanitizeHhMm2(raw, fallback) {
-  const s2 = String(raw ?? "").trim();
-  const m2 = /^(\d{1,2}):(\d{2})$/.exec(s2);
-  if (!m2) return fallback;
-  const hh = Number(m2[1]);
-  const mm = Number(m2[2]);
-  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return fallback;
-  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-}
-function toMinutes(hhmm) {
-  const [h2, m2] = hhmm.split(":").map(Number);
-  return (Number.isFinite(h2) ? h2 : 0) * 60 + (Number.isFinite(m2) ? m2 : 0);
-}
-function formatDurationId(elapsedMs) {
-  const totalSec = Math.max(0, Math.floor(elapsedMs / 1e3));
-  if (totalSec < 60) return `${totalSec} detik`;
-  const totalMin = Math.floor(totalSec / 60);
-  if (totalMin < 60) return `${totalMin} menit`;
-  const hours = Math.floor(totalMin / 60);
-  const mins = totalMin % 60;
-  return mins > 0 ? `${hours} jam ${mins} menit` : `${hours} jam`;
-}
-function getLocalClock(nowMs, offsetMinutes) {
-  const shifted = new Date(nowMs + offsetMinutes * 6e4);
-  const hh = shifted.getUTCHours();
-  const mm = shifted.getUTCMinutes();
-  const day = shifted.getUTCDay();
-  return {
-    day,
-    minutes: hh * 60 + mm,
-    hhmm: `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`,
-    dayName: DAY_NAMES_ID[day] ?? "Hari ini"
-  };
-}
-function isWithinBusinessHours(settings, nowMs = Date.now()) {
-  const clock = getLocalClock(nowMs, settings.timezoneOffsetMinutes);
-  const activeDays = Array.isArray(settings.activeDays) ? settings.activeDays : [];
-  if (!activeDays.includes(clock.day)) {
-    return false;
-  }
-  const start = toMinutes(settings.openTime);
-  const end = toMinutes(settings.closeTime);
-  if (start === end) return true;
-  if (start < end) {
-    return clock.minutes >= start && clock.minutes < end;
-  }
-  return clock.minutes >= start || clock.minutes < end;
-}
-var SmartResponderManager = class {
-  constructor(storageRootDir, logger) {
-    this.rules = [];
-    this.afk = { ...DEFAULT_AFK_SETTINGS };
-    this.businessHours = { ...DEFAULT_BUSINESS_HOURS };
-    this.cooldowns = /* @__PURE__ */ new Map();
-    const resolvedRoot = import_node_path26.default.resolve(storageRootDir);
-    import_node_fs30.default.mkdirSync(resolvedRoot, { recursive: true });
-    this.filePath = resolveSafeSubpath(resolvedRoot, "smart-responder.json");
-    this.logger = logger;
-    this.load();
-  }
-  load() {
-    if (!import_node_fs30.default.existsSync(this.filePath)) {
-      this.save();
-      return;
-    }
-    try {
-      const parsed = JSON.parse(import_node_fs30.default.readFileSync(this.filePath, "utf8"));
-      this.rules = Array.isArray(parsed.rules) ? parsed.rules.slice(0, MAX_RULES) : [];
-      this.afk = { ...DEFAULT_AFK_SETTINGS, ...parsed.afk ?? {} };
-      this.businessHours = {
-        ...DEFAULT_BUSINESS_HOURS,
-        ...parsed.businessHours ?? {},
-        activeDays: Array.isArray(parsed.businessHours?.activeDays) ? parsed.businessHours.activeDays.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6) : [...DEFAULT_BUSINESS_HOURS.activeDays]
-      };
-    } catch {
-      this.rules = [];
-      this.afk = { ...DEFAULT_AFK_SETTINGS };
-      this.businessHours = { ...DEFAULT_BUSINESS_HOURS };
-    }
-  }
-  save() {
-    const tmp = `${this.filePath}.tmp`;
-    const payload = {
-      rules: this.rules.slice(0, MAX_RULES),
-      afk: this.afk,
-      businessHours: this.businessHours
-    };
-    import_node_fs30.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs30.default.renameSync(tmp, this.filePath);
-  }
-  checkAndTouchCooldown(key, cooldownSec, nowMs) {
-    if (cooldownSec <= 0) return true;
-    const prev = this.cooldowns.get(key);
-    if (prev && nowMs - prev < cooldownSec * 1e3) {
-      return false;
-    }
-    if (this.cooldowns.size >= MAX_COOLDOWN_ENTRIES) {
-      const cutoff = nowMs - 36e5;
-      for (const [k2, ts] of this.cooldowns.entries()) {
-        if (ts < cutoff) this.cooldowns.delete(k2);
-      }
-      if (this.cooldowns.size >= MAX_COOLDOWN_ENTRIES) {
-        const firstKey = this.cooldowns.keys().next().value;
-        if (firstKey) this.cooldowns.delete(firstKey);
-      }
-    }
-    this.cooldowns.set(key, nowMs);
-    return true;
-  }
-  getSnapshot() {
-    return {
-      rules: this.rules.map((r2) => ({ ...r2, keywords: [...r2.keywords] })),
-      afk: { ...this.afk },
-      businessHours: {
-        ...this.businessHours,
-        activeDays: [...this.businessHours.activeDays]
-      }
-    };
-  }
-  replaceAll(snapshot) {
-    if (Array.isArray(snapshot.rules)) {
-      this.rules = snapshot.rules.slice(0, MAX_RULES).map((r2) => ({
-        id: String(r2.id || `ar_${import_node_crypto22.default.randomBytes(4).toString("hex")}`),
-        name: String(r2.name || "Aturan Auto-Reply").trim().slice(0, 80),
-        enabled: r2.enabled !== false,
-        keywords: (Array.isArray(r2.keywords) ? r2.keywords : []).map((k2) => String(k2).trim().toLowerCase()).filter(Boolean).slice(0, 30),
-        matchMode: r2.matchMode === "exact" || r2.matchMode === "startsWith" ? r2.matchMode : "contains",
-        scope: r2.scope === "private" || r2.scope === "group" ? r2.scope : "all",
-        replyText: String(r2.replyText || "").trim().slice(0, 2e3),
-        cooldownSec: Math.max(0, Math.min(86400, Math.floor(Number(r2.cooldownSec ?? 30)))),
-        hitCount: Math.max(0, Math.floor(Number(r2.hitCount ?? 0))),
-        createdAtMs: Number(r2.createdAtMs) || Date.now(),
-        updatedAtMs: Date.now()
-      })).filter((r2) => r2.keywords.length > 0 && r2.replyText.length > 0);
-    }
-    if (snapshot.afk && typeof snapshot.afk === "object") {
-      this.updateAfk(snapshot.afk);
-    }
-    if (snapshot.businessHours && typeof snapshot.businessHours === "object") {
-      this.updateBusinessHours(snapshot.businessHours);
-    }
-    this.save();
-    return this.getSnapshot();
-  }
-  upsertRule(input) {
-    const name = String(input.name ?? "").trim().slice(0, 80);
-    const replyText = String(input.replyText ?? "").trim().slice(0, 2e3);
-    const keywords = Array.from(
-      new Set(
-        (Array.isArray(input.keywords) ? input.keywords : []).map((k2) => String(k2).trim().toLowerCase()).filter((k2) => k2.length > 0 && k2.length <= 64)
-      )
-    ).slice(0, 30);
-    if (!name) throw new Error("Nama aturan auto-reply wajib diisi.");
-    if (keywords.length === 0) throw new Error("Minimal 1 kata kunci wajib diisi.");
-    if (!replyText) throw new Error("Teks balasan otomatis wajib diisi.");
-    const matchMode = input.matchMode === "exact" || input.matchMode === "startsWith" ? input.matchMode : "contains";
-    const scope = input.scope === "private" || input.scope === "group" ? input.scope : "all";
-    const cooldownSec = Math.max(0, Math.min(86400, Math.floor(Number(input.cooldownSec ?? 30))));
-    const now = Date.now();
-    if (input.id) {
-      const idx = this.rules.findIndex((r2) => r2.id === input.id);
-      if (idx >= 0) {
-        const updated = {
-          ...this.rules[idx],
-          name,
-          enabled: input.enabled !== void 0 ? Boolean(input.enabled) : this.rules[idx].enabled,
-          keywords,
-          matchMode,
-          scope,
-          replyText,
-          cooldownSec,
-          updatedAtMs: now
-        };
-        this.rules[idx] = updated;
-        this.save();
-        this.logger.push("INFO", "SYSTEM", `Aturan Auto-Reply diperbarui: "${name}".`);
-        return { ...updated, keywords: [...updated.keywords] };
-      }
-    }
-    if (this.rules.length >= MAX_RULES) {
-      throw new Error(`Maksimal ${MAX_RULES} aturan auto-reply tercapai.`);
-    }
-    const created = {
-      id: `ar_${import_node_crypto22.default.randomBytes(5).toString("hex")}`,
-      name,
-      enabled: input.enabled !== false,
-      keywords,
-      matchMode,
-      scope,
-      replyText,
-      cooldownSec,
-      hitCount: 0,
-      createdAtMs: now,
-      updatedAtMs: now
-    };
-    this.rules = [created, ...this.rules];
-    this.save();
-    this.logger.push("SUCCESS", "SYSTEM", `Aturan Auto-Reply ditambahkan: "${name}".`);
-    return { ...created, keywords: [...created.keywords] };
-  }
-  deleteRule(id) {
-    const before = this.rules.length;
-    this.rules = this.rules.filter((r2) => r2.id !== id);
-    if (this.rules.length !== before) {
-      this.save();
-      this.logger.push("INFO", "SYSTEM", `Aturan Auto-Reply dihapus (${id}).`);
-      return { deleted: true };
-    }
-    return { deleted: false };
-  }
-  updateAfk(patch) {
-    const nextEnabled = patch.enabled !== void 0 ? Boolean(patch.enabled) : this.afk.enabled;
-    const reason = patch.reason !== void 0 ? String(patch.reason).trim().slice(0, 240) || DEFAULT_AFK_SETTINGS.reason : this.afk.reason;
-    const replyTemplate = patch.replyTemplate !== void 0 ? String(patch.replyTemplate).trim().slice(0, 1500) || DEFAULT_AFK_SETTINGS.replyTemplate : this.afk.replyTemplate;
-    const cooldownSec = Math.max(
-      10,
-      Math.min(86400, Math.floor(Number(patch.cooldownSec ?? this.afk.cooldownSec)))
-    );
-    let sinceMs = this.afk.sinceMs;
-    if (nextEnabled && !this.afk.enabled) {
-      sinceMs = Date.now();
-    } else if (!nextEnabled) {
-      sinceMs = null;
-    }
-    this.afk = {
-      enabled: nextEnabled,
-      reason,
-      sinceMs,
-      cooldownSec,
-      autoDisableOnOwnerMessage: patch.autoDisableOnOwnerMessage !== void 0 ? Boolean(patch.autoDisableOnOwnerMessage) : this.afk.autoDisableOnOwnerMessage,
-      replyTemplate
-    };
-    this.save();
-    this.logger.push(
-      "INFO",
-      "SYSTEM",
-      `Mode AFK ${this.afk.enabled ? `AKTIF (${this.afk.reason})` : "NONAKTIF"}.`
-    );
-    return { ...this.afk };
-  }
-  updateBusinessHours(patch) {
-    const activeDays = Array.isArray(patch.activeDays) ? Array.from(
-      new Set(
-        patch.activeDays.map((d) => Math.floor(Number(d))).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6)
-      )
-    ).sort((a, b) => a - b) : this.businessHours.activeDays;
-    this.businessHours = {
-      enabled: patch.enabled !== void 0 ? Boolean(patch.enabled) : this.businessHours.enabled,
-      timezoneOffsetMinutes: Math.max(
-        -720,
-        Math.min(840, Math.floor(Number(patch.timezoneOffsetMinutes ?? this.businessHours.timezoneOffsetMinutes)))
-      ),
-      openTime: sanitizeHhMm2(patch.openTime, this.businessHours.openTime),
-      closeTime: sanitizeHhMm2(patch.closeTime, this.businessHours.closeTime),
-      activeDays: activeDays.length > 0 ? activeDays : [1, 2, 3, 4, 5, 6],
-      scope: patch.scope === "all" ? "all" : patch.scope === "private" ? "private" : this.businessHours.scope,
-      cooldownSec: Math.max(
-        30,
-        Math.min(86400, Math.floor(Number(patch.cooldownSec ?? this.businessHours.cooldownSec)))
-      ),
-      afterHoursReply: patch.afterHoursReply !== void 0 ? String(patch.afterHoursReply).trim().slice(0, 1500) || DEFAULT_BUSINESS_HOURS.afterHoursReply : this.businessHours.afterHoursReply
-    };
-    this.save();
-    this.logger.push(
-      "INFO",
-      "SYSTEM",
-      `Jam Operasional ${this.businessHours.enabled ? `AKTIF (${this.businessHours.openTime}-${this.businessHours.closeTime})` : "NONAKTIF"}.`
-    );
-    return {
-      ...this.businessHours,
-      activeDays: [...this.businessHours.activeDays]
-    };
-  }
-  handleOwnerActivity(isAfkCommand) {
-    if (isAfkCommand || !this.afk.enabled || !this.afk.autoDisableOnOwnerMessage) {
-      return { disabledAfk: false };
-    }
-    const elapsed = this.afk.sinceMs ? Date.now() - this.afk.sinceMs : 0;
-    const durationLabel = formatDurationId(elapsed);
-    this.afk = { ...this.afk, enabled: false, sinceMs: null };
-    this.save();
-    this.logger.push("INFO", "SYSTEM", `Mode AFK otomatis dinonaktifkan (durasi ${durationLabel}).`);
-    return { disabledAfk: true, durationLabel };
-  }
-  evaluateIncomingMessage(params) {
-    const nowMs = params.nowMs ?? Date.now();
-    const cleaned = params.text.trim();
-    if (!cleaned) return null;
-    const lower2 = cleaned.toLowerCase();
-    const clock = getLocalClock(nowMs, this.businessHours.timezoneOffsetMinutes);
-    const renderVars = (tpl) => tpl.replace(/\{pengirim\}/gi, params.senderName || "Kak").replace(/\{jam\}/gi, clock.hhmm).replace(/\{hari\}/gi, clock.dayName).replace(/\{alasan\}/gi, this.afk.reason).replace(
-      /\{durasi\}/gi,
-      this.afk.sinceMs ? formatDurationId(nowMs - this.afk.sinceMs) : "beberapa saat"
-    ).replace(/\{buka\}/gi, this.businessHours.openTime).replace(/\{tutup\}/gi, this.businessHours.closeTime);
-    for (const rule of this.rules) {
-      if (!rule.enabled) continue;
-      if (rule.scope === "private" && params.isGroup) continue;
-      if (rule.scope === "group" && !params.isGroup) continue;
-      const matched = rule.keywords.some((kw) => {
-        if (!kw) return false;
-        if (rule.matchMode === "exact") return lower2 === kw;
-        if (rule.matchMode === "startsWith") return lower2.startsWith(kw);
-        return lower2.includes(kw);
-      });
-      if (matched) {
-        const cdKey = `kw:${rule.id}:${params.remoteJid}`;
-        if (!this.checkAndTouchCooldown(cdKey, rule.cooldownSec, nowMs)) {
-          return null;
-        }
-        rule.hitCount += 1;
-        this.save();
-        return {
-          kind: "KEYWORD",
-          ruleId: rule.id,
-          ruleName: rule.name,
-          replyText: renderVars(rule.replyText)
-        };
-      }
-    }
-    if (this.afk.enabled && (!params.isGroup || Boolean(params.ownerMentionedInGroup))) {
-      const cdKey = `afk:${params.remoteJid}`;
-      if (this.checkAndTouchCooldown(cdKey, this.afk.cooldownSec, nowMs)) {
-        return {
-          kind: "AFK",
-          replyText: renderVars(this.afk.replyTemplate)
-        };
-      }
-      return null;
-    }
-    if (this.businessHours.enabled) {
-      if (this.businessHours.scope === "private" && params.isGroup) {
-        return null;
-      }
-      if (!isWithinBusinessHours(this.businessHours, nowMs)) {
-        const cdKey = `bh:${params.remoteJid}`;
-        if (this.checkAndTouchCooldown(cdKey, this.businessHours.cooldownSec, nowMs)) {
-          return {
-            kind: "AFTER_HOURS",
-            replyText: renderVars(this.businessHours.afterHoursReply)
-          };
-        }
-      }
-    }
-    return null;
-  }
-};
-function encryptBackupBundle(bundle, passphrase) {
-  const secret = String(passphrase ?? "");
-  if (secret.length < MIN_PASSPHRASE_LENGTH) {
-    throw new Error(`Password backup minimal ${MIN_PASSPHRASE_LENGTH} karakter.`);
-  }
-  if (secret.length > MAX_PASSPHRASE_LENGTH) {
-    throw new Error(`Password backup maksimal ${MAX_PASSPHRASE_LENGTH} karakter.`);
-  }
-  const salt = import_node_crypto22.default.randomBytes(16);
-  const iv = import_node_crypto22.default.randomBytes(12);
-  const key = import_node_crypto22.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
-  const cipher = import_node_crypto22.default.createCipheriv("aes-256-gcm", key, iv);
-  const plaintext = Buffer.from(JSON.stringify(bundle), "utf8");
-  const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
-  const authTag = cipher.getAuthTag();
-  return {
-    format: "CUYARA_ENC_BACKUP_V1",
-    algorithm: "aes-256-gcm",
-    kdf: "scrypt",
-    createdAtIso: (/* @__PURE__ */ new Date()).toISOString(),
-    excludesAuthSession: true,
-    saltB64: salt.toString("base64"),
-    ivB64: iv.toString("base64"),
-    authTagB64: authTag.toString("base64"),
-    ciphertextB64: encrypted.toString("base64")
-  };
-}
-function decryptBackupBundle(envelope, passphrase) {
-  const secret = String(passphrase ?? "");
-  if (secret.length < MIN_PASSPHRASE_LENGTH || secret.length > MAX_PASSPHRASE_LENGTH) {
-    throw new Error("Password backup tidak valid.");
-  }
-  if (!envelope || typeof envelope !== "object" || Array.isArray(envelope)) {
-    throw new Error("Format file backup terenkripsi tidak valid.");
-  }
-  const env2 = envelope;
-  if (env2.format !== "CUYARA_ENC_BACKUP_V1" || env2.algorithm !== "aes-256-gcm" || env2.kdf !== "scrypt" || !env2.saltB64 || !env2.ivB64 || !env2.authTagB64 || !env2.ciphertextB64) {
-    throw new Error("Header file backup terenkripsi tidak dikenali.");
-  }
-  const salt = Buffer.from(env2.saltB64, "base64");
-  const iv = Buffer.from(env2.ivB64, "base64");
-  const authTag = Buffer.from(env2.authTagB64, "base64");
-  const ciphertext = Buffer.from(env2.ciphertextB64, "base64");
-  if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16) {
-    throw new Error("Struktur kriptografi backup rusak atau korup.");
-  }
-  try {
-    const key = import_node_crypto22.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
-    const decipher = import_node_crypto22.default.createDecipheriv("aes-256-gcm", key, iv);
-    decipher.setAuthTag(authTag);
-    const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
-    const parsed = JSON.parse(decrypted.toString("utf8"));
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new Error("Isi backup bukan objek konfigurasi valid.");
-    }
-    return parsed;
-  } catch {
-    throw new Error("Gagal mendekripsi backup. Password salah atau file telah berubah.");
-  }
-}
-
-// server/configMigration.ts
-var CONFIG_MIGRATION_FORMAT = "CUYARA_CORE_CONFIG_MIGRATION_V1";
-var CONFIG_MIGRATION_AAD = "com.cuyara.core:config-migration:v1";
-var CONFIG_MIGRATION_SCHEMA_VERSION = 1;
-var MIN_PASSPHRASE_LENGTH2 = 8;
-var MAX_PASSPHRASE_LENGTH2 = 128;
-var ALL_MIGRATION_SECTIONS = [
-  "config",
-  "priorityEntries",
-  "keywordAlerts",
-  "contactMonitors",
-  "groupSettings",
-  "templates",
-  "profiles",
-  "forwarding",
-  "workflows",
-  "smartResponder",
-  "geminiAutoReply",
-  "opsToolkit",
-  "privateForwarder",
-  "personalReminderTodo",
-  "pluginConfigs"
-];
-var SECTION_LABELS = {
-  config: "Pengaturan Inti Bot",
-  priorityEntries: "Kontak Prioritas",
-  keywordAlerts: "Keyword Alert",
-  contactMonitors: "Monitor Kontak",
-  groupSettings: "Pengaturan Grup",
-  templates: "Template Pesan",
-  profiles: "Profil Konfigurasi",
-  forwarding: "Forwarding Rules",
-  workflows: "Automation Workflows",
-  smartResponder: "Smart Auto-Responder",
-  geminiAutoReply: "Persona AI Auto-Reply",
-  opsToolkit: "Ops Toolkit & Reminder",
-  privateForwarder: "Private Chat Forwarder",
-  personalReminderTodo: "Personal Reminder & To-Do",
-  pluginConfigs: "Konfigurasi Plugin"
-};
-var FORBIDDEN_SENSITIVE_KEY_EXACT = /* @__PURE__ */ new Set([
-  "auth_info_baileys",
-  "authinfo",
-  "creds",
-  "noisekey",
-  "signedidentitykey",
-  "signedprekey",
-  "advsecretkey",
-  "myappidkey",
-  "pairingcode",
-  "qrdataurl",
-  "ownerlock",
-  "users",
-  "apikey",
-  "geminiapikey",
-  "secretkey",
-  "masterkey",
-  "sessiontoken",
-  "ownertoken",
-  "passwordhash",
-  "encryptionpassphrase",
-  "webhooksecret",
-  "secretheader",
-  "lantokens",
-  "cuyara_master",
-  ".cuyara_master.key",
-  "creds.json"
-]);
-var FORBIDDEN_SENSITIVE_KEY_SUBSTR = /(auth_info_baileys|noisekey|signedidentitykey|signedprekey|advsecretkey|pairingcode|ownerlock|apikey|secretkey|masterkey|sessiontoken|ownertoken|passwordhash|encryptionpassphrase|webhooksecret|secretheader|\.cuyara_master\.key|creds\.json)/i;
-var FORBIDDEN_VALUE_PATTERN = /(\.cuyara_master\.key|auth_info_baileys|noiseKey|signedIdentityKey|signedPreKey|advSecretKey)/i;
-function assertNoSensitiveSessionOrCredentialData(value, pathTrail = "root", depth = 0) {
-  if (depth > 16 || value === null || value === void 0) return;
-  if (typeof value === "string") {
-    if (FORBIDDEN_VALUE_PATTERN.test(value)) {
-      throw new Error(
-        `Migrasi ditolak: terdeteksi referensi sesi WhatsApp atau kunci master sensitif pada "${pathTrail}".`
-      );
-    }
-    return;
-  }
-  if (Array.isArray(value)) {
-    for (let i3 = 0; i3 < value.length; i3 += 1) {
-      assertNoSensitiveSessionOrCredentialData(value[i3], `${pathTrail}[${i3}]`, depth + 1);
-    }
-    return;
-  }
-  if (typeof value === "object") {
-    const obj = value;
-    for (const [k2, v] of Object.entries(obj)) {
-      const lower2 = k2.trim().toLowerCase();
-      if (FORBIDDEN_SENSITIVE_KEY_EXACT.has(lower2) || FORBIDDEN_SENSITIVE_KEY_SUBSTR.test(k2)) {
-        throw new Error(
-          `Migrasi ditolak: field sensitif "${pathTrail}.${k2}" (sesi WhatsApp / kredensial / API key) tidak diizinkan dalam bundel migrasi konfigurasi.`
-        );
-      }
-      assertNoSensitiveSessionOrCredentialData(v, `${pathTrail}.${k2}`, depth + 1);
-    }
-  }
-}
-function summarizeValue(val) {
-  if (val === null || val === void 0) return "(kosong)";
-  if (typeof val === "string") return val.length > 60 ? `${val.slice(0, 57)}...` : val;
-  if (typeof val === "number" || typeof val === "boolean") return String(val);
-  try {
-    const raw = JSON.stringify(val);
-    return raw.length > 60 ? `${raw.slice(0, 57)}...` : raw;
-  } catch {
-    return "[objek]";
-  }
-}
-function extractNormalizedSections(rawObj) {
-  assertNoSensitiveSessionOrCredentialData(rawObj);
-  const warnings = [];
-  let workflows;
-  if (Array.isArray(rawObj.workflows)) {
-    workflows = rawObj.workflows;
-  } else if (rawObj.workflowsSnapshot && typeof rawObj.workflowsSnapshot === "object" && Array.isArray(rawObj.workflowsSnapshot.workflows)) {
-    workflows = rawObj.workflowsSnapshot.workflows;
-  }
-  let pluginConfigs;
-  if (rawObj.pluginConfigs && typeof rawObj.pluginConfigs === "object" && !Array.isArray(rawObj.pluginConfigs)) {
-    pluginConfigs = rawObj.pluginConfigs;
-  } else if (rawObj.pluginsSnapshot && typeof rawObj.pluginsSnapshot === "object" && Array.isArray(rawObj.pluginsSnapshot.plugins)) {
-    const map = {};
-    for (const p of rawObj.pluginsSnapshot.plugins) {
-      const id = String(p?.id ?? "").trim();
-      if (!id) continue;
-      map[id] = {
-        enabled: typeof p.enabled === "boolean" ? p.enabled : void 0,
-        config: p.config && typeof p.config === "object" && !Array.isArray(p.config) ? p.config : {}
-      };
-    }
-    pluginConfigs = map;
-  }
-  let forwarding;
-  if (rawObj.forwarding && typeof rawObj.forwarding === "object" && !Array.isArray(rawObj.forwarding)) {
-    const fw = rawObj.forwarding;
-    forwarding = {
-      defaultMode: fw.defaultMode === "NUMBER" || fw.defaultMode === "GROUP" || fw.defaultMode === "OWNER" ? fw.defaultMode : void 0,
-      defaultTargetJid: typeof fw.defaultTargetJid === "string" ? fw.defaultTargetJid : void 0,
-      rules: Array.isArray(fw.rules) ? fw.rules : void 0
-    };
-  }
-  let geminiAutoReply;
-  if (rawObj.geminiAutoReply && typeof rawObj.geminiAutoReply === "object" && !Array.isArray(rawObj.geminiAutoReply)) {
-    const g3 = rawObj.geminiAutoReply;
-    geminiAutoReply = {
-      enabled: typeof g3.enabled === "boolean" ? g3.enabled : void 0,
-      tone: typeof g3.tone === "string" ? g3.tone : void 0,
-      customPersona: typeof g3.customPersona === "string" ? g3.customPersona : void 0,
-      businessContext: typeof g3.businessContext === "string" ? g3.businessContext : void 0,
-      scope: g3.scope === "all" || g3.scope === "group" || g3.scope === "private" ? g3.scope : void 0,
-      cooldownSec: typeof g3.cooldownSec === "number" ? g3.cooldownSec : void 0,
-      maxReplySentences: typeof g3.maxReplySentences === "number" ? g3.maxReplySentences : void 0,
-      language: g3.language === "auto" || g3.language === "id" || g3.language === "en" ? g3.language : void 0,
-      includeSenderName: typeof g3.includeSenderName === "boolean" ? g3.includeSenderName : void 0,
-      skipOwner: typeof g3.skipOwner === "boolean" ? g3.skipOwner : void 0,
-      excludedNumbers: Array.isArray(g3.excludedNumbers) ? g3.excludedNumbers.map((x3) => String(x3)) : void 0
-    };
-  }
-  let privateForwarder;
-  if (rawObj.privateForwarder && typeof rawObj.privateForwarder === "object" && !Array.isArray(rawObj.privateForwarder)) {
-    const pf = rawObj.privateForwarder;
-    privateForwarder = {
-      enabled: typeof pf.enabled === "boolean" ? pf.enabled : void 0,
-      destinations: Array.isArray(pf.destinations) ? pf.destinations : void 0,
-      mediaFilter: pf.mediaFilter && typeof pf.mediaFilter === "object" ? pf.mediaFilter : void 0,
-      excludedDigits: Array.isArray(pf.excludedDigits) ? pf.excludedDigits.map((x3) => String(x3)) : void 0
-    };
-  }
-  let personalReminderTodo;
-  if (rawObj.personalReminderTodo && typeof rawObj.personalReminderTodo === "object" && !Array.isArray(rawObj.personalReminderTodo)) {
-    const pr = rawObj.personalReminderTodo;
-    personalReminderTodo = {
-      ownerNotificationJid: typeof pr.ownerNotificationJid === "string" ? pr.ownerNotificationJid : void 0,
-      defaultChannel: pr.defaultChannel === "WHATSAPP_OWNER" || pr.defaultChannel === "ANDROID_LOCAL" || pr.defaultChannel === "BOTH" ? pr.defaultChannel : void 0,
-      timeZone: typeof pr.timeZone === "string" ? pr.timeZone : void 0,
-      reminders: Array.isArray(pr.reminders) ? pr.reminders : void 0,
-      todos: Array.isArray(pr.todos) ? pr.todos : void 0
-    };
-  }
-  let opsToolkit;
-  if (rawObj.opsToolkit && typeof rawObj.opsToolkit === "object" && !Array.isArray(rawObj.opsToolkit)) {
-    const ops = rawObj.opsToolkit;
-    opsToolkit = {
-      deviceHealthSettings: ops.deviceHealthSettings && typeof ops.deviceHealthSettings === "object" ? ops.deviceHealthSettings : void 0,
-      reminders: Array.isArray(ops.reminders) ? ops.reminders : void 0,
-      cashEntries: Array.isArray(ops.cashEntries) ? ops.cashEntries : void 0
-    };
-  }
-  const sourceProduct = String(
-    rawObj.sourceProduct ?? (rawObj.workflowsSnapshot ? "CUYARA Lite Backup" : "CUYARA Core")
-  ).trim();
-  if (/lite/i.test(sourceProduct) || rawObj.workflowsSnapshot !== void 0) {
-    warnings.push(
-      "Arsip berasal dari CUYARA Lite / format backup v1-v2. Hanya konfigurasi dan workflow yang diizinkan yang dimigrasikan; sesi WhatsApp dan kredensial tetap terisolasi."
-    );
-  }
-  const payload = {
-    schemaVersion: Number(rawObj.schemaVersion ?? CONFIG_MIGRATION_SCHEMA_VERSION) || 1,
-    sourceProduct,
-    targetPackage: "com.cuyara.core",
-    exportedAtMs: Number(rawObj.exportedAtMs ?? Date.now()) || Date.now(),
-    excludesAuthSession: true,
-    excludesSecrets: true,
-    config: rawObj.config && typeof rawObj.config === "object" && !Array.isArray(rawObj.config) ? rawObj.config : void 0,
-    priorityEntries: Array.isArray(rawObj.priorityEntries) ? rawObj.priorityEntries : void 0,
-    keywordAlerts: Array.isArray(rawObj.keywordAlerts) ? rawObj.keywordAlerts : void 0,
-    contactMonitors: Array.isArray(rawObj.contactMonitors) ? rawObj.contactMonitors : void 0,
-    groupSettings: rawObj.groupSettings && typeof rawObj.groupSettings === "object" && !Array.isArray(rawObj.groupSettings) ? rawObj.groupSettings : void 0,
-    templates: Array.isArray(rawObj.templates) ? rawObj.templates : void 0,
-    profiles: Array.isArray(rawObj.profiles) ? rawObj.profiles : void 0,
-    forwarding,
-    workflows,
-    smartResponder: rawObj.smartResponder && typeof rawObj.smartResponder === "object" && !Array.isArray(rawObj.smartResponder) ? rawObj.smartResponder : void 0,
-    geminiAutoReply,
-    opsToolkit,
-    privateForwarder,
-    personalReminderTodo,
-    pluginConfigs
-  };
-  return { payload, warnings };
-}
-function buildSafeMigrationPayload(params) {
-  const allowedSet = new Set(
-    Array.isArray(params.includeSections) && params.includeSections.length > 0 ? params.includeSections.filter((s3) => ALL_MIGRATION_SECTIONS.includes(s3)) : ALL_MIGRATION_SECTIONS
-  );
-  const s2 = params.currentState;
-  const payload = {
-    schemaVersion: CONFIG_MIGRATION_SCHEMA_VERSION,
-    sourceProduct: params.sourceProduct?.trim() || "CUYARA Core",
-    targetPackage: "com.cuyara.core",
-    exportedAtMs: Date.now(),
-    excludesAuthSession: true,
-    excludesSecrets: true
-  };
-  if (allowedSet.has("config")) payload.config = { ...s2.config };
-  if (allowedSet.has("priorityEntries")) payload.priorityEntries = s2.priorityEntries.map((e2) => ({ ...e2 }));
-  if (allowedSet.has("keywordAlerts")) payload.keywordAlerts = s2.keywordAlerts.map((k2) => ({ ...k2 }));
-  if (allowedSet.has("contactMonitors")) payload.contactMonitors = s2.contactMonitors.map((m2) => ({ ...m2 }));
-  if (allowedSet.has("groupSettings")) payload.groupSettings = { ...s2.groupSettings };
-  if (allowedSet.has("templates")) payload.templates = s2.templates.map((t2) => ({ ...t2 }));
-  if (allowedSet.has("profiles")) payload.profiles = s2.profiles.map((p) => ({ ...p, config: { ...p.config } }));
-  if (allowedSet.has("forwarding")) {
-    payload.forwarding = {
-      defaultMode: s2.forwarding.defaultMode,
-      defaultTargetJid: s2.forwarding.defaultTargetJid,
-      rules: s2.forwarding.rules.map((r2) => ({ ...r2 }))
-    };
-  }
-  if (allowedSet.has("workflows")) {
-    payload.workflows = s2.workflows.map((w) => ({
-      ...w,
-      conditions: w.conditions.map((c) => ({ ...c })),
-      actions: w.actions.map((a) => ({ ...a }))
-    }));
-  }
-  if (allowedSet.has("smartResponder")) {
-    payload.smartResponder = {
-      rules: s2.smartResponder.rules.map((r2) => ({ ...r2, keywords: [...r2.keywords] })),
-      afk: { ...s2.smartResponder.afk },
-      businessHours: {
-        ...s2.smartResponder.businessHours,
-        activeDays: [...s2.smartResponder.businessHours.activeDays]
-      }
-    };
-  }
-  if (allowedSet.has("geminiAutoReply")) {
-    payload.geminiAutoReply = {
-      enabled: s2.geminiAutoReply.enabled,
-      tone: s2.geminiAutoReply.tone,
-      customPersona: s2.geminiAutoReply.customPersona,
-      businessContext: s2.geminiAutoReply.businessContext,
-      scope: s2.geminiAutoReply.scope,
-      cooldownSec: s2.geminiAutoReply.cooldownSec,
-      maxReplySentences: s2.geminiAutoReply.maxReplySentences,
-      language: s2.geminiAutoReply.language,
-      includeSenderName: s2.geminiAutoReply.includeSenderName,
-      skipOwner: s2.geminiAutoReply.skipOwner,
-      excludedNumbers: Array.isArray(s2.geminiAutoReply.excludedNumbers) ? [...s2.geminiAutoReply.excludedNumbers] : []
-    };
-  }
-  if (allowedSet.has("opsToolkit")) {
-    payload.opsToolkit = {
-      deviceHealthSettings: s2.opsToolkit.deviceHealthSettings ? { ...s2.opsToolkit.deviceHealthSettings } : void 0,
-      reminders: Array.isArray(s2.opsToolkit.reminders) ? s2.opsToolkit.reminders.map((r2) => ({ ...r2 })) : [],
-      cashEntries: Array.isArray(s2.opsToolkit.cashEntries) ? s2.opsToolkit.cashEntries.map((c) => ({ ...c })) : []
-    };
-  }
-  if (allowedSet.has("privateForwarder")) {
-    payload.privateForwarder = {
-      enabled: s2.privateForwarder.enabled,
-      destinations: s2.privateForwarder.destinations.map((d) => ({ ...d })),
-      mediaFilter: { ...s2.privateForwarder.mediaFilter },
-      excludedDigits: [...s2.privateForwarder.excludedDigits]
-    };
-  }
-  if (allowedSet.has("personalReminderTodo")) {
-    payload.personalReminderTodo = {
-      ownerNotificationJid: s2.personalReminderTodo.ownerNotificationJid,
-      defaultChannel: s2.personalReminderTodo.defaultChannel,
-      timeZone: s2.personalReminderTodo.timeZone,
-      reminders: s2.personalReminderTodo.reminders.map((r2) => ({ ...r2 })),
-      todos: s2.personalReminderTodo.todos.map((t2) => ({ ...t2 }))
-    };
-  }
-  if (allowedSet.has("pluginConfigs")) {
-    const cleanMap = {};
-    for (const [id, entry] of Object.entries(s2.pluginConfigs)) {
-      cleanMap[id] = {
-        enabled: entry.enabled,
-        config: entry.config ? { ...entry.config } : {}
-      };
-    }
-    payload.pluginConfigs = cleanMap;
-  }
-  assertNoSensitiveSessionOrCredentialData(payload);
-  return payload;
-}
-function exportEncryptedConfigMigration(params) {
-  const secret = String(params.passphrase ?? "");
-  if (secret.length < MIN_PASSPHRASE_LENGTH2) {
-    throw new Error(`Passphrase migrasi minimal ${MIN_PASSPHRASE_LENGTH2} karakter.`);
-  }
-  if (secret.length > MAX_PASSPHRASE_LENGTH2) {
-    throw new Error(`Passphrase migrasi maksimal ${MAX_PASSPHRASE_LENGTH2} karakter.`);
-  }
-  const payload = buildSafeMigrationPayload({
-    currentState: params.currentState,
-    sourceProduct: params.sourceProduct,
-    includeSections: params.includeSections
-  });
-  const salt = import_node_crypto23.default.randomBytes(16);
-  const iv = import_node_crypto23.default.randomBytes(12);
-  const key = import_node_crypto23.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
-  const cipher = import_node_crypto23.default.createCipheriv("aes-256-gcm", key, iv);
-  cipher.setAAD(Buffer.from(CONFIG_MIGRATION_AAD, "utf8"));
-  const plaintext = Buffer.from(JSON.stringify(payload), "utf8");
-  const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final()]);
-  const authTag = cipher.getAuthTag();
-  const stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19);
-  return {
-    fileName: `cuyara-core-migration-${stamp}.cuyara.mig.enc`,
-    envelope: {
-      format: CONFIG_MIGRATION_FORMAT,
-      schemaVersion: CONFIG_MIGRATION_SCHEMA_VERSION,
-      algorithm: "aes-256-gcm",
-      kdf: "scrypt",
-      aad: CONFIG_MIGRATION_AAD,
-      sourceProduct: payload.sourceProduct,
-      targetPackage: "com.cuyara.core",
-      createdAtIso: (/* @__PURE__ */ new Date()).toISOString(),
-      excludesAuthSession: true,
-      excludesSecrets: true,
-      saltB64: salt.toString("base64"),
-      ivB64: iv.toString("base64"),
-      authTagB64: authTag.toString("base64"),
-      ciphertextB64: encrypted.toString("base64")
-    }
-  };
-}
-function decryptMigrationEnvelope(envelopeOrPayload, passphrase) {
-  if (!envelopeOrPayload || typeof envelopeOrPayload !== "object" || Array.isArray(envelopeOrPayload)) {
-    throw new Error("Format berkas migrasi tidak valid.");
-  }
-  const raw = envelopeOrPayload;
-  if (raw.format === CONFIG_MIGRATION_FORMAT) {
-    const secret = String(passphrase ?? "");
-    if (secret.length < MIN_PASSPHRASE_LENGTH2 || secret.length > MAX_PASSPHRASE_LENGTH2) {
-      throw new Error("Passphrase migrasi wajib diisi (8-128 karakter).");
-    }
-    const env2 = raw;
-    if (env2.algorithm !== "aes-256-gcm" || env2.kdf !== "scrypt" || !env2.saltB64 || !env2.ivB64 || !env2.authTagB64 || !env2.ciphertextB64) {
-      throw new Error("Header kriptografi berkas migrasi CUYARA Core tidak lengkap.");
-    }
-    const salt = Buffer.from(env2.saltB64, "base64");
-    const iv = Buffer.from(env2.ivB64, "base64");
-    const authTag = Buffer.from(env2.authTagB64, "base64");
-    const ciphertext = Buffer.from(env2.ciphertextB64, "base64");
-    if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16) {
-      throw new Error("Struktur kriptografi berkas migrasi korup.");
-    }
-    let parsed;
-    try {
-      const key = import_node_crypto23.default.scryptSync(secret, salt, 32, { N: 16384, r: 8, p: 1 });
-      const decipher = import_node_crypto23.default.createDecipheriv("aes-256-gcm", key, iv);
-      decipher.setAAD(Buffer.from(env2.aad || CONFIG_MIGRATION_AAD, "utf8"));
-      decipher.setAuthTag(authTag);
-      const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
-      parsed = JSON.parse(decrypted.toString("utf8"));
-    } catch {
-      throw new Error("Gagal mendekripsi berkas migrasi. Passphrase salah atau berkas berubah.");
-    }
-    const { payload: payload2, warnings: warnings2 } = extractNormalizedSections(parsed);
-    return {
-      sourceFormat: CONFIG_MIGRATION_FORMAT,
-      payload: payload2,
-      warnings: warnings2
-    };
-  }
-  if (raw.format === "CUYARA_ENC_BACKUP_V1") {
-    const secret = String(passphrase ?? "");
-    if (secret.length < MIN_PASSPHRASE_LENGTH2 || secret.length > MAX_PASSPHRASE_LENGTH2) {
-      throw new Error("Passphrase backup terenkripsi wajib diisi (8-128 karakter).");
-    }
-    const decrypted = decryptBackupBundle(raw, secret);
-    const { payload: payload2, warnings: warnings2 } = extractNormalizedSections(decrypted);
-    return {
-      sourceFormat: "CUYARA_ENC_BACKUP_V1",
-      payload: payload2,
-      warnings: warnings2
-    };
-  }
-  const { payload, warnings } = extractNormalizedSections(raw);
-  return {
-    sourceFormat: "PLAIN_PAYLOAD",
-    payload,
-    warnings
-  };
-}
-function detectConflicts(payload, currentState) {
-  const sectionPreviews = [];
-  const conflicts = [];
-  const pushConflict = (section, key, label, curVal, incVal) => {
-    conflicts.push({
-      section,
-      sectionLabel: SECTION_LABELS[section],
-      key,
-      label,
-      currentSummary: summarizeValue(curVal),
-      incomingSummary: summarizeValue(incVal)
-    });
-  };
-  if (payload.config) {
-    const entries = Object.entries(payload.config);
-    let cCount = 0;
-    const curCfg = currentState.config;
-    for (const [k2, v] of entries) {
-      if (v === void 0) continue;
-      if (JSON.stringify(curCfg[k2]) !== JSON.stringify(v)) {
-        cCount += 1;
-        pushConflict("config", k2, `config.${k2}`, curCfg[k2], v);
-      }
-    }
-    sectionPreviews.push({
-      section: "config",
-      label: SECTION_LABELS.config,
-      incomingCount: entries.length,
-      currentCount: Object.keys(currentState.config).length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.priorityEntries) {
-    const curMap = new Map(currentState.priorityEntries.map((e2) => [e2.phoneNumber, e2]));
-    let cCount = 0;
-    for (const item of payload.priorityEntries) {
-      const existing = curMap.get(item.phoneNumber);
-      if (existing) {
-        cCount += 1;
-        pushConflict(
-          "priorityEntries",
-          item.phoneNumber,
-          item.alias ? `${item.alias} (${item.phoneNumber})` : item.phoneNumber,
-          existing.alias || existing.phoneNumber,
-          item.alias || item.phoneNumber
-        );
-      }
-    }
-    sectionPreviews.push({
-      section: "priorityEntries",
-      label: SECTION_LABELS.priorityEntries,
-      incomingCount: payload.priorityEntries.length,
-      currentCount: currentState.priorityEntries.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.keywordAlerts) {
-    const curByKw = new Map(currentState.keywordAlerts.map((k2) => [k2.keyword.toLowerCase(), k2]));
-    let cCount = 0;
-    for (const item of payload.keywordAlerts) {
-      const existing = curByKw.get(String(item.keyword ?? "").toLowerCase());
-      if (existing) {
-        cCount += 1;
-        pushConflict("keywordAlerts", item.keyword, `Alert "${item.keyword}"`, existing.targetScope, item.targetScope);
-      }
-    }
-    sectionPreviews.push({
-      section: "keywordAlerts",
-      label: SECTION_LABELS.keywordAlerts,
-      incomingCount: payload.keywordAlerts.length,
-      currentCount: currentState.keywordAlerts.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.contactMonitors) {
-    const curMap = new Map(currentState.contactMonitors.map((m2) => [m2.phoneNumber, m2]));
-    let cCount = 0;
-    for (const item of payload.contactMonitors) {
-      const existing = curMap.get(item.phoneNumber);
-      if (existing) {
-        cCount += 1;
-        pushConflict("contactMonitors", item.phoneNumber, item.label || item.phoneNumber, existing.label, item.label);
-      }
-    }
-    sectionPreviews.push({
-      section: "contactMonitors",
-      label: SECTION_LABELS.contactMonitors,
-      incomingCount: payload.contactMonitors.length,
-      currentCount: currentState.contactMonitors.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.groupSettings) {
-    const entries = Object.entries(payload.groupSettings);
-    let cCount = 0;
-    const curGrp = currentState.groupSettings;
-    for (const [k2, v] of entries) {
-      if (v === void 0) continue;
-      if (JSON.stringify(curGrp[k2]) !== JSON.stringify(v)) {
-        cCount += 1;
-        pushConflict("groupSettings", k2, `group.${k2}`, curGrp[k2], v);
-      }
-    }
-    sectionPreviews.push({
-      section: "groupSettings",
-      label: SECTION_LABELS.groupSettings,
-      incomingCount: entries.length,
-      currentCount: Object.keys(currentState.groupSettings).length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.templates) {
-    const byName = new Map(currentState.templates.map((t2) => [t2.name.toLowerCase(), t2]));
-    const byId = new Map(currentState.templates.map((t2) => [t2.id, t2]));
-    let cCount = 0;
-    for (const item of payload.templates) {
-      const existing = byId.get(item.id) ?? byName.get(item.name.toLowerCase());
-      if (existing) {
-        cCount += 1;
-        pushConflict("templates", item.name, `Template "${item.name}"`, existing.content, item.content);
-      }
-    }
-    sectionPreviews.push({
-      section: "templates",
-      label: SECTION_LABELS.templates,
-      incomingCount: payload.templates.length,
-      currentCount: currentState.templates.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.profiles) {
-    const byName = new Map(currentState.profiles.map((p) => [p.name.toLowerCase(), p]));
-    const byId = new Map(currentState.profiles.map((p) => [p.id, p]));
-    let cCount = 0;
-    for (const item of payload.profiles) {
-      const existing = byId.get(item.id) ?? byName.get(item.name.toLowerCase());
-      if (existing) {
-        cCount += 1;
-        pushConflict("profiles", item.name, `Profil "${item.name}"`, existing.description || existing.name, item.description || item.name);
-      }
-    }
-    sectionPreviews.push({
-      section: "profiles",
-      label: SECTION_LABELS.profiles,
-      incomingCount: payload.profiles.length,
-      currentCount: currentState.profiles.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.forwarding) {
-    const incRules = payload.forwarding.rules ?? [];
-    const byScopeKey = new Map(
-      currentState.forwarding.rules.map((r2) => [`${r2.scope}:${r2.key.toLowerCase()}`, r2])
-    );
-    let cCount = 0;
-    if (payload.forwarding.defaultMode && (payload.forwarding.defaultMode !== currentState.forwarding.defaultMode || (payload.forwarding.defaultTargetJid ?? "") !== currentState.forwarding.defaultTargetJid)) {
-      cCount += 1;
-      pushConflict(
-        "forwarding",
-        "defaultTarget",
-        "Default Forwarding Target",
-        `${currentState.forwarding.defaultMode}:${currentState.forwarding.defaultTargetJid}`,
-        `${payload.forwarding.defaultMode}:${payload.forwarding.defaultTargetJid ?? ""}`
-      );
-    }
-    for (const r2 of incRules) {
-      const existing = byScopeKey.get(`${r2.scope}:${r2.key.toLowerCase()}`);
-      if (existing) {
-        cCount += 1;
-        pushConflict(
-          "forwarding",
-          `${r2.scope}:${r2.key}`,
-          `Forward Rule ${r2.scope}:${r2.key}`,
-          `${existing.mode}:${existing.targetJid}`,
-          `${r2.mode}:${r2.targetJid}`
-        );
-      }
-    }
-    sectionPreviews.push({
-      section: "forwarding",
-      label: SECTION_LABELS.forwarding,
-      incomingCount: incRules.length,
-      currentCount: currentState.forwarding.rules.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.workflows) {
-    const byId = new Map(currentState.workflows.map((w) => [w.id, w]));
-    const byName = new Map(currentState.workflows.map((w) => [w.name.toLowerCase(), w]));
-    let cCount = 0;
-    for (const wf of payload.workflows) {
-      const existing = byId.get(wf.id) ?? byName.get(wf.name.toLowerCase());
-      if (existing) {
-        cCount += 1;
-        pushConflict(
-          "workflows",
-          wf.name,
-          `Workflow "${wf.name}"`,
-          `${existing.trigger} (${existing.actions.length} aksi)`,
-          `${wf.trigger} (${wf.actions.length} aksi)`
-        );
-      }
-    }
-    sectionPreviews.push({
-      section: "workflows",
-      label: SECTION_LABELS.workflows,
-      incomingCount: payload.workflows.length,
-      currentCount: currentState.workflows.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.smartResponder) {
-    const incRules = payload.smartResponder.rules ?? [];
-    const byName = new Map(
-      currentState.smartResponder.rules.map((r2) => [r2.name.toLowerCase(), r2])
-    );
-    const byId = new Map(currentState.smartResponder.rules.map((r2) => [r2.id, r2]));
-    let cCount = 0;
-    for (const r2 of incRules) {
-      const existing = byId.get(r2.id) ?? byName.get(r2.name.toLowerCase());
-      if (existing) {
-        cCount += 1;
-        pushConflict("smartResponder", r2.name, `Responder "${r2.name}"`, existing.replyText, r2.replyText);
-      }
-    }
-    sectionPreviews.push({
-      section: "smartResponder",
-      label: SECTION_LABELS.smartResponder,
-      incomingCount: incRules.length,
-      currentCount: currentState.smartResponder.rules.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.geminiAutoReply) {
-    const entries = Object.entries(payload.geminiAutoReply).filter(([, v]) => v !== void 0);
-    let cCount = 0;
-    const curG = currentState.geminiAutoReply;
-    for (const [k2, v] of entries) {
-      if (JSON.stringify(curG[k2]) !== JSON.stringify(v)) {
-        cCount += 1;
-        pushConflict("geminiAutoReply", k2, `gemini.${k2}`, curG[k2], v);
-      }
-    }
-    sectionPreviews.push({
-      section: "geminiAutoReply",
-      label: SECTION_LABELS.geminiAutoReply,
-      incomingCount: entries.length,
-      currentCount: Object.keys(currentState.geminiAutoReply).length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.opsToolkit) {
-    const incRem = payload.opsToolkit.reminders ?? [];
-    const curRem = currentState.opsToolkit.reminders ?? [];
-    const curIds = new Set(curRem.map((r2) => String(r2.id ?? "")));
-    let cCount = 0;
-    for (const r2 of incRem) {
-      const id = String(r2.id ?? "");
-      if (id && curIds.has(id)) {
-        cCount += 1;
-        pushConflict("opsToolkit", id, `Ops Reminder "${String(r2.title ?? id)}"`, id, id);
-      }
-    }
-    sectionPreviews.push({
-      section: "opsToolkit",
-      label: SECTION_LABELS.opsToolkit,
-      incomingCount: incRem.length + (payload.opsToolkit.cashEntries?.length ?? 0),
-      currentCount: curRem.length + (currentState.opsToolkit.cashEntries?.length ?? 0),
-      conflictCount: cCount
-    });
-  }
-  if (payload.privateForwarder) {
-    const incDests = payload.privateForwarder.destinations ?? [];
-    const curByKey = new Map(
-      currentState.privateForwarder.destinations.map((d) => [`${d.mode}:${d.targetJid}`, d])
-    );
-    let cCount = 0;
-    for (const d of incDests) {
-      const existing = curByKey.get(`${d.mode}:${d.targetJid}`);
-      if (existing) {
-        cCount += 1;
-        pushConflict("privateForwarder", `${d.mode}:${d.targetJid}`, `Tujuan "${d.label}"`, existing.label, d.label);
-      }
-    }
-    sectionPreviews.push({
-      section: "privateForwarder",
-      label: SECTION_LABELS.privateForwarder,
-      incomingCount: incDests.length,
-      currentCount: currentState.privateForwarder.destinations.length,
-      conflictCount: cCount
-    });
-  }
-  if (payload.personalReminderTodo) {
-    const incCount = (payload.personalReminderTodo.reminders?.length ?? 0) + (payload.personalReminderTodo.todos?.length ?? 0);
-    const curCount = currentState.personalReminderTodo.reminders.length + currentState.personalReminderTodo.todos.length;
-    const curRemIds = new Set(currentState.personalReminderTodo.reminders.map((r2) => String(r2.id ?? "")));
-    let cCount = 0;
-    for (const r2 of payload.personalReminderTodo.reminders ?? []) {
-      const id = String(r2.id ?? "");
-      if (id && curRemIds.has(id)) {
-        cCount += 1;
-        pushConflict("personalReminderTodo", id, `Reminder ${id}`, id, id);
-      }
-    }
-    sectionPreviews.push({
-      section: "personalReminderTodo",
-      label: SECTION_LABELS.personalReminderTodo,
-      incomingCount: incCount,
-      currentCount: curCount,
-      conflictCount: cCount
-    });
-  }
-  if (payload.pluginConfigs) {
-    const entries = Object.entries(payload.pluginConfigs);
-    let cCount = 0;
-    for (const [id, inc] of entries) {
-      const cur = currentState.pluginConfigs[id];
-      if (cur && JSON.stringify(cur) !== JSON.stringify(inc)) {
-        cCount += 1;
-        pushConflict("pluginConfigs", id, `Plugin "${id}"`, cur, inc);
-      }
-    }
-    sectionPreviews.push({
-      section: "pluginConfigs",
-      label: SECTION_LABELS.pluginConfigs,
-      incomingCount: entries.length,
-      currentCount: Object.keys(currentState.pluginConfigs).length,
-      conflictCount: cCount
-    });
-  }
-  return { sectionPreviews, conflicts };
-}
-function previewConfigMigration(params) {
-  const decrypted = decryptMigrationEnvelope(params.envelopeOrPayload, params.passphrase);
-  const { sectionPreviews, conflicts } = detectConflicts(decrypted.payload, params.currentState);
-  return {
-    report: {
-      valid: true,
-      sourceFormat: decrypted.sourceFormat,
-      sourceProduct: decrypted.payload.sourceProduct,
-      schemaVersion: decrypted.payload.schemaVersion,
-      exportedAtMs: decrypted.payload.exportedAtMs,
-      excludesAuthSession: true,
-      excludesSecrets: true,
-      availableSections: sectionPreviews,
-      conflicts,
-      warnings: decrypted.warnings
-    },
-    payload: decrypted.payload
-  };
-}
-function mergeArrayByKey(params) {
-  const { current, incoming, strategy, getKey, renameDuplicate } = params;
-  if (strategy === "REPLACE_ALL") {
-    return {
-      items: incoming.map((x3) => ({ ...x3 })),
-      addedCount: incoming.length,
-      overwrittenCount: 0,
-      skippedCount: 0,
-      renamedCount: 0
-    };
-  }
-  const out = current.map((x3) => ({ ...x3 }));
-  const indexByKey = /* @__PURE__ */ new Map();
-  out.forEach((item, idx) => {
-    const k2 = getKey(item);
-    if (k2) indexByKey.set(k2, idx);
-  });
-  let addedCount = 0;
-  let overwrittenCount = 0;
-  let skippedCount = 0;
-  let renamedCount = 0;
-  for (let i3 = 0; i3 < incoming.length; i3 += 1) {
-    const inc = { ...incoming[i3] };
-    const k2 = getKey(inc);
-    const hitIdx = k2 ? indexByKey.get(k2) : void 0;
-    if (hitIdx === void 0) {
-      out.push(inc);
-      if (k2) indexByKey.set(k2, out.length - 1);
-      addedCount += 1;
-      continue;
-    }
-    if (strategy === "SKIP_EXISTING") {
-      skippedCount += 1;
-    } else if (strategy === "OVERWRITE") {
-      out[hitIdx] = inc;
-      overwrittenCount += 1;
-    } else if (strategy === "RENAME_DUPLICATES") {
-      if (renameDuplicate) {
-        const cloned = renameDuplicate(inc, i3 + 1);
-        out.push(cloned);
-        renamedCount += 1;
-      } else {
-        skippedCount += 1;
-      }
-    }
-  }
-  return { items: out, addedCount, overwrittenCount, skippedCount, renamedCount };
-}
-function applyConfigMigration(params) {
-  const decrypted = decryptMigrationEnvelope(params.envelopeOrPayload, params.passphrase);
-  const payload = decrypted.payload;
-  const strategy = params.conflictStrategy;
-  const selectedSet = new Set(
-    Array.isArray(params.selectedSections) && params.selectedSections.length > 0 ? params.selectedSections.filter((s2) => ALL_MIGRATION_SECTIONS.includes(s2)) : ALL_MIGRATION_SECTIONS
-  );
-  const cur = params.currentState;
-  const next = {
-    config: { ...cur.config },
-    priorityEntries: cur.priorityEntries.map((e2) => ({ ...e2 })),
-    keywordAlerts: cur.keywordAlerts.map((k2) => ({ ...k2 })),
-    contactMonitors: cur.contactMonitors.map((m2) => ({ ...m2 })),
-    groupSettings: { ...cur.groupSettings },
-    templates: cur.templates.map((t2) => ({ ...t2 })),
-    profiles: cur.profiles.map((p) => ({ ...p, config: { ...p.config } })),
-    forwarding: {
-      defaultMode: cur.forwarding.defaultMode,
-      defaultTargetJid: cur.forwarding.defaultTargetJid,
-      rules: cur.forwarding.rules.map((r2) => ({ ...r2 }))
-    },
-    workflows: cur.workflows.map((w) => ({
-      ...w,
-      conditions: w.conditions.map((c) => ({ ...c })),
-      actions: w.actions.map((a) => ({ ...a }))
-    })),
-    smartResponder: {
-      rules: cur.smartResponder.rules.map((r2) => ({ ...r2, keywords: [...r2.keywords] })),
-      afk: { ...cur.smartResponder.afk },
-      businessHours: {
-        ...cur.smartResponder.businessHours,
-        activeDays: [...cur.smartResponder.businessHours.activeDays]
-      }
-    },
-    geminiAutoReply: { ...cur.geminiAutoReply },
-    opsToolkit: {
-      deviceHealthSettings: cur.opsToolkit.deviceHealthSettings ? { ...cur.opsToolkit.deviceHealthSettings } : void 0,
-      reminders: (cur.opsToolkit.reminders ?? []).map((r2) => ({ ...r2 })),
-      cashEntries: (cur.opsToolkit.cashEntries ?? []).map((c) => ({ ...c }))
-    },
-    privateForwarder: {
-      enabled: cur.privateForwarder.enabled,
-      destinations: cur.privateForwarder.destinations.map((d) => ({ ...d })),
-      mediaFilter: { ...cur.privateForwarder.mediaFilter },
-      excludedDigits: [...cur.privateForwarder.excludedDigits]
-    },
-    personalReminderTodo: {
-      ownerNotificationJid: cur.personalReminderTodo.ownerNotificationJid,
-      defaultChannel: cur.personalReminderTodo.defaultChannel,
-      timeZone: cur.personalReminderTodo.timeZone,
-      reminders: cur.personalReminderTodo.reminders.map((r2) => ({ ...r2 })),
-      todos: cur.personalReminderTodo.todos.map((t2) => ({ ...t2 }))
-    },
-    pluginConfigs: { ...cur.pluginConfigs }
-  };
-  const appliedSections = [];
-  let addedCount = 0;
-  let overwrittenCount = 0;
-  let skippedCount = 0;
-  let renamedCount = 0;
-  if (selectedSet.has("config") && payload.config) {
-    const curRec = next.config;
-    for (const [k2, v] of Object.entries(payload.config)) {
-      if (v === void 0) continue;
-      if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
-        if (curRec[k2] === void 0) {
-          curRec[k2] = v;
-          addedCount += 1;
-        } else if (JSON.stringify(curRec[k2]) !== JSON.stringify(v)) {
-          skippedCount += 1;
-        }
-      } else {
-        if (JSON.stringify(curRec[k2]) !== JSON.stringify(v)) overwrittenCount += 1;
-        curRec[k2] = v;
-      }
-    }
-    appliedSections.push("config");
-  }
-  if (selectedSet.has("priorityEntries") && payload.priorityEntries) {
-    const merged = mergeArrayByKey({
-      current: next.priorityEntries,
-      incoming: payload.priorityEntries,
-      strategy,
-      getKey: (e2) => e2.phoneNumber
-    });
-    next.priorityEntries = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("priorityEntries");
-  }
-  if (selectedSet.has("keywordAlerts") && payload.keywordAlerts) {
-    const merged = mergeArrayByKey({
-      current: next.keywordAlerts,
-      incoming: payload.keywordAlerts,
-      strategy,
-      getKey: (k2) => String(k2.keyword ?? "").toLowerCase(),
-      renameDuplicate: (k2, seq) => ({
-        ...k2,
-        id: `${k2.id || "alr"}_imp_${seq}_${Date.now().toString(36)}`,
-        keyword: `${k2.keyword} (Imported)`
-      })
-    });
-    next.keywordAlerts = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("keywordAlerts");
-  }
-  if (selectedSet.has("contactMonitors") && payload.contactMonitors) {
-    const merged = mergeArrayByKey({
-      current: next.contactMonitors,
-      incoming: payload.contactMonitors,
-      strategy,
-      getKey: (m2) => m2.phoneNumber
-    });
-    next.contactMonitors = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("contactMonitors");
-  }
-  if (selectedSet.has("groupSettings") && payload.groupSettings) {
-    const curGrp = next.groupSettings;
-    for (const [k2, v] of Object.entries(payload.groupSettings)) {
-      if (v === void 0) continue;
-      if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
-        if (curGrp[k2] === void 0) {
-          curGrp[k2] = v;
-          addedCount += 1;
-        } else if (JSON.stringify(curGrp[k2]) !== JSON.stringify(v)) {
-          skippedCount += 1;
-        }
-      } else {
-        if (JSON.stringify(curGrp[k2]) !== JSON.stringify(v)) overwrittenCount += 1;
-        curGrp[k2] = v;
-      }
-    }
-    appliedSections.push("groupSettings");
-  }
-  if (selectedSet.has("templates") && payload.templates) {
-    const merged = mergeArrayByKey({
-      current: next.templates,
-      incoming: payload.templates,
-      strategy,
-      getKey: (t2) => t2.name.toLowerCase(),
-      renameDuplicate: (t2, seq) => ({
-        ...t2,
-        id: `tpl_imp_${seq}_${Date.now().toString(36)}`,
-        name: `${t2.name} (Imported)`,
-        updatedAtMs: Date.now()
-      })
-    });
-    next.templates = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("templates");
-  }
-  if (selectedSet.has("profiles") && payload.profiles) {
-    const merged = mergeArrayByKey({
-      current: next.profiles,
-      incoming: payload.profiles,
-      strategy,
-      getKey: (p) => p.name.toLowerCase(),
-      renameDuplicate: (p, seq) => ({
-        ...p,
-        id: `prof_imp_${seq}_${Date.now().toString(36)}`,
-        name: `${p.name} (Imported)`
-      })
-    });
-    next.profiles = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("profiles");
-  }
-  if (selectedSet.has("forwarding") && payload.forwarding) {
-    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
-      if (payload.forwarding.defaultMode) {
-        next.forwarding.defaultMode = payload.forwarding.defaultMode;
-        next.forwarding.defaultTargetJid = payload.forwarding.defaultTargetJid ?? "";
-      }
-    }
-    const merged = mergeArrayByKey({
-      current: next.forwarding.rules,
-      incoming: payload.forwarding.rules ?? [],
-      strategy,
-      getKey: (r2) => `${r2.scope}:${r2.key.toLowerCase()}`,
-      renameDuplicate: (r2, seq) => ({
-        ...r2,
-        id: `fwd_imp_${seq}_${Date.now().toString(36)}`,
-        key: `${r2.key} (Imported)`
-      })
-    });
-    next.forwarding.rules = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("forwarding");
-  }
-  if (selectedSet.has("workflows") && payload.workflows) {
-    const merged = mergeArrayByKey({
-      current: next.workflows,
-      incoming: payload.workflows,
-      strategy,
-      getKey: (w) => w.name.toLowerCase(),
-      renameDuplicate: (w, seq) => ({
-        ...w,
-        id: `wf_imp_${seq}_${Date.now().toString(36)}`,
-        name: `${w.name} (Imported)`,
-        updatedAtMs: Date.now()
-      })
-    });
-    next.workflows = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("workflows");
-  }
-  if (selectedSet.has("smartResponder") && payload.smartResponder) {
-    const merged = mergeArrayByKey({
-      current: next.smartResponder.rules,
-      incoming: payload.smartResponder.rules ?? [],
-      strategy,
-      getKey: (r2) => r2.name.toLowerCase(),
-      renameDuplicate: (r2, seq) => ({
-        ...r2,
-        id: `ar_imp_${seq}_${Date.now().toString(36)}`,
-        name: `${r2.name} (Imported)`,
-        updatedAtMs: Date.now()
-      })
-    });
-    next.smartResponder.rules = merged.items;
-    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
-      if (payload.smartResponder.afk) next.smartResponder.afk = { ...payload.smartResponder.afk };
-      if (payload.smartResponder.businessHours) {
-        next.smartResponder.businessHours = { ...payload.smartResponder.businessHours };
-      }
-    }
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("smartResponder");
-  }
-  if (selectedSet.has("geminiAutoReply") && payload.geminiAutoReply) {
-    const curG = next.geminiAutoReply;
-    for (const [k2, v] of Object.entries(payload.geminiAutoReply)) {
-      if (v === void 0) continue;
-      if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
-        if (curG[k2] === void 0) {
-          curG[k2] = v;
-          addedCount += 1;
-        } else if (JSON.stringify(curG[k2]) !== JSON.stringify(v)) {
-          skippedCount += 1;
-        }
-      } else {
-        if (JSON.stringify(curG[k2]) !== JSON.stringify(v)) overwrittenCount += 1;
-        curG[k2] = v;
-      }
-    }
-    appliedSections.push("geminiAutoReply");
-  }
-  if (selectedSet.has("opsToolkit") && payload.opsToolkit) {
-    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
-      if (payload.opsToolkit.deviceHealthSettings) {
-        next.opsToolkit.deviceHealthSettings = { ...payload.opsToolkit.deviceHealthSettings };
-      }
-    }
-    if (Array.isArray(payload.opsToolkit.reminders)) {
-      const mergedRem = mergeArrayByKey({
-        current: next.opsToolkit.reminders ?? [],
-        incoming: payload.opsToolkit.reminders,
-        strategy,
-        getKey: (r2) => String(r2.id ?? ""),
-        renameDuplicate: (r2, seq) => ({
-          ...r2,
-          id: `rem_imp_${seq}_${Date.now().toString(36)}`,
-          title: `${String(r2.title ?? "Reminder")} (Imported)`
-        })
-      });
-      next.opsToolkit.reminders = mergedRem.items;
-      addedCount += mergedRem.addedCount;
-      overwrittenCount += mergedRem.overwrittenCount;
-      skippedCount += mergedRem.skippedCount;
-      renamedCount += mergedRem.renamedCount;
-    }
-    if (Array.isArray(payload.opsToolkit.cashEntries)) {
-      const mergedCash = mergeArrayByKey({
-        current: next.opsToolkit.cashEntries ?? [],
-        incoming: payload.opsToolkit.cashEntries,
-        strategy,
-        getKey: (c) => String(c.id ?? ""),
-        renameDuplicate: (c, seq) => ({
-          ...c,
-          id: `cash_imp_${seq}_${Date.now().toString(36)}`
-        })
-      });
-      next.opsToolkit.cashEntries = mergedCash.items;
-      addedCount += mergedCash.addedCount;
-      overwrittenCount += mergedCash.overwrittenCount;
-      skippedCount += mergedCash.skippedCount;
-      renamedCount += mergedCash.renamedCount;
-    }
-    appliedSections.push("opsToolkit");
-  }
-  if (selectedSet.has("privateForwarder") && payload.privateForwarder) {
-    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
-      if (typeof payload.privateForwarder.enabled === "boolean") {
-        next.privateForwarder.enabled = payload.privateForwarder.enabled;
-      }
-      if (payload.privateForwarder.mediaFilter) {
-        next.privateForwarder.mediaFilter = { ...payload.privateForwarder.mediaFilter };
-      }
-      if (Array.isArray(payload.privateForwarder.excludedDigits)) {
-        next.privateForwarder.excludedDigits = [...payload.privateForwarder.excludedDigits];
-      }
-    }
-    const merged = mergeArrayByKey({
-      current: next.privateForwarder.destinations,
-      incoming: payload.privateForwarder.destinations ?? [],
-      strategy,
-      getKey: (d) => `${d.mode}:${d.targetJid}`,
-      renameDuplicate: (d, seq) => ({
-        ...d,
-        id: `pf_imp_${seq}_${Date.now().toString(36)}`,
-        label: `${d.label} (Imported)`
-      })
-    });
-    next.privateForwarder.destinations = merged.items;
-    addedCount += merged.addedCount;
-    overwrittenCount += merged.overwrittenCount;
-    skippedCount += merged.skippedCount;
-    renamedCount += merged.renamedCount;
-    appliedSections.push("privateForwarder");
-  }
-  if (selectedSet.has("personalReminderTodo") && payload.personalReminderTodo) {
-    if (strategy === "OVERWRITE" || strategy === "REPLACE_ALL") {
-      if (payload.personalReminderTodo.ownerNotificationJid !== void 0) {
-        next.personalReminderTodo.ownerNotificationJid = payload.personalReminderTodo.ownerNotificationJid;
-      }
-      if (payload.personalReminderTodo.defaultChannel) {
-        next.personalReminderTodo.defaultChannel = payload.personalReminderTodo.defaultChannel;
-      }
-      if (payload.personalReminderTodo.timeZone) {
-        next.personalReminderTodo.timeZone = payload.personalReminderTodo.timeZone;
-      }
-    }
-    const mergedRem = mergeArrayByKey({
-      current: next.personalReminderTodo.reminders,
-      incoming: payload.personalReminderTodo.reminders ?? [],
-      strategy,
-      getKey: (r2) => String(r2.id ?? ""),
-      renameDuplicate: (r2, seq) => ({
-        ...r2,
-        id: `pr_imp_${seq}_${Date.now().toString(36)}`
-      })
-    });
-    const mergedTodos = mergeArrayByKey({
-      current: next.personalReminderTodo.todos,
-      incoming: payload.personalReminderTodo.todos ?? [],
-      strategy,
-      getKey: (t2) => String(t2.id ?? ""),
-      renameDuplicate: (t2, seq) => ({
-        ...t2,
-        id: `td_imp_${seq}_${Date.now().toString(36)}`
-      })
-    });
-    next.personalReminderTodo.reminders = mergedRem.items;
-    next.personalReminderTodo.todos = mergedTodos.items;
-    addedCount += mergedRem.addedCount + mergedTodos.addedCount;
-    overwrittenCount += mergedRem.overwrittenCount + mergedTodos.overwrittenCount;
-    skippedCount += mergedRem.skippedCount + mergedTodos.skippedCount;
-    renamedCount += mergedRem.renamedCount + mergedTodos.renamedCount;
-    appliedSections.push("personalReminderTodo");
-  }
-  if (selectedSet.has("pluginConfigs") && payload.pluginConfigs) {
-    if (strategy === "REPLACE_ALL") {
-      next.pluginConfigs = { ...payload.pluginConfigs };
-      overwrittenCount += Object.keys(payload.pluginConfigs).length;
-    } else {
-      for (const [id, inc] of Object.entries(payload.pluginConfigs)) {
-        const curEntry = next.pluginConfigs[id];
-        if (!curEntry) {
-          next.pluginConfigs[id] = { ...inc };
-          addedCount += 1;
-        } else if (strategy === "SKIP_EXISTING" || strategy === "RENAME_DUPLICATES") {
-          skippedCount += 1;
-        } else {
-          next.pluginConfigs[id] = {
-            enabled: inc.enabled !== void 0 ? inc.enabled : curEntry.enabled,
-            config: { ...curEntry.config ?? {}, ...inc.config ?? {} }
-          };
-          overwrittenCount += 1;
-        }
-      }
-    }
-    appliedSections.push("pluginConfigs");
-  }
-  return {
-    nextState: next,
-    summary: {
-      strategy,
-      sourceFormat: decrypted.sourceFormat,
-      appliedSections,
-      addedCount,
-      overwrittenCount,
-      skippedCount,
-      renamedCount,
-      conflictsResolved: overwrittenCount + skippedCount + renamedCount,
-      warnings: decrypted.warnings
-    }
-  };
-}
-
 // server/contactManager.ts
-var import_node_fs31 = __toESM(require("node:fs"), 1);
-var import_node_path27 = __toESM(require("node:path"), 1);
+var import_node_fs32 = __toESM(require("node:fs"), 1);
+var import_node_path28 = __toESM(require("node:path"), 1);
 
 // src/core/unicodeText.ts
 var BMP_UNICODE_LETTER_RE = /[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0559\u0561-\u0587\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C60\u0C61\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDE\u0CE0\u0CE1\u0D05-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D60\u0D61\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E87\u0E88\u0E8A\u0E8D\u0E94-\u0E97\u0E99-\u0E9F\u0EA1-\u0EA3\u0EA5\u0EA7\u0EAA\u0EAB\u0EAD-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1780-\u17B3\u17D7\u17DC\u1E00-\u1EFF\u1F00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u3041-\u3096\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/;
@@ -323648,8 +324125,8 @@ var ContactManager = class {
     this.indexCache = null;
     this.dirty = false;
     this.saveTimer = null;
-    const resolvedRoot = import_node_path27.default.resolve(storageRootDir);
-    import_node_fs31.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path28.default.resolve(storageRootDir);
+    import_node_fs32.default.mkdirSync(resolvedRoot, { recursive: true });
     this.contactsFilePath = resolveSafeSubpath(resolvedRoot, "contacts.json");
     this.loadFromDisk();
   }
@@ -323687,11 +324164,11 @@ var ContactManager = class {
     return this.indexCache;
   }
   loadFromDisk() {
-    if (!import_node_fs31.default.existsSync(this.contactsFilePath)) {
+    if (!import_node_fs32.default.existsSync(this.contactsFilePath)) {
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs31.default.readFileSync(this.contactsFilePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs32.default.readFileSync(this.contactsFilePath, "utf8"));
       if (Array.isArray(parsed)) {
         for (const raw of parsed) {
           const clean = sanitizeStoredContact(raw);
@@ -323707,8 +324184,8 @@ var ContactManager = class {
   saveToDisk() {
     const list = this.getOrBuildIndex().sorted;
     const tmpPath = `${this.contactsFilePath}.tmp`;
-    import_node_fs31.default.writeFileSync(tmpPath, JSON.stringify(list, null, 2), "utf8");
-    import_node_fs31.default.renameSync(tmpPath, this.contactsFilePath);
+    import_node_fs32.default.writeFileSync(tmpPath, JSON.stringify(list, null, 2), "utf8");
+    import_node_fs32.default.renameSync(tmpPath, this.contactsFilePath);
     this.dirty = false;
   }
   scheduleSaveToDisk() {
@@ -323888,15 +324365,15 @@ var ContactManager = class {
   clear() {
     this.contactsMap.clear();
     this.invalidateCache();
-    if (import_node_fs31.default.existsSync(this.contactsFilePath)) {
-      import_node_fs31.default.unlinkSync(this.contactsFilePath);
+    if (import_node_fs32.default.existsSync(this.contactsFilePath)) {
+      import_node_fs32.default.unlinkSync(this.contactsFilePath);
     }
   }
 };
 
 // server/forwardingRouter.ts
-var import_node_fs32 = __toESM(require("node:fs"), 1);
-var import_node_path28 = __toESM(require("node:path"), 1);
+var import_node_fs33 = __toESM(require("node:fs"), 1);
+var import_node_path29 = __toESM(require("node:path"), 1);
 var ForwardingRouter = class {
   constructor(storageRootDir, configManager, logger, options) {
     this.rules = [];
@@ -323904,8 +324381,8 @@ var ForwardingRouter = class {
     this.deliveredCount = 0;
     this.failedCount = 0;
     this.dedupSuppressedCount = 0;
-    const resolvedRoot = import_node_path28.default.resolve(storageRootDir);
-    import_node_fs32.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path29.default.resolve(storageRootDir);
+    import_node_fs33.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "forwarding.json");
     this.configManager = configManager;
     this.logger = logger;
@@ -323990,12 +324467,12 @@ var ForwardingRouter = class {
     return { rules: normalized, changed };
   }
   loadFromDisk() {
-    if (!import_node_fs32.default.existsSync(this.filePath)) {
+    if (!import_node_fs33.default.existsSync(this.filePath)) {
       this.saveToDisk();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs32.default.readFileSync(this.filePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs33.default.readFileSync(this.filePath, "utf8"));
       const rawRules = Array.isArray(parsed.rules) ? parsed.rules : [];
       const migrated = this.normalizePersistedRules(rawRules);
       this.rules = migrated.rules;
@@ -324023,8 +324500,8 @@ var ForwardingRouter = class {
       failedCount: this.failedCount,
       dedupSuppressedCount: this.dedupSuppressedCount
     };
-    import_node_fs32.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs32.default.renameSync(tmp, this.filePath);
+    import_node_fs33.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs33.default.renameSync(tmp, this.filePath);
   }
   getSnapshot() {
     const cfg = this.configManager.get();
@@ -324195,14 +324672,14 @@ var ForwardingRouter = class {
 };
 
 // server/groupAutomationSuite.ts
+var import_node_crypto26 = __toESM(require("node:crypto"), 1);
+var import_node_fs35 = __toESM(require("node:fs"), 1);
+var import_node_path31 = __toESM(require("node:path"), 1);
+
+// server/groupIntelligenceEngine.ts
 var import_node_crypto25 = __toESM(require("node:crypto"), 1);
 var import_node_fs34 = __toESM(require("node:fs"), 1);
 var import_node_path30 = __toESM(require("node:path"), 1);
-
-// server/groupIntelligenceEngine.ts
-var import_node_crypto24 = __toESM(require("node:crypto"), 1);
-var import_node_fs33 = __toESM(require("node:fs"), 1);
-var import_node_path29 = __toESM(require("node:path"), 1);
 var MAX_CONFIG_AUDIT = 350;
 var MAX_SNAPSHOT_VERSIONS = 25;
 var MAX_WORKFLOWS = 80;
@@ -324371,18 +324848,18 @@ var GroupIntelligenceEngine = class {
     this.executions = [];
     this.memberProfiles = /* @__PURE__ */ new Map();
     this.eventDedupCache = /* @__PURE__ */ new Map();
-    const resolved = import_node_path29.default.resolve(params.storageRootDir);
-    import_node_fs33.default.mkdirSync(resolved, { recursive: true });
+    const resolved = import_node_path30.default.resolve(params.storageRootDir);
+    import_node_fs34.default.mkdirSync(resolved, { recursive: true });
     this.auditPath = resolveSafeSubpath(resolved, "group-audit.json");
     this.workflowsPath = resolveSafeSubpath(resolved, "group-workflows.json");
     this.botId = params.botId;
     this.load();
   }
   load() {
-    if (import_node_fs33.default.existsSync(this.auditPath)) {
+    if (import_node_fs34.default.existsSync(this.auditPath)) {
       try {
         const parsed = JSON.parse(
-          import_node_fs33.default.readFileSync(this.auditPath, "utf8")
+          import_node_fs34.default.readFileSync(this.auditPath, "utf8")
         );
         if (Array.isArray(parsed.auditLogs)) {
           this.auditLogs = parsed.auditLogs.slice(0, MAX_CONFIG_AUDIT);
@@ -324400,10 +324877,10 @@ var GroupIntelligenceEngine = class {
     } else {
       this.saveAuditAndVersions();
     }
-    if (import_node_fs33.default.existsSync(this.workflowsPath)) {
+    if (import_node_fs34.default.existsSync(this.workflowsPath)) {
       try {
         const parsed = JSON.parse(
-          import_node_fs33.default.readFileSync(this.workflowsPath, "utf8")
+          import_node_fs34.default.readFileSync(this.workflowsPath, "utf8")
         );
         if (Array.isArray(parsed.workflows)) {
           this.workflows = parsed.workflows.slice(0, MAX_WORKFLOWS);
@@ -324424,8 +324901,8 @@ var GroupIntelligenceEngine = class {
       memberProfiles: Array.from(this.memberProfiles.values()).sort((a, b) => b.lastViolationAtMs - a.lastViolationAtMs).slice(0, MAX_MEMBER_PROFILES)
     };
     const tmp = `${this.auditPath}.tmp`;
-    import_node_fs33.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs33.default.renameSync(tmp, this.auditPath);
+    import_node_fs34.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs34.default.renameSync(tmp, this.auditPath);
   }
   saveWorkflows() {
     const payload = {
@@ -324433,13 +324910,13 @@ var GroupIntelligenceEngine = class {
       executions: this.executions.slice(0, MAX_WORKFLOW_EXECUTIONS)
     };
     const tmp = `${this.workflowsPath}.tmp`;
-    import_node_fs33.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs33.default.renameSync(tmp, this.workflowsPath);
+    import_node_fs34.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs34.default.renameSync(tmp, this.workflowsPath);
   }
   getStorageDiagnostics() {
     return {
-      auditFileReady: import_node_fs33.default.existsSync(this.auditPath),
-      workflowsFileReady: import_node_fs33.default.existsSync(this.workflowsPath),
+      auditFileReady: import_node_fs34.default.existsSync(this.auditPath),
+      workflowsFileReady: import_node_fs34.default.existsSync(this.workflowsPath),
       versionsCount: this.versions.length,
       lastBackupAtMs: this.versions[0]?.createdAtMs ?? null
     };
@@ -324449,7 +324926,7 @@ var GroupIntelligenceEngine = class {
     const cleanBefore = redactAuditValue(entry.before ?? {});
     const cleanAfter = redactAuditValue(entry.after ?? {});
     const rec = {
-      id: `aud_${Date.now().toString(36)}_${import_node_crypto24.default.randomBytes(2).toString("hex")}`,
+      id: `aud_${Date.now().toString(36)}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
       botId: this.botId,
       source: entry.source,
       actor: sanitizeLogText(entry.actor || "System").slice(0, 80),
@@ -324483,7 +324960,7 @@ var GroupIntelligenceEngine = class {
   }
   captureConfigSnapshot(params) {
     const snap = {
-      id: `ver_${Date.now().toString(36)}_${import_node_crypto24.default.randomBytes(2).toString("hex")}`,
+      id: `ver_${Date.now().toString(36)}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
       createdAtMs: Date.now(),
       source: params.source,
       actor: sanitizeLogText(params.actor || "Admin").slice(0, 80),
@@ -324699,7 +325176,7 @@ var GroupIntelligenceEngine = class {
         throw new Error(`Kondisi "${String(c.type)}" tidak didukung oleh builder deklaratif.`);
       }
       return {
-        id: c.id || `cnd_${idx + 1}_${import_node_crypto24.default.randomBytes(2).toString("hex")}`,
+        id: c.id || `cnd_${idx + 1}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
         type: c.type,
         value: assertSafeWorkflowText(c.value ?? "", `nilai kondisi #${idx + 1}`, 200)
       };
@@ -324716,7 +325193,7 @@ var GroupIntelligenceEngine = class {
       const featureId = a.registryFeatureId && findRegistryFeatureById(a.registryFeatureId) ? a.registryFeatureId : mappedFeature;
       const msgTpl = a.messageTemplate !== void 0 ? assertSafeWorkflowText(a.messageTemplate, `template aksi #${idx + 1}`, 1e3) : void 0;
       return {
-        id: a.id || `act_${idx + 1}_${import_node_crypto24.default.randomBytes(2).toString("hex")}`,
+        id: a.id || `act_${idx + 1}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
         type: a.type,
         registryFeatureId: featureId,
         messageTemplate: msgTpl,
@@ -324741,7 +325218,7 @@ var GroupIntelligenceEngine = class {
     const cooldownSec = Math.max(5, Math.min(86400, Math.floor(Number(input.cooldownSec ?? existing?.cooldownSec ?? 30) || 30)));
     const scheduleIntervalMinutes = input.trigger === "SCHEDULE_TICK" ? Math.max(5, Math.min(10080, Math.floor(Number(input.scheduleIntervalMinutes ?? existing?.scheduleIntervalMinutes ?? 60) || 60))) : void 0;
     const wf = {
-      id: existing?.id ?? `wf_${import_node_crypto24.default.randomBytes(4).toString("hex")}`,
+      id: existing?.id ?? `wf_${import_node_crypto25.default.randomBytes(4).toString("hex")}`,
       name,
       description,
       botId: this.botId,
@@ -324956,7 +325433,7 @@ var GroupIntelligenceEngine = class {
   }
   recordWorkflowExecution(rec) {
     const item = {
-      id: `wfe_${Date.now().toString(36)}_${import_node_crypto24.default.randomBytes(2).toString("hex")}`,
+      id: `wfe_${Date.now().toString(36)}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
       ...rec
     };
     this.executions = [item, ...this.executions].slice(0, MAX_WORKFLOW_EXECUTIONS);
@@ -325378,8 +325855,8 @@ var GroupAutomationManager = class {
     this.commandCooldowns = /* @__PURE__ */ new Map();
     this.revokedCommandIds = /* @__PURE__ */ new Set();
     this.bufferSaveTimer = null;
-    const resolvedRoot = import_node_path30.default.resolve(params.storageRootDir);
-    import_node_fs34.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path31.default.resolve(params.storageRootDir);
+    import_node_fs35.default.mkdirSync(resolvedRoot, { recursive: true });
     this.suitePath = resolveSafeSubpath(resolvedRoot, "group-suite.json");
     this.statsPath = resolveSafeSubpath(resolvedRoot, "group-stats.json");
     this.chatBufferPath = resolveSafeSubpath(resolvedRoot, "group-chat-buffer.json");
@@ -325414,9 +325891,9 @@ var GroupAutomationManager = class {
       goodbyeTemplate: legacyGroup.goodbyeTemplate,
       antiDeleteEnabledInGroup: legacyBot.antiDeleteMessage
     });
-    if (import_node_fs34.default.existsSync(this.suitePath)) {
+    if (import_node_fs35.default.existsSync(this.suitePath)) {
       try {
-        const parsed = JSON.parse(import_node_fs34.default.readFileSync(this.suitePath, "utf8"));
+        const parsed = JSON.parse(import_node_fs35.default.readFileSync(this.suitePath, "utf8"));
         if (parsed.globalConfig) {
           this.globalConfig = sanitizeGroupSuiteConfig(parsed.globalConfig, this.globalConfig);
         }
@@ -325448,9 +325925,9 @@ var GroupAutomationManager = class {
     } else {
       this.saveSuite();
     }
-    if (import_node_fs34.default.existsSync(this.statsPath)) {
+    if (import_node_fs35.default.existsSync(this.statsPath)) {
       try {
-        const parsed = JSON.parse(import_node_fs34.default.readFileSync(this.statsPath, "utf8"));
+        const parsed = JSON.parse(import_node_fs35.default.readFileSync(this.statsPath, "utf8"));
         if (parsed.statsByGroup && typeof parsed.statsByGroup === "object") {
           for (const [k2, rec] of Object.entries(parsed.statsByGroup)) {
             if (rec && rec.groupJid) this.statsByGroup.set(k2, rec);
@@ -325462,9 +325939,9 @@ var GroupAutomationManager = class {
       } catch {
       }
     }
-    if (import_node_fs34.default.existsSync(this.chatBufferPath)) {
+    if (import_node_fs35.default.existsSync(this.chatBufferPath)) {
       try {
-        const parsed = JSON.parse(import_node_fs34.default.readFileSync(this.chatBufferPath, "utf8"));
+        const parsed = JSON.parse(import_node_fs35.default.readFileSync(this.chatBufferPath, "utf8"));
         if (Array.isArray(parsed)) {
           this.chatBuffer = parsed.slice(0, MAX_CHAT_BUFFER_GLOBAL);
         }
@@ -325486,8 +325963,8 @@ var GroupAutomationManager = class {
       updatedAtMs: Date.now()
     };
     const tmp = `${this.suitePath}.tmp`;
-    import_node_fs34.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs34.default.renameSync(tmp, this.suitePath);
+    import_node_fs35.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs35.default.renameSync(tmp, this.suitePath);
   }
   saveStats() {
     const obj = {};
@@ -325497,8 +325974,8 @@ var GroupAutomationManager = class {
       activityTimeline: this.activityTimeline.slice(0, MAX_ACTIVITY_ENTRIES)
     };
     const tmp = `${this.statsPath}.tmp`;
-    import_node_fs34.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs34.default.renameSync(tmp, this.statsPath);
+    import_node_fs35.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs35.default.renameSync(tmp, this.statsPath);
   }
   scheduleSaveChatBuffer() {
     if (this.bufferSaveTimer) return;
@@ -325510,8 +325987,8 @@ var GroupAutomationManager = class {
   flushChatBuffer() {
     try {
       const tmp = `${this.chatBufferPath}.tmp`;
-      import_node_fs34.default.writeFileSync(tmp, JSON.stringify(this.chatBuffer.slice(0, MAX_CHAT_BUFFER_GLOBAL)), "utf8");
-      import_node_fs34.default.renameSync(tmp, this.chatBufferPath);
+      import_node_fs35.default.writeFileSync(tmp, JSON.stringify(this.chatBuffer.slice(0, MAX_CHAT_BUFFER_GLOBAL)), "utf8");
+      import_node_fs35.default.renameSync(tmp, this.chatBufferPath);
     } catch {
     }
   }
@@ -326024,7 +326501,7 @@ var GroupAutomationManager = class {
   }
   recordModerationAudit(entry) {
     const rec = {
-      id: `ma_${Date.now().toString(36)}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
+      id: `ma_${Date.now().toString(36)}_${import_node_crypto26.default.randomBytes(2).toString("hex")}`,
       timestampMs: Date.now(),
       ...entry
     };
@@ -326468,7 +326945,7 @@ var GroupAutomationManager = class {
     if (!replyText) throw new Error("Teks balasan AutoReply wajib diisi.");
     const existing = input.id ? this.autoReplyRules.find((r2) => r2.id === input.id) : void 0;
     const rule = {
-      id: existing?.id ?? `gar_${import_node_crypto25.default.randomBytes(4).toString("hex")}`,
+      id: existing?.id ?? `gar_${import_node_crypto26.default.randomBytes(4).toString("hex")}`,
       groupJid: boundaryGroup,
       name,
       keywords,
@@ -326539,7 +327016,7 @@ var GroupAutomationManager = class {
     if (!emoji) throw new Error("Emoji reaksi wajib diisi.");
     const existing = input.id ? this.autoReactRules.find((r2) => r2.id === input.id) : void 0;
     const rule = {
-      id: existing?.id ?? `grc_${import_node_crypto25.default.randomBytes(4).toString("hex")}`,
+      id: existing?.id ?? `grc_${import_node_crypto26.default.randomBytes(4).toString("hex")}`,
       groupJid: boundaryGroup,
       keywords,
       emoji,
@@ -326590,7 +327067,7 @@ var GroupAutomationManager = class {
   // ─── BATCH 2 & 4: ANTIDELETE LOGS, STATS, ACTIVITY & LOCAL CHATBACKUP ───────
   recordAntiDeleteEvent(entry) {
     const rec = {
-      id: `ad_${Date.now().toString(36)}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
+      id: `ad_${Date.now().toString(36)}_${import_node_crypto26.default.randomBytes(2).toString("hex")}`,
       capturedAtMs: Date.now(),
       ...entry
     };
@@ -326651,7 +327128,7 @@ var GroupAutomationManager = class {
     const cfg = this.resolveEffectiveConfig(boundary);
     const maxPerGroup = cfg.chatBackupMaxMessagesPerGroup;
     const bufEntry = {
-      id: `cb_${now.toString(36)}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
+      id: `cb_${now.toString(36)}_${import_node_crypto26.default.randomBytes(2).toString("hex")}`,
       groupJid: boundary,
       senderJid: pKey,
       senderName: params.senderName || "Anggota",
@@ -326686,7 +327163,7 @@ var GroupAutomationManager = class {
   recordActivityEvent(event) {
     const boundary = toBaileysGroupJid(event.groupJid) || event.groupJid;
     const item = {
-      id: `act_${Date.now().toString(36)}_${import_node_crypto25.default.randomBytes(2).toString("hex")}`,
+      id: `act_${Date.now().toString(36)}_${import_node_crypto26.default.randomBytes(2).toString("hex")}`,
       timestampMs: Date.now(),
       ...event,
       groupJid: boundary
@@ -326905,8 +327382,8 @@ var GroupAutomationManager = class {
   }
   getIntelligenceStorageDiagnostics() {
     return {
-      suiteFileReady: import_node_fs34.default.existsSync(this.suitePath),
-      statsFileReady: import_node_fs34.default.existsSync(this.statsPath),
+      suiteFileReady: import_node_fs35.default.existsSync(this.suitePath),
+      statsFileReady: import_node_fs35.default.existsSync(this.statsPath),
       ...this.intelligence.getStorageDiagnostics()
     };
   }
@@ -327086,8 +327563,8 @@ async function safeResolveGroupMetadataDetailed(sock, groupJid) {
 }
 
 // server/geminiAutoReplyManager.ts
-var import_node_fs35 = __toESM(require("node:fs"), 1);
-var import_node_path31 = __toESM(require("node:path"), 1);
+var import_node_fs36 = __toESM(require("node:fs"), 1);
+var import_node_path32 = __toESM(require("node:path"), 1);
 var VALID_TONES = /* @__PURE__ */ new Set([
   "RAMAH",
   "PROFESIONAL",
@@ -327151,8 +327628,8 @@ var GeminiAutoReplyManager = class {
     this.cachedDefaultSystemInstruction = null;
     this.pendingSaveTimer = null;
     this.hasPendingSave = false;
-    const resolvedRoot = import_node_path31.default.resolve(storageRootDir);
-    import_node_fs35.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path32.default.resolve(storageRootDir);
+    import_node_fs36.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "gemini-auto-reply.json");
     this.logger = logger;
     this.isCustomGenerator = typeof generator === "function";
@@ -327161,13 +327638,13 @@ var GeminiAutoReplyManager = class {
     this.load();
   }
   load() {
-    if (!import_node_fs35.default.existsSync(this.filePath)) {
+    if (!import_node_fs36.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
       const parsed = JSON.parse(
-        import_node_fs35.default.readFileSync(this.filePath, "utf8")
+        import_node_fs36.default.readFileSync(this.filePath, "utf8")
       );
       this.settings = {
         ...DEFAULT_SETTINGS,
@@ -327200,8 +327677,8 @@ var GeminiAutoReplyManager = class {
     }
     this.hasPendingSave = false;
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs35.default.writeFileSync(tmp, JSON.stringify(this.settings, null, 2), "utf8");
-    import_node_fs35.default.renameSync(tmp, this.filePath);
+    import_node_fs36.default.writeFileSync(tmp, JSON.stringify(this.settings, null, 2), "utf8");
+    import_node_fs36.default.renameSync(tmp, this.filePath);
   }
   scheduleSave(delayMs2 = 800) {
     this.hasPendingSave = true;
@@ -327581,8 +328058,8 @@ ${businessContext}`);
 };
 
 // server/newsletterAutoFollow.ts
-var import_node_fs36 = __toESM(require("node:fs"), 1);
-var import_node_path32 = __toESM(require("node:path"), 1);
+var import_node_fs37 = __toESM(require("node:fs"), 1);
+var import_node_path33 = __toESM(require("node:path"), 1);
 var RAW_PERMANENT_CHANNEL_IDS = [
   "120363413806503179@newsletter",
   "120363413825701108@newsletter",
@@ -327674,8 +328151,8 @@ var NewsletterAutoFollowManager = class {
   constructor(storageRootDir, options) {
     this.inFlightPromise = null;
     this.sleepCancelers = /* @__PURE__ */ new Set();
-    const resolvedRoot = import_node_path32.default.resolve(storageRootDir);
-    import_node_fs36.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path33.default.resolve(storageRootDir);
+    import_node_fs37.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "auto-follow-channels.json");
     this.channels = options?.channels ? normalizePermanentNewsletterJids(options.channels) : AUTO_FOLLOW_CHANNELS;
     this.delayMs = Math.max(0, Math.floor(Number(options?.delayMs ?? 2500)));
@@ -327715,13 +328192,13 @@ var NewsletterAutoFollowManager = class {
     };
   }
   load() {
-    if (!import_node_fs36.default.existsSync(this.filePath)) {
+    if (!import_node_fs37.default.existsSync(this.filePath)) {
       this.save();
       return;
     }
     try {
       const parsed = JSON.parse(
-        import_node_fs36.default.readFileSync(this.filePath, "utf8")
+        import_node_fs37.default.readFileSync(this.filePath, "utf8")
       );
       const next = this.buildDefaultState();
       const customChannels = [];
@@ -327777,8 +328254,8 @@ var NewsletterAutoFollowManager = class {
   save() {
     this.state.updatedAtMs = Date.now();
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs36.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), "utf8");
-    import_node_fs36.default.renameSync(tmp, this.filePath);
+    import_node_fs37.default.writeFileSync(tmp, JSON.stringify(this.state, null, 2), "utf8");
+    import_node_fs37.default.renameSync(tmp, this.filePath);
   }
   getAllTargetIds() {
     const customIds = (this.state.customChannels ?? []).map((c) => c.id);
@@ -328299,9 +328776,9 @@ var NewsletterAutoFollowManager = class {
 
 // server/openPluginHost.ts
 var import_node_child_process2 = require("node:child_process");
-var import_node_fs37 = __toESM(require("node:fs"), 1);
+var import_node_fs38 = __toESM(require("node:fs"), 1);
 var import_node_module2 = require("node:module");
-var import_node_path33 = __toESM(require("node:path"), 1);
+var import_node_path34 = __toESM(require("node:path"), 1);
 var import_node_url2 = require("node:url");
 var import_node_util5 = require("node:util");
 var import_node_vm = __toESM(require("node:vm"), 1);
@@ -328791,8 +329268,8 @@ async function validatePluginSourceCode(rawCode, options) {
         { feature: "plugin-esm-validate", prefix: "cuyara-plgchk-" },
         async ({ path: checkDir }) => {
           try {
-            const tmpMjs = import_node_path33.default.join(checkDir, "validate.mjs");
-            import_node_fs37.default.writeFileSync(tmpMjs, code, "utf8");
+            const tmpMjs = import_node_path34.default.join(checkDir, "validate.mjs");
+            import_node_fs38.default.writeFileSync(tmpMjs, code, "utf8");
             await execFileAsync2(process.execPath, ["--check", tmpMjs], { timeout: 5e3 });
           } catch (err2) {
             const errCode = err2 && typeof err2 === "object" && "code" in err2 ? String(err2.code || "") : "";
@@ -328819,14 +329296,14 @@ async function validatePluginSourceCode(rawCode, options) {
   };
 }
 function parseSingleFilePluginHeader(filePath, sourceCode) {
-  const baseName = import_node_path33.default.basename(filePath, import_node_path33.default.extname(filePath));
+  const baseName = import_node_path34.default.basename(filePath, import_node_path34.default.extname(filePath));
   const slug = baseName.toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-+|-+$/g, "") || "plugin";
   const meta = {
     id: slug,
     name: baseName,
     displayName: baseName,
     version: "1.0.0",
-    description: `Single-file plugin (${import_node_path33.default.basename(filePath)})`,
+    description: `Single-file plugin (${import_node_path34.default.basename(filePath)})`,
     developer: "Custom Developer",
     author: "Custom Developer",
     category: "CUSTOM",
@@ -328865,7 +329342,7 @@ function parseSingleFilePluginHeader(filePath, sourceCode) {
   return meta;
 }
 var OpenPluginHost = class {
-  constructor(storageRootDir, configManager, logger, pluginsDir = import_node_path33.default.resolve(process.cwd(), "plugins"), runtimeCallbacks = {}) {
+  constructor(storageRootDir, configManager, logger, pluginsDir = import_node_path34.default.resolve(process.cwd(), "plugins"), runtimeCallbacks = {}) {
     this.runtimeCallbacks = {};
     this.overrides = {};
     this.history = [];
@@ -328882,14 +329359,14 @@ var OpenPluginHost = class {
     this.lastInitializedAtMs = null;
     this.initDurationMs = null;
     this.lastInitError = null;
-    const resolvedRoot = import_node_path33.default.resolve(storageRootDir);
-    import_node_fs37.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path34.default.resolve(storageRootDir);
+    import_node_fs38.default.mkdirSync(resolvedRoot, { recursive: true });
     this.storageRootDir = resolvedRoot;
     this.pluginDataRootDir = resolveSafeSubpath(resolvedRoot, "plugin-storage");
-    import_node_fs37.default.mkdirSync(this.pluginDataRootDir, { recursive: true });
+    import_node_fs38.default.mkdirSync(this.pluginDataRootDir, { recursive: true });
     this.registryPath = resolveSafeSubpath(resolvedRoot, "plugins-registry.json");
     this.backupsPath = resolveSafeSubpath(resolvedRoot, "plugin-config-backups.json");
-    this.pluginsDir = import_node_path33.default.resolve(pluginsDir);
+    this.pluginsDir = import_node_path34.default.resolve(pluginsDir);
     this.configManager = configManager;
     this.logger = logger;
     this.trustStore = new PluginTrustStore(resolvedRoot);
@@ -328925,11 +329402,11 @@ var OpenPluginHost = class {
     return next;
   }
   loadPersisted() {
-    if (!import_node_fs37.default.existsSync(this.registryPath)) {
+    if (!import_node_fs38.default.existsSync(this.registryPath)) {
       this.savePersisted();
     } else {
       try {
-        const raw = JSON.parse(import_node_fs37.default.readFileSync(this.registryPath, "utf8"));
+        const raw = JSON.parse(import_node_fs38.default.readFileSync(this.registryPath, "utf8"));
         this.overrides = raw.overrides && typeof raw.overrides === "object" ? raw.overrides : {};
         this.history = Array.isArray(raw.history) ? raw.history.slice(0, 150) : [];
       } catch {
@@ -328937,9 +329414,9 @@ var OpenPluginHost = class {
         this.history = [];
       }
     }
-    if (import_node_fs37.default.existsSync(this.backupsPath)) {
+    if (import_node_fs38.default.existsSync(this.backupsPath)) {
       try {
-        const rawBackups = JSON.parse(import_node_fs37.default.readFileSync(this.backupsPath, "utf8"));
+        const rawBackups = JSON.parse(import_node_fs38.default.readFileSync(this.backupsPath, "utf8"));
         this.configBackups = Array.isArray(rawBackups) ? rawBackups.slice(0, 50) : [];
       } catch {
         this.configBackups = [];
@@ -328947,17 +329424,17 @@ var OpenPluginHost = class {
     }
   }
   savePersisted() {
-    if (this.disposed || !import_node_fs37.default.existsSync(this.storageRootDir)) return;
+    if (this.disposed || !import_node_fs38.default.existsSync(this.storageRootDir)) return;
     const tmp = `${this.registryPath}.tmp`;
-    import_node_fs37.default.writeFileSync(
+    import_node_fs38.default.writeFileSync(
       tmp,
       JSON.stringify({ overrides: this.overrides, history: this.history.slice(0, 150) }, null, 2),
       "utf8"
     );
-    import_node_fs37.default.renameSync(tmp, this.registryPath);
+    import_node_fs38.default.renameSync(tmp, this.registryPath);
     const tmpBackups = `${this.backupsPath}.tmp`;
-    import_node_fs37.default.writeFileSync(tmpBackups, JSON.stringify(this.configBackups.slice(0, 50), null, 2), "utf8");
-    import_node_fs37.default.renameSync(tmpBackups, this.backupsPath);
+    import_node_fs38.default.writeFileSync(tmpBackups, JSON.stringify(this.configBackups.slice(0, 50), null, 2), "utf8");
+    import_node_fs38.default.renameSync(tmpBackups, this.backupsPath);
   }
   async shutdown() {
     this.disposed = true;
@@ -329076,17 +329553,17 @@ var OpenPluginHost = class {
       });
     }
     const discovered = [];
-    if (import_node_fs37.default.existsSync(this.pluginsDir)) {
-      const entries = import_node_fs37.default.readdirSync(this.pluginsDir, { withFileTypes: true }).sort(
+    if (import_node_fs38.default.existsSync(this.pluginsDir)) {
+      const entries = import_node_fs38.default.readdirSync(this.pluginsDir, { withFileTypes: true }).sort(
         (a, b) => a.name.localeCompare(b.name)
       );
       for (const dirEntry of entries) {
         if (dirEntry.name.startsWith("_")) continue;
         if (dirEntry.isDirectory()) {
-          const parsed = this.discoverExternalPluginManifest(import_node_path33.default.join(this.pluginsDir, dirEntry.name));
+          const parsed = this.discoverExternalPluginManifest(import_node_path34.default.join(this.pluginsDir, dirEntry.name));
           if (parsed) discovered.push(parsed);
         } else if (dirEntry.isFile() && /\.(?:js|mjs)$/i.test(dirEntry.name)) {
-          const parsed = this.discoverSingleFilePlugin(import_node_path33.default.join(this.pluginsDir, dirEntry.name));
+          const parsed = this.discoverSingleFilePlugin(import_node_path34.default.join(this.pluginsDir, dirEntry.name));
           if (parsed) discovered.push(parsed);
         }
       }
@@ -329116,10 +329593,10 @@ var OpenPluginHost = class {
     }
   }
   discoverSingleFilePlugin(fileAbs) {
-    const fileName = import_node_path33.default.basename(fileAbs);
+    const fileName = import_node_path34.default.basename(fileAbs);
     let sourceCode = "";
     try {
-      sourceCode = import_node_fs37.default.readFileSync(fileAbs, "utf8");
+      sourceCode = import_node_fs38.default.readFileSync(fileAbs, "utf8");
     } catch {
       return null;
     }
@@ -329162,12 +329639,12 @@ var OpenPluginHost = class {
       errorCount: ov.errorCount ?? 0,
       config: { ...defaultCfg, ...ov.config ?? {} },
       configSchema: manifest.configSchema && typeof manifest.configSchema === "object" ? manifest.configSchema : void 0,
-      sourcePath: import_node_path33.default.relative(process.cwd(), fileAbs),
+      sourcePath: import_node_path34.default.relative(process.cwd(), fileAbs),
       pluginSourceType: "SINGLE_FILE",
       access: String(manifest.access || "PUBLIC").toUpperCase() === "OWNER" ? "OWNER" : "PUBLIC"
     };
     return {
-      pluginDir: import_node_path33.default.dirname(fileAbs),
+      pluginDir: import_node_path34.default.dirname(fileAbs),
       entryFileName: fileName,
       sourceType: "SINGLE_FILE",
       id,
@@ -329181,12 +329658,12 @@ var OpenPluginHost = class {
     };
   }
   discoverExternalPluginManifest(pluginDir) {
-    const folderName = import_node_path33.default.basename(pluginDir);
-    const manifestPath = import_node_path33.default.join(pluginDir, "manifest.json");
-    if (!import_node_fs37.default.existsSync(manifestPath)) return null;
+    const folderName = import_node_path34.default.basename(pluginDir);
+    const manifestPath = import_node_path34.default.join(pluginDir, "manifest.json");
+    if (!import_node_fs38.default.existsSync(manifestPath)) return null;
     let manifest;
     try {
-      manifest = JSON.parse(import_node_fs37.default.readFileSync(manifestPath, "utf8"));
+      manifest = JSON.parse(import_node_fs38.default.readFileSync(manifestPath, "utf8"));
     } catch (err2) {
       const reason = err2 instanceof Error ? err2.message : "JSON error";
       const fallbackId = folderName.toLowerCase().replace(/[^a-z0-9-_]/g, "-") || "invalid-plugin";
@@ -329210,7 +329687,7 @@ var OpenPluginHost = class {
         lastError: `Manifest JSON error: ${reason}`,
         errorCount: 1,
         config: {},
-        sourcePath: import_node_path33.default.relative(process.cwd(), pluginDir)
+        sourcePath: import_node_path34.default.relative(process.cwd(), pluginDir)
       });
       return null;
     }
@@ -329226,17 +329703,17 @@ var OpenPluginHost = class {
     const minVer = String(manifest.minCuyaraVersion || "1.0.0");
     const compatible = compareSemver2(CUYARA_CORE_VERSION, minVer) >= 0;
     const dependencies = Array.isArray(manifest.dependencies) ? manifest.dependencies.map((d) => String(d).trim().toLowerCase()).filter(Boolean) : [];
-    const configPath = import_node_path33.default.join(pluginDir, "config.json");
+    const configPath = import_node_path34.default.join(pluginDir, "config.json");
     let fileConfig = {};
-    if (import_node_fs37.default.existsSync(configPath)) {
+    if (import_node_fs38.default.existsSync(configPath)) {
       try {
-        fileConfig = JSON.parse(import_node_fs37.default.readFileSync(configPath, "utf8"));
+        fileConfig = JSON.parse(import_node_fs38.default.readFileSync(configPath, "utf8"));
       } catch {
         fileConfig = {};
       }
     }
-    const readmePath = import_node_path33.default.join(pluginDir, "README.md");
-    const readme = import_node_fs37.default.existsSync(readmePath) ? import_node_fs37.default.readFileSync(readmePath, "utf8") : void 0;
+    const readmePath = import_node_path34.default.join(pluginDir, "README.md");
+    const readme = import_node_fs38.default.existsSync(readmePath) ? import_node_fs38.default.readFileSync(readmePath, "utf8") : void 0;
     const ov = this.overrides[id] ?? {};
     const enabled = ov.enabled !== void 0 ? ov.enabled : true;
     const rec = {
@@ -329262,7 +329739,7 @@ var OpenPluginHost = class {
       errorCount: ov.errorCount ?? 0,
       config: { ...fileConfig, ...ov.config ?? {} },
       configSchema: manifest.configSchema && typeof manifest.configSchema === "object" ? manifest.configSchema : void 0,
-      sourcePath: import_node_path33.default.relative(process.cwd(), pluginDir),
+      sourcePath: import_node_path34.default.relative(process.cwd(), pluginDir),
       readme,
       pluginSourceType: "DIRECTORY",
       access: String(manifest.access || "PUBLIC").toUpperCase() === "OWNER" ? "OWNER" : "PUBLIC"
@@ -329451,25 +329928,25 @@ var OpenPluginHost = class {
       storage: Object.freeze({
         getDataDir: () => {
           assertStoragePermission();
-          import_node_fs37.default.mkdirSync(pluginStorageDir, { recursive: true });
+          import_node_fs38.default.mkdirSync(pluginStorageDir, { recursive: true });
           return pluginStorageDir;
         },
         readJson: (fileName, fallback) => {
           assertStoragePermission();
-          import_node_fs37.default.mkdirSync(pluginStorageDir, { recursive: true });
+          import_node_fs38.default.mkdirSync(pluginStorageDir, { recursive: true });
           const target = resolveSafeSubpath(pluginStorageDir, fileName);
-          if (!import_node_fs37.default.existsSync(target)) return fallback;
+          if (!import_node_fs38.default.existsSync(target)) return fallback;
           try {
-            return JSON.parse(import_node_fs37.default.readFileSync(target, "utf8"));
+            return JSON.parse(import_node_fs38.default.readFileSync(target, "utf8"));
           } catch {
             return fallback;
           }
         },
         writeJson: (fileName, data) => {
           assertStoragePermission();
-          import_node_fs37.default.mkdirSync(pluginStorageDir, { recursive: true });
+          import_node_fs38.default.mkdirSync(pluginStorageDir, { recursive: true });
           const target = resolveSafeSubpath(pluginStorageDir, fileName);
-          import_node_fs37.default.writeFileSync(target, JSON.stringify(data, null, 2), "utf8");
+          import_node_fs38.default.writeFileSync(target, JSON.stringify(data, null, 2), "utf8");
         }
       }),
       getBotStatus: () => {
@@ -329528,7 +330005,7 @@ var OpenPluginHost = class {
       this.isolatePluginLoadFailure(rec, msg);
       return;
     }
-    if (!import_node_fs37.default.existsSync(entryAbs)) {
+    if (!import_node_fs38.default.existsSync(entryAbs)) {
       this.isolatePluginLoadFailure(rec, `Entrypoint "${entryName}" tidak ditemukan.`);
       return;
     }
@@ -329585,14 +330062,14 @@ var OpenPluginHost = class {
       this.isolatePluginLoadFailure(rec, reason, "INCOMPATIBLE");
       return;
     }
-    const sourceCode = import_node_fs37.default.readFileSync(entryAbs, "utf8");
+    const sourceCode = import_node_fs38.default.readFileSync(entryAbs, "utf8");
     const validation = await validatePluginSourceCode(sourceCode, { allowLegacyCjs: true });
     if (item.sourceType === "DIRECTORY") {
       const entryRel = entryName.replace(/\\/g, "/").replace(/^\.\//, "");
       const helperFiles = listPluginHelperCodeFiles(pluginDir, /* @__PURE__ */ new Set([entryRel]));
       for (const rel of helperFiles) {
         const libAbs = resolveSafeSubpath(pluginDir, rel);
-        const libSrc = import_node_fs37.default.readFileSync(libAbs, "utf8");
+        const libSrc = import_node_fs38.default.readFileSync(libAbs, "utf8");
         for (const rule of DISALLOWED_PLUGIN_PATTERNS) {
           if (rule.pattern.test(libSrc)) {
             validation.errors.push(`${rel}: ${rule.reason}`);
@@ -329671,7 +330148,7 @@ var OpenPluginHost = class {
     }
   }
   async executeLegacyCjsPlugin(entryAbs, sourceCode, rec, sandboxApi) {
-    const pluginRoot = import_node_path33.default.dirname(entryAbs);
+    const pluginRoot = import_node_path34.default.dirname(entryAbs);
     const localRequire = (0, import_node_module2.createRequire)(entryAbs);
     const safeRequire = (specifier) => {
       const cleanSpec = String(specifier || "").trim();
@@ -329681,15 +330158,15 @@ var OpenPluginHost = class {
         );
       }
       const targetAbs = resolveSafeSubpath(pluginRoot, cleanSpec);
-      if (!import_node_fs37.default.existsSync(targetAbs) || !import_node_fs37.default.statSync(targetAbs).isFile()) {
+      if (!import_node_fs38.default.existsSync(targetAbs) || !import_node_fs38.default.statSync(targetAbs).isFile()) {
         throw new Error(`Sub-modul lokal "${specifier}" tidak ditemukan di folder plugin.`);
       }
-      const ext = import_node_path33.default.extname(targetAbs).toLowerCase();
+      const ext = import_node_path34.default.extname(targetAbs).toLowerCase();
       if (ext !== ".js" && ext !== ".cjs" && ext !== ".json") {
         throw new Error(`Ekstensi sub-modul "${specifier}" tidak diizinkan.`);
       }
       if (ext !== ".json") {
-        const subSrc = import_node_fs37.default.readFileSync(targetAbs, "utf8");
+        const subSrc = import_node_fs38.default.readFileSync(targetAbs, "utf8");
         for (const rule of DISALLOWED_PLUGIN_PATTERNS) {
           if (rule.pattern.test(subSrc)) {
             throw new Error(`${cleanSpec}: ${rule.reason}`);
@@ -329704,7 +330181,7 @@ var OpenPluginHost = class {
       exports: cjsModule.exports,
       require: safeRequire,
       __filename: entryAbs,
-      __dirname: import_node_path33.default.dirname(entryAbs),
+      __dirname: import_node_path34.default.dirname(entryAbs),
       console: {
         log: (...args) => sandboxApi.log("INFO", args.map(String).join(" ")),
         warn: (...args) => sandboxApi.log("WARN", args.map(String).join(" ")),
@@ -329918,8 +330395,8 @@ var OpenPluginHost = class {
       };
       if (!rec.isBuiltIn && rec.sourcePath && rec.pluginSourceType !== "SINGLE_FILE") {
         try {
-          const cfgFile = resolveSafeSubpath(this.pluginsDir, import_node_path33.default.join(rec.id, "config.json"));
-          import_node_fs37.default.writeFileSync(cfgFile, JSON.stringify(rec.config, null, 2), "utf8");
+          const cfgFile = resolveSafeSubpath(this.pluginsDir, import_node_path34.default.join(rec.id, "config.json"));
+          import_node_fs38.default.writeFileSync(cfgFile, JSON.stringify(rec.config, null, 2), "utf8");
         } catch {
         }
       }
@@ -329957,10 +330434,10 @@ var OpenPluginHost = class {
         throw new Error("Plugin bawaan sudah tepercaya.");
       }
       let foundDigest = null;
-      const folderDir = import_node_path33.default.join(this.pluginsDir, cleanId);
-      if (import_node_fs37.default.existsSync(import_node_path33.default.join(folderDir, "manifest.json"))) {
+      const folderDir = import_node_path34.default.join(this.pluginsDir, cleanId);
+      if (import_node_fs38.default.existsSync(import_node_path34.default.join(folderDir, "manifest.json"))) {
         const manifest = JSON.parse(
-          import_node_fs37.default.readFileSync(import_node_path33.default.join(folderDir, "manifest.json"), "utf8")
+          import_node_fs38.default.readFileSync(import_node_path34.default.join(folderDir, "manifest.json"), "utf8")
         );
         const entryName = String(manifest.entry || "index.js");
         foundDigest = computePluginPackageDigest({
@@ -329970,8 +330447,8 @@ var OpenPluginHost = class {
         });
       } else {
         for (const ext of [".js", ".mjs"]) {
-          const singleAbs = import_node_path33.default.join(this.pluginsDir, `${cleanId}${ext}`);
-          if (import_node_fs37.default.existsSync(singleAbs) && import_node_fs37.default.statSync(singleAbs).isFile()) {
+          const singleAbs = import_node_path34.default.join(this.pluginsDir, `${cleanId}${ext}`);
+          if (import_node_fs38.default.existsSync(singleAbs) && import_node_fs38.default.statSync(singleAbs).isFile()) {
             foundDigest = computePluginPackageDigest({
               sourceType: "SINGLE_FILE",
               pluginDir: this.pluginsDir,
@@ -329980,11 +330457,11 @@ var OpenPluginHost = class {
             break;
           }
         }
-        if (!foundDigest && import_node_fs37.default.existsSync(this.pluginsDir)) {
-          const entries = import_node_fs37.default.readdirSync(this.pluginsDir, { withFileTypes: true });
+        if (!foundDigest && import_node_fs38.default.existsSync(this.pluginsDir)) {
+          const entries = import_node_fs38.default.readdirSync(this.pluginsDir, { withFileTypes: true });
           for (const d of entries) {
             if (!d.isFile() || !/\.(?:js|mjs)$/i.test(d.name)) continue;
-            const parsed = this.discoverSingleFilePlugin(import_node_path33.default.join(this.pluginsDir, d.name));
+            const parsed = this.discoverSingleFilePlugin(import_node_path34.default.join(this.pluginsDir, d.name));
             if (parsed && parsed.id === cleanId) {
               foundDigest = computePluginPackageDigest({
                 sourceType: "SINGLE_FILE",
@@ -330156,8 +330633,8 @@ var OpenPluginHost = class {
       };
       if (!rec.isBuiltIn && rec.sourcePath && rec.pluginSourceType !== "SINGLE_FILE") {
         try {
-          const cfgFile = resolveSafeSubpath(this.pluginsDir, import_node_path33.default.join(pluginId, "config.json"));
-          import_node_fs37.default.writeFileSync(cfgFile, JSON.stringify(rec.config, null, 2), "utf8");
+          const cfgFile = resolveSafeSubpath(this.pluginsDir, import_node_path34.default.join(pluginId, "config.json"));
+          import_node_fs38.default.writeFileSync(cfgFile, JSON.stringify(rec.config, null, 2), "utf8");
         } catch {
         }
       }
@@ -330202,8 +330679,8 @@ var OpenPluginHost = class {
     if (!rec) throw new Error(`Plugin "${pluginId}" tidak ditemukan.`);
     if (rec.isBuiltIn) throw new Error("Plugin bawaan tidak memiliki file sumber editable di plugins/.");
     if (rec.pluginSourceType === "SINGLE_FILE" && rec.sourcePath) {
-      const absSingle = import_node_path33.default.resolve(process.cwd(), rec.sourcePath);
-      const code2 = import_node_fs37.default.existsSync(absSingle) ? import_node_fs37.default.readFileSync(absSingle, "utf8") : "";
+      const absSingle = import_node_path34.default.resolve(process.cwd(), rec.sourcePath);
+      const code2 = import_node_fs38.default.existsSync(absSingle) ? import_node_fs38.default.readFileSync(absSingle, "utf8") : "";
       return {
         id: rec.id,
         name: rec.name,
@@ -330218,8 +330695,8 @@ var OpenPluginHost = class {
     const pluginDir = resolveSafeSubpath(this.pluginsDir, pluginId);
     const entryPath = resolveSafeSubpath(pluginDir, "index.js");
     const configPath = resolveSafeSubpath(pluginDir, "config.json");
-    const code = import_node_fs37.default.existsSync(entryPath) ? import_node_fs37.default.readFileSync(entryPath, "utf8") : "";
-    const configJson = import_node_fs37.default.existsSync(configPath) ? import_node_fs37.default.readFileSync(configPath, "utf8") : JSON.stringify(rec.config ?? {}, null, 2);
+    const code = import_node_fs38.default.existsSync(entryPath) ? import_node_fs38.default.readFileSync(entryPath, "utf8") : "";
+    const configJson = import_node_fs38.default.existsSync(configPath) ? import_node_fs38.default.readFileSync(configPath, "utf8") : JSON.stringify(rec.config ?? {}, null, 2);
     return {
       id: rec.id,
       name: rec.name,
@@ -330277,16 +330754,16 @@ var OpenPluginHost = class {
     }
     const isUpdate = this.records.has(id);
     const pluginDir = resolveSafeSubpath(this.pluginsDir, id);
-    import_node_fs37.default.mkdirSync(pluginDir, { recursive: true });
-    import_node_fs37.default.writeFileSync(import_node_path33.default.join(pluginDir, "manifest.json"), manifestJson, "utf8");
-    import_node_fs37.default.writeFileSync(
-      import_node_path33.default.join(pluginDir, "config.json"),
+    import_node_fs38.default.mkdirSync(pluginDir, { recursive: true });
+    import_node_fs38.default.writeFileSync(import_node_path34.default.join(pluginDir, "manifest.json"), manifestJson, "utf8");
+    import_node_fs38.default.writeFileSync(
+      import_node_path34.default.join(pluginDir, "config.json"),
       JSON.stringify(input.config ?? {}, null, 2),
       "utf8"
     );
-    import_node_fs37.default.writeFileSync(import_node_path33.default.join(pluginDir, "index.js"), input.code, "utf8");
-    import_node_fs37.default.writeFileSync(
-      import_node_path33.default.join(pluginDir, "README.md"),
+    import_node_fs38.default.writeFileSync(import_node_path34.default.join(pluginDir, "index.js"), input.code, "utf8");
+    import_node_fs38.default.writeFileSync(
+      import_node_path34.default.join(pluginDir, "README.md"),
       `# ${String(manifest.name)}
 
 ${String(manifest.description)}
@@ -330340,14 +330817,14 @@ ${String(manifest.description)}
       if (rec.isBuiltIn) throw new Error("Plugin bawaan tidak dapat dihapus permanen, cukup nonaktifkan.");
       await this.disposePluginResources(pluginId);
       if (rec.pluginSourceType === "SINGLE_FILE" && rec.sourcePath) {
-        const absSingle = import_node_path33.default.resolve(process.cwd(), rec.sourcePath);
-        if (absSingle.startsWith(`${this.pluginsDir}${import_node_path33.default.sep}`) && import_node_fs37.default.existsSync(absSingle)) {
-          import_node_fs37.default.unlinkSync(absSingle);
+        const absSingle = import_node_path34.default.resolve(process.cwd(), rec.sourcePath);
+        if (absSingle.startsWith(`${this.pluginsDir}${import_node_path34.default.sep}`) && import_node_fs38.default.existsSync(absSingle)) {
+          import_node_fs38.default.unlinkSync(absSingle);
         }
       } else {
         const pluginDir = resolveSafeSubpath(this.pluginsDir, pluginId);
-        if (import_node_fs37.default.existsSync(pluginDir)) {
-          import_node_fs37.default.rmSync(pluginDir, { recursive: true, force: true });
+        if (import_node_fs38.default.existsSync(pluginDir)) {
+          import_node_fs38.default.rmSync(pluginDir, { recursive: true, force: true });
         }
       }
       delete this.overrides[pluginId];
@@ -330506,22 +330983,22 @@ ${String(manifest.description)}
   getPluginReadme(pluginId) {
     const rec = this.records.get(pluginId);
     if (rec?.readme) return rec.readme;
-    const guidePath = import_node_path33.default.resolve(process.cwd(), "docs/PLUGIN_DEVELOPER_GUIDE.md");
-    if (import_node_fs37.default.existsSync(guidePath)) return import_node_fs37.default.readFileSync(guidePath, "utf8");
+    const guidePath = import_node_path34.default.resolve(process.cwd(), "docs/PLUGIN_DEVELOPER_GUIDE.md");
+    if (import_node_fs38.default.existsSync(guidePath)) return import_node_fs38.default.readFileSync(guidePath, "utf8");
     return "# CUYARA Plugin Docs";
   }
 };
 
 // server/personalVaultManager.ts
-var import_node_crypto26 = __toESM(require("node:crypto"), 1);
-var import_node_fs38 = __toESM(require("node:fs"), 1);
-var import_node_path34 = __toESM(require("node:path"), 1);
+var import_node_crypto27 = __toESM(require("node:crypto"), 1);
+var import_node_fs39 = __toESM(require("node:fs"), 1);
+var import_node_path35 = __toESM(require("node:path"), 1);
 var import_pino3 = __toESM(require_pino2(), 1);
 var MAX_VAULT_ITEMS = 2e3;
 var DEFAULT_QUOTA_BYTES = 512 * 1024 * 1024;
 var MAX_SINGLE_MEDIA_BYTES = 64 * 1024 * 1024;
 function makeId4(prefix) {
-  return `${prefix}_${import_node_crypto26.default.randomBytes(5).toString("hex")}`;
+  return `${prefix}_${import_node_crypto27.default.randomBytes(5).toString("hex")}`;
 }
 function sanitizeFileSegment(raw, fallback = "file") {
   const clean = raw.replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80);
@@ -330662,24 +331139,24 @@ var PersonalVaultManager = class {
       items: [],
       updatedAtMs: Date.now()
     };
-    const resolvedRoot = import_node_path34.default.resolve(storageRootDir);
-    import_node_fs38.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path35.default.resolve(storageRootDir);
+    import_node_fs39.default.mkdirSync(resolvedRoot, { recursive: true });
     this.indexPath = resolveSafeSubpath(resolvedRoot, "personal_vault_index.json");
     this.mediaDir = resolveSafeSubpath(resolvedRoot, "vault-media");
-    import_node_fs38.default.mkdirSync(this.mediaDir, { recursive: true });
+    import_node_fs39.default.mkdirSync(this.mediaDir, { recursive: true });
     this.botId = botId;
     this.logger = logger;
     this.quotaBytes = quotaBytes;
     this.loadFromDisk();
   }
   loadFromDisk() {
-    if (!import_node_fs38.default.existsSync(this.indexPath)) {
+    if (!import_node_fs39.default.existsSync(this.indexPath)) {
       this.saveToDisk();
       return;
     }
     try {
       const parsed = JSON.parse(
-        import_node_fs38.default.readFileSync(this.indexPath, "utf8")
+        import_node_fs39.default.readFileSync(this.indexPath, "utf8")
       );
       this.state = {
         items: Array.isArray(parsed.items) ? parsed.items.slice(0, MAX_VAULT_ITEMS) : [],
@@ -330695,8 +331172,8 @@ var PersonalVaultManager = class {
       items: this.state.items.slice(0, MAX_VAULT_ITEMS),
       updatedAtMs: this.state.updatedAtMs
     };
-    import_node_fs38.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs38.default.renameSync(tmp, this.indexPath);
+    import_node_fs39.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs39.default.renameSync(tmp, this.indexPath);
   }
   buildStats() {
     const byType = {
@@ -330790,12 +331267,12 @@ var PersonalVaultManager = class {
     if (buffer.length > MAX_SINGLE_MEDIA_BYTES) {
       throw new Error("Ukuran media melebihi batas maksimum 64 MB per item Vault.");
     }
-    const sha2562 = import_node_crypto26.default.createHash("sha256").update(buffer).digest("hex");
+    const sha2562 = import_node_crypto27.default.createHash("sha256").update(buffer).digest("hex");
     const safeOrig = sanitizeFileSegment(originalFileName || "", "");
-    const ext = safeOrig && import_node_path34.default.extname(safeOrig) ? import_node_path34.default.extname(safeOrig).slice(0, 12) : extensionFromMime(mimeType, itemType);
+    const ext = safeOrig && import_node_path35.default.extname(safeOrig) ? import_node_path35.default.extname(safeOrig).slice(0, 12) : extensionFromMime(mimeType, itemType);
     const storedName = safeOrig ? `${itemId}_${safeOrig}` : `${itemId}${ext}`;
     const targetPath = resolveSafeSubpath(this.mediaDir, storedName);
-    import_node_fs38.default.writeFileSync(targetPath, buffer);
+    import_node_fs39.default.writeFileSync(targetPath, buffer);
     return {
       fileName: originalFileName?.trim() || storedName,
       relativePath: storedName,
@@ -331008,7 +331485,7 @@ var PersonalVaultManager = class {
     const item = this.state.items.find((i3) => i3.id === id);
     if (!item || !item.media?.relativePath) return null;
     const filePath = resolveSafeSubpath(this.mediaDir, item.media.relativePath);
-    if (!import_node_fs38.default.existsSync(filePath)) return null;
+    if (!import_node_fs39.default.existsSync(filePath)) return null;
     return { filePath, item };
   }
   deleteItem(id) {
@@ -331018,7 +331495,7 @@ var PersonalVaultManager = class {
     if (removed?.media?.relativePath) {
       try {
         const mediaPath = resolveSafeSubpath(this.mediaDir, removed.media.relativePath);
-        if (import_node_fs38.default.existsSync(mediaPath)) import_node_fs38.default.unlinkSync(mediaPath);
+        if (import_node_fs39.default.existsSync(mediaPath)) import_node_fs39.default.unlinkSync(mediaPath);
       } catch {
       }
     }
@@ -331032,7 +331509,7 @@ var PersonalVaultManager = class {
       if (item.media?.relativePath) {
         try {
           const mediaPath = resolveSafeSubpath(this.mediaDir, item.media.relativePath);
-          if (import_node_fs38.default.existsSync(mediaPath)) import_node_fs38.default.unlinkSync(mediaPath);
+          if (import_node_fs39.default.existsSync(mediaPath)) import_node_fs39.default.unlinkSync(mediaPath);
         } catch {
         }
       }
@@ -331054,8 +331531,8 @@ var PersonalVaultManager = class {
 };
 
 // server/privateChatForwarder.ts
-var import_node_fs39 = __toESM(require("node:fs"), 1);
-var import_node_path35 = __toESM(require("node:path"), 1);
+var import_node_fs40 = __toESM(require("node:fs"), 1);
+var import_node_path36 = __toESM(require("node:path"), 1);
 var import_pino4 = __toESM(require_pino2(), 1);
 var DEFAULT_MEDIA_FILTER = {
   text: true,
@@ -331327,8 +331804,8 @@ var PrivateChatForwarder = class {
       recentDedupIds: [],
       updatedAtMs: Date.now()
     };
-    const resolvedRoot = import_node_path35.default.resolve(storageRootDir);
-    import_node_fs39.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path36.default.resolve(storageRootDir);
+    import_node_fs40.default.mkdirSync(resolvedRoot, { recursive: true });
     this.filePath = resolveSafeSubpath(resolvedRoot, "private_forwarder.json");
     this.configManager = configManager;
     this.logger = logger;
@@ -331390,13 +331867,13 @@ var PrivateChatForwarder = class {
     return Array.from(out);
   }
   loadFromDisk() {
-    if (!import_node_fs39.default.existsSync(this.filePath)) {
+    if (!import_node_fs40.default.existsSync(this.filePath)) {
       this.saveToDisk();
       return;
     }
     try {
       const parsed = JSON.parse(
-        import_node_fs39.default.readFileSync(this.filePath, "utf8")
+        import_node_fs40.default.readFileSync(this.filePath, "utf8")
       );
       const recentDedup = Array.isArray(parsed.recentDedupIds) ? parsed.recentDedupIds.filter((s2) => typeof s2 === "string").slice(-MAX_DEDUP_IDS) : [];
       this.dedupRegistry = new ScopedForwardDedupRegistry(
@@ -331433,8 +331910,8 @@ var PrivateChatForwarder = class {
       logs: this.state.logs.slice(0, MAX_LOG_ENTRIES),
       recentDedupIds: this.dedupRegistry.exportRecent(MAX_DEDUP_IDS)
     };
-    import_node_fs39.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
-    import_node_fs39.default.renameSync(tmp, this.filePath);
+    import_node_fs40.default.writeFileSync(tmp, JSON.stringify(payload, null, 2), "utf8");
+    import_node_fs40.default.renameSync(tmp, this.filePath);
   }
   isEnabled() {
     return this.state.enabled;
@@ -332221,8 +332698,8 @@ var PrivateChatForwarder = class {
 };
 
 // server/qrPdfPlugin.ts
-var import_node_fs41 = __toESM(require("node:fs"), 1);
-var import_node_path37 = __toESM(require("node:path"), 1);
+var import_node_fs42 = __toESM(require("node:fs"), 1);
+var import_node_path38 = __toESM(require("node:path"), 1);
 
 // node_modules/read-excel-file/modules/xml/saxen/parser.js
 function _typeof(o) {
@@ -334110,8 +334587,8 @@ var InvalidInputError = /* @__PURE__ */ (function(_Error) {
 
 // node_modules/read-excel-file/modules/export/filterZipArchiveEntry.js
 function filterZipArchiveEntry(_ref) {
-  var path45 = _ref.path;
-  return path45.endsWith(".xml") || path45.endsWith(".xml.rels");
+  var path46 = _ref.path;
+  return path46.endsWith(".xml") || path46.endsWith(".xml.rels");
 }
 
 // node_modules/read-excel-file/modules/xlsx/file/createFileTypeDetector.js
@@ -334370,11 +334847,11 @@ function parseFilePaths(content, parseXml2) {
         break;
     }
   }
-  function getFilePathFromRelationTarget(path45) {
-    if (path45[0] === "/") {
-      return path45.slice("/".length);
+  function getFilePathFromRelationTarget(path46) {
+    if (path46[0] === "/") {
+      return path46.slice("/".length);
     }
-    return "xl/" + path45;
+    return "xl/" + path46;
   }
 }
 
@@ -336052,8 +336529,8 @@ var import_pdf_lib2 = __toESM(require_cjs(), 1);
 var import_pino5 = __toESM(require_pino2(), 1);
 
 // server/docxPdfRenderer.ts
-var import_node_fs40 = __toESM(require("node:fs"), 1);
-var import_node_path36 = __toESM(require("node:path"), 1);
+var import_node_fs41 = __toESM(require("node:fs"), 1);
+var import_node_path37 = __toESM(require("node:path"), 1);
 var import_jszip = __toESM(require_lib10(), 1);
 var import_xmldom = __toESM(require_lib11(), 1);
 var import_fontkit = __toESM(require_fontkit_umd(), 1);
@@ -336278,8 +336755,8 @@ function readCachedFontBytes(candidatePaths) {
     let cached = fontFileBytesCache.get(p);
     if (cached === void 0) {
       try {
-        if (import_node_fs40.default.existsSync(p) && import_node_fs40.default.statSync(p).isFile()) {
-          cached = new Uint8Array(import_node_fs40.default.readFileSync(p));
+        if (import_node_fs41.default.existsSync(p) && import_node_fs41.default.statSync(p).isFile()) {
+          cached = new Uint8Array(import_node_fs41.default.readFileSync(p));
         } else {
           cached = null;
         }
@@ -336289,7 +336766,7 @@ function readCachedFontBytes(candidatePaths) {
       fontFileBytesCache.set(p, cached);
     }
     if (cached && cached.byteLength > 1024) {
-      return { name: import_node_path36.default.basename(p), bytes: cached };
+      return { name: import_node_path37.default.basename(p), bytes: cached };
     }
   }
   return null;
@@ -336297,11 +336774,11 @@ function readCachedFontBytes(candidatePaths) {
 function getFontSearchDirs() {
   const dirs = /* @__PURE__ */ new Set();
   const cwd = process.cwd();
-  dirs.add(import_node_path36.default.join(cwd, "server", "assets", "fonts"));
-  dirs.add(import_node_path36.default.join(cwd, "assets", "fonts"));
+  dirs.add(import_node_path37.default.join(cwd, "server", "assets", "fonts"));
+  dirs.add(import_node_path37.default.join(cwd, "assets", "fonts"));
   if (typeof __dirname === "string" && __dirname) {
-    dirs.add(import_node_path36.default.join(__dirname, "assets", "fonts"));
-    dirs.add(import_node_path36.default.join(__dirname, "server", "assets", "fonts"));
+    dirs.add(import_node_path37.default.join(__dirname, "assets", "fonts"));
+    dirs.add(import_node_path37.default.join(__dirname, "server", "assets", "fonts"));
   }
   dirs.add("/usr/share/fonts/truetype/dejavu");
   dirs.add("/usr/share/fonts/truetype/liberation");
@@ -336315,7 +336792,7 @@ function candidatesFor(fileNames) {
   const out = [];
   for (const dir of dirs) {
     for (const file of fileNames) {
-      out.push(import_node_path36.default.join(dir, file));
+      out.push(import_node_path37.default.join(dir, file));
     }
   }
   return out;
@@ -337369,7 +337846,7 @@ function parseRelationshipsXml(xmlText, baseFolder = "word") {
         map.set(id, target);
       } else {
         const cleanTarget = target.replace(/^\/+/, "");
-        const joined = cleanTarget.startsWith("word/") ? cleanTarget : import_node_path36.default.posix.normalize(import_node_path36.default.posix.join(baseFolder, cleanTarget));
+        const joined = cleanTarget.startsWith("word/") ? cleanTarget : import_node_path37.default.posix.normalize(import_node_path37.default.posix.join(baseFolder, cleanTarget));
         map.set(id, joined);
       }
     }
@@ -339097,14 +339574,14 @@ async function renderDocxToPdfBuffer(docxBuffer, options = {}) {
     if (!rId || headerFooterBlocksByRId.has(rId)) return;
     const targetPath = docRels.get(rId);
     if (!targetPath) return;
-    const relFilePath = import_node_path36.default.posix.join(
-      import_node_path36.default.posix.dirname(targetPath),
+    const relFilePath = import_node_path37.default.posix.join(
+      import_node_path37.default.posix.dirname(targetPath),
       "_rels",
-      `${import_node_path36.default.posix.basename(targetPath)}.rels`
+      `${import_node_path37.default.posix.basename(targetPath)}.rels`
     );
     relsBySource.set(
       targetPath,
-      parseRelationshipsXml(await readZipText(relFilePath), import_node_path36.default.posix.dirname(targetPath))
+      parseRelationshipsXml(await readZipText(relFilePath), import_node_path37.default.posix.dirname(targetPath))
     );
     const xml = await readZipText(targetPath);
     if (!xml) return;
@@ -339199,7 +339676,7 @@ async function renderDocxToPdfBuffer(docxBuffer, options = {}) {
           recordWarningOnce(
             parseCtx,
             `missing-img:${mediaPath}`,
-            `File media gambar tidak ditemukan di arsip .docx: ${import_node_path36.default.basename(mediaPath)}`
+            `File media gambar tidak ditemukan di arsip .docx: ${import_node_path37.default.basename(mediaPath)}`
           );
           return;
         }
@@ -339217,10 +339694,10 @@ async function renderDocxToPdfBuffer(docxBuffer, options = {}) {
             await withTempWorkspace(
               { feature: "docx-image-convert", prefix: "cuyara-docx-img-" },
               async ({ path: tmpDir }) => {
-                const ext = import_node_path36.default.extname(mediaPath) || ".img";
-                const inPath = import_node_path36.default.join(tmpDir, `in${ext}`);
-                const outPath = import_node_path36.default.join(tmpDir, "out.png");
-                import_node_fs40.default.writeFileSync(inPath, buf);
+                const ext = import_node_path37.default.extname(mediaPath) || ".img";
+                const inPath = import_node_path37.default.join(tmpDir, `in${ext}`);
+                const outPath = import_node_path37.default.join(tmpDir, "out.png");
+                import_node_fs41.default.writeFileSync(inPath, buf);
                 let ok = await convertImageViaHost({
                   inputPath: inPath,
                   outputPath: outPath,
@@ -339230,24 +339707,24 @@ async function renderDocxToPdfBuffer(docxBuffer, options = {}) {
                   await runMediaCommand("ffmpeg", ["-y", "-i", inPath, "-frames:v", "1", outPath], {
                     timeoutMs: 1e4
                   });
-                  ok = import_node_fs40.default.existsSync(outPath);
+                  ok = import_node_fs41.default.existsSync(outPath);
                 }
-                if (ok && import_node_fs40.default.existsSync(outPath)) {
-                  const converted = import_node_fs40.default.readFileSync(outPath);
+                if (ok && import_node_fs41.default.existsSync(outPath)) {
+                  const converted = import_node_fs41.default.readFileSync(outPath);
                   if (converted.length > 8) {
                     embeddedImages.set(mediaPath, await pdfDoc.embedPng(converted));
                   } else {
                     recordUnsupported(
                       parseCtx,
                       `image-format:${ext.toLowerCase()}`,
-                      `Format gambar tersemat tidak didukung di PDF: ${import_node_path36.default.basename(mediaPath)}`
+                      `Format gambar tersemat tidak didukung di PDF: ${import_node_path37.default.basename(mediaPath)}`
                     );
                   }
                 } else {
                   recordUnsupported(
                     parseCtx,
                     `image-format:${ext.toLowerCase()}`,
-                    `Format gambar tersemat tidak didukung di PDF: ${import_node_path36.default.basename(mediaPath)}`
+                    `Format gambar tersemat tidak didukung di PDF: ${import_node_path37.default.basename(mediaPath)}`
                   );
                 }
               }
@@ -339257,7 +339734,7 @@ async function renderDocxToPdfBuffer(docxBuffer, options = {}) {
           recordWarningOnce(
             parseCtx,
             `embed-err:${mediaPath}`,
-            `Gagal menyematkan gambar ${import_node_path36.default.basename(mediaPath)}: ${err2 instanceof Error ? err2.message : "error"}`
+            `Gagal menyematkan gambar ${import_node_path37.default.basename(mediaPath)}: ${err2 instanceof Error ? err2.message : "error"}`
           );
         }
       })()
@@ -339274,7 +339751,7 @@ async function renderDocxToPdfBuffer(docxBuffer, options = {}) {
               recordWarningOnce(
                 parseCtx,
                 `missing-rel:${it.relSource}:${it.rId}`,
-                `Relasi gambar (${it.rId}) tidak ditemukan pada ${import_node_path36.default.basename(it.relSource)}.`
+                `Relasi gambar (${it.rId}) tidak ditemukan pada ${import_node_path37.default.basename(it.relSource)}.`
               );
             } else if (/^https?:\/\//i.test(mediaPath)) {
               recordUnsupported(
@@ -340343,7 +340820,7 @@ function inspectZipSafety(buf, maxEntries = MAX_ZIP_ENTRIES, maxUncompressedByte
   return { entryCount: count, totalUncompressedBytes: totalUncompressed };
 }
 function detectOfficeDocumentFormat(fileName, mimeType, buf) {
-  const ext = import_node_path37.default.extname(fileName || "").toLowerCase();
+  const ext = import_node_path38.default.extname(fileName || "").toLowerCase();
   const mime = (mimeType || "").toLowerCase();
   if (ext === ".pdf" || mime === "application/pdf" || buf.length >= 5 && buf.subarray(0, 5).toString("ascii") === "%PDF-") {
     throw new Error("File tersebut sudah berformat PDF.");
@@ -340397,9 +340874,9 @@ async function normalizeImageToPngOrJpg(buf, forcePng = false, botId) {
   return await withTempWorkspace(
     { feature: "pdf-image-normalize", prefix: "cuyara-pdf-img-", botId },
     async ({ path: workDir }) => {
-      const inPath = import_node_path37.default.join(workDir, "input.img");
-      const outPath = import_node_path37.default.join(workDir, "converted.png");
-      import_node_fs41.default.writeFileSync(inPath, buf);
+      const inPath = import_node_path38.default.join(workDir, "input.img");
+      const outPath = import_node_path38.default.join(workDir, "converted.png");
+      import_node_fs42.default.writeFileSync(inPath, buf);
       let converted = await convertImageViaHost({
         inputPath: inPath,
         outputPath: outPath,
@@ -340410,7 +340887,7 @@ async function normalizeImageToPngOrJpg(buf, forcePng = false, botId) {
           await runMediaCommand("convert", [`${inPath}[0]`, "-colorspace", "sRGB", outPath], {
             timeoutMs: 15e3
           });
-          converted = import_node_fs41.default.existsSync(outPath) && import_node_fs41.default.statSync(outPath).size > 0;
+          converted = import_node_fs42.default.existsSync(outPath) && import_node_fs42.default.statSync(outPath).size > 0;
         } catch {
           converted = false;
         }
@@ -340420,15 +340897,15 @@ async function normalizeImageToPngOrJpg(buf, forcePng = false, botId) {
           await runMediaCommand("ffmpeg", ["-y", "-i", inPath, "-frames:v", "1", outPath], {
             timeoutMs: 15e3
           });
-          converted = import_node_fs41.default.existsSync(outPath) && import_node_fs41.default.statSync(outPath).size > 0;
+          converted = import_node_fs42.default.existsSync(outPath) && import_node_fs42.default.statSync(outPath).size > 0;
         } catch {
           converted = false;
         }
       }
-      if (!converted || !import_node_fs41.default.existsSync(outPath) || import_node_fs41.default.statSync(outPath).size === 0) {
+      if (!converted || !import_node_fs42.default.existsSync(outPath) || import_node_fs42.default.statSync(outPath).size === 0) {
         throw new Error("Gambar rusak atau format gambar tidak dapat dikonversi ke PNG.");
       }
-      return { buf: import_node_fs41.default.readFileSync(outPath), kind: "png" };
+      return { buf: import_node_fs42.default.readFileSync(outPath), kind: "png" };
     }
   );
 }
@@ -340439,19 +340916,19 @@ var QrPdfPlugin = class {
     this.qrRecords = [];
     this.pdfRecords = [];
     this.qrMediaFiles = {};
-    const resolvedRoot = import_node_path37.default.resolve(storageRootDir);
+    const resolvedRoot = import_node_path38.default.resolve(storageRootDir);
     this.rootDir = resolvedRoot;
-    import_node_fs41.default.mkdirSync(resolvedRoot, { recursive: true });
+    import_node_fs42.default.mkdirSync(resolvedRoot, { recursive: true });
     registerTempFallbackRoot(resolvedRoot);
     this.indexPath = resolveSafeSubpath(resolvedRoot, "qr_pdf_index.json");
     this.qrOutputDir = resolveSafeSubpath(resolvedRoot, "qr_output");
     this.qrMediaDir = resolveSafeSubpath(resolvedRoot, "qr_media");
     this.qrPreservedDir = resolveSafeSubpath(resolvedRoot, "qr_preserved_media");
     this.pdfOutputDir = resolveSafeSubpath(resolvedRoot, "pdf_output");
-    import_node_fs41.default.mkdirSync(this.qrOutputDir, { recursive: true });
-    import_node_fs41.default.mkdirSync(this.qrMediaDir, { recursive: true });
-    import_node_fs41.default.mkdirSync(this.qrPreservedDir, { recursive: true });
-    import_node_fs41.default.mkdirSync(this.pdfOutputDir, { recursive: true });
+    import_node_fs42.default.mkdirSync(this.qrOutputDir, { recursive: true });
+    import_node_fs42.default.mkdirSync(this.qrMediaDir, { recursive: true });
+    import_node_fs42.default.mkdirSync(this.qrPreservedDir, { recursive: true });
+    import_node_fs42.default.mkdirSync(this.pdfOutputDir, { recursive: true });
     this.logger = logger;
     this.callbacks = callbacks;
     this.maxQrRecords = Math.max(1, Math.min(500, Math.floor(Number(callbacks.maxQrRecords ?? 100))));
@@ -340487,12 +340964,12 @@ var QrPdfPlugin = class {
     return inspectMediaBuffer(rawBuf, fileName, mimeType);
   }
   loadIndex() {
-    if (!import_node_fs41.default.existsSync(this.indexPath)) {
+    if (!import_node_fs42.default.existsSync(this.indexPath)) {
       this.saveIndex();
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs41.default.readFileSync(this.indexPath, "utf8"));
+      const parsed = JSON.parse(import_node_fs42.default.readFileSync(this.indexPath, "utf8"));
       this.qrRecords = Array.isArray(parsed.qrRecords) ? parsed.qrRecords.slice(0, this.maxQrRecords) : [];
       this.pdfRecords = Array.isArray(parsed.pdfRecords) ? parsed.pdfRecords.slice(0, this.maxPdfRecords) : [];
       this.qrMediaFiles = parsed.qrMediaFiles && typeof parsed.qrMediaFiles === "object" ? { ...parsed.qrMediaFiles } : {};
@@ -340500,7 +340977,7 @@ var QrPdfPlugin = class {
       try {
         const backupName = `qr_pdf_index.corrupt.${Date.now()}.json`;
         const backupPath = resolveSafeSubpath(this.rootDir, backupName);
-        import_node_fs41.default.renameSync(this.indexPath, backupPath);
+        import_node_fs42.default.renameSync(this.indexPath, backupPath);
         this.logger.push("WARN", "QR_PDF", `Indeks QR/PDF korup dipulihkan & dicadangkan ke ${backupName}.`);
       } catch {
       }
@@ -340513,21 +340990,21 @@ var QrPdfPlugin = class {
   safeUnlinkInDir(baseDir, fileName) {
     if (!fileName) return;
     try {
-      const abs = resolveSafeSubpath(baseDir, import_node_path37.default.basename(fileName));
-      if (import_node_fs41.default.existsSync(abs)) {
-        import_node_fs41.default.unlinkSync(abs);
+      const abs = resolveSafeSubpath(baseDir, import_node_path38.default.basename(fileName));
+      if (import_node_fs42.default.existsSync(abs)) {
+        import_node_fs42.default.unlinkSync(abs);
       }
     } catch {
     }
   }
   listFilesNewestFirst(dirPath) {
-    if (!import_node_fs41.default.existsSync(dirPath)) return [];
+    if (!import_node_fs42.default.existsSync(dirPath)) return [];
     try {
-      return import_node_fs41.default.readdirSync(dirPath, { withFileTypes: true }).filter((d) => d.isFile()).map((d) => {
-        const abs = import_node_path37.default.join(dirPath, d.name);
+      return import_node_fs42.default.readdirSync(dirPath, { withFileTypes: true }).filter((d) => d.isFile()).map((d) => {
+        const abs = import_node_path38.default.join(dirPath, d.name);
         let mtimeMs = 0;
         try {
-          mtimeMs = import_node_fs41.default.statSync(abs).mtimeMs;
+          mtimeMs = import_node_fs42.default.statSync(abs).mtimeMs;
         } catch {
           mtimeMs = 0;
         }
@@ -340589,7 +341066,7 @@ var QrPdfPlugin = class {
     const activeMediaRelPaths = /* @__PURE__ */ new Set();
     for (const item of keptMediaEntries) {
       nextQrMediaFiles[item.id] = item.meta;
-      if (item.meta.relPath) activeMediaRelPaths.add(import_node_path37.default.basename(item.meta.relPath));
+      if (item.meta.relPath) activeMediaRelPaths.add(import_node_path38.default.basename(item.meta.relPath));
     }
     for (const evicted of evictedMediaEntries) {
       if (evicted.meta?.relPath && !activeMediaRelPaths.has(evicted.meta.relPath)) {
@@ -340605,9 +341082,9 @@ var QrPdfPlugin = class {
   }
   saveIndex() {
     this.enforceDiskEviction();
-    import_node_fs41.default.mkdirSync(import_node_path37.default.dirname(this.indexPath), { recursive: true });
+    import_node_fs42.default.mkdirSync(import_node_path38.default.dirname(this.indexPath), { recursive: true });
     const tmp = `${this.indexPath}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
-    import_node_fs41.default.writeFileSync(
+    import_node_fs42.default.writeFileSync(
       tmp,
       JSON.stringify(
         {
@@ -340620,7 +341097,7 @@ var QrPdfPlugin = class {
       ),
       "utf8"
     );
-    import_node_fs41.default.renameSync(tmp, this.indexPath);
+    import_node_fs42.default.renameSync(tmp, this.indexPath);
   }
   getSnapshot() {
     return {
@@ -340652,11 +341129,11 @@ var QrPdfPlugin = class {
         buffer = await withTempWorkspace(
           { feature: "qr-logo-composite", prefix: "cuyara-qr-logo-", botId: this.callbacks.botId },
           async ({ path: workDir }) => {
-            const qrPath = import_node_path37.default.join(workDir, "qr.png");
-            const logoPath = import_node_path37.default.join(workDir, "logo.png");
-            const outPath = import_node_path37.default.join(workDir, format === "jpeg" ? "out.jpg" : "out.png");
-            import_node_fs41.default.writeFileSync(qrPath, buffer);
-            import_node_fs41.default.writeFileSync(logoPath, Buffer.from(input.logoBase64, "base64"));
+            const qrPath = import_node_path38.default.join(workDir, "qr.png");
+            const logoPath = import_node_path38.default.join(workDir, "logo.png");
+            const outPath = import_node_path38.default.join(workDir, format === "jpeg" ? "out.jpg" : "out.png");
+            import_node_fs42.default.writeFileSync(qrPath, buffer);
+            import_node_fs42.default.writeFileSync(logoPath, Buffer.from(input.logoBase64, "base64"));
             const logoSize = Math.max(48, Math.round(widthPx * 0.2));
             const compositedByHost = await compositeQrLogoViaHost({
               qrPath,
@@ -340683,7 +341160,7 @@ var QrPdfPlugin = class {
                 { timeoutMs: 15e3 }
               );
             }
-            return import_node_fs41.default.readFileSync(outPath);
+            return import_node_fs42.default.readFileSync(outPath);
           }
         );
       } catch (err2) {
@@ -340696,9 +341173,9 @@ var QrPdfPlugin = class {
         buffer = await withTempWorkspace(
           { feature: "qr-jpeg-convert", prefix: "cuyara-qr-jpg-", botId: this.callbacks.botId },
           async ({ path: workDir }) => {
-            const pngPath = import_node_path37.default.join(workDir, "qr.png");
-            const jpgPath = import_node_path37.default.join(workDir, "qr.jpg");
-            import_node_fs41.default.writeFileSync(pngPath, buffer);
+            const pngPath = import_node_path38.default.join(workDir, "qr.png");
+            const jpgPath = import_node_path38.default.join(workDir, "qr.jpg");
+            import_node_fs42.default.writeFileSync(pngPath, buffer);
             const convertedByHost = await convertImageViaHost({
               inputPath: pngPath,
               outputPath: jpgPath,
@@ -340710,7 +341187,7 @@ var QrPdfPlugin = class {
                 timeoutMs: 1e4
               });
             }
-            return import_node_fs41.default.readFileSync(jpgPath);
+            return import_node_fs42.default.readFileSync(jpgPath);
           }
         );
       } catch (err2) {
@@ -340723,7 +341200,7 @@ var QrPdfPlugin = class {
     const fileName = `${id}.${format === "jpeg" && isJpegBytes(buffer) ? "jpg" : "png"}`;
     const mimeType = fileName.endsWith(".jpg") ? "image/jpeg" : "image/png";
     const absPath = resolveSafeSubpath(this.qrOutputDir, fileName);
-    import_node_fs41.default.writeFileSync(absPath, buffer);
+    import_node_fs42.default.writeFileSync(absPath, buffer);
     const record = {
       id,
       kind: input.kind ?? "TEXT",
@@ -340761,11 +341238,11 @@ var QrPdfPlugin = class {
   preserveFailedMediaFile(rawBuf, fileName, canonicalExt) {
     try {
       const safeExt = canonicalExt.replace(/[^a-z0-9]/gi, "").slice(0, 10) || "bin";
-      const slug = sanitizeFileSlug(import_node_path37.default.basename(fileName || "media").replace(/\.[^.]+$/, ""), "media");
+      const slug = sanitizeFileSlug(import_node_path38.default.basename(fileName || "media").replace(/\.[^.]+$/, ""), "media");
       this.fileSeq += 1;
       const preservedName = `preserved_${Date.now().toString(36)}_${String(this.fileSeq).padStart(4, "0")}_${slug}.${safeExt}`;
       const preservedPath = resolveSafeSubpath(this.qrPreservedDir, preservedName);
-      import_node_fs41.default.writeFileSync(preservedPath, rawBuf);
+      import_node_fs42.default.writeFileSync(preservedPath, rawBuf);
       this.enforceDiskEviction();
       return preservedPath;
     } catch {
@@ -340816,7 +341293,7 @@ var QrPdfPlugin = class {
       this.logger.push(
         "ERROR",
         "QR_PDF",
-        `Upload QR Media gagal (${baseMsg}).${preservedPath ? ` Media asli diamankan di ${import_node_path37.default.basename(preservedPath)}.` : ""}`
+        `Upload QR Media gagal (${baseMsg}).${preservedPath ? ` Media asli diamankan di ${import_node_path38.default.basename(preservedPath)}.` : ""}`
       );
       if (err2 instanceof ImageHostingError) {
         throw new ImageHostingError(
@@ -340839,7 +341316,7 @@ var QrPdfPlugin = class {
     const mediaId = `qrm_${Date.now().toString(36)}_${String(this.fileSeq).padStart(4, "0")}_${Math.random().toString(36).slice(2, 6)}`;
     const relPath = `${mediaId}.${inspection.canonicalExt}`;
     const absPath = resolveSafeSubpath(this.qrMediaDir, relPath);
-    import_node_fs41.default.writeFileSync(absPath, rawBuf);
+    import_node_fs42.default.writeFileSync(absPath, rawBuf);
     const createdAtMs = Date.now() * 1e3 + this.fileSeq % 1e3;
     this.qrMediaFiles[mediaId] = {
       fileName: originalFileName,
@@ -340886,14 +341363,14 @@ var QrPdfPlugin = class {
     const record = this.qrRecords.find((r2) => r2.id === id);
     if (!record) return null;
     const absPath = resolveSafeSubpath(this.qrOutputDir, record.fileName);
-    if (!import_node_fs41.default.existsSync(absPath)) return null;
+    if (!import_node_fs42.default.existsSync(absPath)) return null;
     return { absPath, record };
   }
   getQrMediaFile(id) {
     const meta = this.qrMediaFiles[id];
     if (!meta) return null;
     const absPath = resolveSafeSubpath(this.qrMediaDir, meta.relPath);
-    if (!import_node_fs41.default.existsSync(absPath)) return null;
+    if (!import_node_fs42.default.existsSync(absPath)) return null;
     return { absPath, fileName: meta.fileName, mimeType: meta.mimeType };
   }
   async generatePdfFromImages(input) {
@@ -340958,7 +341435,7 @@ var QrPdfPlugin = class {
     const id = `pdf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     const fileName = `${slug}_${id}.pdf`;
     const absPath = resolveSafeSubpath(this.pdfOutputDir, fileName);
-    import_node_fs41.default.writeFileSync(absPath, outBuf);
+    import_node_fs42.default.writeFileSync(absPath, outBuf);
     const record = {
       id,
       title: rawTitle,
@@ -341000,7 +341477,7 @@ var QrPdfPlugin = class {
     }
     const pageSizeKey = input.pageSize === "LETTER" ? "LETTER" : "A4";
     const marginPt = Math.min(64, Math.max(18, Math.floor(Number(input.marginPt ?? 28))));
-    const baseNameTitle = import_node_path37.default.basename(input.fileName || "dokumen").replace(/\.[^.]+$/, "");
+    const baseNameTitle = import_node_path38.default.basename(input.fileName || "dokumen").replace(/\.[^.]+$/, "");
     const rawTitle = String(input.title || baseNameTitle || "CUYARA Document").trim();
     const slug = sanitizeFileSlug(rawTitle.replace(/\.pdf$/i, ""), "cuyara_doc");
     let finalPdfBuf = null;
@@ -341013,16 +341490,16 @@ var QrPdfPlugin = class {
           { feature: "office-pdf-convert", prefix: "cuyara-office-pdf-", botId: this.callbacks.botId },
           async ({ path: workDir }) => {
             const extLower = `.${format.toLowerCase()}`;
-            const inPath = import_node_path37.default.join(workDir, `input${extLower}`);
-            import_node_fs41.default.writeFileSync(inPath, rawBuf);
+            const inPath = import_node_path38.default.join(workDir, `input${extLower}`);
+            import_node_fs42.default.writeFileSync(inPath, rawBuf);
             await runMediaCommand(
               "soffice",
               ["--headless", "--convert-to", "pdf", "--outdir", workDir, inPath],
               { timeoutMs: 3e4 }
             );
-            const outPdfPath = import_node_path37.default.join(workDir, "input.pdf");
-            if (import_node_fs41.default.existsSync(outPdfPath) && import_node_fs41.default.statSync(outPdfPath).size > 0) {
-              finalPdfBuf = import_node_fs41.default.readFileSync(outPdfPath);
+            const outPdfPath = import_node_path38.default.join(workDir, "input.pdf");
+            if (import_node_fs42.default.existsSync(outPdfPath) && import_node_fs42.default.statSync(outPdfPath).size > 0) {
+              finalPdfBuf = import_node_fs42.default.readFileSync(outPdfPath);
               const loaded = await import_pdf_lib2.PDFDocument.load(finalPdfBuf);
               finalPageCount = Math.max(1, loaded.getPageCount());
             }
@@ -341360,7 +341837,7 @@ var QrPdfPlugin = class {
     const id = `pdf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     const fileName = `${slug}_${id}.pdf`;
     const absPath = resolveSafeSubpath(this.pdfOutputDir, fileName);
-    import_node_fs41.default.writeFileSync(absPath, finalPdfBuf);
+    import_node_fs42.default.writeFileSync(absPath, finalPdfBuf);
     const record = {
       id,
       title: rawTitle,
@@ -341391,7 +341868,7 @@ var QrPdfPlugin = class {
     const record = this.pdfRecords.find((r2) => r2.id === id);
     if (!record) return null;
     const absPath = resolveSafeSubpath(this.pdfOutputDir, record.fileName);
-    if (!import_node_fs41.default.existsSync(absPath)) return null;
+    if (!import_node_fs42.default.existsSync(absPath)) return null;
     return { absPath, record };
   }
   async handleWhatsAppQrPdfCommand(sock, msg, commandName, argsText, publicBaseUrl) {
@@ -342489,8 +342966,8 @@ var PublicCommandRateLimiter = class {
 };
 
 // server/stickerPlugin.ts
-var import_node_fs42 = __toESM(require("node:fs"), 1);
-var import_node_path38 = __toESM(require("node:path"), 1);
+var import_node_fs43 = __toESM(require("node:fs"), 1);
+var import_node_path39 = __toESM(require("node:path"), 1);
 var import_pino6 = __toESM(require_pino2(), 1);
 var CUYARA_STICKER_EXIF_DEFAULTS = {
   packId: "com.cuyara.core",
@@ -342809,10 +343286,10 @@ function resolveStickerSourceMedia(msg, selfUserId, selfUserLid) {
 }
 var STICKER_SCALE_PAD_VF = "format=rgba,scale=512:512:force_original_aspect_ratio=decrease:flags=lanczos,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=0x00000000,format=yuva420p";
 function readAndValidateWebpOutput(outPath, contextLabel) {
-  if (!import_node_fs42.default.existsSync(outPath)) {
+  if (!import_node_fs43.default.existsSync(outPath)) {
     throw new Error(`Output stiker WebP (${contextLabel}) tidak ditemukan.`);
   }
-  const raw = import_node_fs42.default.readFileSync(outPath);
+  const raw = import_node_fs43.default.readFileSync(outPath);
   if (raw.length < 16 || !parseWebpChunks(raw)) {
     throw new Error(`Output stiker WebP (${contextLabel}) kosong atau bukan RIFF/WEBP yang valid.`);
   }
@@ -342904,9 +343381,9 @@ async function mediaToWebpSticker(inputBuffer, isVideo2) {
   return await withTempWorkspace(
     { feature: isVideo2 ? "sticker-video" : "sticker-image", prefix: "cuyara-stk-" },
     async ({ path: workDir }) => {
-      const inPath = import_node_path38.default.join(workDir, isVideo2 ? "input.mp4" : "input.bin");
-      const outPath = import_node_path38.default.join(workDir, "sticker.webp");
-      import_node_fs42.default.writeFileSync(inPath, inputBuffer);
+      const inPath = import_node_path39.default.join(workDir, isVideo2 ? "input.mp4" : "input.bin");
+      const outPath = import_node_path39.default.join(workDir, "sticker.webp");
+      import_node_fs43.default.writeFileSync(inPath, inputBuffer);
       if (!isVideo2) {
         return await encodeStaticWebpSticker(inPath, outPath, {
           quality: 80,
@@ -342988,9 +343465,9 @@ async function webpStickerToPng(stickerBuffer) {
   return await withTempWorkspace(
     { feature: "sticker-toimg", prefix: "cuyara-stk-" },
     async ({ path: workDir }) => {
-      const inPath = import_node_path38.default.join(workDir, "input.webp");
-      const outPath = import_node_path38.default.join(workDir, "output.png");
-      import_node_fs42.default.writeFileSync(inPath, stickerBuffer);
+      const inPath = import_node_path39.default.join(workDir, "input.webp");
+      const outPath = import_node_path39.default.join(workDir, "output.png");
+      import_node_fs43.default.writeFileSync(inPath, stickerBuffer);
       const decodedByHost = await convertImageViaHost({
         inputPath: inPath,
         outputPath: outPath,
@@ -343005,7 +343482,7 @@ async function webpStickerToPng(stickerBuffer) {
           });
         }
       }
-      return import_node_fs42.default.readFileSync(outPath);
+      return import_node_fs43.default.readFileSync(outPath);
     }
   );
 }
@@ -343017,9 +343494,9 @@ async function audioToOggOpus(inputBuffer) {
   return await withTempWorkspace(
     { feature: "sticker-audio-ogg", prefix: "cuyara-stk-" },
     async ({ path: workDir }) => {
-      const inPath = import_node_path38.default.join(workDir, "input.media");
-      const outPath = import_node_path38.default.join(workDir, "voice.ogg");
-      import_node_fs42.default.writeFileSync(inPath, inputBuffer);
+      const inPath = import_node_path39.default.join(workDir, "input.media");
+      const outPath = import_node_path39.default.join(workDir, "voice.ogg");
+      import_node_fs43.default.writeFileSync(inPath, inputBuffer);
       try {
         await runMediaCommand(
           "ffmpeg",
@@ -343029,10 +343506,10 @@ async function audioToOggOpus(inputBuffer) {
       } catch {
         throw new Error("Gagal mengekstrak audio (OGG/Opus): file kosong, rusak, atau format audio tidak didukung.");
       }
-      if (!import_node_fs42.default.existsSync(outPath)) {
+      if (!import_node_fs43.default.existsSync(outPath)) {
         throw new Error("Gagal membuat file voice note OGG/Opus.");
       }
-      const outBuf = import_node_fs42.default.readFileSync(outPath);
+      const outBuf = import_node_fs43.default.readFileSync(outPath);
       if (outBuf.length < 16) {
         throw new Error("Output voice note OGG/Opus kosong.");
       }
@@ -343048,9 +343525,9 @@ async function audioToMp3Buffer(inputBuffer) {
   return await withTempWorkspace(
     { feature: "sticker-audio-mp3", prefix: "cuyara-stk-" },
     async ({ path: workDir }) => {
-      const inPath = import_node_path38.default.join(workDir, "input.media");
-      const outPath = import_node_path38.default.join(workDir, "audio.mp3");
-      import_node_fs42.default.writeFileSync(inPath, inputBuffer);
+      const inPath = import_node_path39.default.join(workDir, "input.media");
+      const outPath = import_node_path39.default.join(workDir, "audio.mp3");
+      import_node_fs43.default.writeFileSync(inPath, inputBuffer);
       try {
         await runMediaCommand(
           "ffmpeg",
@@ -343060,10 +343537,10 @@ async function audioToMp3Buffer(inputBuffer) {
       } catch {
         throw new Error("Gagal mengekstrak audio (MP3): file kosong, rusak, atau format audio tidak didukung.");
       }
-      if (!import_node_fs42.default.existsSync(outPath)) {
+      if (!import_node_fs43.default.existsSync(outPath)) {
         throw new Error("Gagal membuat file audio MP3.");
       }
-      const outBuf = import_node_fs42.default.readFileSync(outPath);
+      const outBuf = import_node_fs43.default.readFileSync(outPath);
       if (outBuf.length < 16) {
         throw new Error("Output audio MP3 kosong.");
       }
@@ -343113,8 +343590,8 @@ async function generateBratSticker(rawText, variant = "white") {
   return await withTempWorkspace(
     { feature: "sticker-brat", prefix: "cuyara-stk-" },
     async ({ path: workDir }) => {
-      const pngPath = import_node_path38.default.join(workDir, "brat.png");
-      const webpPath = import_node_path38.default.join(workDir, "brat.webp");
+      const pngPath = import_node_path39.default.join(workDir, "brat.png");
+      const webpPath = import_node_path39.default.join(workDir, "brat.webp");
       await renderBratFramePng(text, pngPath, variant);
       return await encodeStaticWebpSticker(pngPath, webpPath, {
         quality: 82,
@@ -343136,14 +343613,14 @@ async function generateBratVideoSticker(rawText, variant = "white") {
       let frameIndex = 1;
       for (let i3 = 0; i3 < words.length; i3 += 1) {
         const partial = words.slice(0, i3 + 1).join(" ");
-        const framePath = import_node_path38.default.join(workDir, `frame_${String(frameIndex).padStart(3, "0")}.png`);
+        const framePath = import_node_path39.default.join(workDir, `frame_${String(frameIndex).padStart(3, "0")}.png`);
         await renderBratFramePng(partial, framePath, variant);
         frameIndex += 1;
       }
-      const lastFrame = import_node_path38.default.join(workDir, `frame_${String(frameIndex - 1).padStart(3, "0")}.png`);
-      const holdFrame = import_node_path38.default.join(workDir, `frame_${String(frameIndex).padStart(3, "0")}.png`);
-      import_node_fs42.default.copyFileSync(lastFrame, holdFrame);
-      const outPath = import_node_path38.default.join(workDir, "bratvideo.webp");
+      const lastFrame = import_node_path39.default.join(workDir, `frame_${String(frameIndex - 1).padStart(3, "0")}.png`);
+      const holdFrame = import_node_path39.default.join(workDir, `frame_${String(frameIndex).padStart(3, "0")}.png`);
+      import_node_fs43.default.copyFileSync(lastFrame, holdFrame);
+      const outPath = import_node_path39.default.join(workDir, "bratvideo.webp");
       try {
         await runMediaCommand(
           "ffmpeg",
@@ -343152,7 +343629,7 @@ async function generateBratVideoSticker(rawText, variant = "white") {
             "-framerate",
             "2.5",
             "-i",
-            import_node_path38.default.join(workDir, "frame_%03d.png"),
+            import_node_path39.default.join(workDir, "frame_%03d.png"),
             "-c:v",
             "libwebp_anim",
             "-lossless",
@@ -343177,7 +343654,7 @@ async function generateBratVideoSticker(rawText, variant = "white") {
             "-framerate",
             "2.5",
             "-i",
-            import_node_path38.default.join(workDir, "frame_%03d.png"),
+            import_node_path39.default.join(workDir, "frame_%03d.png"),
             "-c:v",
             "libwebp",
             "-q:v",
@@ -343200,8 +343677,8 @@ async function generateStickerAudioCard(rawTitle, durationSeconds) {
   return await withTempWorkspace(
     { feature: "sticker-audio-card", prefix: "cuyara-stk-" },
     async ({ path: workDir }) => {
-      const pngPath = import_node_path38.default.join(workDir, "audio_card.png");
-      const webpPath = import_node_path38.default.join(workDir, "audio_card.webp");
+      const pngPath = import_node_path39.default.join(workDir, "audio_card.png");
+      const webpPath = import_node_path39.default.join(workDir, "audio_card.webp");
       const renderedByHost = await renderAudioCardPngViaHost({
         title,
         badgeLabel: `CUYARA AUDIO \xB7 ${durationBadge}`,
@@ -343284,13 +343761,13 @@ async function generateStickerAudioCard(rawTitle, durationSeconds) {
               ],
               { timeoutMs: 15e3 }
             );
-            generatedViaConvert = import_node_fs42.default.existsSync(pngPath) && import_node_fs42.default.statSync(pngPath).size > 0;
+            generatedViaConvert = import_node_fs43.default.existsSync(pngPath) && import_node_fs43.default.statSync(pngPath).size > 0;
           } catch {
             generatedViaConvert = false;
           }
         }
         if (!generatedViaConvert) {
-          import_node_fs42.default.writeFileSync(pngPath, createAudioCardFallbackPngBuffer(512, true));
+          import_node_fs43.default.writeFileSync(pngPath, createAudioCardFallbackPngBuffer(512, true));
         }
       }
       return await encodeStaticWebpSticker(pngPath, webpPath, {
@@ -343313,7 +343790,7 @@ var StickerPlugin = class {
     this.baileysSilentLogger = (0, import_pino6.default)({ level: "silent" });
     this.logger = logger;
     this.callbacks = callbacks;
-    const fallbackRoot = process.env.BOT_STORAGE_DIR || import_node_path38.default.resolve(process.cwd(), "data", "core");
+    const fallbackRoot = process.env.BOT_STORAGE_DIR || import_node_path39.default.resolve(process.cwd(), "data", "core");
     this.mediaEngine = mediaEngine ?? new MediaEngine(fallbackRoot, { botId: callbacks.botId });
   }
   getMediaEngine() {
@@ -343465,8 +343942,8 @@ var StickerPlugin = class {
           const probe = await withTempWorkspace(
             { feature: "sticker-audio-inspect", prefix: "cuyara-stk-" },
             async ({ path: probeDir }) => {
-              const tempPath = import_node_path38.default.join(probeDir, `inspect.${sig.ext}`);
-              import_node_fs42.default.writeFileSync(tempPath, rawBuf);
+              const tempPath = import_node_path39.default.join(probeDir, `inspect.${sig.ext}`);
+              import_node_fs43.default.writeFileSync(tempPath, rawBuf);
               return await probeMediaFile(tempPath).catch(() => null);
             }
           );
@@ -343598,10 +344075,10 @@ var StickerPlugin = class {
             result = await withTempWorkspace(
               { feature: "sticker-audio-url-backdrop", prefix: "cuyara-stk-" },
               async ({ path: workDir }) => {
-                const bgPngPath = import_node_path38.default.join(workDir, "backdrop.png");
+                const bgPngPath = import_node_path39.default.join(workDir, "backdrop.png");
                 await renderAudioVisualBackdropPng(bgPngPath, titleLabel);
                 return await this.mediaEngine.composeStickerAudioVideo({
-                  visualBuffer: import_node_fs42.default.readFileSync(bgPngPath),
+                  visualBuffer: import_node_fs43.default.readFileSync(bgPngPath),
                   visualMimeType: "image/png",
                   visualFileName: "backdrop.png",
                   audioUrl: urlFromArgs,
@@ -343621,14 +344098,14 @@ var StickerPlugin = class {
               result = await withTempWorkspace(
                 { feature: "sticker-audio-reply-backdrop", prefix: "cuyara-stk-" },
                 async ({ path: workDir }) => {
-                  const bgPngPath = import_node_path38.default.join(workDir, "backdrop.png");
+                  const bgPngPath = import_node_path39.default.join(workDir, "backdrop.png");
                   await renderAudioVisualBackdropPng(
                     bgPngPath,
                     titleLabel,
                     audioMeta?.seconds || (inspected.durationSec > 0 ? Math.round(inspected.durationSec) : void 0)
                   );
                   return await this.mediaEngine.composeStickerAudioVideo({
-                    visualBuffer: import_node_fs42.default.readFileSync(bgPngPath),
+                    visualBuffer: import_node_fs43.default.readFileSync(bgPngPath),
                     visualMimeType: "image/png",
                     visualFileName: "backdrop.png",
                     audioBuffer: rawMediaBuf,
@@ -343816,9 +344293,9 @@ var StickerPlugin = class {
 };
 
 // server/storyHandler.ts
-var import_node_crypto27 = __toESM(require("node:crypto"), 1);
-var import_node_fs43 = __toESM(require("node:fs"), 1);
-var import_node_path39 = __toESM(require("node:path"), 1);
+var import_node_crypto28 = __toESM(require("node:crypto"), 1);
+var import_node_fs44 = __toESM(require("node:fs"), 1);
+var import_node_path40 = __toESM(require("node:path"), 1);
 var import_pino7 = __toESM(require_pino2(), 1);
 var MAX_MEDIA_INDEX_ITEMS = 5e3;
 var MEDIA_KIND_ORDER = ["IMAGE", "VIDEO", "AUDIO", "DOCUMENT", "OTHER"];
@@ -343955,7 +344432,7 @@ function decodeDeferredQueueValue(val, depth = 0) {
   return val;
 }
 function createStoryTraceId() {
-  return `st_${import_node_crypto27.default.randomBytes(4).toString("hex")}`;
+  return `st_${import_node_crypto28.default.randomBytes(4).toString("hex")}`;
 }
 function sanitizeSafeBotId(botId) {
   const clean = String(botId || "default").trim() || "default";
@@ -343970,7 +344447,7 @@ function normalizeStoryMessageId(msgId) {
 function hashStorySenderIdentity(raw) {
   const clean = String(raw ?? "").trim().toLowerCase();
   if (!clean) return "unknown";
-  return import_node_crypto27.default.createHash("sha256").update(clean).digest("hex").slice(0, 8);
+  return import_node_crypto28.default.createHash("sha256").update(clean).digest("hex").slice(0, 8);
 }
 function buildCanonicalStoryKey(botId, msgId) {
   const safeBot = (String(botId || "default").trim() || "default").replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -344121,8 +344598,8 @@ var StoryAndMediaHandler = class {
     this.deferredFlushInFlight = false;
     this.pendingImmediateResumeTrigger = null;
     this.disposed = false;
-    const resolvedRoot = import_node_path39.default.resolve(storageRootDir);
-    import_node_fs43.default.mkdirSync(resolvedRoot, { recursive: true });
+    const resolvedRoot = import_node_path40.default.resolve(storageRootDir);
+    import_node_fs44.default.mkdirSync(resolvedRoot, { recursive: true });
     this.botId = (callbacks.botId || "default").replace(/[^a-zA-Z0-9_-]/g, "_") || "default";
     this.mediaIndexPath = resolveSafeSubpath(resolvedRoot, "media_index.json");
     this.storyStatePath = resolveSafeSubpath(resolvedRoot, "story-forward-state.json");
@@ -344180,9 +344657,9 @@ var StoryAndMediaHandler = class {
     return this.mediaIndexCache;
   }
   loadStoryLifecycleState() {
-    if (!import_node_fs43.default.existsSync(this.storyStatePath)) return;
+    if (!import_node_fs44.default.existsSync(this.storyStatePath)) return;
     try {
-      const parsed = JSON.parse(import_node_fs43.default.readFileSync(this.storyStatePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs44.default.readFileSync(this.storyStatePath, "utf8"));
       if (!Array.isArray(parsed)) return;
       for (const raw of parsed) {
         if (!raw || typeof raw !== "object") continue;
@@ -344237,16 +344714,16 @@ var StoryAndMediaHandler = class {
       }
       const trimmed = entries.sort((a, b) => b.updatedAtMs - a.updatedAtMs).slice(0, MAX_LIFECYCLE_RECORDS);
       const tmpPath = `${this.storyStatePath}.${process.pid}.${Date.now()}.tmp`;
-      import_node_fs43.default.writeFileSync(tmpPath, JSON.stringify(trimmed, null, 2), "utf8");
-      import_node_fs43.default.renameSync(tmpPath, this.storyStatePath);
+      import_node_fs44.default.writeFileSync(tmpPath, JSON.stringify(trimmed, null, 2), "utf8");
+      import_node_fs44.default.renameSync(tmpPath, this.storyStatePath);
     } catch {
     }
   }
   loadMediaIndex() {
-    if (!import_node_fs43.default.existsSync(this.mediaIndexPath)) return;
+    if (!import_node_fs44.default.existsSync(this.mediaIndexPath)) return;
     try {
       const parsed = JSON.parse(
-        import_node_fs43.default.readFileSync(this.mediaIndexPath, "utf8")
+        import_node_fs44.default.readFileSync(this.mediaIndexPath, "utf8")
       );
       if (Array.isArray(parsed)) {
         const cleaned = [];
@@ -344292,12 +344769,12 @@ var StoryAndMediaHandler = class {
   }
   saveMediaIndex() {
     const tmpPath = `${this.mediaIndexPath}.${process.pid}.${Date.now()}.tmp`;
-    import_node_fs43.default.writeFileSync(
+    import_node_fs44.default.writeFileSync(
       tmpPath,
       JSON.stringify(this.capturedMedia.slice(0, MAX_MEDIA_INDEX_ITEMS), null, 2),
       "utf8"
     );
-    import_node_fs43.default.renameSync(tmpPath, this.mediaIndexPath);
+    import_node_fs44.default.renameSync(tmpPath, this.mediaIndexPath);
   }
   getCapturedMediaCount() {
     return this.capturedMedia.length;
@@ -344352,11 +344829,11 @@ var StoryAndMediaHandler = class {
     this.lifecycleRecords.clear();
     this.activeProcessingLocks.clear();
     this.activeForwardLocks.clear();
-    if (import_node_fs43.default.existsSync(this.mediaIndexPath)) {
-      import_node_fs43.default.unlinkSync(this.mediaIndexPath);
+    if (import_node_fs44.default.existsSync(this.mediaIndexPath)) {
+      import_node_fs44.default.unlinkSync(this.mediaIndexPath);
     }
-    if (import_node_fs43.default.existsSync(this.storyStatePath)) {
-      import_node_fs43.default.unlinkSync(this.storyStatePath);
+    if (import_node_fs44.default.existsSync(this.storyStatePath)) {
+      import_node_fs44.default.unlinkSync(this.storyStatePath);
     }
   }
   isAllowedByFilter(candidateDigits) {
@@ -345018,9 +345495,9 @@ ${cleanCaption}` : header;
     }
   }
   loadDeferredStoriesQueue() {
-    if (!import_node_fs43.default.existsSync(this.deferredQueuePath)) return;
+    if (!import_node_fs44.default.existsSync(this.deferredQueuePath)) return;
     try {
-      const parsed = JSON.parse(import_node_fs43.default.readFileSync(this.deferredQueuePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs44.default.readFileSync(this.deferredQueuePath, "utf8"));
       if (!Array.isArray(parsed)) return;
       const now = Date.now();
       let restoredCount = 0;
@@ -345109,14 +345586,14 @@ ${cleanCaption}` : header;
         });
       }
       if (serializable.length === 0) {
-        if (import_node_fs43.default.existsSync(this.deferredQueuePath)) {
-          import_node_fs43.default.unlinkSync(this.deferredQueuePath);
+        if (import_node_fs44.default.existsSync(this.deferredQueuePath)) {
+          import_node_fs44.default.unlinkSync(this.deferredQueuePath);
         }
         return;
       }
       const tmpPath = `${this.deferredQueuePath}.${process.pid}.${Date.now()}.tmp`;
-      import_node_fs43.default.writeFileSync(tmpPath, JSON.stringify(serializable.slice(-MAX_DEFERRED_STORIES)), "utf8");
-      import_node_fs43.default.renameSync(tmpPath, this.deferredQueuePath);
+      import_node_fs44.default.writeFileSync(tmpPath, JSON.stringify(serializable.slice(-MAX_DEFERRED_STORIES)), "utf8");
+      import_node_fs44.default.renameSync(tmpPath, this.deferredQueuePath);
     } catch {
     }
   }
@@ -346801,8 +347278,8 @@ ${cleanCaption}` : header;
         this.configManager.getDownloadsBaseDir(),
         existing.localRelativePath
       );
-      if (import_node_fs43.default.existsSync(existingAbs)) {
-        const buf = import_node_fs43.default.readFileSync(existingAbs);
+      if (import_node_fs44.default.existsSync(existingAbs)) {
+        const buf = import_node_fs44.default.readFileSync(existingAbs);
         if (buf.length > 0) {
           this.logger.push(
             "INFO",
@@ -346905,16 +347382,16 @@ ${cleanCaption}` : header;
           return { outcome: null, transientFailure: true };
         }
         const senderDigits = normalizePhoneDigits((senderJid.split("@")[0] ?? "unknown").split(":")[0] ?? "unknown") || "unknown";
-        const subFolder = source === "VIEW_ONCE" ? import_node_path39.default.join("viewonce", senderDigits) : import_node_path39.default.join("status", senderDigits);
+        const subFolder = source === "VIEW_ONCE" ? import_node_path40.default.join("viewonce", senderDigits) : import_node_path40.default.join("status", senderDigits);
         const targetDir = this.configManager.getConfiguredDownloadDir(subFolder);
         const ext = getExtensionFromMime(mimeType, kind);
         const fileName = `${source.toLowerCase()}_${msgId}.${ext}`;
         const absFilePath = resolveSafeSubpath(targetDir, fileName);
-        if (!import_node_fs43.default.existsSync(absFilePath)) {
-          import_node_fs43.default.writeFileSync(absFilePath, buffer);
+        if (!import_node_fs44.default.existsSync(absFilePath)) {
+          import_node_fs44.default.writeFileSync(absFilePath, buffer);
         }
         const sizeLabel = formatBytes4(buffer.length);
-        const relPath = import_node_path39.default.relative(this.configManager.getDownloadsBaseDir(), absFilePath);
+        const relPath = import_node_path40.default.relative(this.configManager.getDownloadsBaseDir(), absFilePath);
         const item = {
           id: msgId,
           senderJid,
@@ -347348,7 +347825,7 @@ async function resolveMessageAccessContext(sock, msg) {
   return { isOwner: false, senderDigits, matchedOwnerReason: "NON_OWNER" };
 }
 var WhatsAppBotRuntime = class {
-  constructor(storageRootDir = process.env.BOT_STORAGE_DIR || import_node_path40.default.resolve(process.cwd(), "data", "core"), options) {
+  constructor(storageRootDir = process.env.BOT_STORAGE_DIR || import_node_path41.default.resolve(process.cwd(), "data", "core"), options) {
     this.lastQuickReplyTestOutcome = null;
     this.groupAdminCache = /* @__PURE__ */ new Map();
     this.lanDashboardGetter = null;
@@ -347512,7 +347989,7 @@ var WhatsAppBotRuntime = class {
     this.sharedForwardedDedup = options?.sharedForwardedDedup;
     this.telemetryBus = options?.telemetryBus;
     this.getSanitizedDiagnosticReport = options?.getSanitizedDiagnosticReport;
-    this.storageRootDir = import_node_path40.default.resolve(storageRootDir);
+    this.storageRootDir = import_node_path41.default.resolve(storageRootDir);
     if (options?.sharedIncidentTraceStore) {
       this.incidentTraceStore = options.sharedIncidentTraceStore;
       this.ownsIncidentTraceStore = false;
@@ -347533,6 +348010,7 @@ var WhatsAppBotRuntime = class {
     });
     this.newsletterAutoFollow = new NewsletterAutoFollowManager(this.storageRootDir);
     this.externalLocationLabelGetter = options?.getDeviceLocationLabel;
+    this.externalDeviceContextGetter = options?.getSharedDeviceContext;
     this.deviceContextPath = resolveSafeSubpath(this.storageRootDir, "device-context.json");
     this.deviceContextState = this.loadDeviceContextState();
     const patchStats = (updater) => {
@@ -348265,21 +348743,24 @@ var WhatsAppBotRuntime = class {
     return this.connectionNotifier;
   }
   loadDeviceContextState() {
-    if (!import_node_fs44.default.existsSync(this.deviceContextPath)) {
+    if (!import_node_fs45.default.existsSync(this.deviceContextPath)) {
       return {
         locationLabel: "Lokasi tidak tersedia",
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: "NONE",
         updatedAtMs: Date.now()
       };
     }
     try {
       const parsed = JSON.parse(
-        import_node_fs44.default.readFileSync(this.deviceContextPath, "utf8")
+        import_node_fs45.default.readFileSync(this.deviceContextPath, "utf8")
       );
+      const optIn = Boolean(parsed.locationOptInEnabled);
       return {
-        locationLabel: sanitizeLocationLabel(parsed.locationLabel),
+        locationLabel: optIn ? sanitizeLocationLabel(parsed.locationLabel) : sanitizeLocationLabel(parsed.locationLabel),
         locationPermissionGranted: Boolean(parsed.locationPermissionGranted),
+        locationOptInEnabled: optIn,
         source: parsed.source === "ANDROID_GEOCODER" || parsed.source === "WEB_PREVIEW" ? parsed.source : "NONE",
         updatedAtMs: typeof parsed.updatedAtMs === "number" && Number.isFinite(parsed.updatedAtMs) ? parsed.updatedAtMs : Date.now()
       };
@@ -348287,6 +348768,7 @@ var WhatsAppBotRuntime = class {
       return {
         locationLabel: "Lokasi tidak tersedia",
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: "NONE",
         updatedAtMs: Date.now()
       };
@@ -348299,18 +348781,27 @@ var WhatsAppBotRuntime = class {
     if (typeof input.locationLabel === "string" && /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(input.locationLabel)) {
       throw new Error("Koordinat GPS mentah tidak diizinkan; hanya label kota/wilayah yang boleh disimpan.");
     }
+    const nextOptIn = typeof input.locationOptInEnabled === "boolean" ? input.locationOptInEnabled : this.deviceContextState.locationOptInEnabled;
+    const optedOutExplicitly = input.locationOptInEnabled === false;
     const next = {
-      locationLabel: sanitizeLocationLabel(
+      locationLabel: optedOutExplicitly ? "Lokasi tidak tersedia" : sanitizeLocationLabel(
         input.locationLabel !== void 0 ? input.locationLabel : this.deviceContextState.locationLabel
       ),
-      locationPermissionGranted: typeof input.locationPermissionGranted === "boolean" ? input.locationPermissionGranted : this.deviceContextState.locationPermissionGranted,
-      source: input.source === "ANDROID_GEOCODER" || input.source === "WEB_PREVIEW" || input.source === "NONE" ? input.source : this.deviceContextState.source,
+      locationPermissionGranted: optedOutExplicitly ? false : typeof input.locationPermissionGranted === "boolean" ? input.locationPermissionGranted : this.deviceContextState.locationPermissionGranted,
+      locationOptInEnabled: nextOptIn,
+      source: optedOutExplicitly ? "NONE" : input.source === "ANDROID_GEOCODER" || input.source === "WEB_PREVIEW" || input.source === "NONE" ? input.source : this.deviceContextState.source,
       updatedAtMs: Date.now()
     };
     this.deviceContextState = next;
     const tmp = `${this.deviceContextPath}.tmp`;
-    import_node_fs44.default.writeFileSync(tmp, JSON.stringify(next, null, 2), "utf8");
-    import_node_fs44.default.renameSync(tmp, this.deviceContextPath);
+    import_node_fs45.default.writeFileSync(tmp, JSON.stringify(next, null, 2), "utf8");
+    import_node_fs45.default.renameSync(tmp, this.deviceContextPath);
+    if (typeof input.locationOptInEnabled === "boolean") {
+      const cfg = this.configManager.get();
+      if (Boolean(cfg.locationOptInEnabled) !== nextOptIn) {
+        this.configManager.update({ locationOptInEnabled: nextOptIn });
+      }
+    }
     return { ...next };
   }
   getDeviceLocationLabel() {
@@ -348346,11 +348837,11 @@ var WhatsAppBotRuntime = class {
       bootRecoveryStatus: "IDLE",
       sessionEverConnected: hasRegistered
     };
-    if (!import_node_fs44.default.existsSync(this.lifecyclePath)) {
+    if (!import_node_fs45.default.existsSync(this.lifecyclePath)) {
       return emptyDefaults;
     }
     try {
-      const parsed = JSON.parse(import_node_fs44.default.readFileSync(this.lifecyclePath, "utf8"));
+      const parsed = JSON.parse(import_node_fs45.default.readFileSync(this.lifecyclePath, "utf8"));
       let stopped = typeof parsed.stoppedByUser === "boolean" ? parsed.stoppedByUser : defaultStopped;
       const desired = parsed.desiredState === "STARTED" || parsed.desiredState === "STOPPED" ? parsed.desiredState : stopped ? "STOPPED" : "STARTED";
       if (hasRegistered && desired === "STARTED" && stopped) {
@@ -348723,6 +349214,13 @@ CUYARA Business Store`;
     this.lastConfigUpdatedAtMs = Date.now();
     this.priorityDirectory.syncFromConfig();
     this.recomputePowerThermalPolicy("update_config");
+    if (typeof patch.locationOptInEnabled === "boolean") {
+      if (patch.locationOptInEnabled === false) {
+        this.updateDeviceContext({ locationOptInEnabled: false });
+      } else if (this.deviceContextState.locationOptInEnabled !== true) {
+        this.updateDeviceContext({ locationOptInEnabled: true });
+      }
+    }
     this.securityAudit.record("dashboard_api", "CONFIG_UPDATE", true, `Updated keys: ${Object.keys(patch).join(", ")}`);
     this.logger.push(
       "INFO",
@@ -349269,7 +349767,7 @@ ${draft.messageText}`;
     if (!targetJid || targetJid.startsWith("@")) {
       throw new Error("Target JID/nomor WhatsApp tidak valid.");
     }
-    const videoBuf = import_node_fs44.default.readFileSync(file.absPath);
+    const videoBuf = import_node_fs45.default.readFileSync(file.absPath);
     const sent = await withScopedBaileysTempWorkspace(
       { feature: "sticker-audio-upload", botId: this.botId },
       async () => await this.activeSocket.sendMessage(targetJid, {
@@ -349485,9 +349983,9 @@ ${draft.messageText}`;
     let sessionDirPresent = false;
     let sessionFilesCount = 0;
     try {
-      sessionDirPresent = import_node_fs44.default.existsSync(sessDir);
+      sessionDirPresent = import_node_fs45.default.existsSync(sessDir);
       if (sessionDirPresent) {
-        sessionFilesCount = import_node_fs44.default.readdirSync(sessDir).length;
+        sessionFilesCount = import_node_fs45.default.readdirSync(sessDir).length;
       }
     } catch {
       sessionDirPresent = false;
@@ -349555,7 +350053,7 @@ ${draft.messageText}`;
         }
       },
       storage: {
-        dataDirExists: import_node_fs44.default.existsSync(this.storageRootDir),
+        dataDirExists: import_node_fs45.default.existsSync(this.storageRootDir),
         sessionDirPresent,
         sessionFilesCount,
         suiteFileReady: storageDiag.suiteFileReady,
@@ -350461,73 +350959,121 @@ _Balas dengan *${rem.confirmKeywords[0]}* untuk konfirmasi otomatis._` : "";
     );
     return report;
   }
+  async restoreConfigMigrationSnapshot(snapshot) {
+    this.configManager.update(snapshot.config);
+    this.priorityDirectory.replaceAll(snapshot.priorityEntries);
+    this.keywordAlerts.replaceAll(snapshot.keywordAlerts);
+    this.contactMonitor.replaceAll(snapshot.contactMonitors);
+    this.groupManager.updateSettings(snapshot.groupSettings);
+    this.templateProfileBroadcast.replaceTemplatesAndProfiles({
+      templates: snapshot.templates,
+      profiles: snapshot.profiles
+    });
+    this.forwardingRouter.replaceRules(snapshot.forwarding.rules, {
+      defaultMode: snapshot.forwarding.defaultMode,
+      defaultTargetJid: snapshot.forwarding.defaultTargetJid
+    });
+    this.automationEngine.replaceWorkflows(snapshot.workflows);
+    this.smartResponder.replaceAll(snapshot.smartResponder);
+    this.geminiAutoReply.replaceAll(snapshot.geminiAutoReply);
+    this.opsToolkit.replaceAll(snapshot.opsToolkit);
+    this.privateChatForwarder.replaceAll(snapshot.privateForwarder);
+    this.personalReminderTodo.replaceAll(snapshot.personalReminderTodo);
+    for (const [pluginId, cfgEntry] of Object.entries(snapshot.pluginConfigs)) {
+      try {
+        if (typeof cfgEntry.enabled === "boolean") {
+          await this.openPluginHost.setPluginEnabled(pluginId, cfgEntry.enabled);
+        }
+        if (cfgEntry.config && Object.keys(cfgEntry.config).length > 0) {
+          await this.openPluginHost.updatePluginConfig(pluginId, cfgEntry.config);
+        }
+      } catch {
+      }
+    }
+  }
   async importEncryptedConfigMigration(params) {
+    const rollbackSnapshot = this.buildConfigMigrationState();
     const { nextState, summary } = applyConfigMigration({
       envelopeOrPayload: params.envelopeOrPayload,
       passphrase: params.passphrase,
-      currentState: this.buildConfigMigrationState(),
+      currentState: rollbackSnapshot,
       conflictStrategy: params.conflictStrategy,
       selectedSections: params.selectedSections
     });
     const applied = new Set(summary.appliedSections);
-    if (applied.has("config")) {
-      this.configManager.update(nextState.config);
-    }
-    if (applied.has("priorityEntries")) {
-      this.priorityDirectory.replaceAll(nextState.priorityEntries);
-    }
-    if (applied.has("keywordAlerts")) {
-      this.keywordAlerts.replaceAll(nextState.keywordAlerts);
-    }
-    if (applied.has("contactMonitors")) {
-      this.contactMonitor.replaceAll(nextState.contactMonitors);
-    }
-    if (applied.has("groupSettings")) {
-      this.groupManager.updateSettings(nextState.groupSettings);
-    }
-    if (applied.has("templates") || applied.has("profiles")) {
-      this.templateProfileBroadcast.replaceTemplatesAndProfiles({
-        templates: applied.has("templates") ? nextState.templates : void 0,
-        profiles: applied.has("profiles") ? nextState.profiles : void 0
-      });
-    }
-    if (applied.has("forwarding")) {
-      this.forwardingRouter.replaceRules(nextState.forwarding.rules, {
-        defaultMode: nextState.forwarding.defaultMode,
-        defaultTargetJid: nextState.forwarding.defaultTargetJid
-      });
-    }
-    if (applied.has("workflows")) {
-      this.automationEngine.replaceWorkflows(nextState.workflows);
-    }
-    if (applied.has("smartResponder")) {
-      this.smartResponder.replaceAll(nextState.smartResponder);
-    }
-    if (applied.has("geminiAutoReply")) {
-      this.geminiAutoReply.replaceAll(nextState.geminiAutoReply);
-    }
-    if (applied.has("opsToolkit")) {
-      this.opsToolkit.replaceAll(nextState.opsToolkit);
-    }
-    if (applied.has("privateForwarder")) {
-      this.privateChatForwarder.replaceAll(nextState.privateForwarder);
-    }
-    if (applied.has("personalReminderTodo")) {
-      this.personalReminderTodo.replaceAll(nextState.personalReminderTodo);
-    }
-    if (applied.has("pluginConfigs")) {
-      for (const [pluginId, cfgEntry] of Object.entries(nextState.pluginConfigs)) {
-        try {
-          if (typeof cfgEntry.enabled === "boolean") {
-            await this.openPluginHost.setPluginEnabled(pluginId, cfgEntry.enabled);
+    try {
+      if (applied.has("config")) {
+        this.configManager.update(nextState.config);
+        this.priorityDirectory.syncFromConfig();
+      }
+      if (applied.has("priorityEntries")) {
+        this.priorityDirectory.replaceAll(nextState.priorityEntries);
+      }
+      if (applied.has("keywordAlerts")) {
+        this.keywordAlerts.replaceAll(nextState.keywordAlerts);
+      }
+      if (applied.has("contactMonitors")) {
+        this.contactMonitor.replaceAll(nextState.contactMonitors);
+      }
+      if (applied.has("groupSettings")) {
+        this.groupManager.updateSettings(nextState.groupSettings);
+      }
+      if (applied.has("templates") || applied.has("profiles")) {
+        this.templateProfileBroadcast.replaceTemplatesAndProfiles({
+          templates: applied.has("templates") ? nextState.templates : void 0,
+          profiles: applied.has("profiles") ? nextState.profiles : void 0
+        });
+      }
+      if (applied.has("forwarding")) {
+        this.forwardingRouter.replaceRules(nextState.forwarding.rules, {
+          defaultMode: nextState.forwarding.defaultMode,
+          defaultTargetJid: nextState.forwarding.defaultTargetJid
+        });
+      }
+      if (applied.has("workflows")) {
+        this.automationEngine.replaceWorkflows(nextState.workflows);
+      }
+      if (applied.has("smartResponder")) {
+        this.smartResponder.replaceAll(nextState.smartResponder);
+      }
+      if (applied.has("geminiAutoReply")) {
+        this.geminiAutoReply.replaceAll(nextState.geminiAutoReply);
+      }
+      if (applied.has("opsToolkit")) {
+        this.opsToolkit.replaceAll(nextState.opsToolkit);
+      }
+      if (applied.has("privateForwarder")) {
+        this.privateChatForwarder.replaceAll(nextState.privateForwarder);
+      }
+      if (applied.has("personalReminderTodo")) {
+        this.personalReminderTodo.replaceAll(nextState.personalReminderTodo);
+      }
+      if (params.simulateApplyFailureForTest) {
+        throw new Error("Simulasi kegagalan penyimpanan saat menerapkan konfigurasi.");
+      }
+      if (applied.has("pluginConfigs")) {
+        for (const [pluginId, cfgEntry] of Object.entries(nextState.pluginConfigs)) {
+          try {
+            if (typeof cfgEntry.enabled === "boolean") {
+              await this.openPluginHost.setPluginEnabled(pluginId, cfgEntry.enabled);
+            }
+            if (cfgEntry.config && Object.keys(cfgEntry.config).length > 0) {
+              await this.openPluginHost.updatePluginConfig(pluginId, cfgEntry.config);
+            }
+          } catch {
           }
-          if (cfgEntry.config && Object.keys(cfgEntry.config).length > 0) {
-            await this.openPluginHost.updatePluginConfig(pluginId, cfgEntry.config);
-          }
-        } catch {
         }
       }
+    } catch (err2) {
+      await this.restoreConfigMigrationSnapshot(rollbackSnapshot);
+      const msg = err2 instanceof Error ? err2.message : "Gagal menerapkan bundel migrasi konfigurasi.";
+      this.logger.push("ERROR", "BACKUP", `Penerapan migrasi gagal dan di-rollback: ${sanitizeLogText(msg)}`);
+      throw new ConfigMigrationError(
+        "APPLY_FAILED",
+        `Penerapan konfigurasi gagal sehingga seluruh perubahan dikembalikan ke snapshot lokal sebelumnya (${msg}).`
+      );
     }
+    this.lastConfigUpdatedAtMs = Date.now();
     this.securityAudit.record(
       "dashboard_api",
       "CONFIG_MIGRATION_IMPORTED",
@@ -350541,6 +351087,52 @@ _Balas dengan *${rem.confirmKeywords[0]}* untuk konfirmasi otomatis._` : "";
     );
     this.emitStatusUpdate();
     return summary;
+  }
+  exportEncryptedSessionTransfer(params) {
+    const res = exportEncryptedWhatsAppSession({
+      sessionDir: this.authManager.getSessionDirectory(),
+      passphrase: params.passphrase,
+      ownerConfirmedTransfer: params.ownerConfirmedTransfer,
+      sourceProduct: "CUYARA Core"
+    });
+    this.securityAudit.record(
+      "dashboard_api",
+      "WA_SESSION_TRANSFER_EXPORTED",
+      true,
+      `Exported encrypted WhatsApp session bundle (${res.fileName}, keys=${res.keyFilesCount})`
+    );
+    this.logger.push(
+      "SUCCESS",
+      "SECURITY",
+      `Bundel transfer sesi WhatsApp terenkripsi dibuat (${res.fileName}). Sesi perangkat saat ini tetap dipertahankan.`
+    );
+    return res;
+  }
+  async importEncryptedSessionTransfer(params) {
+    if (this.activeSocket || this.connectionState === "CONNECTED" || this.connectionState === "CONNECTING") {
+      await this.stopBot();
+    }
+    const result = importEncryptedWhatsAppSession({
+      sessionDir: this.authManager.getSessionDirectory(),
+      envelopeOrRaw: params.envelopeOrRaw,
+      passphrase: params.passphrase,
+      ownerConfirmedTransfer: params.ownerConfirmedTransfer,
+      simulateWriteFailureForTest: params.simulateWriteFailureForTest
+    });
+    this.authManager.restoreCredsFromBackupIfNeeded();
+    this.securityAudit.record(
+      "dashboard_api",
+      "WA_SESSION_TRANSFER_IMPORTED",
+      true,
+      `Imported WhatsApp session transfer (files=${result.appliedFilesCount}, account=${result.meIdMasked ?? "masked"})`
+    );
+    this.logger.push(
+      "SUCCESS",
+      "SECURITY",
+      `Bundel transfer sesi WhatsApp diterapkan (${result.appliedFilesCount} berkas). Jalankan Reconnect/Start untuk menguji sesi pada server WhatsApp.`
+    );
+    this.emitStatusUpdate();
+    return result;
   }
   getSecurityAuditLogs() {
     return this.securityAudit.list();
@@ -352905,6 +353497,12 @@ Buat JSON workflow dengan name, description, summary, trigger, conditionLogic (A
           `Auto-follow channel post-connect error: ${sanitizeLogText(err2 instanceof Error ? err2.message : "Unknown")}`
         );
       });
+      const effectiveDeviceContext = this.externalDeviceContextGetter?.() ?? this.getDeviceContext();
+      const locationOptInActive = currentCfg.locationOptInEnabled === true && effectiveDeviceContext.locationOptInEnabled === true;
+      const locationPermissionActive = locationOptInActive && effectiveDeviceContext.locationPermissionGranted === true;
+      const safeLocationLabel = locationPermissionActive ? sanitizeLocationLabel(
+        this.externalLocationLabelGetter?.() || effectiveDeviceContext.locationLabel
+      ) : void 0;
       void Promise.resolve(
         this.connectionNotifier.handleConnectionOpen(sock, {
           isSocketActive: isStillOpen,
@@ -352920,7 +353518,11 @@ Buat JSON workflow dengan name, description, summary, trigger, conditionLogic (A
             developerEnabled: currentCfg.reconnectNotifyDeveloperEnabled === true,
             developerNumber: currentCfg.reconnectNotifyDeveloperNumber ?? "",
             forwardTargetMode: currentCfg.forwardTargetMode,
-            forwardTargetJid: currentCfg.forwardTargetJid
+            forwardTargetJid: currentCfg.forwardTargetJid,
+            locationOptInEnabled: locationOptInActive,
+            locationPermissionGranted: locationPermissionActive,
+            locationLabel: safeLocationLabel,
+            locationCoordinates: null
           }
         })
       ).then(() => {
@@ -355104,7 +355706,7 @@ var BotAccessDeniedError = class extends Error {
   }
 };
 var MultiBotManager = class {
-  constructor(storageRootDir = process.env.BOT_STORAGE_DIR || import_node_path41.default.resolve(process.cwd(), "data", "core")) {
+  constructor(storageRootDir = process.env.BOT_STORAGE_DIR || import_node_path42.default.resolve(process.cwd(), "data", "core")) {
     this.sharedForwardedDedup = /* @__PURE__ */ new Set();
     this.lanDashboardController = null;
     this.remoteControlManager = null;
@@ -355121,8 +355723,8 @@ var MultiBotManager = class {
     this.botStatusListeners = /* @__PURE__ */ new Set();
     this.botQrListeners = /* @__PURE__ */ new Set();
     this.botLogListeners = /* @__PURE__ */ new Set();
-    this.storageRootDir = import_node_path41.default.resolve(storageRootDir);
-    import_node_fs45.default.mkdirSync(this.storageRootDir, { recursive: true });
+    this.storageRootDir = import_node_path42.default.resolve(storageRootDir);
+    import_node_fs46.default.mkdirSync(this.storageRootDir, { recursive: true });
     registerTempFallbackRoot(this.storageRootDir);
     this.registryPath = resolveSafeSubpath(this.storageRootDir, "bots.json");
     this.globalConfigPath = resolveSafeSubpath(this.storageRootDir, "global-config.json");
@@ -355262,13 +355864,13 @@ var MultiBotManager = class {
     };
   }
   loadGlobalConfig() {
-    if (!import_node_fs45.default.existsSync(this.globalConfigPath)) {
+    if (!import_node_fs46.default.existsSync(this.globalConfigPath)) {
       const initial = this.cloneConfig(DEFAULT_SERVER_CONFIG);
       this.writeJsonAtomic(this.globalConfigPath, initial);
       return initial;
     }
     try {
-      const rawParsed = JSON.parse(import_node_fs45.default.readFileSync(this.globalConfigPath, "utf8"));
+      const rawParsed = JSON.parse(import_node_fs46.default.readFileSync(this.globalConfigPath, "utf8"));
       const parsed = pickSafeParsedConfigObject(rawParsed);
       const migrated = {
         ...this.cloneConfig(DEFAULT_SERVER_CONFIG),
@@ -355304,7 +355906,7 @@ var MultiBotManager = class {
     atomicWriteFileWithFsync(filePath, JSON.stringify(data, null, 2));
   }
   loadRegistry() {
-    if (!import_node_fs45.default.existsSync(this.registryPath)) {
+    if (!import_node_fs46.default.existsSync(this.registryPath)) {
       this.activeBotId = "default";
       this.registryRecords = [
         {
@@ -355320,7 +355922,7 @@ var MultiBotManager = class {
       return;
     }
     try {
-      const parsed = JSON.parse(import_node_fs45.default.readFileSync(this.registryPath, "utf8"));
+      const parsed = JSON.parse(import_node_fs46.default.readFileSync(this.registryPath, "utf8"));
       const list = Array.isArray(parsed.bots) ? parsed.bots : [];
       if (!list.some((b) => b.id === "default")) {
         list.unshift({
@@ -355368,7 +355970,7 @@ var MultiBotManager = class {
     if (existing) return existing;
     const usersRoot = resolveSafeSubpath(this.storageRootDir, "users");
     const tenantRoot = resolveSafeSubpath(usersRoot, cleanUid);
-    import_node_fs45.default.mkdirSync(tenantRoot, { recursive: true });
+    import_node_fs46.default.mkdirSync(tenantRoot, { recursive: true });
     const tenantLogger = new StructuredBotLogger(120, { botId: `tenant_${cleanUid}`, botLabel: cleanUid });
     const secretCrypto = new SecretCrypto(tenantRoot);
     const aiSettings = new AiSettingsManager(tenantRoot, secretCrypto, tenantLogger);
@@ -355407,12 +356009,12 @@ var MultiBotManager = class {
     if (cleanUid !== "admin") {
       const tenant = this.getTenantScope(cleanUid);
       const userBotsRoot = resolveSafeSubpath(tenant.rootDir, "bots");
-      import_node_fs45.default.mkdirSync(userBotsRoot, { recursive: true });
+      import_node_fs46.default.mkdirSync(userBotsRoot, { recursive: true });
       return resolveSafeSubpath(userBotsRoot, safeBotId);
     }
     if (safeBotId === "default") return this.storageRootDir;
     const botsRoot = resolveSafeSubpath(this.storageRootDir, "bots");
-    import_node_fs45.default.mkdirSync(botsRoot, { recursive: true });
+    import_node_fs46.default.mkdirSync(botsRoot, { recursive: true });
     return resolveSafeSubpath(botsRoot, safeBotId);
   }
   createRuntimeForRecord(rec) {
@@ -355436,6 +356038,7 @@ var MultiBotManager = class {
       sharedStudentWorkspace: tenant.studentWorkspace,
       sharedRootDir: tenant.rootDir,
       getDeviceLocationLabel: () => this.deviceContext.locationLabel,
+      getSharedDeviceContext: () => ({ ...this.deviceContext }),
       telemetryBus: this.telemetryBus,
       sharedIncidentTraceStore: this.incidentTraceStore,
       getSanitizedDiagnosticReport: () => this.runtimeIntelligence.buildSanitizedDiagnosticReport()
@@ -355482,21 +356085,23 @@ var MultiBotManager = class {
     return this.incidentTraceStore;
   }
   loadDeviceContext() {
-    if (!import_node_fs45.default.existsSync(this.deviceContextPath)) {
+    if (!import_node_fs46.default.existsSync(this.deviceContextPath)) {
       return {
         locationLabel: "Lokasi tidak tersedia",
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: "NONE",
         updatedAtMs: Date.now()
       };
     }
     try {
       const parsed = JSON.parse(
-        import_node_fs45.default.readFileSync(this.deviceContextPath, "utf8")
+        import_node_fs46.default.readFileSync(this.deviceContextPath, "utf8")
       );
       return {
         locationLabel: sanitizeLocationLabel(parsed.locationLabel),
         locationPermissionGranted: Boolean(parsed.locationPermissionGranted),
+        locationOptInEnabled: Boolean(parsed.locationOptInEnabled),
         source: parsed.source === "ANDROID_GEOCODER" || parsed.source === "WEB_PREVIEW" ? parsed.source : "NONE",
         updatedAtMs: typeof parsed.updatedAtMs === "number" && Number.isFinite(parsed.updatedAtMs) ? parsed.updatedAtMs : Date.now()
       };
@@ -355504,6 +356109,7 @@ var MultiBotManager = class {
       return {
         locationLabel: "Lokasi tidak tersedia",
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: "NONE",
         updatedAtMs: Date.now()
       };
@@ -355516,16 +356122,30 @@ var MultiBotManager = class {
     if (typeof input.locationLabel === "string" && /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(input.locationLabel)) {
       throw new Error("Koordinat GPS mentah tidak diizinkan; hanya label kota/wilayah yang boleh disimpan.");
     }
+    const optedOutExplicitly = input.locationOptInEnabled === false;
+    const nextOptIn = typeof input.locationOptInEnabled === "boolean" ? input.locationOptInEnabled : this.deviceContext.locationOptInEnabled;
     const next = {
-      locationLabel: sanitizeLocationLabel(
+      locationLabel: optedOutExplicitly ? "Lokasi tidak tersedia" : sanitizeLocationLabel(
         input.locationLabel !== void 0 ? input.locationLabel : this.deviceContext.locationLabel
       ),
-      locationPermissionGranted: typeof input.locationPermissionGranted === "boolean" ? input.locationPermissionGranted : this.deviceContext.locationPermissionGranted,
-      source: input.source === "ANDROID_GEOCODER" || input.source === "WEB_PREVIEW" || input.source === "NONE" ? input.source : this.deviceContext.source,
+      locationPermissionGranted: optedOutExplicitly ? false : typeof input.locationPermissionGranted === "boolean" ? input.locationPermissionGranted : this.deviceContext.locationPermissionGranted,
+      locationOptInEnabled: nextOptIn,
+      source: optedOutExplicitly ? "NONE" : input.source === "ANDROID_GEOCODER" || input.source === "WEB_PREVIEW" || input.source === "NONE" ? input.source : this.deviceContext.source,
       updatedAtMs: Date.now()
     };
     this.deviceContext = next;
     this.writeJsonAtomic(this.deviceContextPath, next);
+    if (typeof input.locationOptInEnabled === "boolean") {
+      if (Boolean(this.globalConfig.locationOptInEnabled) !== nextOptIn) {
+        this.globalConfig = { ...this.globalConfig, locationOptInEnabled: nextOptIn };
+        this.writeJsonAtomic(this.globalConfigPath, this.globalConfig);
+      }
+      for (const rt of this.runtimes.values()) {
+        if (Boolean(rt.getConfig().locationOptInEnabled) !== nextOptIn) {
+          rt.updateConfig({ locationOptInEnabled: nextOptIn });
+        }
+      }
+    }
     return { ...next };
   }
   getSharedForwardedDedup() {
@@ -355564,17 +356184,17 @@ var MultiBotManager = class {
   loadOrCreateHostInstanceUid() {
     const uidPath = resolveSafeSubpath(this.storageRootDir, ".cuyara_host_uid");
     try {
-      if (import_node_fs45.default.existsSync(uidPath)) {
-        const existing = import_node_fs45.default.readFileSync(uidPath, "utf8").trim();
+      if (import_node_fs46.default.existsSync(uidPath)) {
+        const existing = import_node_fs46.default.readFileSync(uidPath, "utf8").trim();
         if (/^inst_[a-f0-9]{24,64}$/i.test(existing)) {
           return existing;
         }
       }
     } catch {
     }
-    const generated = `inst_${import_node_crypto28.default.randomBytes(16).toString("hex")}`;
+    const generated = `inst_${import_node_crypto29.default.randomBytes(16).toString("hex")}`;
     try {
-      import_node_fs45.default.writeFileSync(uidPath, generated, { encoding: "utf8", mode: 384 });
+      import_node_fs46.default.writeFileSync(uidPath, generated, { encoding: "utf8", mode: 384 });
     } catch {
     }
     return generated;
@@ -355618,7 +356238,7 @@ var MultiBotManager = class {
     try {
       const usersRoot = resolveSafeSubpath(this.storageRootDir, "users");
       const tenantRoot = resolveSafeSubpath(usersRoot, cleanUid);
-      return import_node_fs45.default.existsSync(tenantRoot);
+      return import_node_fs46.default.existsSync(tenantRoot);
     } catch {
       return false;
     }
@@ -355694,6 +356314,13 @@ var MultiBotManager = class {
       privacySettings: nextPrivacy
     };
     this.writeJsonAtomic(this.globalConfigPath, this.globalConfig);
+    if (typeof safePatch.locationOptInEnabled === "boolean") {
+      if (safePatch.locationOptInEnabled === false) {
+        this.updateDeviceContext({ locationOptInEnabled: false });
+      } else if (this.deviceContext.locationOptInEnabled !== true) {
+        this.updateDeviceContext({ locationOptInEnabled: true });
+      }
+    }
     if (applyToExistingBots) {
       for (const rt of this.runtimes.values()) {
         rt.updateConfig(safePatch);
@@ -355736,7 +356363,7 @@ var MultiBotManager = class {
     };
     const tenant = this.getTenantScope(ownerUserId);
     const workspaceDir = this.getWorkspaceDirForBot(rec.id, ownerUserId);
-    import_node_fs45.default.mkdirSync(workspaceDir, { recursive: true });
+    import_node_fs46.default.mkdirSync(workspaceDir, { recursive: true });
     const runtime = new WhatsAppBotRuntime(workspaceDir, {
       botId: rec.id,
       botLabel: rec.label,
@@ -355907,10 +356534,10 @@ var MultiBotManager = class {
     const workspaceDir = this.getWorkspaceDirForBot(safeBotId, ownerUid);
     if (workspaceDir !== this.storageRootDir) {
       unregisterTempFallbackRoot(workspaceDir);
-      if (import_node_fs45.default.existsSync(workspaceDir)) {
-        import_node_fs45.default.rmSync(workspaceDir, { recursive: true, force: true });
+      if (import_node_fs46.default.existsSync(workspaceDir)) {
+        import_node_fs46.default.rmSync(workspaceDir, { recursive: true, force: true });
       }
-      if (import_node_fs45.default.existsSync(workspaceDir)) {
+      if (import_node_fs46.default.existsSync(workspaceDir)) {
         throw new Error(`Gagal menghapus seluruh direktori sesi bot "${safeBotId}".`);
       }
     }
@@ -356259,10 +356886,10 @@ var MultiBotManager = class {
 };
 
 // server/remoteControlManager.ts
-var import_node_crypto29 = __toESM(require("node:crypto"), 1);
-var import_node_fs46 = __toESM(require("node:fs"), 1);
+var import_node_crypto30 = __toESM(require("node:crypto"), 1);
+var import_node_fs47 = __toESM(require("node:fs"), 1);
 var import_node_net5 = __toESM(require("node:net"), 1);
-var import_node_path42 = __toESM(require("node:path"), 1);
+var import_node_path43 = __toESM(require("node:path"), 1);
 var import_qrcode3 = __toESM(require_lib6(), 1);
 var REMOTE_DEVICES_FILE = "remote-control-devices.enc";
 var DEFAULT_PAIRING_TTL_MIN2 = 24 * 60;
@@ -356304,18 +356931,18 @@ function validateStrictRemoteHostId(rawHostId) {
   return { ok: true, hostId: normalized };
 }
 function sha256Hex3(raw) {
-  return import_node_crypto29.default.createHash("sha256").update(raw, "utf8").digest("hex");
+  return import_node_crypto30.default.createHash("sha256").update(raw, "utf8").digest("hex");
 }
 function timingSafeHexEqual2(a, b) {
   if (!a || !b) return false;
   const bufA = Buffer.from(a, "utf8");
   const bufB = Buffer.from(b, "utf8");
   if (bufA.length !== bufB.length) return false;
-  return import_node_crypto29.default.timingSafeEqual(bufA, bufB);
+  return import_node_crypto30.default.timingSafeEqual(bufA, bufB);
 }
 function generateHumanSafeChars2(length) {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes = import_node_crypto29.default.randomBytes(length);
+  const bytes = import_node_crypto30.default.randomBytes(length);
   let out = "";
   for (let i3 = 0; i3 < length; i3 += 1) {
     out += alphabet[bytes[i3] % alphabet.length];
@@ -356327,7 +356954,7 @@ function computeJwkFingerprint(jwk) {
   return sha256Hex3(canonical).slice(0, 16);
 }
 function generateHostIdentityKeypair() {
-  const { publicKey, privateKey } = import_node_crypto29.default.generateKeyPairSync("ec", {
+  const { publicKey, privateKey } = import_node_crypto30.default.generateKeyPairSync("ec", {
     namedCurve: "P-256"
   });
   const publicKeyJwk = publicKey.export({ format: "jwk" });
@@ -356495,8 +357122,8 @@ var RemoteControlManager = class {
     this.activeSessionTokenExpiresAtMs = null;
     this.authStatus = "PROVISIONING_REQUIRED";
     this.authStatusReason = null;
-    this.storageRootDir = import_node_path42.default.resolve(storageRootDir);
-    import_node_fs46.default.mkdirSync(this.storageRootDir, { recursive: true });
+    this.storageRootDir = import_node_path43.default.resolve(storageRootDir);
+    import_node_fs47.default.mkdirSync(this.storageRootDir, { recursive: true });
     this.filePath = resolveSafeSubpath(this.storageRootDir, REMOTE_DEVICES_FILE);
     this.cryptoBox = new SecretCrypto(this.storageRootDir);
     this.state = this.loadState();
@@ -356520,7 +357147,7 @@ var RemoteControlManager = class {
     return cfg.lastProvisionedAtMs ? "SECURE" : "PROVISIONING_REQUIRED";
   }
   buildDefaultState() {
-    const hostSuffix = import_node_crypto29.default.randomBytes(6).toString("hex");
+    const hostSuffix = import_node_crypto30.default.randomBytes(6).toString("hex");
     const kp = generateHostIdentityKeypair();
     return {
       version: 1,
@@ -356531,7 +357158,7 @@ var RemoteControlManager = class {
         publicOriginUrl: CANONICAL_REMOTE_PROXY_ORIGIN,
         hostId: `cuyara-${hostSuffix}`,
         hostLabel: "CUYARA Core Host",
-        relaySecret: import_node_crypto29.default.randomBytes(24).toString("base64url"),
+        relaySecret: import_node_crypto30.default.randomBytes(24).toString("base64url"),
         hostPublicKeyJwk: kp.publicKeyJwk,
         hostPrivateKeyPem: kp.privateKeyPem,
         credentialFingerprint: kp.fingerprint,
@@ -356549,13 +357176,13 @@ var RemoteControlManager = class {
   }
   loadState() {
     const defaults = this.buildDefaultState();
-    if (!import_node_fs46.default.existsSync(this.filePath)) return defaults;
+    if (!import_node_fs47.default.existsSync(this.filePath)) return defaults;
     if (!this.cryptoBox.isAvailable()) {
       this.storageLoadFailed = true;
       return defaults;
     }
     try {
-      const rawEnc = import_node_fs46.default.readFileSync(this.filePath, "utf8").trim();
+      const rawEnc = import_node_fs47.default.readFileSync(this.filePath, "utf8").trim();
       if (!rawEnc) return defaults;
       const parsed = JSON.parse(this.cryptoBox.decrypt(rawEnc));
       this.storageLoadFailed = false;
@@ -356617,7 +357244,7 @@ var RemoteControlManager = class {
   }
   saveState(notify = true) {
     this.cryptoBox.assertAvailable();
-    if (this.storageLoadFailed && import_node_fs46.default.existsSync(this.filePath)) {
+    if (this.storageLoadFailed && import_node_fs47.default.existsSync(this.filePath)) {
       throw new SecretCryptoUnavailableError(
         "Berkas perangkat remote terenkripsi tidak dapat dibaca; penulisan ditolak agar data perangkat tidak tertimpa.",
         "DECRYPT_FAILED",
@@ -356627,8 +357254,8 @@ var RemoteControlManager = class {
     this.pruneCollections(Date.now());
     const encrypted = this.cryptoBox.encrypt(JSON.stringify(this.state));
     const tmp = `${this.filePath}.tmp`;
-    import_node_fs46.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
-    import_node_fs46.default.renameSync(tmp, this.filePath);
+    import_node_fs47.default.writeFileSync(tmp, encrypted, { encoding: "utf8", mode: 384 });
+    import_node_fs47.default.renameSync(tmp, this.filePath);
     if (notify) {
       this.notifyListeners();
     }
@@ -356734,7 +357361,7 @@ var RemoteControlManager = class {
     const pem = this.state.config.hostPrivateKeyPem;
     if (!pem) return null;
     try {
-      const sig = import_node_crypto29.default.sign("sha256", Buffer.from(payload, "utf8"), {
+      const sig = import_node_crypto30.default.sign("sha256", Buffer.from(payload, "utf8"), {
         key: pem,
         dsaEncoding: "ieee-p1363"
       });
@@ -356765,7 +357392,7 @@ var RemoteControlManager = class {
     }
   }
   rotateHostCredentials() {
-    return this.rotateHostCredentialsWithProof(Date.now(), import_node_crypto29.default.randomBytes(12).toString("hex")).config;
+    return this.rotateHostCredentialsWithProof(Date.now(), import_node_crypto30.default.randomBytes(12).toString("hex")).config;
   }
   rotateHostCredentialsWithProof(timestamp, nonce) {
     this.cryptoBox.assertAvailable();
@@ -356775,7 +357402,7 @@ var RemoteControlManager = class {
     let oldSignature = null;
     if (prevPem) {
       try {
-        oldSignature = import_node_crypto29.default.sign(
+        oldSignature = import_node_crypto30.default.sign(
           "sha256",
           Buffer.from(`rotate-old:${hostId}:${kp.fingerprint}:${timestamp}:${nonce}`, "utf8"),
           { key: prevPem, dsaEncoding: "ieee-p1363" }
@@ -356784,7 +357411,7 @@ var RemoteControlManager = class {
         oldSignature = null;
       }
     }
-    const newSignature = import_node_crypto29.default.sign(
+    const newSignature = import_node_crypto30.default.sign(
       "sha256",
       Buffer.from(`rotate-new:${hostId}:${kp.fingerprint}:${timestamp}:${nonce}`, "utf8"),
       { key: kp.privateKeyPem, dsaEncoding: "ieee-p1363" }
@@ -356795,7 +357422,7 @@ var RemoteControlManager = class {
     this.state.config.hostPrivateKeyPem = kp.privateKeyPem;
     this.state.config.credentialFingerprint = kp.fingerprint;
     this.state.config.credentialVersion = prevVersion + 1;
-    this.state.config.relaySecret = import_node_crypto29.default.randomBytes(24).toString("base64url");
+    this.state.config.relaySecret = import_node_crypto30.default.randomBytes(24).toString("base64url");
     this.state.config.lastRotatedAtMs = now;
     this.state.config.updatedAtMs = now;
     this.activeSessionToken = null;
@@ -356921,7 +357548,7 @@ var RemoteControlManager = class {
     let nextCredVersion = cur.credentialVersion ?? 1;
     let nextRotatedAt = cur.lastRotatedAtMs ?? null;
     if (input.regenerateRelaySecret) {
-      nextSecret = import_node_crypto29.default.randomBytes(24).toString("base64url");
+      nextSecret = import_node_crypto30.default.randomBytes(24).toString("base64url");
       nextKp = generateHostIdentityKeypair();
       nextCredVersion += 1;
       nextRotatedAt = Date.now();
@@ -357062,7 +357689,7 @@ var RemoteControlManager = class {
       qrDataUrl = null;
     }
     const challenge = {
-      pairingId: `rpair_${import_node_crypto29.default.randomBytes(6).toString("hex")}`,
+      pairingId: `rpair_${import_node_crypto30.default.randomBytes(6).toString("hex")}`,
       pairingCode,
       qrDataUrl,
       claimUrl,
@@ -357156,8 +357783,8 @@ var RemoteControlManager = class {
     const rawHours = Number(input.ttlHours ?? DEFAULT_DEVICE_TTL_HOURS);
     const ttlHours = Number.isFinite(rawHours) ? Math.max(MIN_DEVICE_TTL_HOURS, Math.min(MAX_DEVICE_TTL_HOURS, Math.floor(rawHours))) : DEFAULT_DEVICE_TTL_HOURS;
     const uaHints = parseUserAgentHints(input.userAgent);
-    const deviceId = `rdev_${import_node_crypto29.default.randomBytes(6).toString("hex")}`;
-    const rawToken = `cyr_${import_node_crypto29.default.randomBytes(28).toString("base64url")}`;
+    const deviceId = `rdev_${import_node_crypto30.default.randomBytes(6).toString("hex")}`;
+    const rawToken = `cyr_${import_node_crypto30.default.randomBytes(28).toString("base64url")}`;
     const deviceName = String(input.deviceName ?? "").trim().slice(0, 60) || matched.deviceLabel;
     const deviceRec = {
       deviceId,
@@ -357236,7 +357863,7 @@ var RemoteControlManager = class {
     if (!target || target.revokedAtMs !== null || now >= target.expiresAtMs) {
       throw new Error("Sesi perangkat remote sudah tidak aktif atau dicabut.");
     }
-    const nextToken = `cyr_${import_node_crypto29.default.randomBytes(28).toString("base64url")}`;
+    const nextToken = `cyr_${import_node_crypto30.default.randomBytes(28).toString("base64url")}`;
     target.tokenHash = sha256Hex3(nextToken);
     target.tokenPreview = `${nextToken.slice(0, 8)}\u2022\u2022\u2022\u2022${nextToken.slice(-4)}`;
     target.tokenVersion += 1;
@@ -357403,7 +358030,7 @@ var RemoteControlManager = class {
   }
   recordAudit(entry) {
     const next = {
-      id: `ra_${Date.now().toString(36)}_${import_node_crypto29.default.randomBytes(3).toString("hex")}`,
+      id: `ra_${Date.now().toString(36)}_${import_node_crypto30.default.randomBytes(3).toString("hex")}`,
       timestampMs: Date.now(),
       deviceId: sanitizeLogText(entry.deviceId).slice(0, 48),
       deviceName: sanitizeLogText(entry.deviceName).slice(0, 60),
@@ -357449,8 +358076,8 @@ var RemoteControlManager = class {
 };
 
 // server/cookieSession.ts
-var import_node_crypto30 = __toESM(require("node:crypto"), 1);
-var import_node_fs47 = __toESM(require("node:fs"), 1);
+var import_node_crypto31 = __toESM(require("node:crypto"), 1);
+var import_node_fs48 = __toESM(require("node:fs"), 1);
 var DEFAULT_COOKIE_MAX_AGE_SEC = 7 * 24 * 3600;
 var SAFE_METHODS = /* @__PURE__ */ new Set(["GET", "HEAD", "OPTIONS"]);
 function toBase64Url3(buf) {
@@ -357516,27 +358143,27 @@ function parseCookieHeaderMap(cookieHeader) {
 var CuyaraCookieSessionManager = class {
   constructor(storageRootDir) {
     const secret = this.resolveCookieSecret(storageRootDir);
-    this.aesKey = import_node_crypto30.default.createHash("sha256").update("cuyara-http-cookie-seal-v1:").update(secret).digest();
+    this.aesKey = import_node_crypto31.default.createHash("sha256").update("cuyara-http-cookie-seal-v1:").update(secret).digest();
   }
   resolveCookieSecret(storageRootDir) {
     const envSecret = String(process.env.CUYARA_SESSION_SECRET ?? "").trim();
     if (envSecret.length >= 16) {
-      return import_node_crypto30.default.createHash("sha256").update(envSecret, "utf8").digest();
+      return import_node_crypto31.default.createHash("sha256").update(envSecret, "utf8").digest();
     }
     const keyPath = resolveSafeSubpath(storageRootDir, ".cuyara_session.key");
-    if (import_node_fs47.default.existsSync(keyPath)) {
+    if (import_node_fs48.default.existsSync(keyPath)) {
       try {
-        const hex = import_node_fs47.default.readFileSync(keyPath, "utf8").trim();
+        const hex = import_node_fs48.default.readFileSync(keyPath, "utf8").trim();
         if (/^[a-f0-9]{64}$/i.test(hex)) {
           return Buffer.from(hex, "hex");
         }
       } catch {
       }
     }
-    const generated = import_node_crypto30.default.randomBytes(32);
+    const generated = import_node_crypto31.default.randomBytes(32);
     try {
-      import_node_fs47.default.mkdirSync(storageRootDir, { recursive: true });
-      import_node_fs47.default.writeFileSync(keyPath, generated.toString("hex"), { encoding: "utf8", mode: 384 });
+      import_node_fs48.default.mkdirSync(storageRootDir, { recursive: true });
+      import_node_fs48.default.writeFileSync(keyPath, generated.toString("hex"), { encoding: "utf8", mode: 384 });
     } catch {
     }
     return generated;
@@ -357558,8 +358185,8 @@ var CuyaraCookieSessionManager = class {
       iat: now,
       exp: now + maxAgeSec * 1e3
     };
-    const iv = import_node_crypto30.default.randomBytes(12);
-    const cipher = import_node_crypto30.default.createCipheriv("aes-256-gcm", this.aesKey, iv);
+    const iv = import_node_crypto31.default.randomBytes(12);
+    const cipher = import_node_crypto31.default.createCipheriv("aes-256-gcm", this.aesKey, iv);
     cipher.setAAD(Buffer.from(`cuyara-cookie-v1:${cookieName}`, "utf8"));
     const encrypted = Buffer.concat([
       cipher.update(JSON.stringify(full), "utf8"),
@@ -357581,7 +358208,7 @@ var CuyaraCookieSessionManager = class {
       const encrypted = fromBase64Url3(parts[2]);
       const tag = fromBase64Url3(parts[3]);
       if (iv.length !== 12 || tag.length !== 16) return null;
-      const decipher = import_node_crypto30.default.createDecipheriv("aes-256-gcm", this.aesKey, iv);
+      const decipher = import_node_crypto31.default.createDecipheriv("aes-256-gcm", this.aesKey, iv);
       decipher.setAAD(Buffer.from(`cuyara-cookie-v1:${cookieName}`, "utf8"));
       decipher.setAuthTag(tag);
       const plain = Buffer.concat([decipher.update(encrypted), decipher.final()]).toString("utf8");
@@ -357733,6 +358360,7 @@ function isSensitiveOwnerRoute(method, pathName, isLanClient = false, isRemoteCl
     return true;
   }
   if (m2 === "POST" && pathName.startsWith("/bot/migration/")) return true;
+  if (m2 === "POST" && pathName.startsWith("/bot/session/transfer/")) return true;
   if (m2 === "DELETE" && /^\/bot\/backups\/[^/]+$/.test(pathName)) return true;
   if (m2 === "GET" && /^\/bot\/backups\/[^/]+\/download$/.test(pathName)) return true;
   if (m2 === "GET" && pathName === "/bot/vault/export") return true;
@@ -357934,7 +358562,7 @@ function timingSafeStringEqual(a, b) {
   const bufA = Buffer.from(a, "utf8");
   const bufB = Buffer.from(b, "utf8");
   if (bufA.length !== bufB.length) return false;
-  return import_node_crypto31.default.timingSafeEqual(bufA, bufB);
+  return import_node_crypto32.default.timingSafeEqual(bufA, bufB);
 }
 function isMediaTicketPath(pathName) {
   return /^\/bot\/media\/[^/]+\/file$/.test(pathName) || /^\/bot\/media\/[^/]+\/thumb$/.test(pathName) || /^\/bot\/qr\/[^/]+\/file$/.test(pathName) || /^\/bot\/qr-media\/[^/]+$/.test(pathName) || /^\/bot\/pdf\/[^/]+\/file$/.test(pathName) || /^\/bot\/backups\/[^/]+\/download$/.test(pathName) || /^\/bot\/store\/media\/[^/]+$/.test(pathName) || pathName === "/bot/payments/static-qris/file" || /^\/bot\/assets\/[^/]+\/local$/.test(pathName) || /^\/bot\/media\/sticker-audio\/[^/]+\/file$/.test(pathName) || /^\/bot\/vault\/items\/[^/]+\/file$/.test(pathName);
@@ -357961,12 +358589,12 @@ function parseOptionalInt(value) {
 }
 function pruneThumbCacheDir(cacheDir) {
   try {
-    const names = import_node_fs48.default.readdirSync(cacheDir);
+    const names = import_node_fs49.default.readdirSync(cacheDir);
     if (names.length <= MAX_THUMB_CACHE_FILES) return;
     const stats = names.map((name) => {
-      const filePath = import_node_path43.default.join(cacheDir, name);
+      const filePath = import_node_path44.default.join(cacheDir, name);
       try {
-        const st = import_node_fs48.default.statSync(filePath);
+        const st = import_node_fs49.default.statSync(filePath);
         return { filePath, mtimeMs: st.mtimeMs };
       } catch {
         return null;
@@ -357975,7 +358603,7 @@ function pruneThumbCacheDir(cacheDir) {
     const excess = stats.length - Math.floor(MAX_THUMB_CACHE_FILES * 0.8);
     for (let i3 = 0; i3 < excess; i3 += 1) {
       try {
-        import_node_fs48.default.unlinkSync(stats[i3].filePath);
+        import_node_fs49.default.unlinkSync(stats[i3].filePath);
       } catch {
       }
     }
@@ -357989,9 +358617,9 @@ async function getOrCreateFfmpegThumbnail(params) {
   const cacheDir = resolveSafeSubpath(downloadsBaseDir, ".thumb_cache");
   const fileName = `${cacheKey}.jpg`;
   const thumbPath = resolveSafeSubpath(cacheDir, fileName);
-  if (import_node_fs48.default.existsSync(thumbPath)) {
+  if (import_node_fs49.default.existsSync(thumbPath)) {
     try {
-      const st = import_node_fs48.default.statSync(thumbPath);
+      const st = import_node_fs49.default.statSync(thumbPath);
       if (st.size > 0) return thumbPath;
     } catch {
     }
@@ -358003,7 +358631,7 @@ async function getOrCreateFfmpegThumbnail(params) {
   const job = (async () => {
     const tmpPath = `${thumbPath}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 6)}.tmp.jpg`;
     try {
-      import_node_fs48.default.mkdirSync(cacheDir, { recursive: true });
+      import_node_fs49.default.mkdirSync(cacheDir, { recursive: true });
       const scaleFilter = `scale='min(${width},iw)':-2:force_original_aspect_ratio=decrease`;
       const args = kind === "VIDEO" ? [
         "-y",
@@ -358031,10 +358659,10 @@ async function getOrCreateFfmpegThumbnail(params) {
         tmpPath
       ];
       await runMediaCommand("ffmpeg", args, { timeoutMs: 8e3 });
-      if (import_node_fs48.default.existsSync(tmpPath)) {
-        const st = import_node_fs48.default.statSync(tmpPath);
+      if (import_node_fs49.default.existsSync(tmpPath)) {
+        const st = import_node_fs49.default.statSync(tmpPath);
         if (st.size > 0) {
-          import_node_fs48.default.renameSync(tmpPath, thumbPath);
+          import_node_fs49.default.renameSync(tmpPath, thumbPath);
           pruneThumbCacheDir(cacheDir);
           return thumbPath;
         }
@@ -358044,8 +358672,8 @@ async function getOrCreateFfmpegThumbnail(params) {
       return null;
     } finally {
       try {
-        if (import_node_fs48.default.existsSync(tmpPath)) {
-          import_node_fs48.default.unlinkSync(tmpPath);
+        if (import_node_fs49.default.existsSync(tmpPath)) {
+          import_node_fs49.default.unlinkSync(tmpPath);
         }
       } catch {
       }
@@ -358059,7 +358687,7 @@ function createBotApiRouter(runtimeOrManager, options) {
   const router = import_express.default.Router();
   router.use((req, res, next) => {
     const rawId = typeof req.headers["x-cuyara-request-id"] === "string" ? req.headers["x-cuyara-request-id"].trim() : "";
-    const safeId = /^[A-Za-z0-9_-]{4,64}$/.test(rawId) ? rawId : `srv-${import_node_crypto31.default.randomBytes(4).toString("hex")}`;
+    const safeId = /^[A-Za-z0-9_-]{4,64}$/.test(rawId) ? rawId : `srv-${import_node_crypto32.default.randomBytes(4).toString("hex")}`;
     res.setHeader("x-cuyara-request-id", safeId);
     next();
   });
@@ -358072,7 +358700,7 @@ function createBotApiRouter(runtimeOrManager, options) {
   const remoteTunnelClient = options?.remoteTunnelClient ?? null;
   const internalRemoteTunnelSecret = String(options?.internalRemoteTunnelSecret ?? "").trim();
   const runtimeIntelligence = manager?.getRuntimeIntelligence() ?? null;
-  const storageDirForCookies = manager?.getStorageRootDir() ?? import_node_path43.default.resolve(process.cwd(), "data");
+  const storageDirForCookies = manager?.getStorageRootDir() ?? import_node_path44.default.resolve(process.cwd(), "data");
   const cookieSessions = options?.cookieSessions ?? new CuyaraCookieSessionManager(storageDirForCookies);
   const configuredAllowedOrigins = options?.allowedOrigins ?? /* @__PURE__ */ new Set();
   const isProdEnv = process.env.NODE_ENV === "production";
@@ -358167,7 +358795,7 @@ function createBotApiRouter(runtimeOrManager, options) {
   const authRateMap = /* @__PURE__ */ new Map();
   const checkAuthRateLimit = (req, res) => {
     const authReq = req;
-    const key = authReq.isRemoteClient ? `remote:${import_node_crypto31.default.createHash("sha256").update(
+    const key = authReq.isRemoteClient ? `remote:${import_node_crypto32.default.createHash("sha256").update(
       String(
         req.headers["x-cuyara-remote-client-ip"] ?? req.socket?.remoteAddress ?? req.ip ?? "remote"
       )
@@ -358527,7 +359155,7 @@ function createBotApiRouter(runtimeOrManager, options) {
           return;
         }
       } else if (scope === "OPERATOR" && !isReadMethod) {
-        const adminOnlyMutation = req.path.startsWith("/dashboard/lan/") && req.path !== "/dashboard/lan/pairings/claim" || req.path.startsWith("/remote/") || req.path === "/bots/global-config" || m2 === "POST" && req.path === "/bots" || /^\/bots\/[^/]+$/.test(req.path) || /^\/bots\/[^/]+\/(config|session)$/.test(req.path) || req.path === "/bot/config" || req.path === "/bot/session" || req.path.startsWith("/bot/plugins/") || req.path.startsWith("/system/intelligence/") || req.path === "/system/device-context" || req.path.startsWith("/bot/ai/settings") || req.path === "/bot/ai/reset" || req.path === "/bot/ai/test" || req.path.startsWith("/bot/qr/hosting-settings") || req.path === "/bot/qr/hosting-cache/clear" || req.path.startsWith("/bot/privacy") || req.path.startsWith("/bot/payments/") && req.path !== "/bot/payments/webhook" || req.path.startsWith("/bot/backups") || req.path.startsWith("/bot/migration/") || req.path === "/bot/vault/clear" || /^\/bot\/vault\/items\/[^/]+$/.test(req.path) || req.path === "/bot/logs" || req.path.startsWith("/business/staff") || req.path === "/business/backup/restore" || req.path.startsWith("/auth/users") || req.path === "/auth/policy" || req.path === "/security/owner/setup" || req.path === "/security/owner/change-pin" || req.path === "/security/owner/recover" || req.path === "/security/owner/recovery-codes/regenerate";
+        const adminOnlyMutation = req.path.startsWith("/dashboard/lan/") && req.path !== "/dashboard/lan/pairings/claim" || req.path.startsWith("/remote/") || req.path === "/bots/global-config" || m2 === "POST" && req.path === "/bots" || /^\/bots\/[^/]+$/.test(req.path) || /^\/bots\/[^/]+\/(config|session)$/.test(req.path) || req.path === "/bot/config" || req.path === "/bot/session" || req.path.startsWith("/bot/plugins/") || req.path.startsWith("/system/intelligence/") || req.path === "/system/device-context" || req.path.startsWith("/bot/ai/settings") || req.path === "/bot/ai/reset" || req.path === "/bot/ai/test" || req.path.startsWith("/bot/qr/hosting-settings") || req.path === "/bot/qr/hosting-cache/clear" || req.path.startsWith("/bot/privacy") || req.path.startsWith("/bot/payments/") && req.path !== "/bot/payments/webhook" || req.path.startsWith("/bot/backups") || req.path.startsWith("/bot/migration/") || req.path.startsWith("/bot/session/transfer/") || req.path === "/bot/vault/clear" || /^\/bot\/vault\/items\/[^/]+$/.test(req.path) || req.path === "/bot/logs" || req.path.startsWith("/business/staff") || req.path === "/business/backup/restore" || req.path.startsWith("/auth/users") || req.path === "/auth/policy" || req.path === "/security/owner/setup" || req.path === "/security/owner/change-pin" || req.path === "/security/owner/recover" || req.path === "/security/owner/recovery-codes/regenerate";
         if (adminOnlyMutation) {
           res.status(403).json({
             error: "Aksi administratif ini memerlukan scope token ADMIN_LAN.",
@@ -358571,7 +359199,7 @@ function createBotApiRouter(runtimeOrManager, options) {
           return;
         }
       } else if (scope === "OPERATOR" && !isReadMethod) {
-        const remoteAdminOnlyMutation = req.path.startsWith("/remote/") && req.path !== "/remote/auth/rotate" && req.path !== "/remote/pairings/claim" || req.path.startsWith("/dashboard/lan/") && req.path !== "/dashboard/lan/pairings/claim" || req.path === "/bots/global-config" || m2 === "POST" && req.path === "/bots" || /^\/bots\/[^/]+$/.test(req.path) || /^\/bots\/[^/]+\/(config|session)$/.test(req.path) || req.path === "/bot/config" || req.path === "/bot/session" || req.path.startsWith("/bot/plugins/") || req.path.startsWith("/system/intelligence/") || req.path === "/system/device-context" || req.path.startsWith("/bot/ai/settings") || req.path === "/bot/ai/reset" || req.path === "/bot/ai/test" || req.path.startsWith("/bot/qr/hosting-settings") || req.path === "/bot/qr/hosting-cache/clear" || req.path.startsWith("/bot/privacy") || req.path.startsWith("/bot/payments/") && req.path !== "/bot/payments/webhook" || req.path.startsWith("/bot/backups") || req.path.startsWith("/bot/migration/") || req.path === "/bot/vault/clear" || /^\/bot\/vault\/items\/[^/]+$/.test(req.path) || req.path === "/bot/logs" || req.path.startsWith("/business/staff") || req.path === "/business/backup/restore" || req.path.startsWith("/auth/users") || req.path === "/auth/policy" || req.path === "/security/owner/setup" || req.path === "/security/owner/change-pin" || req.path === "/security/owner/recover" || req.path === "/security/owner/recovery-codes/regenerate";
+        const remoteAdminOnlyMutation = req.path.startsWith("/remote/") && req.path !== "/remote/auth/rotate" && req.path !== "/remote/pairings/claim" || req.path.startsWith("/dashboard/lan/") && req.path !== "/dashboard/lan/pairings/claim" || req.path === "/bots/global-config" || m2 === "POST" && req.path === "/bots" || /^\/bots\/[^/]+$/.test(req.path) || /^\/bots\/[^/]+\/(config|session)$/.test(req.path) || req.path === "/bot/config" || req.path === "/bot/session" || req.path.startsWith("/bot/plugins/") || req.path.startsWith("/system/intelligence/") || req.path === "/system/device-context" || req.path.startsWith("/bot/ai/settings") || req.path === "/bot/ai/reset" || req.path === "/bot/ai/test" || req.path.startsWith("/bot/qr/hosting-settings") || req.path === "/bot/qr/hosting-cache/clear" || req.path.startsWith("/bot/privacy") || req.path.startsWith("/bot/payments/") && req.path !== "/bot/payments/webhook" || req.path.startsWith("/bot/backups") || req.path.startsWith("/bot/migration/") || req.path.startsWith("/bot/session/transfer/") || req.path === "/bot/vault/clear" || /^\/bot\/vault\/items\/[^/]+$/.test(req.path) || req.path === "/bot/logs" || req.path.startsWith("/business/staff") || req.path === "/business/backup/restore" || req.path.startsWith("/auth/users") || req.path === "/auth/policy" || req.path === "/security/owner/setup" || req.path === "/security/owner/change-pin" || req.path === "/security/owner/recover" || req.path === "/security/owner/recovery-codes/regenerate";
         if (remoteAdminOnlyMutation) {
           res.status(403).json({
             error: "Aksi administratif ini memerlukan scope perangkat REMOTE_ADMIN.",
@@ -360179,6 +360807,7 @@ function createBotApiRouter(runtimeOrManager, options) {
       const payload = {
         locationLabel: typeof body.locationLabel === "string" ? body.locationLabel : void 0,
         locationPermissionGranted: typeof body.locationPermissionGranted === "boolean" ? body.locationPermissionGranted : void 0,
+        locationOptInEnabled: typeof body.locationOptInEnabled === "boolean" ? body.locationOptInEnabled : void 0,
         source: body.source
       };
       const updated = manager ? manager.updateDeviceContext(payload) : getDefaultRuntime().updateDeviceContext(payload);
@@ -360556,6 +361185,9 @@ function createBotApiRouter(runtimeOrManager, options) {
         return;
       }
       const updated = rt.updateConfig(validated.patch);
+      if (manager && typeof validated.patch.locationOptInEnabled === "boolean") {
+        manager.updateDeviceContext({ locationOptInEnabled: validated.patch.locationOptInEnabled });
+      }
       res.json(updated);
     } catch (err2) {
       sendRouteError(res, err2, 400, "Failed to update bot config.");
@@ -360592,6 +361224,9 @@ function createBotApiRouter(runtimeOrManager, options) {
         return;
       }
       const updated = rt.updateConfig(validated.patch);
+      if (manager && typeof validated.patch.locationOptInEnabled === "boolean") {
+        manager.updateDeviceContext({ locationOptInEnabled: validated.patch.locationOptInEnabled });
+      }
       res.json(updated);
     } catch (err2) {
       sendRouteError(res, err2, 400, "Failed to update bot config.");
@@ -360744,13 +361379,13 @@ function createBotApiRouter(runtimeOrManager, options) {
       res.status(403).json({ error: "Invalid media path." });
       return;
     }
-    if (!import_node_fs48.default.existsSync(absPath)) {
+    if (!import_node_fs49.default.existsSync(absPath)) {
       res.status(404).json({ error: "Media file no longer exists on disk." });
       return;
     }
     let stat4;
     try {
-      stat4 = import_node_fs48.default.statSync(absPath);
+      stat4 = import_node_fs49.default.statSync(absPath);
     } catch {
       res.status(404).json({ error: "Unable to read media metadata." });
       return;
@@ -360758,7 +361393,7 @@ function createBotApiRouter(runtimeOrManager, options) {
     const rawWidth = parseOptionalInt(req.query.w);
     const width = rawWidth !== void 0 ? Math.min(640, Math.max(120, rawWidth)) : 320;
     const itemKind = String(item.kind || "").toUpperCase();
-    const cacheHash = import_node_crypto31.default.createHash("sha1").update(`${item.id}:${stat4.size}:${Math.floor(stat4.mtimeMs)}:${width}:${itemKind}`).digest("hex");
+    const cacheHash = import_node_crypto32.default.createHash("sha1").update(`${item.id}:${stat4.size}:${Math.floor(stat4.mtimeMs)}:${width}:${itemKind}`).digest("hex");
     const etag = `"thumb-${cacheHash}"`;
     if (req.headers["if-none-match"] === etag) {
       res.status(304).end();
@@ -360808,7 +361443,7 @@ function createBotApiRouter(runtimeOrManager, options) {
       res.status(403).json({ error: "Invalid media path." });
       return;
     }
-    if (!import_node_fs48.default.existsSync(absPath)) {
+    if (!import_node_fs49.default.existsSync(absPath)) {
       res.status(404).json({ error: "Media file no longer exists on disk." });
       return;
     }
@@ -360816,8 +361451,8 @@ function createBotApiRouter(runtimeOrManager, options) {
     const safeName = getSafeDownloadFilename(item.fileName, "media.bin");
     const asDownload = req.query.download === "1";
     try {
-      const stat4 = import_node_fs48.default.statSync(absPath);
-      const etag = `"media-${import_node_crypto31.default.createHash("sha1").update(`${item.id}:${stat4.size}:${Math.floor(stat4.mtimeMs)}:${asDownload ? "dl" : "in"}`).digest("hex")}"`;
+      const stat4 = import_node_fs49.default.statSync(absPath);
+      const etag = `"media-${import_node_crypto32.default.createHash("sha1").update(`${item.id}:${stat4.size}:${Math.floor(stat4.mtimeMs)}:${asDownload ? "dl" : "in"}`).digest("hex")}"`;
       res.setHeader("ETag", etag);
       if (!req.headers.range && req.headers["if-none-match"] === etag) {
         res.status(304).end();
@@ -362686,40 +363321,54 @@ function createBotApiRouter(runtimeOrManager, options) {
     }
   });
   router.post("/bot/migration/export", (req, res) => {
+    if (!requireAdmin(req, res)) return;
     try {
       const body = req.body ?? {};
       if (!body.passphrase || typeof body.passphrase !== "string") {
-        res.status(400).json({ error: "Passphrase migrasi wajib diisi (8-128 karakter)." });
+        res.status(400).json({
+          error: "Passphrase migrasi wajib diisi (8-128 karakter).",
+          code: "INVALID_PASSPHRASE"
+        });
         return;
       }
       res.json(resolveRuntime(req).exportEncryptedConfigMigration(body.passphrase, body.includeSections));
     } catch (err2) {
       res.status(400).json({
-        error: err2 instanceof Error ? err2.message : "Gagal mengekspor bundel migrasi konfigurasi."
+        error: err2 instanceof Error ? err2.message : "Gagal mengekspor bundel migrasi konfigurasi.",
+        code: err2 instanceof ConfigMigrationError ? err2.code : "APPLY_FAILED"
       });
     }
   });
   router.post("/bot/migration/preview", (req, res) => {
+    if (!requireAdmin(req, res)) return;
     try {
       const body = req.body ?? {};
-      const target = body.envelope ?? body.payload;
+      const target = body.envelope ?? body.payload ?? body.rawText;
       if (!target) {
-        res.status(400).json({ error: "Berkas migrasi (envelope atau payload) wajib disertakan." });
+        res.status(400).json({
+          error: "Berkas migrasi (envelope atau payload) wajib disertakan.",
+          code: "CORRUPT_FILE"
+        });
         return;
       }
       res.json(resolveRuntime(req).previewEncryptedConfigMigration(target, body.passphrase));
     } catch (err2) {
       res.status(400).json({
-        error: err2 instanceof Error ? err2.message : "Gagal memvalidasi atau mempratinjau berkas migrasi."
+        error: err2 instanceof Error ? err2.message : "Gagal memvalidasi atau mempratinjau berkas migrasi.",
+        code: err2 instanceof ConfigMigrationError ? err2.code : "CORRUPT_FILE"
       });
     }
   });
   router.post("/bot/migration/import", async (req, res) => {
+    if (!requireAdmin(req, res)) return;
     try {
       const body = req.body ?? {};
-      const target = body.envelope ?? body.payload;
+      const target = body.envelope ?? body.payload ?? body.rawText;
       if (!target) {
-        res.status(400).json({ error: "Berkas migrasi (envelope atau payload) wajib disertakan." });
+        res.status(400).json({
+          error: "Berkas migrasi (envelope atau payload) wajib disertakan.",
+          code: "CORRUPT_FILE"
+        });
         return;
       }
       const strategy = body.conflictStrategy === "OVERWRITE" || body.conflictStrategy === "RENAME_DUPLICATES" || body.conflictStrategy === "REPLACE_ALL" ? body.conflictStrategy : "SKIP_EXISTING";
@@ -362732,7 +363381,49 @@ function createBotApiRouter(runtimeOrManager, options) {
       res.json(summary);
     } catch (err2) {
       res.status(400).json({
-        error: err2 instanceof Error ? err2.message : "Gagal mengimpor bundel migrasi konfigurasi."
+        error: err2 instanceof Error ? err2.message : "Gagal mengimpor bundel migrasi konfigurasi.",
+        code: err2 instanceof ConfigMigrationError ? err2.code : "APPLY_FAILED"
+      });
+    }
+  });
+  router.post("/bot/session/transfer/export", (req, res) => {
+    if (!requireAdmin(req, res)) return;
+    try {
+      const body = req.body ?? {};
+      const out = resolveRuntime(req).exportEncryptedSessionTransfer({
+        passphrase: typeof body.passphrase === "string" ? body.passphrase : "",
+        ownerConfirmedTransfer: body.ownerConfirmedTransfer === true
+      });
+      res.json(out);
+    } catch (err2) {
+      res.status(400).json({
+        error: err2 instanceof Error ? err2.message : "Gagal mengekspor bundel transfer sesi WhatsApp.",
+        code: err2 instanceof SessionTransferError ? err2.code : "APPLY_FAILED"
+      });
+    }
+  });
+  router.post("/bot/session/transfer/import", async (req, res) => {
+    if (!requireAdmin(req, res)) return;
+    try {
+      const body = req.body ?? {};
+      const target = body.envelope ?? body.rawText;
+      if (!target) {
+        res.status(400).json({
+          error: "Berkas transfer sesi WhatsApp wajib disertakan.",
+          code: "CORRUPT_FILE"
+        });
+        return;
+      }
+      const result = await resolveRuntime(req).importEncryptedSessionTransfer({
+        envelopeOrRaw: target,
+        passphrase: typeof body.passphrase === "string" ? body.passphrase : "",
+        ownerConfirmedTransfer: body.ownerConfirmedTransfer === true
+      });
+      res.json(result);
+    } catch (err2) {
+      res.status(400).json({
+        error: err2 instanceof Error ? err2.message : "Gagal mengimpor bundel transfer sesi WhatsApp.",
+        code: err2 instanceof SessionTransferError ? err2.code : "APPLY_FAILED"
       });
     }
   });
@@ -364173,8 +364864,8 @@ ${result.amount ? `Nominal: Rp ${result.amount.toLocaleString("id-ID")}
   });
   router.get("/bot/docs/user-guide", (_req, res) => {
     try {
-      const guidePath = resolveSafeSubpath(import_node_path43.default.resolve(process.cwd(), "docs"), "USER_GUIDE.md");
-      const content = import_node_fs48.default.existsSync(guidePath) ? import_node_fs48.default.readFileSync(guidePath, "utf8") : "# CUYARA Core User Guide\nDokumentasi belum tersedia.";
+      const guidePath = resolveSafeSubpath(import_node_path44.default.resolve(process.cwd(), "docs"), "USER_GUIDE.md");
+      const content = import_node_fs49.default.existsSync(guidePath) ? import_node_fs49.default.readFileSync(guidePath, "utf8") : "# CUYARA Core User Guide\nDokumentasi belum tersedia.";
       res.json({ content });
     } catch {
       res.status(500).json({ error: "Failed to read user guide." });
@@ -364182,8 +364873,8 @@ ${result.amount ? `Nominal: Rp ${result.amount.toLocaleString("id-ID")}
   });
   router.get("/bot/docs/plugin-guide", (_req, res) => {
     try {
-      const guidePath = resolveSafeSubpath(import_node_path43.default.resolve(process.cwd(), "docs"), "PLUGIN_DEVELOPER_GUIDE.md");
-      const content = import_node_fs48.default.existsSync(guidePath) ? import_node_fs48.default.readFileSync(guidePath, "utf8") : "# CUYARA Plugin Developer Guide\nDokumentasi belum tersedia.";
+      const guidePath = resolveSafeSubpath(import_node_path44.default.resolve(process.cwd(), "docs"), "PLUGIN_DEVELOPER_GUIDE.md");
+      const content = import_node_fs49.default.existsSync(guidePath) ? import_node_fs49.default.readFileSync(guidePath, "utf8") : "# CUYARA Plugin Developer Guide\nDokumentasi belum tersedia.";
       res.json({ content });
     } catch {
       res.status(500).json({ error: "Failed to read plugin developer guide." });
@@ -364798,7 +365489,7 @@ ${result.amount ? `Nominal: Rp ${result.amount.toLocaleString("id-ID")}
 }
 
 // server/remoteRelayHub.ts
-var import_node_crypto32 = __toESM(require("node:crypto"), 1);
+var import_node_crypto33 = __toESM(require("node:crypto"), 1);
 var MAX_RELAY_BODY_BYTES = 8 * 1024 * 1024;
 var CHUNK_THRESHOLD_B64_CHARS = 52e4;
 var CHUNK_B64_SIZE = 44e4;
@@ -364814,7 +365505,7 @@ function normalizeHubHostId(raw) {
   return trimmed.toLowerCase();
 }
 function sha256Hex4(raw) {
-  return import_node_crypto32.default.createHash("sha256").update(raw, "utf8").digest("hex");
+  return import_node_crypto33.default.createHash("sha256").update(raw, "utf8").digest("hex");
 }
 function computeHubJwkFingerprint(jwk) {
   const canonical = `${jwk.kty || ""}|${jwk.crv || ""}|${jwk.x || ""}|${jwk.y || ""}`;
@@ -364837,13 +365528,13 @@ function toPublicHubEcJwk(jwk) {
 function verifyHubEcdsaSha256(jwk, payload, sigBase64Url) {
   if (!isValidHubP256Jwk(jwk) || !payload || !sigBase64Url) return false;
   try {
-    const publicKey = import_node_crypto32.default.createPublicKey({
+    const publicKey = import_node_crypto33.default.createPublicKey({
       key: { kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y },
       format: "jwk"
     });
     const sigBuf = Buffer.from(sigBase64Url, "base64url");
     if (sigBuf.length !== 64) return false;
-    return import_node_crypto32.default.verify(
+    return import_node_crypto33.default.verify(
       "sha256",
       Buffer.from(payload, "utf8"),
       { key: publicKey, dsaEncoding: "ieee-p1363" },
@@ -364858,7 +365549,7 @@ function timingSafeHexEqual3(a, b) {
   const bufA = Buffer.from(a, "utf8");
   const bufB = Buffer.from(b, "utf8");
   if (bufA.length !== bufB.length) return false;
-  return import_node_crypto32.default.timingSafeEqual(bufA, bufB);
+  return import_node_crypto33.default.timingSafeEqual(bufA, bufB);
 }
 var HOP_BY_HOP_HEADERS = /* @__PURE__ */ new Set([
   "connection",
@@ -364910,7 +365601,7 @@ var RemoteRelayHub = class {
     this.expectedRegistrySecrets = /* @__PURE__ */ new Map();
     // optional hostId -> sha256(secret)
     this.boundHosts = /* @__PURE__ */ new Map();
-    this.tokenHmacSecret = import_node_crypto32.default.randomBytes(32);
+    this.tokenHmacSecret = import_node_crypto33.default.randomBytes(32);
     this.requireKnownHosts = Boolean(options?.requireKnownHosts);
     this.setupHostWss();
     this.setupClientWss();
@@ -364925,11 +365616,11 @@ var RemoteRelayHub = class {
         credentialVersion: record.credentialVersion,
         issuedAtMs: now,
         expiresAtMs,
-        jti: import_node_crypto32.default.randomUUID()
+        jti: import_node_crypto33.default.randomUUID()
       }),
       "utf8"
     ).toString("base64url");
-    const sig = import_node_crypto32.default.createHmac("sha256", this.tokenHmacSecret).update(payloadB64).digest("base64url");
+    const sig = import_node_crypto33.default.createHmac("sha256", this.tokenHmacSecret).update(payloadB64).digest("base64url");
     return {
       token: `cuy_tok.${payloadB64}.${sig}`,
       expiresAtMs
@@ -364940,7 +365631,7 @@ var RemoteRelayHub = class {
     const parts = rawToken.split(".");
     if (parts.length !== 3) return null;
     const [, payloadB64, sigB64] = parts;
-    const expectedSig = import_node_crypto32.default.createHmac("sha256", this.tokenHmacSecret).update(payloadB64).digest("base64url");
+    const expectedSig = import_node_crypto33.default.createHmac("sha256", this.tokenHmacSecret).update(payloadB64).digest("base64url");
     if (!timingSafeHexEqual3(sigB64, expectedSig)) return null;
     try {
       const claims = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
@@ -365238,7 +365929,7 @@ var RemoteRelayHub = class {
           ws.close(1013, "HOST_OFFLINE");
           return;
         }
-        const streamId = `wstr_${import_node_crypto32.default.randomBytes(8).toString("hex")}`;
+        const streamId = `wstr_${import_node_crypto33.default.randomBytes(8).toString("hex")}`;
         host.clientWsStreams.set(streamId, ws);
         host.socket.send(
           JSON.stringify({
@@ -365565,7 +366256,7 @@ var RemoteRelayHub = class {
     }
     const subPath = match2[2] || "/";
     const forwardPath = `${subPath}${parsed.search}`;
-    const reqId = `hr_${import_node_crypto32.default.randomBytes(8).toString("hex")}`;
+    const reqId = `hr_${import_node_crypto33.default.randomBytes(8).toString("hex")}`;
     const clientIp = String(req.socket?.remoteAddress ?? "remote");
     const bodyB64 = bodyBuf.toString("base64");
     const method = String(req.method ?? "GET").toUpperCase();
@@ -365668,7 +366359,7 @@ var RemoteRelayHub = class {
 };
 
 // server/remoteTunnelClient.ts
-var import_node_crypto33 = __toESM(require("node:crypto"), 1);
+var import_node_crypto34 = __toESM(require("node:crypto"), 1);
 var import_node_http3 = __toESM(require("node:http"), 1);
 var INITIAL_BACKOFF_MS = 1500;
 var MAX_BACKOFF_MS = 12e4;
@@ -365752,7 +366443,7 @@ var RemoteTunnelClient = class {
   buildConfigSignature() {
     const cfg = this.remoteManager.getInternalRelayConfig();
     const identity = this.remoteManager.getHostIdentityMaterial();
-    const secretDigest = cfg.relaySecret ? import_node_crypto33.default.createHash("sha256").update(cfg.relaySecret).digest("hex").slice(0, 12) : "";
+    const secretDigest = cfg.relaySecret ? import_node_crypto34.default.createHash("sha256").update(cfg.relaySecret).digest("hex").slice(0, 12) : "";
     return `${cfg.enabled}|${cfg.mode}|${cfg.relayUrl}|${cfg.hostId}|${cfg.hostLabel}|${identity.credentialVersion}|${identity.credentialFingerprint ?? ""}|${secretDigest}`;
   }
   syncWithConfig() {
@@ -365920,7 +366611,7 @@ var RemoteTunnelClient = class {
     let message = "Kredensial host baru dibuat di perangkat dan akan disinkronkan saat tunnel terhubung.";
     try {
       const timestamp = Date.now();
-      const nonce = import_node_crypto33.default.randomBytes(12).toString("hex");
+      const nonce = import_node_crypto34.default.randomBytes(12).toString("hex");
       const proof = this.remoteManager.rotateHostCredentialsWithProof(timestamp, nonce);
       cfg = this.remoteManager.getInternalRelayConfig();
       if (cfg.enabled && cfg.mode === "RELAY_TUNNEL" && cfg.relayUrl && this.networkOnline && proof.oldSignature) {
@@ -366148,7 +366839,7 @@ var RemoteTunnelClient = class {
     }
     const provisionUrl = toRelayApiUrl(cfg.relayUrl, "/api/relay/provision", validHostId);
     const ts = Date.now();
-    const nonce = import_node_crypto33.default.randomBytes(12).toString("hex");
+    const nonce = import_node_crypto34.default.randomBytes(12).toString("hex");
     const signature = this.remoteManager.signHostAuthPayload(`provision:${validHostId}:${ts}:${nonce}`);
     if (!signature) {
       this.permanentAuthError = "SIGNING_FAILED";
@@ -366320,7 +367011,7 @@ var RemoteTunnelClient = class {
     this.teardownSocketOnly();
     const attemptSeq = ++this.connectAttemptSeq;
     const wsTs = Date.now();
-    const wsNonce = import_node_crypto33.default.randomBytes(12).toString("hex");
+    const wsNonce = import_node_crypto34.default.randomBytes(12).toString("hex");
     const wsSig = this.remoteManager.signHostAuthPayload(`ws:${cfg.hostId}:${wsTs}:${wsNonce}`);
     const isCanonicalWorker = cfg.relayUrl.replace(/\/+$/, "") === CANONICAL_REMOTE_RELAY_URL;
     const wsHeaders = {
@@ -366901,8 +367592,8 @@ var RemoteTunnelClient = class {
 
 // server.ts
 var import_meta = {};
-var resolvedFilename = typeof __filename === "string" && __filename ? __filename : typeof import_meta?.url === "string" && import_meta.url ? (0, import_node_url3.fileURLToPath)(import_meta.url) : import_node_path44.default.resolve("server.ts");
-var resolvedDirname = typeof __dirname === "string" && __dirname ? __dirname : import_node_path44.default.dirname(resolvedFilename);
+var resolvedFilename = typeof __filename === "string" && __filename ? __filename : typeof import_meta?.url === "string" && import_meta.url ? (0, import_node_url3.fileURLToPath)(import_meta.url) : import_node_path45.default.resolve("server.ts");
+var resolvedDirname = typeof __dirname === "string" && __dirname ? __dirname : import_node_path45.default.dirname(resolvedFilename);
 function parseAllowedOrigins() {
   const configured = String(process.env.ALLOWED_ORIGINS ?? "").split(",").map((s2) => s2.trim()).filter(Boolean);
   const origins = new Set(configured);
@@ -366982,7 +367673,7 @@ async function startCuyaraServer(options) {
     `[CUYARA-SELFCHECK] RemoteControlManager registered (enabled=${String(remoteRelayCfg.enabled)}, proxy=${remoteTunnelPub.remoteDashboardUrl || "default"}, hostId=${remoteRelayCfg.hostId ? "set" : "auto"})`
   );
   const remoteRelayHub = process.env.CUYARA_REMOTE_RELAY_HUB === "0" ? null : new RemoteRelayHub();
-  const internalRemoteTunnelSecret = import_node_crypto34.default.randomBytes(24).toString("hex");
+  const internalRemoteTunnelSecret = import_node_crypto35.default.randomBytes(24).toString("hex");
   const runtime = multiBotManager.getDefaultRuntime();
   const runtimeIntelligence = multiBotManager.getRuntimeIntelligence();
   runtimeIntelligence.setHooks({
@@ -367554,7 +368245,7 @@ async function startCuyaraServer(options) {
     const tunnelHdrBuf = Buffer.from(tunnelHdr, "utf8");
     const tunnelSecBuf = Buffer.from(internalRemoteTunnelSecret, "utf8");
     const isVerifiedTunneledWs = Boolean(
-      tunnelHdr && isLoopbackIp(request.socket?.remoteAddress) && tunnelHdrBuf.length === tunnelSecBuf.length && import_node_crypto34.default.timingSafeEqual(tunnelHdrBuf, tunnelSecBuf)
+      tunnelHdr && isLoopbackIp(request.socket?.remoteAddress) && tunnelHdrBuf.length === tunnelSecBuf.length && import_node_crypto35.default.timingSafeEqual(tunnelHdrBuf, tunnelSecBuf)
     );
     const wsSecFetchSite = typeof request.headers["sec-fetch-site"] === "string" ? request.headers["sec-fetch-site"].trim().toLowerCase() : "";
     if (wsSecFetchSite === "cross-site") {
@@ -367647,7 +368338,7 @@ async function startCuyaraServer(options) {
       const candidate = headerToken || queryToken;
       const bufA = Buffer.from(candidate, "utf8");
       const bufB = Buffer.from(expectedLocalToken, "utf8");
-      if (!candidate || bufA.length !== bufB.length || !import_node_crypto34.default.timingSafeEqual(bufA, bufB)) {
+      if (!candidate || bufA.length !== bufB.length || !import_node_crypto35.default.timingSafeEqual(bufA, bufB)) {
         socket.write("HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n");
         socket.destroy();
         return;
@@ -367767,14 +368458,14 @@ async function startCuyaraServer(options) {
       });
       app.use(viteServer.middlewares);
     } else {
-      const staticDir = import_node_path44.default.resolve(
-        process.env.CUYARA_STATIC_DIST_DIR || import_node_path44.default.join(resolvedDirname, "dist")
+      const staticDir = import_node_path45.default.resolve(
+        process.env.CUYARA_STATIC_DIST_DIR || import_node_path45.default.join(resolvedDirname, "dist")
       );
-      if (import_node_fs49.default.existsSync(staticDir)) {
+      if (import_node_fs50.default.existsSync(staticDir)) {
         app.use(import_express2.default.static(staticDir));
         app.use((_req, res) => {
-          const indexHtml = import_node_path44.default.join(staticDir, "index.html");
-          if (import_node_fs49.default.existsSync(indexHtml)) {
+          const indexHtml = import_node_path45.default.join(staticDir, "index.html");
+          if (import_node_fs50.default.existsSync(indexHtml)) {
             res.sendFile(indexHtml);
           } else {
             res.status(404).json({ error: "Frontend asset index.html tidak ditemukan." });
@@ -367959,7 +368650,7 @@ async function startCuyaraServer(options) {
     close
   };
 }
-var isEntrypoint = Boolean(process.argv[1] && import_node_path44.default.resolve(process.argv[1]) === import_node_path44.default.resolve(resolvedFilename)) || process.env.CUYARA_ANDROID_AUTOSTART === "1";
+var isEntrypoint = Boolean(process.argv[1] && import_node_path45.default.resolve(process.argv[1]) === import_node_path45.default.resolve(resolvedFilename)) || process.env.CUYARA_ANDROID_AUTOSTART === "1";
 if (isEntrypoint) {
   startCuyaraServer().then((handle) => {
     const handleSignal = async () => {

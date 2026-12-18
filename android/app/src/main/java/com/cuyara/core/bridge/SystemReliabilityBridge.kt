@@ -29,7 +29,10 @@ class SystemReliabilityBridge(
     private val onRestartLocalRuntime: () -> Unit,
     private val onGetPermissionsStatusJson: () -> JSONObject = { JSONObject() },
     private val onRequestLocationPermission: () -> Unit = {},
-    private val onRequestBluetoothPermission: () -> Unit = {}
+    private val onRequestBluetoothPermission: () -> Unit = {},
+    private val onPickMigrationFile: () -> Unit = {},
+    private val onExportMigrationFile: (String, String) -> Unit = { _, _ -> },
+    private val onRequestOnDemandLocation: (Long) -> Unit = {}
 ) {
     companion object {
         const val JS_INTERFACE_NAME = "__CuyaraCoreSystemBridge"
@@ -100,6 +103,38 @@ class SystemReliabilityBridge(
     @JavascriptInterface
     fun requestLocationPermission() {
         webView.post { onRequestLocationPermission() }
+    }
+
+    @JavascriptInterface
+    fun requestOnDemandLocation(timeoutMs: Double) {
+        val bounded = if (timeoutMs.isFinite() && timeoutMs > 0) timeoutMs.toLong() else 15_000L
+        webView.post { onRequestOnDemandLocation(bounded) }
+    }
+
+    @JavascriptInterface
+    fun setLocationOptInEnabled(enabled: Boolean): String {
+        manager.setLocationOptInEnabled(enabled)
+        val json = manager.buildStatusJson().toString()
+        dispatchStatusToWeb(json)
+        return json
+    }
+
+    @JavascriptInterface
+    fun clearCachedLocation(): String {
+        manager.clearCachedLocation()
+        val json = manager.buildStatusJson().toString()
+        dispatchStatusToWeb(json)
+        return json
+    }
+
+    @JavascriptInterface
+    fun pickMigrationFile() {
+        webView.post { onPickMigrationFile() }
+    }
+
+    @JavascriptInterface
+    fun exportMigrationFile(fileName: String, contentJson: String) {
+        webView.post { onExportMigrationFile(fileName, contentJson) }
     }
 
     @JavascriptInterface
@@ -267,6 +302,30 @@ class SystemReliabilityBridge(
     fun dispatchPermissionsStatusToWeb(permissionsJson: String = onGetPermissionsStatusJson().toString()) {
         val safeJson = escapeInlineJsonForEvaluateJavascript(permissionsJson)
         val js = "window.__cuyaraOnPermissionsChanged && window.__cuyaraOnPermissionsChanged($safeJson);"
+        webView.post {
+            webView.evaluateJavascript(js, null)
+        }
+    }
+
+    fun dispatchMigrationFilePickedToWeb(payloadJson: String) {
+        val safeJson = escapeInlineJsonForEvaluateJavascript(payloadJson)
+        val js = "window.__cuyaraOnMigrationFilePicked && window.__cuyaraOnMigrationFilePicked($safeJson);"
+        webView.post {
+            webView.evaluateJavascript(js, null)
+        }
+    }
+
+    fun dispatchMigrationFileSavedToWeb(payloadJson: String) {
+        val safeJson = escapeInlineJsonForEvaluateJavascript(payloadJson)
+        val js = "window.__cuyaraOnMigrationFileSaved && window.__cuyaraOnMigrationFileSaved($safeJson);"
+        webView.post {
+            webView.evaluateJavascript(js, null)
+        }
+    }
+
+    fun dispatchOnDemandLocationToWeb(resultJson: String) {
+        val safeJson = escapeInlineJsonForEvaluateJavascript(resultJson)
+        val js = "window.__cuyaraOnLocationResult && window.__cuyaraOnLocationResult($safeJson);"
         webView.post {
             webView.evaluateJavascript(js, null)
         }

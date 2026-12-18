@@ -140,6 +140,7 @@ export const DEFAULT_SERVER_CONFIG: AutoReadStoryConfig = {
   additionalOwnerNumbers: [],
   nativeInteractiveEnabled: false,
   nativeQuickReplyTestEnabled: false,
+  locationOptInEnabled: false,
 };
 
 export function sanitizeForwardTargetJid(raw: string): string {
@@ -181,6 +182,7 @@ export const ALLOWED_BOT_CONFIG_KEYS = new Set<keyof AutoReadStoryConfig>([
   'additionalOwnerNumbers',
   'nativeInteractiveEnabled',
   'nativeQuickReplyTestEnabled',
+  'locationOptInEnabled',
 ]);
 
 export const STRICT_BOOLEAN_CONFIG_KEYS = new Set<keyof AutoReadStoryConfig>([
@@ -199,6 +201,7 @@ export const STRICT_BOOLEAN_CONFIG_KEYS = new Set<keyof AutoReadStoryConfig>([
   'reconnectNotifyDeveloperEnabled',
   'nativeInteractiveEnabled',
   'nativeQuickReplyTestEnabled',
+  'locationOptInEnabled',
 ]);
 
 const STRING_CONFIG_KEYS = new Set<keyof AutoReadStoryConfig>([
@@ -637,6 +640,10 @@ export class ConfigManager {
         typeof raw.nativeQuickReplyTestEnabled === 'boolean'
           ? raw.nativeQuickReplyTestEnabled
           : (base.nativeQuickReplyTestEnabled ?? false),
+      locationOptInEnabled:
+        typeof raw.locationOptInEnabled === 'boolean'
+          ? raw.locationOptInEnabled
+          : (base.locationOptInEnabled ?? false),
     };
   }
 

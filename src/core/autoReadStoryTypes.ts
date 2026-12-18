@@ -237,6 +237,7 @@ export interface AutoReadStoryConfig {
   additionalOwnerNumbers?: AdditionalOwnerRecipient[];
   nativeInteractiveEnabled?: boolean;
   nativeQuickReplyTestEnabled?: boolean;
+  locationOptInEnabled?: boolean;
 }
 
 export interface ConfigDiagnosticsInfo {
@@ -2473,6 +2474,51 @@ export interface ConfigMigrationApplySummary {
 export interface ConfigMigrationExportResult {
   fileName: string;
   envelope: EncryptedConfigMigrationEnvelope;
+}
+
+export interface EncryptedWhatsAppSessionEnvelope {
+  format: 'CUYARA_CORE_WA_SESSION_TRANSFER_V1';
+  schemaVersion: 1;
+  algorithm: 'aes-256-gcm';
+  kdf: 'scrypt';
+  aad: 'com.cuyara.core:wa-session-transfer:v1';
+  sourceProduct: string;
+  targetPackage: 'com.cuyara.core';
+  createdAtIso: string;
+  includesWhatsAppSession: true;
+  excludesKeystoreMasterKeys: true;
+  excludesAppCredentials: true;
+  meIdMasked: string | null;
+  keyFilesCount: number;
+  saltB64: string;
+  ivB64: string;
+  authTagB64: string;
+  ciphertextB64: string;
+}
+
+export interface WhatsAppSessionTransferExportResult {
+  fileName: string;
+  envelope: EncryptedWhatsAppSessionEnvelope;
+  meIdMasked: string | null;
+  keyFilesCount: number;
+  warnings: string[];
+}
+
+export interface WhatsAppSessionTransferImportResult {
+  imported: true;
+  meIdMasked: string | null;
+  appliedFilesCount: number;
+  oldSessionPreservedWarning: string;
+  protocolLimitations: string[];
+  requiresReconnect: boolean;
+}
+
+export interface DeviceContextState {
+  locationLabel: string;
+  locationPermissionGranted: boolean;
+  locationOptInEnabled: boolean;
+  source: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
+  updatedAtMs: number;
 }
 
 export type RuntimeIncidentCause =

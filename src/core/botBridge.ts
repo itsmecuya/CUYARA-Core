@@ -62,6 +62,7 @@ export const DEFAULT_AUTOREADSTORY_CONFIG: AutoReadStoryConfig = {
   additionalOwnerNumbers: [],
   nativeInteractiveEnabled: false,
   nativeQuickReplyTestEnabled: false,
+  locationOptInEnabled: false,
 };
 
 const SENSITIVE_PATTERNS: RegExp[] = [

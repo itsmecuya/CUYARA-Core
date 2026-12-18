@@ -237,6 +237,7 @@ export interface AutoReadStoryConfig {
   additionalOwnerNumbers?: AdditionalOwnerRecipient[];
   nativeInteractiveEnabled?: boolean;
   nativeQuickReplyTestEnabled?: boolean;
+  locationOptInEnabled?: boolean;
 }
 
 export interface AdditionalOwnerRecipient {

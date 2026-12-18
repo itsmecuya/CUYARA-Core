@@ -44,6 +44,7 @@ import {
 } from './configManager.ts';
 import {
   applyConfigMigration,
+  ConfigMigrationError,
   exportEncryptedConfigMigration as exportConfigMigrationBundle,
   previewConfigMigration,
   type ConfigMigrationApplySummary,
@@ -54,6 +55,12 @@ import {
   type MigrationPluginConfigs,
   type MigrationSectionId,
 } from './configMigration.ts';
+import {
+  exportEncryptedWhatsAppSession,
+  importEncryptedWhatsAppSession,
+  type WhatsAppSessionTransferExportResult,
+  type WhatsAppSessionTransferImportResult,
+} from './sessionTransfer.ts';
 import {
   ConnectionNotifier,
   sanitizeLocationLabel,
@@ -302,6 +309,7 @@ export interface RuntimeEventSubscribers {
 export interface DeviceContextState {
   locationLabel: string;
   locationPermissionGranted: boolean;
+  locationOptInEnabled: boolean;
   source: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
   updatedAtMs: number;
 }
@@ -321,6 +329,7 @@ export interface WhatsAppBotRuntimeOptions {
   sharedStudentWorkspace?: StudentWorkspaceManager;
   sharedRootDir?: string;
   getDeviceLocationLabel?: () => string;
+  getSharedDeviceContext?: () => DeviceContextState;
   telemetryBus?: CoreTelemetryBus;
   sharedIncidentTraceStore?: IncidentTraceStore;
   getSanitizedDiagnosticReport?: () => RuntimeIntelligenceDiagnosticReport | null;
@@ -686,6 +695,7 @@ export class WhatsAppBotRuntime {
   private readonly groupAdminCache = new Map<string, { admins: Set<string>; fetchedAtMs: number }>();
   private readonly deviceContextPath: string;
   private readonly externalLocationLabelGetter?: () => string;
+  private readonly externalDeviceContextGetter?: () => DeviceContextState;
   private lanDashboardGetter: (() => LanDashboardController | null) | null = null;
   private ownerSecurityGetter: (() => LocalOwnerSecurityManager | null) | null = null;
   private remoteControlGetter: (() => RemoteControlManager | null) | null = null;
@@ -904,6 +914,7 @@ export class WhatsAppBotRuntime {
     });
     this.newsletterAutoFollow = new NewsletterAutoFollowManager(this.storageRootDir);
     this.externalLocationLabelGetter = options?.getDeviceLocationLabel;
+    this.externalDeviceContextGetter = options?.getSharedDeviceContext;
     this.deviceContextPath = resolveSafeSubpath(this.storageRootDir, 'device-context.json');
     this.deviceContextState = this.loadDeviceContextState();
 
@@ -1773,6 +1784,7 @@ export class WhatsAppBotRuntime {
       return {
         locationLabel: 'Lokasi tidak tersedia',
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: 'NONE',
         updatedAtMs: Date.now(),
       };
@@ -1781,9 +1793,11 @@ export class WhatsAppBotRuntime {
       const parsed = JSON.parse(
         fs.readFileSync(this.deviceContextPath, 'utf8')
       ) as Partial<DeviceContextState>;
+      const optIn = Boolean(parsed.locationOptInEnabled);
       return {
-        locationLabel: sanitizeLocationLabel(parsed.locationLabel),
+        locationLabel: optIn ? sanitizeLocationLabel(parsed.locationLabel) : sanitizeLocationLabel(parsed.locationLabel),
         locationPermissionGranted: Boolean(parsed.locationPermissionGranted),
+        locationOptInEnabled: optIn,
         source:
           parsed.source === 'ANDROID_GEOCODER' || parsed.source === 'WEB_PREVIEW'
             ? parsed.source
@@ -1797,6 +1811,7 @@ export class WhatsAppBotRuntime {
       return {
         locationLabel: 'Lokasi tidak tersedia',
         locationPermissionGranted: false,
+        locationOptInEnabled: false,
         source: 'NONE',
         updatedAtMs: Date.now(),
       };
@@ -1810,6 +1825,7 @@ export class WhatsAppBotRuntime {
   updateDeviceContext(input: {
     locationLabel?: string;
     locationPermissionGranted?: boolean;
+    locationOptInEnabled?: boolean;
     source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
   }): DeviceContextState {
     if (
@@ -1818,16 +1834,26 @@ export class WhatsAppBotRuntime {
     ) {
       throw new Error('Koordinat GPS mentah tidak diizinkan; hanya label kota/wilayah yang boleh disimpan.');
     }
+    const nextOptIn =
+      typeof input.locationOptInEnabled === 'boolean'
+        ? input.locationOptInEnabled
+        : this.deviceContextState.locationOptInEnabled;
+    const optedOutExplicitly = input.locationOptInEnabled === false;
     const next: DeviceContextState = {
-      locationLabel: sanitizeLocationLabel(
-        input.locationLabel !== undefined ? input.locationLabel : this.deviceContextState.locationLabel
-      ),
-      locationPermissionGranted:
-        typeof input.locationPermissionGranted === 'boolean'
+      locationLabel: optedOutExplicitly
+        ? 'Lokasi tidak tersedia'
+        : sanitizeLocationLabel(
+            input.locationLabel !== undefined ? input.locationLabel : this.deviceContextState.locationLabel
+          ),
+      locationPermissionGranted: optedOutExplicitly
+        ? false
+        : typeof input.locationPermissionGranted === 'boolean'
           ? input.locationPermissionGranted
           : this.deviceContextState.locationPermissionGranted,
-      source:
-        input.source === 'ANDROID_GEOCODER' || input.source === 'WEB_PREVIEW' || input.source === 'NONE'
+      locationOptInEnabled: nextOptIn,
+      source: optedOutExplicitly
+        ? 'NONE'
+        : input.source === 'ANDROID_GEOCODER' || input.source === 'WEB_PREVIEW' || input.source === 'NONE'
           ? input.source
           : this.deviceContextState.source,
       updatedAtMs: Date.now(),
@@ -1836,6 +1862,12 @@ export class WhatsAppBotRuntime {
     const tmp = `${this.deviceContextPath}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(next, null, 2), 'utf8');
     fs.renameSync(tmp, this.deviceContextPath);
+    if (typeof input.locationOptInEnabled === 'boolean') {
+      const cfg = this.configManager.get();
+      if (Boolean(cfg.locationOptInEnabled) !== nextOptIn) {
+        this.configManager.update({ locationOptInEnabled: nextOptIn });
+      }
+    }
     return { ...next };
   }
 
@@ -2349,6 +2381,13 @@ export class WhatsAppBotRuntime {
     this.lastConfigUpdatedAtMs = Date.now();
     this.priorityDirectory.syncFromConfig();
     this.recomputePowerThermalPolicy('update_config');
+    if (typeof patch.locationOptInEnabled === 'boolean') {
+      if (patch.locationOptInEnabled === false) {
+        this.updateDeviceContext({ locationOptInEnabled: false });
+      } else if (this.deviceContextState.locationOptInEnabled !== true) {
+        this.updateDeviceContext({ locationOptInEnabled: true });
+      }
+    }
     this.securityAudit.record('dashboard_api', 'CONFIG_UPDATE', true, `Updated keys: ${Object.keys(patch).join(', ')}`);
     this.logger.push(
       'INFO',
@@ -4637,81 +4676,132 @@ export class WhatsAppBotRuntime {
     return report;
   }
 
+  private async restoreConfigMigrationSnapshot(snapshot: ConfigMigrationState): Promise<void> {
+    this.configManager.update(snapshot.config);
+    this.priorityDirectory.replaceAll(snapshot.priorityEntries);
+    this.keywordAlerts.replaceAll(snapshot.keywordAlerts);
+    this.contactMonitor.replaceAll(snapshot.contactMonitors);
+    this.groupManager.updateSettings(snapshot.groupSettings);
+    this.templateProfileBroadcast.replaceTemplatesAndProfiles({
+      templates: snapshot.templates,
+      profiles: snapshot.profiles,
+    });
+    this.forwardingRouter.replaceRules(snapshot.forwarding.rules, {
+      defaultMode: snapshot.forwarding.defaultMode,
+      defaultTargetJid: snapshot.forwarding.defaultTargetJid,
+    });
+    this.automationEngine.replaceWorkflows(snapshot.workflows);
+    this.smartResponder.replaceAll(snapshot.smartResponder);
+    this.geminiAutoReply.replaceAll(snapshot.geminiAutoReply);
+    this.opsToolkit.replaceAll(snapshot.opsToolkit);
+    this.privateChatForwarder.replaceAll(snapshot.privateForwarder);
+    this.personalReminderTodo.replaceAll(snapshot.personalReminderTodo);
+    for (const [pluginId, cfgEntry] of Object.entries(snapshot.pluginConfigs)) {
+      try {
+        if (typeof cfgEntry.enabled === 'boolean') {
+          await this.openPluginHost.setPluginEnabled(pluginId, cfgEntry.enabled);
+        }
+        if (cfgEntry.config && Object.keys(cfgEntry.config).length > 0) {
+          await this.openPluginHost.updatePluginConfig(pluginId, cfgEntry.config);
+        }
+      } catch {
+        // Best-effort plugin rollback
+      }
+    }
+  }
+
   async importEncryptedConfigMigration(params: {
     envelopeOrPayload: unknown;
     passphrase?: string;
     conflictStrategy: MigrationConflictStrategy;
     selectedSections?: MigrationSectionId[];
+    simulateApplyFailureForTest?: boolean;
   }): Promise<ConfigMigrationApplySummary> {
+    const rollbackSnapshot = this.buildConfigMigrationState();
     const { nextState, summary } = applyConfigMigration({
       envelopeOrPayload: params.envelopeOrPayload,
       passphrase: params.passphrase,
-      currentState: this.buildConfigMigrationState(),
+      currentState: rollbackSnapshot,
       conflictStrategy: params.conflictStrategy,
       selectedSections: params.selectedSections,
     });
 
     const applied = new Set(summary.appliedSections);
-    if (applied.has('config')) {
-      this.configManager.update(nextState.config);
-    }
-    if (applied.has('priorityEntries')) {
-      this.priorityDirectory.replaceAll(nextState.priorityEntries);
-    }
-    if (applied.has('keywordAlerts')) {
-      this.keywordAlerts.replaceAll(nextState.keywordAlerts);
-    }
-    if (applied.has('contactMonitors')) {
-      this.contactMonitor.replaceAll(nextState.contactMonitors);
-    }
-    if (applied.has('groupSettings')) {
-      this.groupManager.updateSettings(nextState.groupSettings);
-    }
-    if (applied.has('templates') || applied.has('profiles')) {
-      this.templateProfileBroadcast.replaceTemplatesAndProfiles({
-        templates: applied.has('templates') ? nextState.templates : undefined,
-        profiles: applied.has('profiles') ? nextState.profiles : undefined,
-      });
-    }
-    if (applied.has('forwarding')) {
-      this.forwardingRouter.replaceRules(nextState.forwarding.rules, {
-        defaultMode: nextState.forwarding.defaultMode,
-        defaultTargetJid: nextState.forwarding.defaultTargetJid,
-      });
-    }
-    if (applied.has('workflows')) {
-      this.automationEngine.replaceWorkflows(nextState.workflows);
-    }
-    if (applied.has('smartResponder')) {
-      this.smartResponder.replaceAll(nextState.smartResponder);
-    }
-    if (applied.has('geminiAutoReply')) {
-      this.geminiAutoReply.replaceAll(nextState.geminiAutoReply);
-    }
-    if (applied.has('opsToolkit')) {
-      this.opsToolkit.replaceAll(nextState.opsToolkit);
-    }
-    if (applied.has('privateForwarder')) {
-      this.privateChatForwarder.replaceAll(nextState.privateForwarder);
-    }
-    if (applied.has('personalReminderTodo')) {
-      this.personalReminderTodo.replaceAll(nextState.personalReminderTodo);
-    }
-    if (applied.has('pluginConfigs')) {
-      for (const [pluginId, cfgEntry] of Object.entries(nextState.pluginConfigs)) {
-        try {
-          if (typeof cfgEntry.enabled === 'boolean') {
-            await this.openPluginHost.setPluginEnabled(pluginId, cfgEntry.enabled);
+    try {
+      if (applied.has('config')) {
+        this.configManager.update(nextState.config);
+        this.priorityDirectory.syncFromConfig();
+      }
+      if (applied.has('priorityEntries')) {
+        this.priorityDirectory.replaceAll(nextState.priorityEntries);
+      }
+      if (applied.has('keywordAlerts')) {
+        this.keywordAlerts.replaceAll(nextState.keywordAlerts);
+      }
+      if (applied.has('contactMonitors')) {
+        this.contactMonitor.replaceAll(nextState.contactMonitors);
+      }
+      if (applied.has('groupSettings')) {
+        this.groupManager.updateSettings(nextState.groupSettings);
+      }
+      if (applied.has('templates') || applied.has('profiles')) {
+        this.templateProfileBroadcast.replaceTemplatesAndProfiles({
+          templates: applied.has('templates') ? nextState.templates : undefined,
+          profiles: applied.has('profiles') ? nextState.profiles : undefined,
+        });
+      }
+      if (applied.has('forwarding')) {
+        this.forwardingRouter.replaceRules(nextState.forwarding.rules, {
+          defaultMode: nextState.forwarding.defaultMode,
+          defaultTargetJid: nextState.forwarding.defaultTargetJid,
+        });
+      }
+      if (applied.has('workflows')) {
+        this.automationEngine.replaceWorkflows(nextState.workflows);
+      }
+      if (applied.has('smartResponder')) {
+        this.smartResponder.replaceAll(nextState.smartResponder);
+      }
+      if (applied.has('geminiAutoReply')) {
+        this.geminiAutoReply.replaceAll(nextState.geminiAutoReply);
+      }
+      if (applied.has('opsToolkit')) {
+        this.opsToolkit.replaceAll(nextState.opsToolkit);
+      }
+      if (applied.has('privateForwarder')) {
+        this.privateChatForwarder.replaceAll(nextState.privateForwarder);
+      }
+      if (applied.has('personalReminderTodo')) {
+        this.personalReminderTodo.replaceAll(nextState.personalReminderTodo);
+      }
+      if (params.simulateApplyFailureForTest) {
+        throw new Error('Simulasi kegagalan penyimpanan saat menerapkan konfigurasi.');
+      }
+      if (applied.has('pluginConfigs')) {
+        for (const [pluginId, cfgEntry] of Object.entries(nextState.pluginConfigs)) {
+          try {
+            if (typeof cfgEntry.enabled === 'boolean') {
+              await this.openPluginHost.setPluginEnabled(pluginId, cfgEntry.enabled);
+            }
+            if (cfgEntry.config && Object.keys(cfgEntry.config).length > 0) {
+              await this.openPluginHost.updatePluginConfig(pluginId, cfgEntry.config);
+            }
+          } catch {
+            // Skip plugin IDs not present in target Core environment
           }
-          if (cfgEntry.config && Object.keys(cfgEntry.config).length > 0) {
-            await this.openPluginHost.updatePluginConfig(pluginId, cfgEntry.config);
-          }
-        } catch {
-          // Skip plugin IDs not present in target Core environment
         }
       }
+    } catch (err) {
+      await this.restoreConfigMigrationSnapshot(rollbackSnapshot);
+      const msg = err instanceof Error ? err.message : 'Gagal menerapkan bundel migrasi konfigurasi.';
+      this.logger.push('ERROR', 'BACKUP', `Penerapan migrasi gagal dan di-rollback: ${sanitizeLogText(msg)}`);
+      throw new ConfigMigrationError(
+        'APPLY_FAILED',
+        `Penerapan konfigurasi gagal sehingga seluruh perubahan dikembalikan ke snapshot lokal sebelumnya (${msg}).`
+      );
     }
 
+    this.lastConfigUpdatedAtMs = Date.now();
     this.securityAudit.record(
       'dashboard_api',
       'CONFIG_MIGRATION_IMPORTED',
@@ -4725,6 +4815,62 @@ export class WhatsAppBotRuntime {
     );
     this.emitStatusUpdate();
     return summary;
+  }
+
+  exportEncryptedSessionTransfer(params: {
+    passphrase: string;
+    ownerConfirmedTransfer: boolean;
+  }): WhatsAppSessionTransferExportResult {
+    const res = exportEncryptedWhatsAppSession({
+      sessionDir: this.authManager.getSessionDirectory(),
+      passphrase: params.passphrase,
+      ownerConfirmedTransfer: params.ownerConfirmedTransfer,
+      sourceProduct: 'CUYARA Core',
+    });
+    this.securityAudit.record(
+      'dashboard_api',
+      'WA_SESSION_TRANSFER_EXPORTED',
+      true,
+      `Exported encrypted WhatsApp session bundle (${res.fileName}, keys=${res.keyFilesCount})`
+    );
+    this.logger.push(
+      'SUCCESS',
+      'SECURITY',
+      `Bundel transfer sesi WhatsApp terenkripsi dibuat (${res.fileName}). Sesi perangkat saat ini tetap dipertahankan.`
+    );
+    return res;
+  }
+
+  async importEncryptedSessionTransfer(params: {
+    envelopeOrRaw: unknown;
+    passphrase: string;
+    ownerConfirmedTransfer: boolean;
+    simulateWriteFailureForTest?: boolean;
+  }): Promise<WhatsAppSessionTransferImportResult> {
+    if (this.activeSocket || this.connectionState === 'CONNECTED' || this.connectionState === 'CONNECTING') {
+      await this.stopBot();
+    }
+    const result = importEncryptedWhatsAppSession({
+      sessionDir: this.authManager.getSessionDirectory(),
+      envelopeOrRaw: params.envelopeOrRaw,
+      passphrase: params.passphrase,
+      ownerConfirmedTransfer: params.ownerConfirmedTransfer,
+      simulateWriteFailureForTest: params.simulateWriteFailureForTest,
+    });
+    this.authManager.restoreCredsFromBackupIfNeeded();
+    this.securityAudit.record(
+      'dashboard_api',
+      'WA_SESSION_TRANSFER_IMPORTED',
+      true,
+      `Imported WhatsApp session transfer (files=${result.appliedFilesCount}, account=${result.meIdMasked ?? 'masked'})`
+    );
+    this.logger.push(
+      'SUCCESS',
+      'SECURITY',
+      `Bundel transfer sesi WhatsApp diterapkan (${result.appliedFilesCount} berkas). Jalankan Reconnect/Start untuk menguji sesi pada server WhatsApp.`
+    );
+    this.emitStatusUpdate();
+    return result;
   }
 
   getSecurityAuditLogs(): SecurityAuditLog[] {
@@ -7577,6 +7723,18 @@ export class WhatsAppBotRuntime {
           `Auto-follow channel post-connect error: ${sanitizeLogText(err instanceof Error ? err.message : 'Unknown')}`
         );
       });
+      const effectiveDeviceContext = this.externalDeviceContextGetter?.() ?? this.getDeviceContext();
+      const locationOptInActive =
+        currentCfg.locationOptInEnabled === true &&
+        effectiveDeviceContext.locationOptInEnabled === true;
+      const locationPermissionActive =
+        locationOptInActive && effectiveDeviceContext.locationPermissionGranted === true;
+      const safeLocationLabel = locationPermissionActive
+        ? sanitizeLocationLabel(
+            this.externalLocationLabelGetter?.() || effectiveDeviceContext.locationLabel
+          )
+        : undefined;
+
       void Promise.resolve(
         this.connectionNotifier.handleConnectionOpen(sock, {
           isSocketActive: isStillOpen,
@@ -7593,6 +7751,10 @@ export class WhatsAppBotRuntime {
             developerNumber: currentCfg.reconnectNotifyDeveloperNumber ?? '',
             forwardTargetMode: currentCfg.forwardTargetMode,
             forwardTargetJid: currentCfg.forwardTargetJid,
+            locationOptInEnabled: locationOptInActive,
+            locationPermissionGranted: locationPermissionActive,
+            locationLabel: safeLocationLabel,
+            locationCoordinates: null,
           },
         })
       )

@@ -1,15 +1,28 @@
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import {
   applyConfigMigration,
   assertNoSensitiveSessionOrCredentialData,
+  CONFIG_MIGRATION_AAD,
   CONFIG_MIGRATION_FORMAT,
+  ConfigMigrationError,
   exportEncryptedConfigMigration,
   previewConfigMigration,
   type ConfigMigrationState,
 } from './configMigration.ts';
 import { DEFAULT_PRIVACY_SETTINGS } from './configManager.ts';
+import {
+  exportEncryptedWhatsAppSession,
+  importEncryptedWhatsAppSession,
+  SESSION_TRANSFER_FORMAT,
+  SessionTransferError,
+} from './sessionTransfer.ts';
 import { encryptBackupBundle } from './smartResponder.ts';
+import { WhatsAppBotRuntime } from './whatsappRuntime.ts';
 
 function makeBaseState(overrides?: Partial<ConfigMigrationState>): ConfigMigrationState {
   return {
@@ -370,3 +383,257 @@ test('CORE-MIGRATION-03: Supports one-way encrypted import from Lite CUYARA_ENC_
   assert.equal(replaced.nextState.config.language, 'id');
   assert.equal(replaced.nextState.templates.length, 2);
 });
+
+test('CORE-MIGRATION-04: Handles UTF-8 BOM + wrapper object, distinguishes wrong passphrase vs corrupt file vs unsupported format vs empty payload', () => {
+  const state = makeBaseState();
+  const passphrase = '  edge-case-space-passphrase!  ';
+  const { envelope } = exportEncryptedConfigMigration({
+    currentState: state,
+    passphrase,
+  });
+
+  // Unwrap UTF-8 BOM + export wrapper object { fileName, envelope } while preserving leading/trailing spaces in passphrase
+  const wrappedRaw = `\uFEFF${JSON.stringify({ fileName: 'backup.cuyara.mig.enc', envelope })}`;
+  const preview = previewConfigMigration({
+    envelopeOrPayload: wrappedRaw,
+    passphrase,
+    currentState: state,
+  });
+  assert.equal(preview.report.valid, true);
+  assert.equal(preview.report.sourceFormat, CONFIG_MIGRATION_FORMAT);
+
+  // Wrong passphrase -> WRONG_PASSPHRASE
+  assert.throws(
+    () =>
+      previewConfigMigration({
+        envelopeOrPayload: wrappedRaw,
+        passphrase: passphrase.trim(),
+        currentState: state,
+      }),
+    (err: unknown) => err instanceof ConfigMigrationError && err.code === 'WRONG_PASSPHRASE'
+  );
+
+  // Corrupted base64 in ciphertext -> CORRUPT_FILE
+  assert.throws(
+    () =>
+      previewConfigMigration({
+        envelopeOrPayload: { ...envelope, ciphertextB64: 'not-valid-base64!!!' },
+        passphrase,
+        currentState: state,
+      }),
+    (err: unknown) => err instanceof ConfigMigrationError && err.code === 'CORRUPT_FILE'
+  );
+
+  // Session transfer file passed to config importer -> UNSUPPORTED_FORMAT
+  assert.throws(
+    () =>
+      previewConfigMigration({
+        envelopeOrPayload: { format: SESSION_TRANSFER_FORMAT, ciphertextB64: 'AAAA' },
+        passphrase,
+        currentState: state,
+      }),
+    (err: unknown) => err instanceof ConfigMigrationError && err.code === 'UNSUPPORTED_FORMAT'
+  );
+
+  // Unrecognized plain JSON without sections -> UNSUPPORTED_FORMAT
+  assert.throws(
+    () =>
+      previewConfigMigration({
+        envelopeOrPayload: { schemaVersion: 1 },
+        currentState: state,
+      }),
+    (err: unknown) => err instanceof ConfigMigrationError && err.code === 'UNSUPPORTED_FORMAT'
+  );
+
+  // Encrypted envelope that decrypts cleanly with zero sections -> EMPTY_PAYLOAD
+  const emptySalt = crypto.randomBytes(16);
+  const emptyIv = crypto.randomBytes(12);
+  const emptyKey = crypto.scryptSync(passphrase, emptySalt, 32, { N: 16384, r: 8, p: 1 });
+  const emptyCipher = crypto.createCipheriv('aes-256-gcm', emptyKey, emptyIv);
+  emptyCipher.setAAD(Buffer.from(CONFIG_MIGRATION_AAD, 'utf8'));
+  const emptyCt = Buffer.concat([
+    emptyCipher.update(Buffer.from(JSON.stringify({ schemaVersion: 1 }), 'utf8')),
+    emptyCipher.final(),
+  ]);
+  const emptyTag = emptyCipher.getAuthTag();
+  assert.throws(
+    () =>
+      previewConfigMigration({
+        envelopeOrPayload: {
+          format: CONFIG_MIGRATION_FORMAT,
+          schemaVersion: 1,
+          algorithm: 'aes-256-gcm',
+          kdf: 'scrypt',
+          aad: CONFIG_MIGRATION_AAD,
+          saltB64: emptySalt.toString('base64'),
+          ivB64: emptyIv.toString('base64'),
+          authTagB64: emptyTag.toString('base64'),
+          ciphertextB64: emptyCt.toString('base64'),
+        },
+        passphrase,
+        currentState: state,
+      }),
+    (err: unknown) => err instanceof ConfigMigrationError && err.code === 'EMPTY_PAYLOAD'
+  );
+});
+
+test('CORE-MIGRATION-05: Runtime migration creates atomic rollback snapshot on failure, persists across restart, and never leaks passphrases to logs', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cuyara-mig-rt-'));
+  const secretPassphrase = 'SuperSecretPassphraseWithSpaces 99!';
+
+  try {
+    // 1) Export from source runtime
+    const srcDir = path.join(dir, 'source');
+    fs.mkdirSync(srcDir, { recursive: true });
+    const srcRt = new WhatsAppBotRuntime(srcDir, { botId: 'src' });
+    srcRt.updateConfig({ language: 'en', accessMode: 'PUBLIC' });
+    srcRt.upsertTemplate({ name: 'MigratedPromo', category: 'PROMO', content: 'Diskon 50%!' });
+    const exported = srcRt.exportEncryptedConfigMigration(secretPassphrase, ['config', 'templates']);
+    await srcRt.shutdown();
+
+    // 2) Import into target runtime
+    const targetDir = path.join(dir, 'target');
+    fs.mkdirSync(targetDir, { recursive: true });
+    let dstRt = new WhatsAppBotRuntime(targetDir, { botId: 'dst' });
+    dstRt.updateConfig({ language: 'id', accessMode: 'SELF' });
+    dstRt.upsertTemplate({ name: 'LocalOnly', category: 'UMUM', content: 'Local stays!' });
+
+    // Simulate failure mid-apply -> must rollback cleanly to language='id', templates=['LocalOnly']
+    await assert.rejects(
+      () =>
+        dstRt.importEncryptedConfigMigration({
+          envelopeOrPayload: exported.envelope,
+          passphrase: secretPassphrase,
+          conflictStrategy: 'OVERWRITE',
+          simulateApplyFailureForTest: true,
+        }),
+      (err: unknown) => err instanceof ConfigMigrationError && err.code === 'APPLY_FAILED'
+    );
+    assert.equal(dstRt.getConfig().language, 'id');
+    assert.equal(dstRt.listTemplates().some((t) => t.name === 'MigratedPromo'), false);
+
+    // Normal apply succeeds & preserves LocalOnly under safe SKIP_EXISTING default
+    const summary = await dstRt.importEncryptedConfigMigration({
+      envelopeOrPayload: exported.envelope,
+      passphrase: secretPassphrase,
+      conflictStrategy: 'SKIP_EXISTING',
+    });
+    assert.ok(summary.appliedSections.includes('templates'));
+    assert.equal(dstRt.listTemplates().some((t) => t.name === 'MigratedPromo'), true);
+    assert.equal(dstRt.listTemplates().some((t) => t.name === 'LocalOnly'), true);
+
+    // Logs must never contain the user passphrase
+    const logBlob = dstRt.getLogs().map((l) => l.message).join('\n');
+    assert.equal(logBlob.includes(secretPassphrase), false);
+    await dstRt.shutdown();
+
+    // 3) Restart runtime from same targetDir and verify imported templates persist on disk
+    dstRt = new WhatsAppBotRuntime(targetDir, { botId: 'dst' });
+    assert.equal(dstRt.listTemplates().some((t) => t.name === 'MigratedPromo'), true);
+    assert.equal(dstRt.listTemplates().some((t) => t.name === 'LocalOnly'), true);
+    await dstRt.shutdown();
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('CORE-SESSION-TRANSFER-01: Isolated encrypted WhatsApp session transfer excludes Keystore keys, requires owner confirmation, preserves old session, and rolls back on write error', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cuyara-sess-xfer-'));
+  const srcAuthDir = path.join(dir, 'src_auth');
+  const dstAuthDir = path.join(dir, 'dst_auth');
+  fs.mkdirSync(srcAuthDir, { recursive: true });
+  fs.mkdirSync(dstAuthDir, { recursive: true });
+
+  try {
+    const srcCreds = JSON.stringify({
+      registered: true,
+      me: { id: '628551234567:1@s.whatsapp.net', name: 'SourcePhone' },
+    });
+    fs.writeFileSync(path.join(srcAuthDir, 'creds.json'), srcCreds, 'utf8');
+    fs.writeFileSync(
+      path.join(srcAuthDir, 'app-state-sync-key-1.json'),
+      JSON.stringify({ keyData: 'signal-key-material' }),
+      'utf8'
+    );
+    // Hardware-bound master key must NEVER be exported
+    fs.writeFileSync(
+      path.join(srcAuthDir, '.keystore_core_master.enc'),
+      'DO_NOT_EXPORT_HARDWARE_KEY',
+      'utf8'
+    );
+
+    // Requires explicit owner confirmation
+    assert.throws(
+      () =>
+        exportEncryptedWhatsAppSession({
+          sessionDir: srcAuthDir,
+          passphrase: 'session-xfer-pass',
+          ownerConfirmedTransfer: false,
+        }),
+      (err: unknown) => err instanceof SessionTransferError && err.code === 'CONFIRMATION_REQUIRED'
+    );
+
+    const exported = exportEncryptedWhatsAppSession({
+      sessionDir: srcAuthDir,
+      passphrase: 'session-xfer-pass',
+      ownerConfirmedTransfer: true,
+    });
+    assert.match(exported.fileName, /\.cuyara\.session\.enc$/);
+    assert.equal(exported.envelope.format, SESSION_TRANSFER_FORMAT);
+    assert.equal(exported.envelope.excludesKeystoreMasterKeys, true);
+    assert.equal(exported.keyFilesCount, 1);
+
+    // Old session remains intact (never auto-deleted)
+    assert.equal(fs.existsSync(path.join(srcAuthDir, 'creds.json')), true);
+
+    // Populate destination with an existing session to test atomic rollback on failure
+    const prevDstCreds = JSON.stringify({
+      registered: true,
+      me: { id: '628998877665:1@s.whatsapp.net', name: 'OldDest' },
+    });
+    fs.writeFileSync(path.join(dstAuthDir, 'creds.json'), prevDstCreds, 'utf8');
+
+    // Wrong passphrase rejected before touching destination
+    assert.throws(
+      () =>
+        importEncryptedWhatsAppSession({
+          sessionDir: dstAuthDir,
+          envelopeOrRaw: exported.envelope,
+          passphrase: 'wrong-session-pass',
+          ownerConfirmedTransfer: true,
+        }),
+      (err: unknown) => err instanceof SessionTransferError && err.code === 'WRONG_PASSPHRASE'
+    );
+    assert.equal(fs.readFileSync(path.join(dstAuthDir, 'creds.json'), 'utf8'), prevDstCreds);
+
+    // Simulated mid-write error rolls back destination session intact
+    assert.throws(
+      () =>
+        importEncryptedWhatsAppSession({
+          sessionDir: dstAuthDir,
+          envelopeOrRaw: exported.envelope,
+          passphrase: 'session-xfer-pass',
+          ownerConfirmedTransfer: true,
+          simulateWriteFailureForTest: true,
+        }),
+      (err: unknown) => err instanceof SessionTransferError && err.code === 'APPLY_FAILED'
+    );
+    assert.equal(fs.readFileSync(path.join(dstAuthDir, 'creds.json'), 'utf8'), prevDstCreds);
+
+    // Clean import succeeds & discloses protocol limitations without exposing Keystore keys
+    const imported = importEncryptedWhatsAppSession({
+      sessionDir: dstAuthDir,
+      envelopeOrRaw: exported.envelope,
+      passphrase: 'session-xfer-pass',
+      ownerConfirmedTransfer: true,
+    });
+    assert.equal(imported.imported, true);
+    assert.equal(imported.appliedFilesCount, 2);
+    assert.ok(imported.protocolLimitations.length >= 2);
+    assert.equal(fs.readFileSync(path.join(dstAuthDir, 'creds.json'), 'utf8'), srcCreds);
+    assert.equal(fs.existsSync(path.join(dstAuthDir, '.keystore_core_master.enc')), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+

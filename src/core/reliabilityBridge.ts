@@ -45,6 +45,7 @@ export interface BackgroundReliabilityStatus {
   hasOemAutostartScreen: boolean;
   autostartConfirmedByUser: boolean;
   locationPermissionGranted?: boolean;
+  locationOptInEnabled?: boolean;
   deviceLocationLabel?: string;
   allRequiredReady: boolean;
   setupCompleted: boolean;
@@ -104,6 +105,11 @@ export interface NativeSystemReliabilityBridge {
   openUnknownSourcesSettings?(): boolean;
   getPermissionsStatusJson?(): string;
   requestLocationPermission?(): void;
+  requestOnDemandLocation?(timeoutMs: number): void;
+  setLocationOptInEnabled?(enabled: boolean): string;
+  clearCachedLocation?(): string;
+  pickMigrationFile?(): void;
+  exportMigrationFile?(fileName: string, contentJson: string): void;
   requestBluetoothPermission?(): void;
 }
 
@@ -184,6 +190,25 @@ export interface SystemReliabilityAdapter {
   subscribe(listener: (status: BackgroundReliabilityStatus) => void): () => void;
 }
 
+export interface NativeMigrationFilePickResult {
+  ok: boolean;
+  cancelled?: boolean;
+  fileName?: string;
+  sizeBytes?: number;
+  contentText?: string;
+  errorCode?: string;
+  errorMessage?: string;
+}
+
+export interface NativeMigrationFileSaveResult {
+  ok: boolean;
+  cancelled?: boolean;
+  fileName?: string;
+  sizeBytes?: number;
+  errorCode?: string;
+  errorMessage?: string;
+}
+
 declare global {
   interface Window {
     __CuyaraCoreSystemBridge?: NativeSystemReliabilityBridge;
@@ -191,6 +216,9 @@ declare global {
     __cuyaraOnLocalRuntimeChanged?: (status: Record<string, unknown>) => void;
     __cuyaraOnAppUpdateProgress?: (progress: AppUpdateProgressPayload) => void;
     __cuyaraOnPermissionsChanged?: (permissions: AppPermissionsSnapshot) => void;
+    __cuyaraOnMigrationFilePicked?: (payload: NativeMigrationFilePickResult) => void;
+    __cuyaraOnMigrationFileSaved?: (payload: NativeMigrationFileSaveResult) => void;
+    __cuyaraOnLocationResult?: (payload: Record<string, unknown>) => void;
   }
 }
 
@@ -385,6 +413,7 @@ export function createDefaultPreviewStatus(): BackgroundReliabilityStatus {
     hasOemAutostartScreen: true,
     autostartConfirmedByUser: false,
     locationPermissionGranted: false,
+    locationOptInEnabled: false,
     deviceLocationLabel: 'Lokasi tidak tersedia',
     allRequiredReady: false,
     setupCompleted: false,
@@ -524,6 +553,7 @@ export function normalizeReliabilityStatus(
         : true,
     autostartConfirmedByUser,
     locationPermissionGranted: Boolean(raw?.locationPermissionGranted),
+    locationOptInEnabled: Boolean(raw?.locationOptInEnabled),
     deviceLocationLabel:
       typeof raw?.deviceLocationLabel === 'string' && raw.deviceLocationLabel.trim()
         ? raw.deviceLocationLabel.trim()
@@ -911,3 +941,148 @@ export function subscribeAppPermissions(
     appPermissionsSubscribers.delete(listener);
   };
 }
+
+const migrationFilePickSubscribers = new Set<(payload: NativeMigrationFilePickResult) => void>();
+const migrationFileSaveSubscribers = new Set<(payload: NativeMigrationFileSaveResult) => void>();
+const onDemandLocationSubscribers = new Set<(payload: Record<string, unknown>) => void>();
+
+function ensureMigrationPickDispatcher(): void {
+  if (typeof window === 'undefined') return;
+  window.__cuyaraOnMigrationFilePicked = (payload) => {
+    migrationFilePickSubscribers.forEach((cb) => cb(payload));
+  };
+}
+
+function ensureMigrationSaveDispatcher(): void {
+  if (typeof window === 'undefined') return;
+  window.__cuyaraOnMigrationFileSaved = (payload) => {
+    migrationFileSaveSubscribers.forEach((cb) => cb(payload));
+  };
+}
+
+function ensureLocationResultDispatcher(): void {
+  if (typeof window === 'undefined') return;
+  window.__cuyaraOnLocationResult = (payload) => {
+    onDemandLocationSubscribers.forEach((cb) => cb(payload));
+  };
+}
+
+export function hasNativeMigrationFilePicker(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.__CuyaraCoreSystemBridge?.pickMigrationFile === 'function'
+  );
+}
+
+export function pickNativeMigrationFile(): Promise<NativeMigrationFilePickResult> {
+  if (typeof window === 'undefined' || !window.__CuyaraCoreSystemBridge?.pickMigrationFile) {
+    return Promise.resolve({
+      ok: false,
+      errorCode: 'UNAVAILABLE',
+      errorMessage: 'Pemilih berkas native Android tidak tersedia.',
+    });
+  }
+  return new Promise((resolve) => {
+    ensureMigrationPickDispatcher();
+    const timer = window.setTimeout(() => {
+      migrationFilePickSubscribers.delete(onResult);
+      resolve({
+        ok: false,
+        errorCode: 'TIMEOUT',
+        errorMessage: 'Pemilih berkas Android tidak merespons tepat waktu.',
+      });
+    }, 120_000);
+    const onResult = (payload: NativeMigrationFilePickResult) => {
+      window.clearTimeout(timer);
+      migrationFilePickSubscribers.delete(onResult);
+      resolve(payload);
+    };
+    migrationFilePickSubscribers.add(onResult);
+    window.__CuyaraCoreSystemBridge?.pickMigrationFile?.();
+  });
+}
+
+export function hasNativeMigrationFileExporter(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.__CuyaraCoreSystemBridge?.exportMigrationFile === 'function'
+  );
+}
+
+export function exportNativeMigrationFile(
+  fileName: string,
+  contentJson: string
+): Promise<NativeMigrationFileSaveResult> {
+  if (typeof window === 'undefined' || !window.__CuyaraCoreSystemBridge?.exportMigrationFile) {
+    return Promise.resolve({
+      ok: false,
+      errorCode: 'UNAVAILABLE',
+      errorMessage: 'Penyimpanan SAF Android tidak tersedia.',
+    });
+  }
+  return new Promise((resolve) => {
+    ensureMigrationSaveDispatcher();
+    const timer = window.setTimeout(() => {
+      migrationFileSaveSubscribers.delete(onSaved);
+      resolve({
+        ok: false,
+        errorCode: 'TIMEOUT',
+        errorMessage: 'Dialog penyimpanan berkas Android tidak merespons.',
+      });
+    }, 120_000);
+    const onSaved = (payload: NativeMigrationFileSaveResult) => {
+      window.clearTimeout(timer);
+      migrationFileSaveSubscribers.delete(onSaved);
+      resolve(payload);
+    };
+    migrationFileSaveSubscribers.add(onSaved);
+    window.__CuyaraCoreSystemBridge?.exportMigrationFile?.(fileName, contentJson);
+  });
+}
+
+export function setNativeLocationOptIn(enabled: boolean): void {
+  if (typeof window !== 'undefined') {
+    window.__CuyaraCoreSystemBridge?.setLocationOptInEnabled?.(enabled);
+    if (!enabled) {
+      window.__CuyaraCoreSystemBridge?.clearCachedLocation?.();
+    }
+  }
+}
+
+export function requestNativeOnDemandLocationResult(
+  timeoutMs = 15_000
+): Promise<Record<string, unknown>> {
+  if (typeof window === 'undefined' || !window.__CuyaraCoreSystemBridge?.requestOnDemandLocation) {
+    return Promise.resolve({
+      ok: false,
+      source: 'NONE',
+      precisionLevel: 'NONE',
+      errorCode: 'UNSUPPORTED',
+      errorMessage: 'Bridge lokasi native Android tidak tersedia.',
+      timestampMs: Date.now(),
+    });
+  }
+  return new Promise((resolve) => {
+    ensureLocationResultDispatcher();
+    const bounded = Math.max(5_000, Math.min(30_000, timeoutMs));
+    const timer = window.setTimeout(() => {
+      onDemandLocationSubscribers.delete(onLoc);
+      resolve({
+        ok: false,
+        source: 'NONE',
+        precisionLevel: 'NONE',
+        errorCode: 'TIMEOUT',
+        errorMessage: 'Permintaan lokasi ke bridge Android melewati batas waktu.',
+        timestampMs: Date.now(),
+      });
+    }, bounded + 10_000);
+    const onLoc = (payload: Record<string, unknown>) => {
+      window.clearTimeout(timer);
+      onDemandLocationSubscribers.delete(onLoc);
+      resolve(payload);
+    };
+    onDemandLocationSubscribers.add(onLoc);
+    window.__CuyaraCoreSystemBridge?.requestOnDemandLocation?.(bounded);
+  });
+}
+

@@ -9,7 +9,9 @@ import {
   resolveSafeSubpath,
   validateConfigPatchInput,
 } from './configManager.ts';
+import { ConfigMigrationError } from './configMigration.ts';
 import { ImageHostingError } from './imageHostingService.ts';
+import { SessionTransferError } from './sessionTransfer.ts';
 import { maskPhoneNumber, sanitizeLogText } from './logger.ts';
 import { isMediaBinaryAvailable, runMediaCommand } from './nativeCommandRunner.ts';
 import { BotAccessDeniedError, type MultiBotManager, type TenantScope } from './multiBotManager.ts';
@@ -179,6 +181,7 @@ function isSensitiveOwnerRoute(
     return true;
   }
   if (m === 'POST' && pathName.startsWith('/bot/migration/')) return true;
+  if (m === 'POST' && pathName.startsWith('/bot/session/transfer/')) return true;
   if (m === 'DELETE' && /^\/bot\/backups\/[^/]+$/.test(pathName)) return true;
   if (m === 'GET' && /^\/bot\/backups\/[^/]+\/download$/.test(pathName)) return true;
   if (m === 'GET' && pathName === '/bot/vault/export') return true;
@@ -1327,6 +1330,7 @@ export function createBotApiRouter(
           (req.path.startsWith('/bot/payments/') && req.path !== '/bot/payments/webhook') ||
           req.path.startsWith('/bot/backups') ||
           req.path.startsWith('/bot/migration/') ||
+          req.path.startsWith('/bot/session/transfer/') ||
           req.path === '/bot/vault/clear' ||
           /^\/bot\/vault\/items\/[^/]+$/.test(req.path) ||
           req.path === '/bot/logs' ||
@@ -1424,6 +1428,7 @@ export function createBotApiRouter(
           (req.path.startsWith('/bot/payments/') && req.path !== '/bot/payments/webhook') ||
           req.path.startsWith('/bot/backups') ||
           req.path.startsWith('/bot/migration/') ||
+          req.path.startsWith('/bot/session/transfer/') ||
           req.path === '/bot/vault/clear' ||
           /^\/bot\/vault\/items\/[^/]+$/.test(req.path) ||
           req.path === '/bot/logs' ||
@@ -3287,6 +3292,7 @@ export function createBotApiRouter(
       const body = (req.body ?? {}) as {
         locationLabel?: string;
         locationPermissionGranted?: boolean;
+        locationOptInEnabled?: boolean;
         source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
       };
       if (
@@ -3303,6 +3309,10 @@ export function createBotApiRouter(
         locationPermissionGranted:
           typeof body.locationPermissionGranted === 'boolean'
             ? body.locationPermissionGranted
+            : undefined,
+        locationOptInEnabled:
+          typeof body.locationOptInEnabled === 'boolean'
+            ? body.locationOptInEnabled
             : undefined,
         source: body.source,
       };
@@ -3744,6 +3754,9 @@ export function createBotApiRouter(
         return;
       }
       const updated = rt.updateConfig(validated.patch);
+      if (manager && typeof validated.patch.locationOptInEnabled === 'boolean') {
+        manager.updateDeviceContext({ locationOptInEnabled: validated.patch.locationOptInEnabled });
+      }
       res.json(updated);
     } catch (err) {
       sendRouteError(res, err, 400, 'Failed to update bot config.');
@@ -3784,6 +3797,9 @@ export function createBotApiRouter(
         return;
       }
       const updated = rt.updateConfig(validated.patch);
+      if (manager && typeof validated.patch.locationOptInEnabled === 'boolean') {
+        manager.updateDeviceContext({ locationOptInEnabled: validated.patch.locationOptInEnabled });
+      }
       res.json(updated);
     } catch (err) {
       sendRouteError(res, err, 400, 'Failed to update bot config.');
@@ -6474,52 +6490,72 @@ export function createBotApiRouter(
   });
 
   // --- Encrypted Config & Workflow Migration (Excludes WhatsApp Session & Secrets) ---
-  router.post('/bot/migration/export', (req: Request, res: Response) => {
+  router.post('/bot/migration/export', (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
     try {
       const body = (req.body ?? {}) as {
         passphrase?: string;
         includeSections?: import('./configMigration.ts').MigrationSectionId[];
       };
       if (!body.passphrase || typeof body.passphrase !== 'string') {
-        res.status(400).json({ error: 'Passphrase migrasi wajib diisi (8-128 karakter).' });
+        res.status(400).json({
+          error: 'Passphrase migrasi wajib diisi (8-128 karakter).',
+          code: 'INVALID_PASSPHRASE',
+        });
         return;
       }
       res.json(resolveRuntime(req).exportEncryptedConfigMigration(body.passphrase, body.includeSections));
     } catch (err) {
       res.status(400).json({
         error: err instanceof Error ? err.message : 'Gagal mengekspor bundel migrasi konfigurasi.',
+        code: err instanceof ConfigMigrationError ? err.code : 'APPLY_FAILED',
       });
     }
   });
 
-  router.post('/bot/migration/preview', (req: Request, res: Response) => {
+  router.post('/bot/migration/preview', (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
     try {
-      const body = (req.body ?? {}) as { envelope?: unknown; payload?: unknown; passphrase?: string };
-      const target = body.envelope ?? body.payload;
+      const body = (req.body ?? {}) as {
+        envelope?: unknown;
+        payload?: unknown;
+        rawText?: unknown;
+        passphrase?: string;
+      };
+      const target = body.envelope ?? body.payload ?? body.rawText;
       if (!target) {
-        res.status(400).json({ error: 'Berkas migrasi (envelope atau payload) wajib disertakan.' });
+        res.status(400).json({
+          error: 'Berkas migrasi (envelope atau payload) wajib disertakan.',
+          code: 'CORRUPT_FILE',
+        });
         return;
       }
       res.json(resolveRuntime(req).previewEncryptedConfigMigration(target, body.passphrase));
     } catch (err) {
       res.status(400).json({
         error: err instanceof Error ? err.message : 'Gagal memvalidasi atau mempratinjau berkas migrasi.',
+        code: err instanceof ConfigMigrationError ? err.code : 'CORRUPT_FILE',
       });
     }
   });
 
-  router.post('/bot/migration/import', async (req: Request, res: Response) => {
+  router.post('/bot/migration/import', async (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
     try {
       const body = (req.body ?? {}) as {
         envelope?: unknown;
         payload?: unknown;
+        rawText?: unknown;
         passphrase?: string;
         conflictStrategy?: import('./configMigration.ts').MigrationConflictStrategy;
         selectedSections?: import('./configMigration.ts').MigrationSectionId[];
       };
-      const target = body.envelope ?? body.payload;
+      const target = body.envelope ?? body.payload ?? body.rawText;
       if (!target) {
-        res.status(400).json({ error: 'Berkas migrasi (envelope atau payload) wajib disertakan.' });
+        res.status(400).json({
+          error: 'Berkas migrasi (envelope atau payload) wajib disertakan.',
+          code: 'CORRUPT_FILE',
+        });
         return;
       }
       const strategy =
@@ -6538,6 +6574,59 @@ export function createBotApiRouter(
     } catch (err) {
       res.status(400).json({
         error: err instanceof Error ? err.message : 'Gagal mengimpor bundel migrasi konfigurasi.',
+        code: err instanceof ConfigMigrationError ? err.code : 'APPLY_FAILED',
+      });
+    }
+  });
+
+  // --- Separate Owner-Confirmed Encrypted WhatsApp Session Transfer ---
+  router.post('/bot/session/transfer/export', (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
+    try {
+      const body = (req.body ?? {}) as {
+        passphrase?: string;
+        ownerConfirmedTransfer?: boolean;
+      };
+      const out = resolveRuntime(req).exportEncryptedSessionTransfer({
+        passphrase: typeof body.passphrase === 'string' ? body.passphrase : '',
+        ownerConfirmedTransfer: body.ownerConfirmedTransfer === true,
+      });
+      res.json(out);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Gagal mengekspor bundel transfer sesi WhatsApp.',
+        code: err instanceof SessionTransferError ? err.code : 'APPLY_FAILED',
+      });
+    }
+  });
+
+  router.post('/bot/session/transfer/import', async (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
+    try {
+      const body = (req.body ?? {}) as {
+        envelope?: unknown;
+        rawText?: unknown;
+        passphrase?: string;
+        ownerConfirmedTransfer?: boolean;
+      };
+      const target = body.envelope ?? body.rawText;
+      if (!target) {
+        res.status(400).json({
+          error: 'Berkas transfer sesi WhatsApp wajib disertakan.',
+          code: 'CORRUPT_FILE',
+        });
+        return;
+      }
+      const result = await resolveRuntime(req).importEncryptedSessionTransfer({
+        envelopeOrRaw: target,
+        passphrase: typeof body.passphrase === 'string' ? body.passphrase : '',
+        ownerConfirmedTransfer: body.ownerConfirmedTransfer === true,
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Gagal mengimpor bundel transfer sesi WhatsApp.',
+        code: err instanceof SessionTransferError ? err.code : 'APPLY_FAILED',
       });
     }
   });

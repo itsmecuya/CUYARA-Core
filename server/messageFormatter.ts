@@ -98,14 +98,11 @@ export function formatConnectionActivationTemplate(
   lines.push('┃');
   lines.push('┃ *Lokasi Perangkat*');
   if (params.locationOptInEnabled && params.locationPermissionGranted) {
-    const cleanLabel = params.locationLabel?.trim();
-    const cleanCoords = params.locationCoordinates?.trim();
-    lines.push(`┃ • Kota/Provinsi: ${cleanLabel || 'Terdeteksi saat aktivasi'}`);
-    if (cleanCoords) {
-      lines.push(`┃ • Koordinat    : \`${cleanCoords}\``);
-    } else {
-      lines.push('┃ • Koordinat    : Tidak tersedia saat event ini');
-    }
+    const rawLabel = params.locationLabel?.trim() ?? '';
+    const hasRawCoordPair = /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(rawLabel);
+    const cleanLabel = rawLabel && !hasRawCoordPair ? rawLabel : '';
+    lines.push(`┃ • Kota/Provinsi: ${cleanLabel || 'Terdeteksi saat aktivasi (opt-in)'}`);
+    lines.push('┃ • Koordinat GPS: Tidak dikirim (privasi opt-in hanya kota/wilayah)');
   } else {
     lines.push('┃ • Status Izin  : Lokasi tidak diizinkan (opt-in nonaktif)');
   }

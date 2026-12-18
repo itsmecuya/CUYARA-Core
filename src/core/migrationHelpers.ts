@@ -190,40 +190,141 @@ export function validateMigrationPassphrase(
   confirmPassphrase?: string,
   requireConfirm = false
 ): string | null {
-  const trimmed = passphrase.trim();
-  if (trimmed.length < 8) {
+  const raw = String(passphrase ?? '');
+  if (raw.length < 8) {
     return 'Passphrase minimal 8 karakter agar enkripsi AES-256-GCM + scrypt aman.';
   }
-  if (trimmed.length > 128) {
+  if (raw.length > 128) {
     return 'Passphrase maksimal 128 karakter.';
   }
-  if (requireConfirm && passphrase !== (confirmPassphrase ?? '')) {
+  if (requireConfirm && raw !== String(confirmPassphrase ?? '')) {
     return 'Konfirmasi passphrase tidak sama. Pastikan kedua kolom identik.';
   }
   return null;
 }
 
+export function formatBytesLabel(bytes: number | null | undefined): string {
+  if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) return '0 B';
+  if (bytes < 1024) return `${Math.round(bytes)} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export type MigrationUiErrorCategory =
+  | 'FILE_READ_ERROR'
+  | 'PERMISSION_ERROR'
+  | 'CORRUPT_FILE'
+  | 'UNSUPPORTED_FORMAT'
+  | 'WRONG_PASSPHRASE'
+  | 'STORAGE_APPLY_ERROR'
+  | 'UNKNOWN';
+
+export function classifyMigrationError(errOrCode: unknown): {
+  category: MigrationUiErrorCategory;
+  titleId: string;
+  titleEn: string;
+  message: string;
+} {
+  const errObj = errOrCode && typeof errOrCode === 'object' ? (errOrCode as { code?: unknown; message?: unknown }) : null;
+  const code = typeof errObj?.code === 'string' ? errObj.code.toUpperCase() : '';
+  const msg =
+    errOrCode instanceof Error
+      ? errOrCode.message
+      : typeof errObj?.message === 'string'
+        ? errObj.message
+        : typeof errOrCode === 'string'
+          ? errOrCode
+          : 'Terjadi kesalahan saat memproses berkas migrasi.';
+  const lower = msg.toLowerCase();
+
+  if (code === 'PERMISSION_ERROR' || /izin|securityexception|content:\/\//i.test(lower)) {
+    return {
+      category: 'PERMISSION_ERROR',
+      titleId: 'Izin Berkas Android Ditolak',
+      titleEn: 'File Permission Error',
+      message: msg,
+    };
+  }
+  if (code === 'WRONG_PASSPHRASE' || code === 'INVALID_PASSPHRASE' || /passphrase salah|mendekripsi|decrypt/i.test(lower)) {
+    return {
+      category: 'WRONG_PASSPHRASE',
+      titleId: 'Passphrase Salah atau Dekripsi Gagal',
+      titleEn: 'Wrong Passphrase or Decryption Failed',
+      message: msg,
+    };
+  }
+  if (code === 'UNSUPPORTED_FORMAT' || /tidak didukung|bukan bundel migrasi|session\.enc|tidak dikenali/i.test(lower)) {
+    return {
+      category: 'UNSUPPORTED_FORMAT',
+      titleId: 'Format Berkas Tidak Didukung',
+      titleEn: 'Unsupported File Format',
+      message: msg,
+    };
+  }
+  if (code === 'CORRUPT_FILE' || code === 'EMPTY_FILE' || code === 'EMPTY_PAYLOAD' || /korup|bukan json|rusak|terpotong|kosong/i.test(lower)) {
+    return {
+      category: 'CORRUPT_FILE',
+      titleId: 'Berkas Rusak atau Kosong',
+      titleEn: 'Corrupt or Empty File',
+      message: msg,
+    };
+  }
+  if (code === 'APPLY_FAILED' || /rollback|menyimpan|gagal menerapkan/i.test(lower)) {
+    return {
+      category: 'STORAGE_APPLY_ERROR',
+      titleId: 'Gagal Menyimpan Konfigurasi (Di-Rollback)',
+      titleEn: 'Failed to Save Configuration (Rolled Back)',
+      message: msg,
+    };
+  }
+  if (code === 'FILE_READ_ERROR' || code === 'FILE_TOO_LARGE' || /gagal membaca berkas/i.test(lower)) {
+    return {
+      category: 'FILE_READ_ERROR',
+      titleId: 'Gagal Membaca Berkas',
+      titleEn: 'File Read Error',
+      message: msg,
+    };
+  }
+  return {
+    category: 'UNKNOWN',
+    titleId: 'Validasi / Impor Bermasalah',
+    titleEn: 'Validation / Import Error',
+    message: msg,
+  };
+}
+
 export function extractMigrationEnvelopeFromText(rawText: string): {
   parsed: unknown;
   error: string | null;
+  errorCode?: MigrationUiErrorCategory;
 } {
-  const trimmed = rawText.trim();
-  if (!trimmed) {
-    return { parsed: null, error: 'Tempel JSON atau pilih berkas migrasi terlebih dahulu.' };
+  const cleaned = String(rawText ?? '').replace(/^\uFEFF/, '').trim();
+  if (!cleaned) {
+    return {
+      parsed: null,
+      error: 'Pilih berkas migrasi atau tempel konten JSON terlebih dahulu.',
+      errorCode: 'CORRUPT_FILE',
+    };
   }
   try {
-    const parsed = JSON.parse(trimmed) as unknown;
+    let parsed = JSON.parse(cleaned) as unknown;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return {
         parsed: null,
         error: 'Struktur berkas tidak valid: isi berkas harus berupa objek JSON.',
+        errorCode: 'CORRUPT_FILE',
       };
+    }
+    const obj = parsed as Record<string, unknown>;
+    if (obj.envelope && typeof obj.envelope === 'object' && !Array.isArray(obj.envelope)) {
+      parsed = obj.envelope;
     }
     return { parsed, error: null };
   } catch {
     return {
       parsed: null,
-      error: 'Berkas bukan JSON valid. Pastikan Anda memilih file .cuyara.mig.enc atau .cuyara.enc yang utuh.',
+      error: 'Berkas bukan JSON valid (rusak atau terpotong). Pastikan Anda memilih file .cuyara.mig.enc atau .cuyara.enc yang utuh.',
+      errorCode: 'CORRUPT_FILE',
     };
   }
 }
@@ -233,6 +334,7 @@ export function requiresPassphraseForEnvelope(parsed: unknown): boolean {
   const obj = parsed as Record<string, unknown>;
   return (
     obj.format === 'CUYARA_CORE_CONFIG_MIGRATION_V1' ||
+    obj.format === 'CUYARA_CORE_WA_SESSION_TRANSFER_V1' ||
     obj.format === 'CUYARA_ENC_BACKUP_V1' ||
     typeof obj.ciphertextB64 === 'string'
   );

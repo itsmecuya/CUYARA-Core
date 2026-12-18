@@ -1450,6 +1450,29 @@ export const controlApiClient = {
           : {}),
       }),
     }),
+  exportSessionTransfer: (params: {
+    passphrase: string;
+    ownerConfirmedTransfer: boolean;
+  }) =>
+    apiJson<import('./autoReadStoryTypes').WhatsAppSessionTransferExportResult>(
+      '/api/bot/session/transfer/export',
+      {
+        method: 'POST',
+        body: JSON.stringify(params),
+      }
+    ),
+  importSessionTransfer: (params: {
+    envelope: unknown;
+    passphrase: string;
+    ownerConfirmedTransfer: boolean;
+  }) =>
+    apiJson<import('./autoReadStoryTypes').WhatsAppSessionTransferImportResult>(
+      '/api/bot/session/transfer/import',
+      {
+        method: 'POST',
+        body: JSON.stringify(params),
+      }
+    ),
   getAnalytics: (options?: { signal?: AbortSignal; timeoutMs?: number; maxAttempts?: number }) =>
     apiJson<AnalyticsSnapshot>('/api/bot/analytics', options),
   getSystemMonitor: (options?: { signal?: AbortSignal; timeoutMs?: number; maxAttempts?: number }) =>
@@ -1806,23 +1829,14 @@ export const controlApiClient = {
 
   // Sanitized Device City/Region Context (never raw GPS coordinates)
   getDeviceContext: () =>
-    apiJson<{
-      locationLabel: string;
-      locationPermissionGranted: boolean;
-      source: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
-      updatedAtMs: number;
-    }>('/api/system/device-context'),
+    apiJson<import('./autoReadStoryTypes').DeviceContextState>('/api/system/device-context'),
   updateDeviceContext: (input: {
     locationLabel?: string;
     locationPermissionGranted?: boolean;
+    locationOptInEnabled?: boolean;
     source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
   }) =>
-    apiJson<{
-      locationLabel: string;
-      locationPermissionGranted: boolean;
-      source: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
-      updatedAtMs: number;
-    }>('/api/system/device-context', {
+    apiJson<import('./autoReadStoryTypes').DeviceContextState>('/api/system/device-context', {
       method: 'PUT',
       body: JSON.stringify(input),
     }),
