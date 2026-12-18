@@ -158,9 +158,24 @@ export function isGroupOrBroadcastJid(jid: string): boolean {
 }
 
 /**
+ * Menentukan atribut `native_flow.name` sesuai kombinasi tombol yang dikirim.
+ */
+export function inferNativeFlowName(buttons: NativeFlowButtonInput[]): string {
+  if (!Array.isArray(buttons) || buttons.length === 0) {
+    return 'mixed';
+  }
+  const uniqueTypes = Array.from(new Set(buttons.map((b) => b?.type).filter(Boolean)));
+  if (uniqueTypes.length === 1) {
+    return uniqueTypes[0]!;
+  }
+  return 'mixed';
+}
+
+/**
  * Membangun additionalNodes WhatsApp Web/Baileys 7.0.2 untuk interactive native_flow.
- * - Private 1:1 (@s.whatsapp.net / @lid): biz + interactive(native_flow,v=1) + opsional bot(biz_bot=1)
- * - Group (@g.us) / Broadcast: biz + interactive(native_flow,v=1) TANPA node bot agar tetap kompatibel.
+ * - Default: hanya mengirim `<biz><interactive type="native_flow" v="1"><native_flow name="..." v="9"/></interactive></biz>`
+ * - Node `<bot biz_bot="1"/>` TIDAK disertakan secara default karena akun pendamping personal/non-WABA
+ *   umumnya ditolak server dengan ACK error 405 (not-allowed); hanya aktif jika `includeBotNode: true`.
  */
 export function buildInteractiveNodes(
   remoteJid: string,
@@ -187,7 +202,7 @@ export function buildInteractiveNodes(
     },
   ];
 
-  if (!isGroupOrBroadcastJid(remoteJid) && options?.includeBotNode !== false) {
+  if (!isGroupOrBroadcastJid(remoteJid) && options?.includeBotNode === true) {
     nodes.push({
       tag: 'bot',
       attrs: { biz_bot: '1' },
@@ -487,7 +502,9 @@ export function buildNativeInteractiveMessageContent(
     messageSecret: crypto.randomBytes(32),
   };
 
-  if (options?.wrapViewOnce === false) {
+  // Default: kirim interactiveMessage langsung di root WAProto.Message tanpa pembungkus viewOnceMessage
+  // agar sesuai struktur protobuf modern dan tidak memicu penolakan klien/wrapper usang.
+  if (options?.wrapViewOnce !== true) {
     return {
       messageContextInfo: msgCtxInfo,
       interactiveMessage,
@@ -505,6 +522,65 @@ export function buildNativeInteractiveMessageContent(
         interactiveMessage,
       },
     },
+  };
+}
+
+export interface NativeProtobufRoundtripResult {
+  protobufValid: boolean;
+  buttonParamsJsonValid: boolean;
+  encodedBytes: number;
+  buttonCount: number;
+  buttonTypes: string[];
+  decodedButtons: Array<{ name: string; parsedParams: Record<string, unknown> }>;
+}
+
+/**
+ * Memverifikasi serialisasi protobuf `WAProto.Message.encode -> decode` serta validitas JSON
+ * `buttonParamsJson` sebelum pesan interaktif diteruskan ke `sock.relayMessage()`.
+ */
+export function validateNativeInteractiveProtobufRoundtrip(
+  messageContent: proto.IMessage,
+  expectedButtonCount: number
+): NativeProtobufRoundtripResult {
+  const encoded = WAProto.Message.encode(messageContent).finish();
+  const decoded = WAProto.Message.decode(encoded);
+  const normalized = normalizeMessageContent(decoded);
+  const decodedButtonsRaw = normalized?.interactiveMessage?.nativeFlowMessage?.buttons ?? [];
+
+  let buttonParamsJsonValid = decodedButtonsRaw.length === expectedButtonCount;
+  const decodedButtons: Array<{ name: string; parsedParams: Record<string, unknown> }> = [];
+  for (const btn of decodedButtonsRaw) {
+    const name = String(btn.name ?? '').trim();
+    if (!name) {
+      buttonParamsJsonValid = false;
+    }
+    try {
+      const parsed = JSON.parse(String(btn.buttonParamsJson ?? '')) as Record<string, unknown>;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        buttonParamsJsonValid = false;
+        decodedButtons.push({ name, parsedParams: {} });
+      } else {
+        decodedButtons.push({ name, parsedParams: parsed });
+      }
+    } catch {
+      buttonParamsJsonValid = false;
+      decodedButtons.push({ name, parsedParams: {} });
+    }
+  }
+
+  const protobufValid = Boolean(
+    encoded.length > 0 &&
+      normalized?.interactiveMessage?.nativeFlowMessage &&
+      decodedButtonsRaw.length === expectedButtonCount
+  );
+
+  return {
+    protobufValid,
+    buttonParamsJsonValid,
+    encodedBytes: encoded.length,
+    buttonCount: decodedButtonsRaw.length,
+    buttonTypes: decodedButtons.map((b) => b.name),
+    decodedButtons,
   };
 }
 
@@ -528,36 +604,25 @@ export function inspectNativeInteractivePayload(
     strictCompatibility: options?.strictCompatibility,
     hasMediaHeader,
   });
+  const wrapViewOnce = options?.wrapViewOnce === true;
   const messageContent = buildNativeInteractiveMessageContent(input, {
-    wrapViewOnce: options?.wrapViewOnce,
+    wrapViewOnce,
     strictCompatibility: options?.strictCompatibility,
     messageVersion: options?.messageVersion,
   });
-  const encoded = WAProto.Message.encode(messageContent).finish();
-  const decoded = WAProto.Message.decode(encoded);
-  const normalized = normalizeMessageContent(decoded);
-  const decodedButtonsRaw = normalized?.interactiveMessage?.nativeFlowMessage?.buttons ?? [];
+  const roundtrip = validateNativeInteractiveProtobufRoundtrip(
+    messageContent,
+    input.buttons.length
+  );
 
-  let buttonParamsJsonValid = decodedButtonsRaw.length === input.buttons.length;
-  const decodedButtons: Array<{ name: string; parsedParams: Record<string, unknown> }> = [];
-  for (const btn of decodedButtonsRaw) {
-    const name = String(btn.name ?? '').trim();
-    try {
-      const parsed = JSON.parse(String(btn.buttonParamsJson ?? '{}')) as Record<string, unknown>;
-      decodedButtons.push({ name, parsedParams: parsed });
-    } catch {
-      buttonParamsJsonValid = false;
-      decodedButtons.push({ name, parsedParams: {} });
-    }
-  }
-
+  const flowName = options?.nativeFlowName ?? inferNativeFlowName(input.buttons);
   const additionalNodes = buildInteractiveNodes(remoteJid, {
-    includeBotNode: options?.includeBotNode,
-    nativeFlowName: options?.nativeFlowName,
+    includeBotNode: options?.includeBotNode === true,
+    nativeFlowName: flowName,
   });
   const nodeTags = additionalNodes.map((n) => n.tag);
   const warnings = [...validation.compatibilityWarnings];
-  if (options?.wrapViewOnce !== false) {
+  if (wrapViewOnce) {
     warnings.push('VIEW_ONCE_WRAPPER_PRESENT');
   }
   if (nodeTags.includes('bot')) {
@@ -565,18 +630,15 @@ export function inspectNativeInteractivePayload(
   }
 
   return {
-    protobufValid: Boolean(
-      normalized?.interactiveMessage?.nativeFlowMessage &&
-        decodedButtonsRaw.length === input.buttons.length
-    ),
-    buttonParamsJsonValid,
-    buttonCount: decodedButtonsRaw.length,
-    buttonTypes: decodedButtons.map((b) => b.name),
-    decodedButtons,
+    protobufValid: roundtrip.protobufValid,
+    buttonParamsJsonValid: roundtrip.buttonParamsJsonValid,
+    buttonCount: roundtrip.buttonCount,
+    buttonTypes: roundtrip.buttonTypes,
+    decodedButtons: roundtrip.decodedButtons,
     additionalNodes,
     nodeTags,
     hasMediaHeader,
-    wrappedInViewOnce: options?.wrapViewOnce !== false,
+    wrappedInViewOnce: wrapViewOnce,
     compatibilityWarnings: warnings,
     messageContent,
   };
@@ -594,6 +656,7 @@ export async function sendNativeInteractiveMessage(
   payloadBuilt: boolean;
   relayAttempted: boolean;
   relayCompleted: boolean;
+  protobufBytes: number;
 }> {
   const cleanJid = String(remoteJid ?? '').trim();
   if (!cleanJid) {
@@ -633,17 +696,28 @@ export async function sendNativeInteractiveMessage(
     }
   }
 
+  const strictCompatibility = options?.strictCompatibility ?? true;
+  const wrapViewOnce = options?.wrapViewOnce === true;
   const msgContent = buildNativeInteractiveMessageContent(
     {
       ...input,
       headerMedia,
     },
     {
-      wrapViewOnce: options?.wrapViewOnce,
-      strictCompatibility: options?.strictCompatibility,
+      wrapViewOnce,
+      strictCompatibility,
       messageVersion: options?.messageVersion,
     }
   );
+  const roundtrip = validateNativeInteractiveProtobufRoundtrip(
+    msgContent,
+    input.buttons.length
+  );
+  if (!roundtrip.protobufValid || !roundtrip.buttonParamsJsonValid) {
+    throw new InteractiveValidationError(
+      'Serialisasi protobuf atau buttonParamsJson interactiveMessage gagal tervalidasi.'
+    );
+  }
   const normalizedForCheck = normalizeMessageContent(msgContent);
   const buttonNames =
     normalizedForCheck?.interactiveMessage?.nativeFlowMessage?.buttons
@@ -657,8 +731,8 @@ export async function sendNativeInteractiveMessage(
   });
   const messageId = waMsg.key?.id ?? crypto.randomUUID();
   const additionalNodes = buildInteractiveNodes(cleanJid, {
-    includeBotNode: options?.includeBotNode,
-    nativeFlowName: options?.nativeFlowName,
+    includeBotNode: options?.includeBotNode === true,
+    nativeFlowName: options?.nativeFlowName ?? inferNativeFlowName(input.buttons),
   });
 
   await withTimeoutGuard(
@@ -677,5 +751,6 @@ export async function sendNativeInteractiveMessage(
     payloadBuilt: true,
     relayAttempted: true,
     relayCompleted: true,
+    protobufBytes: roundtrip.encodedBytes,
   };
 }

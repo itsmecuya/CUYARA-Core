@@ -774,8 +774,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 </div>
                 <p className="text-xs text-[#94A3B8]">
                   {lang === 'id'
-                    ? 'Default nonaktif (false). Mengaktifkan uji coba #testbutton khusus private chat pada runtime aktif tanpa mengubah #menu/#fitur (nativeInteractiveEnabled tetap false).'
-                    : 'Off by default (false). Enables isolated private-chat #testbutton testing on the active runtime without altering #menu/#fitur (nativeInteractiveEnabled stays false).'}
+                    ? 'Default nonaktif (false). Mengaktifkan uji coba terisolasi #testbutton khusus private chat memakai komponen native_flow terpadu yang sama dengan #menu dan #fitur.'
+                    : 'Off by default (false). Enables isolated private-chat #testbutton testing using the same unified native_flow engine as #menu and #fitur.'}
                 </p>
               </div>
               <button
@@ -806,6 +806,54 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   tone={config.nativeQuickReplyTestEnabled === true ? 'success' : 'muted'}
                 />
                 <span>{config.nativeQuickReplyTestEnabled === true ? 'ON' : 'OFF'}</span>
+              </button>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[#1E293B]/80 pt-3">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-semibold text-[#F1F5F9]">
+                    {lang === 'id'
+                      ? 'Mode Native Polls (#menu & #fitur)'
+                      : 'Native Polls Mode (#menu & #fitur)'}
+                  </p>
+                  <span className="rounded border border-[#22D3EE]/40 bg-[#22D3EE]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#22D3EE]">
+                    TAP-TO-SELECT
+                  </span>
+                </div>
+                <p className="text-xs text-[#94A3B8]">
+                  {lang === 'id'
+                    ? 'Default nonaktif (menu teks bernomor tetap default & fallback). Saat aktif, #menu dan #fitur dikirim sebagai WhatsApp Native Poll (1 pilihan per pengguna).'
+                    : 'Off by default (numbered text menu remains default & fallback). When enabled, #menu and #fitur are sent as a single-select WhatsApp Native Poll.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={config.nativePollMenuEnabled === true}
+                aria-label={
+                  lang === 'id'
+                    ? 'Aktifkan Mode Native Polls (#menu & #fitur)'
+                    : 'Toggle Native Polls Mode (#menu & #fitur)'
+                }
+                disabled={configDiagBusy}
+                onClick={() => {
+                  const next = !(config.nativePollMenuEnabled === true);
+                  setConfigDiagBusy(true);
+                  void Promise.resolve(onUpdateConfig({ nativePollMenuEnabled: next }))
+                    .then(() => loadConfigDiagnostics())
+                    .finally(() => setConfigDiagBusy(false));
+                }}
+                className={`inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  config.nativePollMenuEnabled === true
+                    ? 'border-[#34D399]/45 bg-[#34D399]/15 text-[#34D399]'
+                    : 'border-[#1E293B] bg-[#131D2E] text-[#94A3B8] hover:text-[#F1F5F9]'
+                }`}
+              >
+                <PulseStatusDot
+                  active={config.nativePollMenuEnabled === true}
+                  tone={config.nativePollMenuEnabled === true ? 'success' : 'muted'}
+                />
+                <span>{config.nativePollMenuEnabled === true ? 'ON' : 'OFF'}</span>
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[#1E293B]/80 pt-2 font-mono text-[11px] text-[#94A3B8]">

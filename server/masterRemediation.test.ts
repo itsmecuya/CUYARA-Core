@@ -120,6 +120,20 @@ function parseWebpChunkFourccs(buf: Buffer): string[] {
   return fourccs;
 }
 
+function runImageMagickConvert(args: string[]): void {
+  try {
+    execFileSync('magick', ['-version'], { stdio: 'ignore' });
+    execFileSync('magick', args);
+    return;
+  } catch (err) {
+    if (process.platform === 'win32') {
+      // Never fall back to C:\Windows\System32\convert.exe (NTFS utility)
+      throw err;
+    }
+  }
+  execFileSync('convert', args);
+}
+
 function readRgbaCornerAndCenter(webpBuf: Buffer, tempDir: string, tag: string): {
   topLeft: [number, number, number, number];
   topCenter: [number, number, number, number];
@@ -130,7 +144,7 @@ function readRgbaCornerAndCenter(webpBuf: Buffer, tempDir: string, tag: string):
   const rgbaPath = path.join(tempDir, `${tag}.rgba`);
   fs.writeFileSync(webpPath, webpBuf);
   // Decode frame [0] cleanly (works for both static and animated ANMF WebP)
-  execFileSync('convert', [`${webpPath}[0]`, '-alpha', 'on', 'rgba:' + rgbaPath]);
+  runImageMagickConvert([`${webpPath}[0]`, '-alpha', 'on', 'rgba:' + rgbaPath]);
   const raw = fs.readFileSync(rgbaPath);
   assert.equal(raw.length, 512 * 512 * 4, `Expected 512x512 RGBA buffer for ${tag}`);
   const px = (x: number, y: number): [number, number, number, number] => {
@@ -495,7 +509,7 @@ test('Step 7: Sticker Maker converts 9:16 photo, 16:9 photo, transparent 9:16 PN
   try {
     // 1) 9:16 red portrait JPG (540x960) -> 512x512 WebP with transparent left/right sidebars, opaque center
     const portraitJpg = path.join(dir, 'portrait_9_16.jpg');
-    execFileSync('convert', ['-size', '540x960', 'xc:#e62020', portraitJpg]);
+    runImageMagickConvert(['-size', '540x960', 'xc:#e62020', portraitJpg]);
     const portraitWebp = await mediaToWebpSticker(fs.readFileSync(portraitJpg), false);
     const portraitPx = readRgbaCornerAndCenter(portraitWebp, dir, 'portrait');
     assert.ok(portraitPx.leftCenter[3] <= 2, `Expected transparent left sidebar on 9:16 sticker, got alpha=${portraitPx.leftCenter[3]}`);
@@ -506,7 +520,7 @@ test('Step 7: Sticker Maker converts 9:16 photo, 16:9 photo, transparent 9:16 PN
 
     // 2) 16:9 blue landscape JPG (960x540) -> 512x512 WebP with transparent top/bottom bars, opaque center
     const landscapeJpg = path.join(dir, 'landscape_16_9.jpg');
-    execFileSync('convert', ['-size', '960x540', 'xc:#1860e6', landscapeJpg]);
+    runImageMagickConvert(['-size', '960x540', 'xc:#1860e6', landscapeJpg]);
     const landscapeWebp = await mediaToWebpSticker(fs.readFileSync(landscapeJpg), false);
     const landscapePx = readRgbaCornerAndCenter(landscapeWebp, dir, 'landscape');
     assert.ok(landscapePx.topCenter[3] <= 2, `Expected transparent top bar on 16:9 sticker, got alpha=${landscapePx.topCenter[3]}`);
@@ -514,7 +528,7 @@ test('Step 7: Sticker Maker converts 9:16 photo, 16:9 photo, transparent 9:16 PN
 
     // 3) Transparent 9:16 PNG with central opaque circle -> preserves full transparent outer background + circle opaque
     const transparentPng = path.join(dir, 'transparent_9_16.png');
-    execFileSync('convert', [
+    runImageMagickConvert([
       '-size',
       '540x960',
       'xc:none',
@@ -558,7 +572,7 @@ test('Step 7: Sticker Maker converts 9:16 photo, 16:9 photo, transparent 9:16 PN
 
     // 5) 3:4 portrait with bright green border touching top/bottom/left/right edges -> never cropped, transparent left/right sidebars
     const portrait34Png = path.join(dir, 'portrait_3_4_edge.png');
-    execFileSync('convert', [
+    runImageMagickConvert([
       '-size',
       '600x800',
       'xc:#2233aa',
@@ -572,7 +586,7 @@ test('Step 7: Sticker Maker converts 9:16 photo, 16:9 photo, transparent 9:16 PN
     const webp34Path = path.join(dir, 'portrait_3_4.webp');
     const rgba34Path = path.join(dir, 'portrait_3_4.rgba');
     fs.writeFileSync(webp34Path, webp34);
-    execFileSync('convert', [`${webp34Path}[0]`, '-alpha', 'on', 'rgba:' + rgba34Path]);
+    runImageMagickConvert([`${webp34Path}[0]`, '-alpha', 'on', 'rgba:' + rgba34Path]);
     const raw34 = fs.readFileSync(rgba34Path);
     const px34 = (x: number, y: number): [number, number, number, number] => {
       const off = (y * 512 + x) * 4;
@@ -589,7 +603,7 @@ test('Step 7: Sticker Maker converts 9:16 photo, 16:9 photo, transparent 9:16 PN
 
     // 6) 1:1 square with opaque border at every edge -> fills 512x512 without crop
     const squareJpg = path.join(dir, 'square_1_1_edge.png');
-    execFileSync('convert', [
+    runImageMagickConvert([
       '-size',
       '700x700',
       'xc:#334455',
@@ -609,23 +623,26 @@ test('Step 7: Sticker Maker converts 9:16 photo, 16:9 photo, transparent 9:16 PN
 });
 
 test('Post-Remediation Audit: ButtonHelper builds valid Baileys 7.0.2 native_flow + private/group additionalNodes, CTAs, fallback chain & multi-bot session isolation', async () => {
-  // 1. Private vs group additionalNodes rules
+  // 1. Private vs group additionalNodes rules (default excludes <bot biz_bot="1"> to avoid server NACK 405; opt-in still supported)
   const privateNodes = buildInteractiveNodes('628111222333@s.whatsapp.net');
-  assert.equal(privateNodes.length, 2);
+  assert.equal(privateNodes.length, 1);
   assert.equal(privateNodes[0].tag, 'biz');
   const interactiveNode = (privateNodes[0].content as Array<{ tag: string; attrs: Record<string, string>; content?: Array<{ tag: string; attrs: Record<string, string> }> }>)[0];
   assert.equal(interactiveNode.tag, 'interactive');
   assert.equal(interactiveNode.attrs.type, 'native_flow');
   assert.equal(interactiveNode.content?.[0]?.tag, 'native_flow');
   assert.equal(interactiveNode.content?.[0]?.attrs.name, 'mixed');
-  assert.equal(privateNodes[1].tag, 'bot');
-  assert.equal(privateNodes[1].attrs.biz_bot, '1');
 
-  const groupNodes = buildInteractiveNodes('120363000111222@g.us');
+  const optInBotNodes = buildInteractiveNodes('628111222333@s.whatsapp.net', { includeBotNode: true });
+  assert.equal(optInBotNodes.length, 2);
+  assert.equal(optInBotNodes[1].tag, 'bot');
+  assert.equal(optInBotNodes[1].attrs.biz_bot, '1');
+
+  const groupNodes = buildInteractiveNodes('120363000111222@g.us', { includeBotNode: true });
   assert.equal(groupNodes.length, 1, 'Group chats must send <biz> without <bot biz_bot=1> node');
   assert.equal(groupNodes[0].tag, 'biz');
 
-  // 2. All supported button types + validation errors
+  // 2. All supported button types + validation errors (default builds direct interactiveMessage without viewOnce wrapper)
   const built = buildNativeInteractiveMessageContent({
     title: 'CUYARA TEST',
     subtitle: 'Interactive',
@@ -643,7 +660,8 @@ test('Post-Remediation Audit: ButtonHelper builds valid Baileys 7.0.2 native_flo
       { type: 'cta_call', displayText: 'Hubungi', phoneNumber: '+628172300004' },
     ],
   });
-  const nativeBtns = built.viewOnceMessage?.message?.interactiveMessage?.nativeFlowMessage?.buttons ?? [];
+  const nativeBtns = built.interactiveMessage?.nativeFlowMessage?.buttons ?? [];
+  assert.equal(built.viewOnceMessage, undefined, 'Default must NOT wrap interactiveMessage inside viewOnceMessage');
   assert.deepEqual(
     nativeBtns.map((b) => b.name),
     ['quick_reply', 'single_select', 'cta_url', 'cta_copy', 'cta_call']

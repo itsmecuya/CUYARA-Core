@@ -208,6 +208,7 @@ class BotForegroundService : Service() {
         val keystoreResolution = AndroidKeystoreSecretStore(storageLayout).resolveOrCreateMasterKey()
 
         runtimeEngine = LocalNodeRuntimeEngine(
+            appContext = applicationContext,
             storage = storageLayout,
             extractor = assetExtractor,
             localAuthToken = localAuthToken,

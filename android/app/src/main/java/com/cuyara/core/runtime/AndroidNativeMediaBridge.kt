@@ -1,5 +1,6 @@
 package com.cuyara.core.runtime
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BlurMaskFilter
@@ -11,6 +12,8 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -18,6 +21,9 @@ import com.arthenica.ffmpegkit.FFmpegKit
 import com.arthenica.ffmpegkit.FFprobeKit
 import com.arthenica.ffmpegkit.ReturnCode
 import com.caoccao.javet.annotations.V8Function
+import com.cuyara.core.storage.AppStorageLayout
+import com.cuyara.core.system.BackgroundReliabilityManager
+import com.cuyara.core.system.OnDemandLocationProvider
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -36,7 +42,9 @@ class AndroidNativeMediaBridge(
     private val onServerListening: (String, Int) -> Unit,
     private val onServerError: (String, String) -> Unit,
     private val onRuntimeWarning: (String, String) -> Unit = { _, _ -> },
-    private val onRuntimeHeartbeat: (String, Long) -> Unit = { _, _ -> }
+    private val onRuntimeHeartbeat: (String, Long) -> Unit = { _, _ -> },
+    private val appContext: Context? = null,
+    private val storage: AppStorageLayout? = null
 ) {
 
     private data class JobEntry(
@@ -48,6 +56,11 @@ class AndroidNativeMediaBridge(
     )
 
     private val jobs = ConcurrentHashMap<String, JobEntry>()
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val locationProvider: OnDemandLocationProvider? =
+        appContext?.let { OnDemandLocationProvider(it.applicationContext, null) }
+    private val reliabilityManager: BackgroundReliabilityManager? =
+        if (appContext != null && storage != null) BackgroundReliabilityManager(appContext.applicationContext, storage) else null
 
     @V8Function
     fun getEnvironmentInfoJson(): String {
@@ -408,6 +421,72 @@ class AndroidNativeMediaBridge(
     }
 
     @V8Function
+    fun getHostLocationStatusJson(): String {
+        val mgr = reliabilityManager ?: return JSONObject().apply {
+            put("available", false)
+            put("permissionGranted", false)
+            put("optInEnabled", false)
+        }.toString()
+        return JSONObject().apply {
+            put("available", true)
+            put("permissionGranted", mgr.isLocationPermissionGranted())
+            put("optInEnabled", mgr.isLocationOptInEnabled())
+        }.toString()
+    }
+
+    @V8Function
+    fun startOnDemandLocationJob(timeoutMs: Double): String {
+        val provider = locationProvider
+        val mgr = reliabilityManager
+        if (provider == null || mgr == null) {
+            return JSONObject().put("error", "Native Android location provider tidak tersedia di bridge.").toString()
+        }
+        val jobId = "loc_${UUID.randomUUID().toString().replace("-", "").take(12)}"
+        val entry = JobEntry()
+        jobs[jobId] = entry
+        val boundedMs = timeoutMs.toLong().coerceIn(5_000L, 20_000L)
+
+        mainHandler.post {
+            try {
+                provider.captureSingleFix(boundedMs) { resultJson ->
+                    if (mgr.isLocationOptInEnabled()) {
+                        if (resultJson.optBoolean("ok", false)) {
+                            val cityLabel = resultJson.optString("cityRegionLabel", "").trim()
+                                .takeUnless { it.isEmpty() || it == "null" }
+                            val coordsLabel = resultJson.optString("coordinatesLabel", "").trim()
+                                .takeUnless { it.isEmpty() || it == "null" }
+                            val precision = resultJson.optString("precisionLevel", "")
+                            val locStatus = if (cityLabel != null) "AVAILABLE" else "GEOCODING_FAILED"
+                            val locDetail = if (cityLabel != null) null else "Geocoding gagal atau perangkat offline saat menerjemahkan alamat"
+                            mgr.saveOptInLocationDetails(
+                                cityRegionLabel = cityLabel,
+                                coordinatesLabel = coordsLabel,
+                                precisionLevel = precision,
+                                locationStatus = locStatus,
+                                statusDetail = locDetail
+                            )
+                        } else {
+                            mgr.recordOptInLocationFailure(
+                                resultJson.optString("errorCode", "UNAVAILABLE"),
+                                resultJson.optString("errorMessage", "Gagal mengambil lokasi perangkat.")
+                            )
+                        }
+                    }
+                    entry.stdout = resultJson.toString()
+                    entry.status = if (resultJson.optBoolean("ok", false)) "COMPLETED" else "FAILED"
+                    if (!resultJson.optBoolean("ok", false)) {
+                        entry.error = resultJson.optString("errorMessage", "Gagal mengambil lokasi perangkat.")
+                    }
+                }
+            } catch (err: Throwable) {
+                entry.error = err.message ?: "Gagal memulai pengambilan lokasi on-demand."
+                entry.status = "FAILED"
+            }
+        }
+        return JSONObject().put("jobId", jobId).toString()
+    }
+
+    @V8Function
     fun notifyServerListening(port: Int) {
         onServerListening(instanceId, port)
     }
@@ -429,6 +508,13 @@ class AndroidNativeMediaBridge(
 
     fun cleanup() {
         jobs.clear()
+        mainHandler.post {
+            try {
+                locationProvider?.dispose()
+            } catch (_: Throwable) {
+                // Ignore cleanup error
+            }
+        }
     }
 
     private fun parseArgsArray(argsJson: String): Array<String> {

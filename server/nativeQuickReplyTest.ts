@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import {
   WAProto,
+  areJidsSameUser,
   extractMessageContent,
   generateWAMessageFromContent,
   getContentType,
@@ -18,7 +19,9 @@ import {
   buildInteractiveNodes,
   buildNativeInteractiveMessageContent,
   convertNativeFlowButton,
+  inferNativeFlowName,
   isGroupOrBroadcastJid,
+  validateNativeInteractiveProtobufRoundtrip,
   type NativeFlowButtonInput,
   type NativeFlowMessageInput,
 } from './buttonHelper.ts';
@@ -111,6 +114,7 @@ export interface QuickReplyTestSessionRecord {
   sentMessageId: string;
   botId: string;
   chatJid: string;
+  chatAltJids?: string[];
   senderJid: string;
   senderDigits: string[];
   fromMe: boolean;
@@ -326,19 +330,23 @@ export function validateQuickReplyTestPayload(
     buttonIds.push(paramId);
   }
 
-  const wrapViewOnce = options?.wrapViewOnce ?? true;
+  const wrapViewOnce = options?.wrapViewOnce === true;
+  const includeBotNode = options?.includeBotNode === true;
   const messageContent = buildNativeInteractiveMessageContent(input, {
     wrapViewOnce,
     strictCompatibility: true,
     messageVersion: 1,
   });
 
-  const encoded = WAProto.Message.encode(messageContent).finish();
-  const decoded = WAProto.Message.decode(encoded);
+  const roundtrip = validateNativeInteractiveProtobufRoundtrip(
+    messageContent,
+    input.buttons.length
+  );
+  const decoded = WAProto.Message.decode(WAProto.Message.encode(messageContent).finish());
   const normalized = normalizeMessageContent(decoded);
   const decodedButtons = normalized?.interactiveMessage?.nativeFlowMessage?.buttons ?? [];
 
-  if (!normalized?.interactiveMessage?.nativeFlowMessage || decodedButtons.length !== 2) {
+  if (!roundtrip.protobufValid || !roundtrip.buttonParamsJsonValid || decodedButtons.length !== 2) {
     throw new InteractiveValidationError(
       'Validasi protobuf encode/decode interactiveMessage.nativeFlowMessage gagal.'
     );
@@ -371,8 +379,8 @@ export function validateQuickReplyTestPayload(
   }
 
   const additionalNodes = buildInteractiveNodes(cleanJid, {
-    includeBotNode: options?.includeBotNode,
-    nativeFlowName: 'quick_reply',
+    includeBotNode,
+    nativeFlowName: inferNativeFlowName(input.buttons),
   });
 
   return {
@@ -398,13 +406,23 @@ export function extractStrictQuickReplyResponse(
   if (!rawMessage) return { kind: 'NONE' };
 
   let candidate: proto.IMessage | null | undefined = rawMessage;
-  if (candidate.deviceSentMessage?.message) {
-    candidate = candidate.deviceSentMessage.message;
+  for (let depth = 0; depth < 6 && candidate; depth += 1) {
+    if (candidate.deviceSentMessage?.message) {
+      candidate = candidate.deviceSentMessage.message;
+      continue;
+    }
+    const nextExtracted = extractMessageContent(candidate);
+    if (nextExtracted && nextExtracted !== candidate) {
+      candidate = nextExtracted;
+      continue;
+    }
+    break;
   }
-  const unwrapped = extractMessageContent(candidate) ?? candidate;
+  const unwrapped = candidate;
+  if (!unwrapped) return { kind: 'NONE' };
   const contentType = getContentType(unwrapped);
 
-  if (contentType === 'interactiveResponseMessage' && unwrapped.interactiveResponseMessage) {
+  if ((contentType === 'interactiveResponseMessage' || unwrapped.interactiveResponseMessage) && unwrapped.interactiveResponseMessage) {
     const resp = unwrapped.interactiveResponseMessage;
     const stanzaId = String(resp.contextInfo?.stanzaId ?? '').trim() || null;
     const paramsRaw = String(resp.nativeFlowResponseMessage?.paramsJson ?? '').trim();
@@ -463,7 +481,7 @@ export function extractStrictQuickReplyResponse(
     }
   }
 
-  if (contentType === 'buttonsResponseMessage' && unwrapped.buttonsResponseMessage) {
+  if ((contentType === 'buttonsResponseMessage' || unwrapped.buttonsResponseMessage) && unwrapped.buttonsResponseMessage) {
     const resp = unwrapped.buttonsResponseMessage;
     const stanzaId = String(resp.contextInfo?.stanzaId ?? '').trim() || null;
     const buttonId = String(resp.selectedButtonId ?? '').trim();
@@ -484,7 +502,7 @@ export function extractStrictQuickReplyResponse(
     };
   }
 
-  if (contentType === 'templateButtonReplyMessage' && unwrapped.templateButtonReplyMessage) {
+  if ((contentType === 'templateButtonReplyMessage' || unwrapped.templateButtonReplyMessage) && unwrapped.templateButtonReplyMessage) {
     const resp = unwrapped.templateButtonReplyMessage;
     const stanzaId = String(resp.contextInfo?.stanzaId ?? '').trim() || null;
     const buttonId = String(resp.selectedId ?? '').trim();
@@ -505,7 +523,7 @@ export function extractStrictQuickReplyResponse(
     };
   }
 
-  if (contentType === 'listResponseMessage' && unwrapped.listResponseMessage) {
+  if ((contentType === 'listResponseMessage' || unwrapped.listResponseMessage) && unwrapped.listResponseMessage) {
     const resp = unwrapped.listResponseMessage;
     const stanzaId = String(resp.contextInfo?.stanzaId ?? '').trim() || null;
     return {
@@ -618,6 +636,12 @@ export class NativeQuickReplyTestController {
               .slice(-50)
           : [];
 
+        const chatAltJids = Array.isArray(rec.chatAltJids)
+          ? rec.chatAltJids
+              .filter((j): j is string => typeof j === 'string')
+              .map((j) => canonicalChatJid(j))
+              .filter(Boolean)
+          : undefined;
         this.activeSessions.set(sentMessageId, {
           sentMessageId,
           botId:
@@ -625,6 +649,7 @@ export class NativeQuickReplyTestController {
               ? rec.botId.trim()
               : this.botId,
           chatJid,
+          ...(chatAltJids && chatAltJids.length > 0 ? { chatAltJids } : {}),
           senderJid:
             typeof rec.senderJid === 'string' ? canonicalChatJid(rec.senderJid) : '',
           senderDigits,
@@ -702,6 +727,18 @@ export class NativeQuickReplyTestController {
 
   getActiveSessionCount(): number {
     return this.activeSessions.size;
+  }
+
+  getDiagnosticsSnapshot(): { activeSessions: number; respondedButtonsTotal: number } {
+    this.pruneSessions();
+    let respondedButtonsTotal = 0;
+    for (const sess of this.activeSessions.values()) {
+      respondedButtonsTotal += sess.respondedButtonIds.length;
+    }
+    return {
+      activeSessions: this.activeSessions.size,
+      respondedButtonsTotal,
+    };
   }
 
   /**
@@ -853,7 +890,9 @@ export class NativeQuickReplyTestController {
       '',
       `• Status: *DELIVERY_UNVERIFIED* (real_client_render_verified=false)`,
       `• Alasan: ${cleanReason}`,
-      '• Alternatif aman: ketik *#ping* atau *#status* secara manual.',
+      '• Pilihan menu teks (balas angka atau ketik perintah):',
+      '  1. *PING* → `#ping`',
+      '  2. *STATUS* → `#status`',
     ].join('\n');
 
     const sent = await sock.sendMessage(
@@ -902,8 +941,8 @@ export class NativeQuickReplyTestController {
 
     const payloadInput = params.payloadInput ?? buildDefaultQuickReplyTestInput();
     const validation = validateQuickReplyTestPayload(cleanJid, payloadInput, {
-      wrapViewOnce: params.wrapViewOnce ?? true,
-      includeBotNode: params.includeBotNode,
+      wrapViewOnce: params.wrapViewOnce ?? false,
+      includeBotNode: params.includeBotNode ?? false,
     });
     pushUniqueStage(stages, 'PAYLOAD_BUILT');
 
@@ -939,7 +978,22 @@ export class NativeQuickReplyTestController {
     this.pruneAttempts();
 
     // Persist session immediately bound to (sentMessageId, chatJid, senderIdentity)
-    const senderIdentity = await resolveKeyIdentity(sock, params.inboundMsg.key);
+    const senderIdentity = await resolveKeyIdentity(sock, params.inboundMsg.key, cleanJid);
+    const canonChat = canonicalChatJid(cleanJid);
+    const chatAltJids = Array.from(
+      new Set(
+        [
+          params.inboundMsg.key.remoteJid,
+          params.inboundMsg.key.remoteJidAlt,
+          params.inboundMsg.key.participant,
+          params.inboundMsg.key.participantAlt,
+          ...senderIdentity.pnJids,
+          ...senderIdentity.lidJids,
+        ]
+          .map((j) => canonicalChatJid(j))
+          .filter((j) => Boolean(j) && j !== canonChat && !isGroupOrBroadcastJid(j))
+      )
+    );
     const senderJid = canonicalChatJid(
       params.inboundMsg.key.participant || params.inboundMsg.key.remoteJid || cleanJid
     );
@@ -952,7 +1006,8 @@ export class NativeQuickReplyTestController {
     this.activeSessions.set(messageId, {
       sentMessageId: messageId,
       botId: this.botId,
-      chatJid: canonicalChatJid(cleanJid),
+      chatJid: canonChat,
+      ...(chatAltJids.length > 0 ? { chatAltJids } : {}),
       senderJid,
       senderDigits,
       fromMe: Boolean(params.inboundMsg.key.fromMe),
@@ -1195,7 +1250,9 @@ export class NativeQuickReplyTestController {
 
   private findAuthorizedSession(
     chatJid: string,
-    stanzaId: string | null
+    stanzaId: string | null,
+    inboundSenderDigits: string[] = [],
+    inboundCandidateJids: string[] = []
   ): { session: QuickReplyTestSessionRecord | null; mismatchReason?: string } {
     const beforeCount = this.activeSessions.size;
     this.pruneSessions();
@@ -1203,12 +1260,33 @@ export class NativeQuickReplyTestController {
       this.saveSessionsToDisk();
     }
     const cleanChat = canonicalChatJid(chatJid);
+    const normalizedInboundJids = Array.from(
+      new Set([cleanChat, ...inboundCandidateJids.map((j) => canonicalChatJid(j))].filter(Boolean))
+    );
+    const matchesSessionUser = (rec: QuickReplyTestSessionRecord): boolean => {
+      const sessionJids = [rec.chatJid, ...(rec.chatAltJids ?? [])].filter(Boolean);
+      for (const sJid of sessionJids) {
+        for (const inJid of normalizedInboundJids) {
+          if (sJid === inJid || areJidsSameUser(sJid, inJid)) {
+            return true;
+          }
+        }
+      }
+      if (
+        rec.senderDigits.length > 0 &&
+        inboundSenderDigits.some((d) => rec.senderDigits.includes(d))
+      ) {
+        return true;
+      }
+      return false;
+    };
+
     if (stanzaId) {
       const exact = this.activeSessions.get(stanzaId);
       if (!exact) {
         return { session: null, mismatchReason: 'unknown_or_expired_stanza_session' };
       }
-      if (exact.chatJid !== cleanChat) {
+      if (!matchesSessionUser(exact)) {
         return { session: null, mismatchReason: 'cross_chat_session_mismatch' };
       }
       return { session: exact };
@@ -1216,7 +1294,7 @@ export class NativeQuickReplyTestController {
 
     // Fallback lookup only within the same chat if WhatsApp omitted stanzaId, choosing newest active session.
     const candidates = Array.from(this.activeSessions.values())
-      .filter((s) => s.chatJid === cleanChat)
+      .filter((s) => matchesSessionUser(s))
       .sort((a, b) => b.createdAtMs - a.createdAtMs);
     if (candidates.length === 0) {
       return { session: null, mismatchReason: 'no_active_test_session_in_chat' };
@@ -1228,27 +1306,29 @@ export class NativeQuickReplyTestController {
     session: QuickReplyTestSessionRecord,
     msg: WAMessage,
     inboundSenderDigits: string[],
-    inboundSenderJid: string
+    inboundSenderJid: string,
+    inboundCandidateJids: string[] = []
   ): boolean {
     if (session.fromMe && msg.key.fromMe) {
       return true;
     }
+    const normalizedInbound = Array.from(
+      new Set([inboundSenderJid, ...inboundCandidateJids].map((j) => canonicalChatJid(j)).filter(Boolean))
+    );
+    const sessionJids = [session.chatJid, session.senderJid, ...(session.chatAltJids ?? [])]
+      .map((j) => canonicalChatJid(j))
+      .filter(Boolean);
+    const matchesSameParty =
+      (session.senderDigits.length > 0 &&
+        inboundSenderDigits.some((d) => session.senderDigits.includes(d))) ||
+      sessionJids.some((sJid) =>
+        normalizedInbound.some((inJid) => sJid === inJid || areJidsSameUser(sJid, inJid))
+      );
+
     if (!session.fromMe && msg.key.fromMe) {
-      // Allow self-test reply if chatJid is own number? Usually fromMe doesn't press buttons from another user; deny cross-user.
-      if (session.senderJid && inboundSenderJid && session.senderJid === inboundSenderJid) {
-        return true;
-      }
-      return false;
+      return matchesSameParty;
     }
-    if (session.senderDigits.length > 0 && inboundSenderDigits.length > 0) {
-      if (inboundSenderDigits.some((d) => session.senderDigits.includes(d))) {
-        return true;
-      }
-    }
-    if (session.senderJid && inboundSenderJid && session.senderJid === inboundSenderJid) {
-      return true;
-    }
-    return false;
+    return matchesSameParty;
   }
 
   async handleIncomingInteraction(
@@ -1375,7 +1455,34 @@ export class NativeQuickReplyTestController {
       };
     }
 
-    const sessionLookup = this.findAuthorizedSession(remoteJid, extraction.stanzaId);
+    const senderIdentity = await resolveKeyIdentity(sock, msg.key, remoteJid);
+    const inboundDigits = Array.from(
+      new Set([...senderIdentity.digits, ...extractCandidateDigits(msg.key)])
+    );
+    const inboundSenderJid = canonicalChatJid(
+      msg.key.participant || msg.key.remoteJid || remoteJid
+    );
+    const inboundCandidateJids = Array.from(
+      new Set(
+        [
+          remoteJid,
+          msg.key.remoteJidAlt,
+          msg.key.participant,
+          msg.key.participantAlt,
+          ...senderIdentity.pnJids,
+          ...senderIdentity.lidJids,
+        ]
+          .map((j) => canonicalChatJid(j))
+          .filter(Boolean)
+      )
+    );
+
+    const sessionLookup = this.findAuthorizedSession(
+      remoteJid,
+      extraction.stanzaId,
+      inboundDigits,
+      inboundCandidateJids
+    );
     if (!sessionLookup.session) {
       this.logDiag('WARN', {
         event: 'BUTTON_RESPONSE_REJECTED',
@@ -1396,14 +1503,7 @@ export class NativeQuickReplyTestController {
     }
     const session = sessionLookup.session;
 
-    const senderIdentity = await resolveKeyIdentity(sock, msg.key);
-    const inboundDigits = Array.from(
-      new Set([...senderIdentity.digits, ...extractCandidateDigits(msg.key)])
-    );
-    const inboundSenderJid = canonicalChatJid(
-      msg.key.participant || msg.key.remoteJid || remoteJid
-    );
-    if (!this.isMatchingSender(session, msg, inboundDigits, inboundSenderJid)) {
+    if (!this.isMatchingSender(session, msg, inboundDigits, inboundSenderJid, inboundCandidateJids)) {
       this.logDiag('WARN', {
         event: 'BUTTON_RESPONSE_REJECTED',
         bot_id: this.botId,

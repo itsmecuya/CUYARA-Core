@@ -192,10 +192,10 @@ test('R2-1. Android /proc/meminfo MemAvailable parser prevents false HIGH/CRITIC
       resourceOverrideForTests: () => ({
         heapUsedMb: 120,
         heapTotalMb: 1024,
-        rssMb: 210,
-        osFreeMb: 3840,
-        osTotalMb: 8000,
-        cpuLoadPercent: 18,
+        memoryRssMb: 210,
+        osFreeRamMb: 3840,
+        osTotalRamMb: 8000,
+        cpuPercent: 18,
       }),
     }
   );
@@ -206,6 +206,43 @@ test('R2-1. Android /proc/meminfo MemAvailable parser prevents false HIGH/CRITIC
   } finally {
     intel.dispose();
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // Android low MemAvailable (6.7%) with healthy heap (8%), low CPU & low event loop lag must NOT escalate to CRITICAL
+  // so non-priority stories continue downloading without endless deferral.
+  const dirLowAvail = makeTempDir('cuyara-r2-lowavail-');
+  const intelLowAvail = new RuntimeIntelligenceService(
+    dirLowAvail,
+    {
+      getAccountsSnapshot: () => [],
+      getPluginsSnapshots: () => [],
+      getQueuesSnapshot: () => [],
+      reconnectWhatsAppAccounts: async () => ({
+        reconnectedIds: [],
+        healthyIds: [],
+        skippedIds: [],
+      }),
+      recoverPlugins: async () => ({ recoveredPluginIds: [], isolatedPluginIds: [] }),
+      syncStateAndAutoResume: async () => ({ resumedIds: [] }),
+    },
+    {
+      resourceOverrideForTests: () => ({
+        heapUsedMb: 80,
+        heapTotalMb: 1024,
+        memoryRssMb: 140,
+        osFreeRamMb: 380,
+        osTotalRamMb: 5626,
+        cpuPercent: 12,
+        eventLoopLagMs: 8,
+      }),
+    }
+  );
+  try {
+    const bpLow = intelLowAvail.evaluateBackpressure();
+    assert.equal(bpLow.level, 'HIGH');
+  } finally {
+    intelLowAvail.dispose();
+    fs.rmSync(dirLowAvail, { recursive: true, force: true });
   }
 });
 
@@ -856,5 +893,169 @@ test('R2-5. Structured STORY_* traceId logs cover full lifecycle without leaking
   } finally {
     if (manager) await manager.shutdownAll();
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('R2-6. Non-priority ptvMessage video status and unmapped @lid non-priority status download cleanly even with priorityNumbers populated', async () => {
+  const dir = makeTempDir('cuyara-r2-ptv-');
+  let rt: WhatsAppBotRuntime | null = null;
+  try {
+    seedRegisteredCreds(dir, '628999000111');
+    const harness = createHarnessSocket({ botPhone: '628999000111' });
+    rt = new WhatsAppBotRuntime(dir, {
+      botId: 'bot-r2-ptv',
+      botLabel: 'Bot R2 PTV',
+      networkConnectivityProbe: async () => true,
+      createSocket: () => harness.sock,
+    });
+    rt.updateConfig({
+      downloadMediaStatus: true,
+      autoReadStatus: false,
+      autoLikeStatus: false,
+      priorityNumbers: ['628111222333'],
+      whiteList: [],
+      blackList: [],
+    });
+
+    const internal = rt as unknown as {
+      storyHandler: {
+        callbacks: { downloadMediaFn?: (m: WAMessage, s: WASocket) => Promise<Buffer> };
+      };
+    };
+    internal.storyHandler.callbacks.downloadMediaFn = async (m) =>
+      Buffer.from(`VIDEO_${m.key?.id || 'x'}`);
+
+    await rt.startBot();
+    harness.emitConnected();
+    await new Promise((r) => setTimeout(r, 30));
+
+    harness.emitUpsert([
+      {
+        key: {
+          remoteJid: 'status@broadcast',
+          id: 'NP_PTV_1',
+          fromMe: false,
+          participant: '628777666555@s.whatsapp.net',
+        },
+        pushName: 'NonPriorityPtv',
+        messageTimestamp: 1765190500,
+        message: { ptvMessage: { mimetype: 'video/mp4', caption: 'Video note status' } },
+      },
+      {
+        key: {
+          remoteJid: 'status@broadcast',
+          id: 'NP_LID_01',
+          fromMe: false,
+          participant: '0987654321@lid',
+        },
+        pushName: 'NonPriorityLid',
+        messageTimestamp: 1765190505,
+        message: { imageMessage: { mimetype: 'image/jpeg', caption: 'Unmapped LID photo' } },
+      },
+    ]);
+
+    const done = await waitForCondition(
+      () => rt!.getCapturedMedia().length >= 2 && harness.sentMessages.length >= 2
+    );
+    assert.equal(done, true);
+    const items = rt.getCapturedMedia();
+    assert.equal(items.some((i) => i.id === 'NP_PTV_1' && i.kind === 'VIDEO'), true);
+    assert.equal(items.some((i) => i.id === 'NP_LID_01' && i.localRelativePath.includes('0987654321')), true);
+  } finally {
+    if (rt) await rt.shutdown();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('R2-7. Android low MemAvailable + brief eventLoopLag spike with healthy heap stays HIGH (never CRITICAL) so non-priority stories forward realtime', async () => {
+  const intelDir = makeTempDir('cuyara-r2-android-lag-');
+  const intel = new RuntimeIntelligenceService(
+    intelDir,
+    {
+      getAccountsSnapshot: () => [],
+      getPluginsSnapshots: () => [],
+      getQueuesSnapshot: () => [],
+      reconnectWhatsAppAccounts: async () => ({
+        reconnectedIds: [],
+        healthyIds: [],
+        skippedIds: [],
+      }),
+      recoverPlugins: async () => ({ recoveredPluginIds: [], isolatedPluginIds: [] }),
+      syncStateAndAutoResume: async () => ({ resumedIds: [] }),
+    },
+    {
+      resourceOverrideForTests: () => ({
+        heapUsedMb: 90,
+        heapTotalMb: 1024,
+        memoryRssMb: 160,
+        osFreeRamMb: 520,
+        osTotalRamMb: 5626,
+        cpuPercent: 25,
+        eventLoopLagMs: 360,
+      }),
+    }
+  );
+  const rtDir = makeTempDir('cuyara-r2-realtime-');
+  let rt: WhatsAppBotRuntime | null = null;
+  try {
+    const bp = intel.evaluateBackpressure();
+    assert.equal(
+      bp.level,
+      'HIGH',
+      `Android MemAvailable=520MB with lag=360ms and healthy heap must stay HIGH, got ${bp.level}`
+    );
+
+    seedRegisteredCreds(rtDir, '628999000111');
+    const harness = createHarnessSocket({ botPhone: '628999000111' });
+    rt = new WhatsAppBotRuntime(rtDir, {
+      botId: 'bot-r2-realtime',
+      botLabel: 'Bot R2 Realtime',
+      networkConnectivityProbe: async () => true,
+      createSocket: () => harness.sock,
+    });
+    rt.updateConfig({
+      downloadMediaStatus: true,
+      autoReadStatus: false,
+      autoLikeStatus: false,
+      priorityNumbers: ['628111222333'],
+    });
+    const internal = rt as unknown as {
+      storyHandler: {
+        callbacks: { downloadMediaFn?: (m: WAMessage, s: WASocket) => Promise<Buffer> };
+        getDeferredStoriesCount: () => number;
+      };
+    };
+    internal.storyHandler.callbacks.downloadMediaFn = async (m) =>
+      Buffer.from(`RT_${m.key?.id || 'x'}`);
+
+    await rt.startBot();
+    harness.emitConnected();
+    rt.applyBackpressurePolicy(bp);
+    await new Promise((r) => setTimeout(r, 30));
+
+    harness.emitUpsert([
+      {
+        key: {
+          remoteJid: 'status@broadcast',
+          id: 'NP_REALTIME_1',
+          fromMe: false,
+          participant: '628777888999@s.whatsapp.net',
+        },
+        pushName: 'NonPriorityRealtime',
+        messageTimestamp: Math.floor(Date.now() / 1000),
+        message: { imageMessage: { mimetype: 'image/jpeg', caption: 'Realtime Non-Prio' } },
+      },
+    ]);
+
+    const done = await waitForCondition(
+      () => rt!.getCapturedMedia().length >= 1 && harness.sentMessages.length >= 1
+    );
+    assert.equal(done, true);
+    assert.equal(internal.storyHandler.getDeferredStoriesCount(), 0);
+  } finally {
+    if (rt) await rt.shutdown();
+    intel.dispose();
+    fs.rmSync(intelDir, { recursive: true, force: true });
+    fs.rmSync(rtDir, { recursive: true, force: true });
   }
 });

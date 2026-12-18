@@ -1,7 +1,11 @@
 import { controlApiClient } from './controlApiClient';
 import {
+  openNativeLocationSourceSettings,
+  readAppPermissionsStatus,
+  requestNativeLocationPermission,
   requestNativeOnDemandLocationResult,
   setNativeLocationOptIn,
+  type AppPermissionsSnapshot,
 } from './reliabilityBridge';
 
 export type OnDemandLocationPrecision = 'PRECISE' | 'APPROXIMATE' | 'NONE';
@@ -265,37 +269,268 @@ export async function captureOnDemandDeviceLocation(
   });
 }
 
-export async function syncOptInDeviceLocationToBackend(
-  fix: OnDemandLocationFix,
-  optInEnabled: boolean
+export function formatLocationCoordinates(latitude: number, longitude: number): string | null {
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return null;
+  if (Math.abs(latitude) < 0.0001 && Math.abs(longitude) < 0.0001) return null;
+  return `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+}
+
+export interface MandatoryLocationGateEvaluation {
+  shouldBlockDashboard: boolean;
+  phase: 'PERMISSION_REQUIRED' | 'VERIFYING' | 'GPS_ATTENTION_REQUIRED' | 'GRANTED_VERIFIED';
+  canRequestDialog: boolean;
+  isPermanentlyDenied: boolean;
+  canAcknowledgeHardwareError: boolean;
+  titleId: string;
+  titleEn: string;
+  messageId: string;
+  messageEn: string;
+}
+
+export function evaluateMandatoryLocationGate(params: {
+  permissions: AppPermissionsSnapshot;
+  verifying: boolean;
+  verifiedOnce: boolean;
+  lastResult: OnDemandLocationResult | null;
+  acknowledgedHardwareFailure: boolean;
+}): MandatoryLocationGateEvaluation {
+  const { permissions, verifying, verifiedOnce, lastResult, acknowledgedHardwareFailure } = params;
+  if (!permissions.isNativeAndroid) {
+    return {
+      shouldBlockDashboard: false,
+      phase: 'GRANTED_VERIFIED',
+      canRequestDialog: false,
+      isPermanentlyDenied: false,
+      canAcknowledgeHardwareError: false,
+      titleId: 'Lokasi Siap',
+      titleEn: 'Location Ready',
+      messageId: 'Mode Web/Preview tidak memerlukan izin lokasi Android.',
+      messageEn: 'Web/Preview mode does not require Android location permission.',
+    };
+  }
+
+  const loc = permissions.location;
+  if (!loc.granted) {
+    const isPermDenied = loc.state === 'PERMANENTLY_DENIED';
+    const isDeniedOnce = loc.state === 'DENIED';
+    return {
+      shouldBlockDashboard: true,
+      phase: 'PERMISSION_REQUIRED',
+      canRequestDialog: !isPermDenied,
+      isPermanentlyDenied: isPermDenied,
+      canAcknowledgeHardwareError: false,
+      titleId: isPermDenied
+        ? 'Izin Lokasi Ditolak Permanen'
+        : isDeniedOnce
+          ? 'Izin Lokasi Wajib Diaktifkan'
+          : 'Izin Lokasi Perangkat Diperlukan',
+      titleEn: isPermDenied
+        ? 'Location Permission Permanently Denied'
+        : isDeniedOnce
+          ? 'Location Permission Required'
+          : 'Device Location Permission Required',
+      messageId: isPermDenied
+        ? 'Android memblokir dialog izin aplikasi untuk CUYARA Core. Buka Pengaturan Aplikasi Android -> Izin -> Lokasi, lalu pilih "Izinkan saat aplikasi digunakan".'
+        : isDeniedOnce
+          ? 'CUYARA Core mewajibkan izin lokasi Android untuk verifikasi perangkat dan notifikasi teknis developer (on-demand tanpa pelacakan latar belakang). Setujui izin untuk melanjutkan ke dashboard.'
+          : 'Untuk membuka dashboard CUYARA Core, Anda wajib memberikan izin lokasi perangkat Android. Pengambilan lokasi bersifat on-demand (hanya saat verifikasi/koneksi) tanpa background tracking.',
+      messageEn: isPermDenied
+        ? 'Android blocked the in-app permission prompt. Open Android App Settings -> Permissions -> Location and allow location access.'
+        : isDeniedOnce
+          ? 'CUYARA Core requires Android location permission for device verification and developer technical notifications (on-demand, no background tracking).'
+          : 'Android location permission is required before entering the CUYARA Core dashboard. Location is captured on-demand without background tracking.',
+    };
+  }
+
+  if (verifying || !verifiedOnce) {
+    return {
+      shouldBlockDashboard: true,
+      phase: 'VERIFYING',
+      canRequestDialog: false,
+      isPermanentlyDenied: false,
+      canAcknowledgeHardwareError: false,
+      titleId: 'Memverifikasi Status Lokasi Perangkat...',
+      titleEn: 'Verifying Device Location Status...',
+      messageId: 'Izin lokasi sudah aktif. Sistem sedang memverifikasi status GPS dan wilayah perangkat sebelum membuka dashboard.',
+      messageEn: 'Location permission is granted. Verifying GPS availability and region status before opening dashboard.',
+    };
+  }
+
+  if (lastResult && !lastResult.ok && !acknowledgedHardwareFailure) {
+    const code = lastResult.errorCode;
+    if (code === 'PERMISSION_DENIED' || code === 'PERMANENTLY_DENIED') {
+      return {
+        shouldBlockDashboard: true,
+        phase: 'PERMISSION_REQUIRED',
+        canRequestDialog: code !== 'PERMANENTLY_DENIED',
+        isPermanentlyDenied: code === 'PERMANENTLY_DENIED',
+        canAcknowledgeHardwareError: false,
+        titleId:
+          code === 'PERMANENTLY_DENIED'
+            ? 'Izin Lokasi Ditolak Permanen'
+            : 'Izin Lokasi Belum Aktif',
+        titleEn:
+          code === 'PERMANENTLY_DENIED'
+            ? 'Location Permission Permanently Denied'
+            : 'Location Permission Not Active',
+        messageId: lastResult.errorMessage,
+        messageEn: lastResult.errorMessage,
+      };
+    }
+
+    const hwTitleId =
+      code === 'GPS_DISABLED'
+        ? 'GPS / Layanan Lokasi Perangkat Mati'
+        : code === 'TIMEOUT'
+          ? 'Pengambilan Sinyal GPS Timeout'
+          : 'Lokasi Perangkat Tidak Tersedia';
+    const hwTitleEn =
+      code === 'GPS_DISABLED'
+        ? 'Device GPS / Location Service Disabled'
+        : code === 'TIMEOUT'
+          ? 'GPS Signal Acquisition Timed Out'
+          : 'Device Location Unavailable';
+
+    return {
+      shouldBlockDashboard: true,
+      phase: 'GPS_ATTENTION_REQUIRED',
+      canRequestDialog: false,
+      isPermanentlyDenied: false,
+      canAcknowledgeHardwareError: true,
+      titleId: hwTitleId,
+      titleEn: hwTitleEn,
+      messageId: lastResult.errorMessage,
+      messageEn: lastResult.errorMessage,
+    };
+  }
+
+  return {
+    shouldBlockDashboard: false,
+    phase: 'GRANTED_VERIFIED',
+    canRequestDialog: false,
+    isPermanentlyDenied: false,
+    canAcknowledgeHardwareError: false,
+    titleId: 'Izin & Lokasi Terverifikasi',
+    titleEn: 'Permission & Location Verified',
+    messageId: 'Izin lokasi aktif dan status lokasi perangkat telah terverifikasi.',
+    messageEn: 'Location permission is granted and device location status is verified.',
+  };
+}
+
+export async function syncMandatoryDeviceLocationToBackend(
+  resultOrFix: OnDemandLocationResult,
+  options?: { permissionGranted?: boolean }
 ): Promise<void> {
-  if (!optInEnabled) {
-    setNativeLocationOptIn(false);
+  setNativeLocationOptIn(true);
+  if (!resultOrFix.ok) {
+    const isPermError =
+      resultOrFix.errorCode === 'PERMISSION_DENIED' ||
+      resultOrFix.errorCode === 'PERMANENTLY_DENIED';
     await controlApiClient.updateDeviceContext({
-      locationOptInEnabled: false,
-      locationPermissionGranted: false,
+      locationOptInEnabled: true,
+      locationPermissionGranted: isPermError ? false : Boolean(options?.permissionGranted),
       locationLabel: 'Lokasi tidak tersedia',
+      locationCoordinates: null,
+      locationStatus: resultOrFix.errorCode,
+      locationStatusDetail: resultOrFix.errorMessage,
       source: 'NONE',
     });
     return;
   }
 
-  setNativeLocationOptIn(true);
+  const coordinates = formatLocationCoordinates(resultOrFix.latitude, resultOrFix.longitude);
+  const cleanLabel = sanitizeCityRegionLabel(resultOrFix.cityRegionLabel);
   await controlApiClient.updateDeviceContext({
     locationOptInEnabled: true,
     locationPermissionGranted: true,
-    // Never transmit raw lat/lon coordinates; only sanitized city/region label when available.
-    locationLabel: fix.cityRegionLabel || 'Lokasi perangkat aktif (nama kota offline)',
-    source: fix.source === 'ANDROID_GPS' ? 'ANDROID_GEOCODER' : 'WEB_PREVIEW',
+    locationLabel: cleanLabel ?? 'Lokasi tidak tersedia',
+    locationCoordinates: coordinates,
+    locationStatus: cleanLabel ? 'AVAILABLE' : 'GEOCODING_FAILED',
+    locationStatusDetail: cleanLabel
+      ? null
+      : 'Geocoding gagal atau perangkat offline saat menerjemahkan nama wilayah/alamat',
+    source: resultOrFix.source === 'ANDROID_GPS' ? 'ANDROID_GEOCODER' : 'WEB_PREVIEW',
   });
 }
 
-export async function disableLocationOptInAndClear(): Promise<void> {
-  setNativeLocationOptIn(false);
+export async function syncOptInDeviceLocationToBackend(
+  resultOrFix: OnDemandLocationResult,
+  _optInEnabled = true,
+  options?: { permissionGranted?: boolean }
+): Promise<void> {
+  await syncMandatoryDeviceLocationToBackend(resultOrFix, options);
+}
+
+export async function syncPermissionDeniedToBackend(permanentlyDenied: boolean): Promise<void> {
+  setNativeLocationOptIn(true);
   await controlApiClient.updateDeviceContext({
-    locationOptInEnabled: false,
+    locationOptInEnabled: true,
     locationPermissionGranted: false,
     locationLabel: 'Lokasi tidak tersedia',
+    locationCoordinates: null,
+    locationStatus: permanentlyDenied ? 'PERMANENTLY_DENIED' : 'PERMISSION_DENIED',
+    locationStatusDetail: permanentlyDenied
+      ? 'Izin lokasi Android ditolak permanen oleh pengguna.'
+      : 'Izin lokasi Android belum diberikan atau dicabut.',
     source: 'NONE',
   });
+}
+
+export function openDeviceLocationSettings(): void {
+  openNativeLocationSourceSettings();
+}
+
+/**
+ * Verifikasi lokasi wajib saat aktivasi / pembukaan dashboard:
+ * sinkronkan izin Android real-time tanpa memalsukan izin, lalu ambil lokasi on-demand
+ * dan simpan hasil atau alasan kegagalan yang jujur ke backend.
+ */
+export async function verifyMandatoryLocationAndSync(
+  timeoutMs = 15_000
+): Promise<OnDemandLocationResult> {
+  setNativeLocationOptIn(true);
+  const perms = readAppPermissionsStatus();
+
+  if (perms.isNativeAndroid && !perms.location.granted) {
+    const isPermDenied = perms.location.state === 'PERMANENTLY_DENIED';
+    const fail: OnDemandLocationFailure = {
+      ok: false,
+      source: 'NONE',
+      precisionLevel: 'NONE',
+      errorCode: isPermDenied ? 'PERMANENTLY_DENIED' : 'PERMISSION_DENIED',
+      errorMessage: isPermDenied
+        ? 'Izin lokasi ditolak permanen. Buka Pengaturan Aplikasi Android untuk mengaktifkan Lokasi.'
+        : 'Izin lokasi Android belum diberikan atau dicabut.',
+      timestampMs: Date.now(),
+    };
+    await syncMandatoryDeviceLocationToBackend(fail, { permissionGranted: false });
+    return fail;
+  }
+
+  const result = await captureOnDemandDeviceLocation(timeoutMs);
+  const latestPerms = readAppPermissionsStatus();
+  try {
+    await syncMandatoryDeviceLocationToBackend(result, {
+      permissionGranted: latestPerms.isNativeAndroid
+        ? latestPerms.location.granted
+        : result.ok ||
+          (result.errorCode !== 'PERMISSION_DENIED' && result.errorCode !== 'PERMANENTLY_DENIED'),
+    });
+  } catch {
+    // Non-fatal while local runtime is still starting; App effect retries sync once backend is reachable.
+  }
+  return result;
+}
+
+export async function enableLocationOptInAndCapture(
+  timeoutMs = 15_000
+): Promise<OnDemandLocationResult | null> {
+  const perms = readAppPermissionsStatus();
+  if (perms.isNativeAndroid && !perms.location.granted) {
+    if (perms.location.state !== 'PERMANENTLY_DENIED') {
+      requestNativeLocationPermission();
+    }
+  }
+  return verifyMandatoryLocationAndSync(timeoutMs);
 }

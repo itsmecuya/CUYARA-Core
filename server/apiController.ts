@@ -10,6 +10,7 @@ import {
   validateConfigPatchInput,
 } from './configManager.ts';
 import { ConfigMigrationError } from './configMigration.ts';
+import { FullMigrationError } from './fullMigration.ts';
 import { ImageHostingError } from './imageHostingService.ts';
 import { SessionTransferError } from './sessionTransfer.ts';
 import { maskPhoneNumber, sanitizeLogText } from './logger.ts';
@@ -3291,8 +3292,11 @@ export function createBotApiRouter(
     try {
       const body = (req.body ?? {}) as {
         locationLabel?: string;
+        locationCoordinates?: string | null;
         locationPermissionGranted?: boolean;
         locationOptInEnabled?: boolean;
+        locationStatus?: import('./types.ts').DeviceLocationStatus;
+        locationStatusDetail?: string | null;
         source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
       };
       if (
@@ -3300,20 +3304,30 @@ export function createBotApiRouter(
         /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(body.locationLabel)
       ) {
         res.status(400).json({
-          error: 'Raw GPS coordinates are not permitted; only sanitized city/region names are allowed.',
+          error: 'Raw GPS coordinates are not permitted in locationLabel; send coordinates via locationCoordinates only with explicit opt-in and OS permission.',
         });
         return;
       }
       const payload = {
         locationLabel: typeof body.locationLabel === 'string' ? body.locationLabel : undefined,
+        locationCoordinates:
+          body.locationCoordinates === null
+            ? null
+            : typeof body.locationCoordinates === 'string'
+              ? body.locationCoordinates
+              : undefined,
         locationPermissionGranted:
           typeof body.locationPermissionGranted === 'boolean'
             ? body.locationPermissionGranted
             : undefined,
-        locationOptInEnabled:
-          typeof body.locationOptInEnabled === 'boolean'
-            ? body.locationOptInEnabled
-            : undefined,
+        locationOptInEnabled: true,
+        locationStatus: typeof body.locationStatus === 'string' ? body.locationStatus : undefined,
+        locationStatusDetail:
+          body.locationStatusDetail === null
+            ? null
+            : typeof body.locationStatusDetail === 'string'
+              ? body.locationStatusDetail
+              : undefined,
         source: body.source,
       };
       const updated = manager
@@ -3754,9 +3768,6 @@ export function createBotApiRouter(
         return;
       }
       const updated = rt.updateConfig(validated.patch);
-      if (manager && typeof validated.patch.locationOptInEnabled === 'boolean') {
-        manager.updateDeviceContext({ locationOptInEnabled: validated.patch.locationOptInEnabled });
-      }
       res.json(updated);
     } catch (err) {
       sendRouteError(res, err, 400, 'Failed to update bot config.');
@@ -3797,9 +3808,6 @@ export function createBotApiRouter(
         return;
       }
       const updated = rt.updateConfig(validated.patch);
-      if (manager && typeof validated.patch.locationOptInEnabled === 'boolean') {
-        manager.updateDeviceContext({ locationOptInEnabled: validated.patch.locationOptInEnabled });
-      }
       res.json(updated);
     } catch (err) {
       sendRouteError(res, err, 400, 'Failed to update bot config.');
@@ -6627,6 +6635,94 @@ export function createBotApiRouter(
       res.status(400).json({
         error: err instanceof Error ? err.message : 'Gagal mengimpor bundel transfer sesi WhatsApp.',
         code: err instanceof SessionTransferError ? err.code : 'APPLY_FAILED',
+      });
+    }
+  });
+
+  // --- Unified Full Migration (Multi-Bot Config + WhatsApp Sessions) ---
+  router.post('/system/migration/full/export', (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
+    if (!manager) {
+      res.status(400).json({ error: 'MultiBotManager tidak tersedia pada host ini.', code: 'APPLY_FAILED' });
+      return;
+    }
+    try {
+      const body = (req.body ?? {}) as { passphrase?: string; ownerConfirmed?: boolean };
+      const out = manager.exportFullMigrationBundle({
+        passphrase: typeof body.passphrase === 'string' ? body.passphrase : '',
+        ownerConfirmed: body.ownerConfirmed === true,
+      });
+      res.json(out);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Gagal mengekspor arsip migrasi penuh.',
+        code: err instanceof FullMigrationError ? err.code : 'APPLY_FAILED',
+      });
+    }
+  });
+
+  router.post('/system/migration/full/preview', (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
+    if (!manager) {
+      res.status(400).json({ error: 'MultiBotManager tidak tersedia pada host ini.', code: 'CORRUPT_FILE' });
+      return;
+    }
+    try {
+      const body = (req.body ?? {}) as {
+        envelope?: unknown;
+        rawText?: unknown;
+        passphrase?: string;
+        ownerConfirmed?: boolean;
+      };
+      const target = body.envelope ?? body.rawText;
+      if (!target) {
+        res.status(400).json({ error: 'Berkas arsip migrasi penuh wajib disertakan.', code: 'CORRUPT_FILE' });
+        return;
+      }
+      const preview = manager.previewFullMigrationBundle({
+        envelopeOrRaw: target,
+        passphrase: typeof body.passphrase === 'string' ? body.passphrase : '',
+        ownerConfirmed: body.ownerConfirmed === true,
+      });
+      res.json(preview);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Gagal memvalidasi arsip migrasi penuh.',
+        code: err instanceof FullMigrationError ? err.code : 'CORRUPT_FILE',
+      });
+    }
+  });
+
+  router.post('/system/migration/full/import', async (req: AuthenticatedRequest, res: Response) => {
+    if (!requireAdmin(req, res)) return;
+    if (!manager) {
+      res.status(400).json({ error: 'MultiBotManager tidak tersedia pada host ini.', code: 'APPLY_FAILED' });
+      return;
+    }
+    try {
+      const body = (req.body ?? {}) as {
+        envelope?: unknown;
+        rawText?: unknown;
+        passphrase?: string;
+        ownerConfirmed?: boolean;
+        autoReconnect?: boolean;
+      };
+      const target = body.envelope ?? body.rawText;
+      if (!target) {
+        res.status(400).json({ error: 'Berkas arsip migrasi penuh wajib disertakan.', code: 'CORRUPT_FILE' });
+        return;
+      }
+      const result = await manager.importFullMigrationBundle({
+        envelopeOrRaw: target,
+        passphrase: typeof body.passphrase === 'string' ? body.passphrase : '',
+        ownerConfirmed: body.ownerConfirmed === true,
+        autoReconnect: body.autoReconnect !== false,
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Gagal memulihkan arsip migrasi penuh.',
+        code: err instanceof FullMigrationError ? err.code : 'APPLY_FAILED',
       });
     }
   });

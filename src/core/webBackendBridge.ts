@@ -12,6 +12,7 @@ import {
   notifyOwnerLocked,
   notifyRemoteTokenInvalid,
   notifyUnauthorized,
+  onLocalRuntimeStatusChange,
 } from './apiBase';
 import {
   backendReliability,
@@ -90,6 +91,8 @@ export class WebBackendBotBridge implements BotRuntimeBridge {
   private readonly maxIdempotentRetries: number;
   private readonly readinessWaitMs: number;
   private unsubReliability: (() => void) | null = null;
+  private unsubRuntimePort: (() => void) | null = null;
+  private lastConnectedLocalPort = 0;
 
   private ws: WebSocket | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
@@ -122,6 +125,15 @@ export class WebBackendBotBridge implements BotRuntimeBridge {
 
     this.unsubReliability = this.reliability.subscribe((snap) => {
       this.setBackendReachable(snap.reachable);
+    });
+    this.unsubRuntimePort = onLocalRuntimeStatusChange((status) => {
+      if (this.disposed || !status) return;
+      if (status.state === 'LISTENING' && status.port > 0) {
+        if (this.lastConnectedLocalPort > 0 && status.port !== this.lastConnectedLocalPort) {
+          this.reconnectRealtime();
+        }
+        this.lastConnectedLocalPort = status.port;
+      }
     });
 
     if (typeof window !== 'undefined') {
@@ -391,6 +403,10 @@ export class WebBackendBotBridge implements BotRuntimeBridge {
           }
           return;
         }
+        const activeLocalStatus = getLocalRuntimeStatus();
+        if (activeLocalStatus?.port && activeLocalStatus.port > 0) {
+          this.lastConnectedLocalPort = activeLocalStatus.port;
+        }
         this.wsConnectAttempt = 0;
         this.reliability.markReady();
         this.setWsConnected(true);
@@ -528,6 +544,8 @@ export class WebBackendBotBridge implements BotRuntimeBridge {
     }
     this.unsubReliability?.();
     this.unsubReliability = null;
+    this.unsubRuntimePort?.();
+    this.unsubRuntimePort = null;
     this.closeSocketCleanly(this.ws);
     this.ws = null;
     this.qrListeners.clear();

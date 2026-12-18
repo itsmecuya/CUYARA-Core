@@ -130,6 +130,13 @@ test('0. Idle runtime metrics use V8 heap limit so idle server stays NORMAL (nev
   try {
     manager = new MultiBotManager(dir);
     const intel = manager.getRuntimeIntelligence();
+    // Pin host OS/CPU metrics deterministically so unit test asserts V8 heap limit behavior without host RAM flakiness.
+    intel.setResourceOverrideForTests(() => ({
+      cpuPercent: 10,
+      eventLoopLagMs: 5,
+      osFreeRamMb: 4096,
+      osTotalRamMb: 8192,
+    }));
     const policy = intel.evaluateBackpressure();
     const snap = intel.getSnapshot();
     assert.ok(

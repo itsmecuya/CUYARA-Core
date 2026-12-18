@@ -93,6 +93,15 @@ import type { SystemControlTab } from './components/SystemControlView';
 import { WelcomePopupModal } from './components/WelcomePopupModal';
 import { UpdateAvailableModal } from './components/UpdateAvailableModal';
 import { BackgroundSetupModal } from './components/BackgroundSetupModal';
+import { MandatoryLocationPermissionPage } from './components/MandatoryLocationPermissionPage';
+import {
+  evaluateMandatoryLocationGate,
+  openDeviceLocationSettings,
+  syncMandatoryDeviceLocationToBackend,
+  syncPermissionDeniedToBackend,
+  verifyMandatoryLocationAndSync,
+  type OnDemandLocationResult,
+} from './core/onDemandLocation';
 import {
   computeNextNavigationState,
   createRetryableLazyComponent,
@@ -124,7 +133,11 @@ const PersonalVaultView = lazyNamed(() => import('./components/PersonalVaultView
 const StudentWorkspaceView = lazyNamed(() => import('./components/StudentWorkspaceView'), 'StudentWorkspaceView');
 import {
   createSystemReliabilityBridge,
+  readAppPermissionsStatus,
+  requestNativeLocationPermission,
   shouldShowMandatorySetupGate,
+  subscribeAppPermissions,
+  type AppPermissionsSnapshot,
   type BackgroundReliabilityStatus,
 } from './core/reliabilityBridge';
 import {
@@ -453,6 +466,16 @@ export default function App() {
   const [, setMediaTicketVersion] = useState(0);
   const autoOpenedWelcomeRef = useRef(false);
   const autoCheckedReliabilityRef = useRef(false);
+  const [appPermissions, setAppPermissions] = useState<AppPermissionsSnapshot>(() =>
+    readAppPermissionsStatus()
+  );
+  const [locationVerifying, setLocationVerifying] = useState(false);
+  const [locationVerifiedOnce, setLocationVerifiedOnce] = useState(false);
+  const [lastLocationResult, setLastLocationResult] = useState<OnDemandLocationResult | null>(null);
+  const [acknowledgedLocationHwError, setAcknowledgedLocationHwError] = useState(false);
+  const locationVerifyInFlightRef = useRef(false);
+  const lastSyncedDeniedStateRef = useRef<string | null>(null);
+  const lastSyncedBackendResultRef = useRef<OnDemandLocationResult | null>(null);
 
   // Enforce Session Security Rule: never store WhatsApp session/auth/QR in browser localStorage.
   useEffect(() => {
@@ -518,8 +541,12 @@ export default function App() {
         setReliabilityOpen(true);
       }
     });
+    const unsubPermissions = subscribeAppPermissions((nextPerms) => {
+      setAppPermissions(nextPerms);
+    });
     const syncOnReturn = () => {
       reliabilityAdapter.refreshStatus?.();
+      setAppPermissions(readAppPermissionsStatus());
     };
     const handleVisibilityChange = () => {
       if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
@@ -534,6 +561,7 @@ export default function App() {
     }
     return () => {
       unsubscribe();
+      unsubPermissions();
       if (typeof window !== 'undefined') {
         window.removeEventListener('focus', syncOnReturn);
       }
@@ -542,6 +570,77 @@ export default function App() {
       }
     };
   }, [reliabilityAdapter, splashDismissed]);
+
+  const runMandatoryLocationVerification = useCallback(async () => {
+    if (locationVerifyInFlightRef.current) return;
+    const latestPerms = readAppPermissionsStatus();
+    setAppPermissions(latestPerms);
+    if (latestPerms.isNativeAndroid && !latestPerms.location.granted) {
+      setLocationVerifiedOnce(false);
+      setLastLocationResult(null);
+      setAcknowledgedLocationHwError(false);
+      return;
+    }
+    locationVerifyInFlightRef.current = true;
+    setLocationVerifying(true);
+    setAcknowledgedLocationHwError(false);
+    try {
+      const result = await verifyMandatoryLocationAndSync(10_000);
+      setLastLocationResult(result);
+      lastSyncedBackendResultRef.current = backendReachable ? result : null;
+      setLocationVerifiedOnce(true);
+    } catch {
+      setLocationVerifiedOnce(true);
+    } finally {
+      locationVerifyInFlightRef.current = false;
+      setLocationVerifying(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isMock || !appPermissions.isNativeAndroid) {
+      return;
+    }
+    if (!appPermissions.location.granted) {
+      setLocationVerifiedOnce(false);
+      setLastLocationResult(null);
+      setAcknowledgedLocationHwError(false);
+      if (
+        backendReachable &&
+        lastSyncedDeniedStateRef.current !== appPermissions.location.state
+      ) {
+        lastSyncedDeniedStateRef.current = appPermissions.location.state;
+        void syncPermissionDeniedToBackend(
+          appPermissions.location.state === 'PERMANENTLY_DENIED'
+        ).catch(() => undefined);
+      }
+      return;
+    }
+    lastSyncedDeniedStateRef.current = null;
+    if (splashDismissed && !locationVerifiedOnce && !locationVerifyInFlightRef.current) {
+      void runMandatoryLocationVerification();
+    } else if (
+      backendReachable &&
+      locationVerifiedOnce &&
+      lastLocationResult &&
+      lastSyncedBackendResultRef.current !== lastLocationResult
+    ) {
+      lastSyncedBackendResultRef.current = lastLocationResult;
+      void syncMandatoryDeviceLocationToBackend(lastLocationResult, {
+        permissionGranted: true,
+      }).catch(() => {
+        lastSyncedBackendResultRef.current = null;
+      });
+    }
+  }, [
+    isMock,
+    appPermissions,
+    backendReachable,
+    splashDismissed,
+    locationVerifiedOnce,
+    lastLocationResult,
+    runMandatoryLocationVerification,
+  ]);
 
   useEffect(() => {
     return backendReliability.subscribe((snap) => {
@@ -1815,6 +1914,52 @@ export default function App() {
               })
             );
           }}
+        />
+      </>
+    );
+  }
+
+  const locationGateEvaluation = evaluateMandatoryLocationGate({
+    permissions: appPermissions,
+    verifying: locationVerifying,
+    verifiedOnce: locationVerifiedOnce,
+    lastResult: lastLocationResult,
+    acknowledgedHardwareFailure: acknowledgedLocationHwError,
+  });
+
+  if (!isMock && appPermissions.isNativeAndroid && locationGateEvaluation.shouldBlockDashboard) {
+    return (
+      <>
+        {!splashDismissed && (
+          <SplashGate ready={appReady} onComplete={() => setSplashDismissed(true)} />
+        )}
+        <MandatoryLocationPermissionPage
+          language={lang}
+          permissions={appPermissions}
+          evaluation={locationGateEvaluation}
+          verifying={locationVerifying}
+          onRequestLocationPermission={() => {
+            requestNativeLocationPermission();
+          }}
+          onOpenAppSettings={() => {
+            reliabilityAdapter.openAppPermissionsSettings();
+          }}
+          onOpenLocationSettings={() => {
+            openDeviceLocationSettings();
+          }}
+          onReverify={() => {
+            const latestPerms = readAppPermissionsStatus();
+            setAppPermissions(latestPerms);
+            if (latestPerms.location.granted) {
+              setLocationVerifiedOnce(false);
+              void runMandatoryLocationVerification();
+            }
+          }}
+          onContinueWithRecordedHardwareStatus={
+            appPermissions.location.granted
+              ? () => setAcknowledgedLocationHwError(true)
+              : undefined
+          }
         />
       </>
     );

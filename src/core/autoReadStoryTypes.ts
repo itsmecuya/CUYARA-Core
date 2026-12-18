@@ -236,7 +236,10 @@ export interface AutoReadStoryConfig {
   reconnectNotifyDeveloperNumber?: string;
   additionalOwnerNumbers?: AdditionalOwnerRecipient[];
   nativeInteractiveEnabled?: boolean;
+  nativeInteractivePolicyVersion?: number;
+  nativePollMenuEnabled?: boolean;
   nativeQuickReplyTestEnabled?: boolean;
+  locationRequired?: boolean;
   locationOptInEnabled?: boolean;
 }
 
@@ -2513,10 +2516,75 @@ export interface WhatsAppSessionTransferImportResult {
   requiresReconnect: boolean;
 }
 
+export interface FullMigrationExportResult {
+  fileName: string;
+  envelope: Record<string, unknown>;
+  botCount: number;
+  sessionsIncludedCount: number;
+  warnings: string[];
+}
+
+export interface FullMigrationPreviewReport {
+  valid: boolean;
+  format: 'CUYARA_CORE_FULL_MIGRATION_V2';
+  schemaVersion: number;
+  appVersion: string;
+  baileysVersion: string;
+  sourceProduct: string;
+  createdAtIso: string;
+  botCount: number;
+  sessionsIncludedCount: number;
+  bots: Array<{
+    botId: string;
+    label: string;
+    enabled: boolean;
+    hasSession: boolean;
+    meIdMasked: string | null;
+    keyFilesCount: number;
+  }>;
+  warnings: string[];
+}
+
+export interface FullMigrationRestoreResult {
+  imported: true;
+  format: 'CUYARA_CORE_FULL_MIGRATION_V2';
+  schemaVersion: number;
+  restoredBotsCount: number;
+  restoredSessionsCount: number;
+  activeBotId: string;
+  reconnectedBotIds: string[];
+  botStatuses: Array<{
+    botId: string;
+    label: string;
+    sessionRestored: boolean;
+    meIdMasked: string | null;
+    connectionState: string;
+    error?: string;
+  }>;
+  warnings: string[];
+}
+
+export type DeviceLocationStatus =
+  | 'AVAILABLE'
+  | 'OPT_IN_DISABLED'
+  | 'PERMISSION_DENIED'
+  | 'PERMANENTLY_DENIED'
+  | 'GPS_DISABLED'
+  | 'GEOCODING_FAILED'
+  | 'TIMEOUT'
+  | 'UNAVAILABLE'
+  | 'STALE_LOCATION'
+  | 'INVALID_COORDINATES'
+  | 'UNSUPPORTED'
+  | 'NOT_CAPTURED';
+
 export interface DeviceContextState {
   locationLabel: string;
+  locationCoordinates: string | null;
   locationPermissionGranted: boolean;
   locationOptInEnabled: boolean;
+  locationStatus: DeviceLocationStatus;
+  locationStatusDetail?: string | null;
   source: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
   updatedAtMs: number;
 }

@@ -17,8 +17,6 @@ import type {
   CommandTriggerMode,
 } from '../core/autoReadStoryTypes';
 import type { CoreUiPreferences, ExperienceMode, TechnicalDrawerTab } from '../core/corePreferences';
-import { disableLocationOptInAndClear } from '../core/onDemandLocation';
-import { setNativeLocationOptIn } from '../core/reliabilityBridge';
 import { CoreActionButton, CoreCard, CoreSectionHeader, CoreStatusTag } from './CorePrimitives';
 
 interface CoreSettingsPanelProps {
@@ -481,37 +479,23 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-4 space-y-3">
-              <label className="flex items-start justify-between gap-3 cursor-pointer">
-                <div className="space-y-1">
-                  <span className="block text-xs font-semibold text-[#F1F5F9]">
-                    {isId
-                      ? 'Sertakan Label Kota/Wilayah Opsional Pada Notifikasi Teknis (Opt-In · Default OFF)'
-                      : 'Include Optional City/Region Label in Technical Notifications (Opt-In · Default OFF)'}
-                  </span>
-                  <span className="block text-[11px] leading-relaxed text-[#94A3B8]">
-                    {isId
-                      ? 'Jika aktif dan izin lokasi diberikan, laporan hanya menyertakan label kota/wilayah tersanitasi (TANPA koordinat GPS mentah). Nonaktifkan kapan saja di sini atau di tab Izin Aplikasi.'
-                      : 'When enabled with Android location permission, status reports include only a sanitized city/region label (NEVER raw GPS coordinates).'}
-                  </span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={config.locationOptInEnabled === true}
-                  onChange={(e) => {
-                    const checked = e.target.checked;
-                    void (async () => {
-                      await applyBackendPatch({ locationOptInEnabled: checked });
-                      if (!checked) {
-                        await disableLocationOptInAndClear();
-                      } else {
-                        setNativeLocationOptIn(true);
-                      }
-                    })();
-                  }}
-                  className="mt-0.5 accent-[#10B981]"
+            <div className="rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-4 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#F1F5F9]">
+                  {isId
+                    ? 'Kebijakan Lokasi Wajib Perangkat (Aktif Default · On-Demand)'
+                    : 'Mandatory Device Location Policy (Active Default · On-Demand)'}
+                </span>
+                <CoreStatusTag
+                  tone="emerald"
+                  label={isId ? 'WAJIB AKTIF' : 'MANDATORY ON'}
                 />
-              </label>
+              </div>
+              <p className="text-[11px] leading-relaxed text-[#94A3B8]">
+                {isId
+                  ? 'Lokasi perangkat aktif secara wajib untuk notifikasi teknis developer saat aktivasi/rekoneksi (tanpa pelacakan latar belakang). Bila izin lokasi dicabut atau GPS mati, dashboard akan mengunci/menampilkan status jujur tanpa mengarang koordinat.'
+                  : 'Device location is required by default for developer technical activation/reconnect notices (strictly on-demand, no background tracking). If location permission is missing/revoked or GPS is off, honest status is enforced without fabricating coordinates.'}
+              </p>
 
               <div className="border-t border-[#1E293B] pt-2.5 text-[11px] leading-relaxed text-[#94A3B8]">
                 <span className="font-semibold text-[#CBD5E1]">
@@ -520,8 +504,8 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                     : 'Developer Technical Notification Disclosure (SECURITY.md): '}
                 </span>
                 {isId
-                  ? 'Saat aktivasi atau rekoneksi WhatsApp, sistem mengirim notifikasi metadata teknis minimum terdeduplikasi (Status Bot, Installation ID acak, label nomor bot, versi build, waktu WIB, serta durasi offline) — tanpa isi chat, kontak, data toko POS, PIN/kata sandi, API key, file sesi, atau koordinat GPS.'
-                  : 'On WhatsApp activation or recovery, the runtime sends a deduplicated minimum technical status notification (Bot state, random Installation ID, masked bot label, build version, WIB time, and offline duration) — never chat contents, contacts, POS data, PINs, API keys, session credentials, or GPS coordinates.'}
+                  ? 'Saat aktivasi atau rekoneksi WhatsApp, sistem mengirim notifikasi metadata teknis minimum terdeduplikasi (Status Bot, Installation ID acak, label nomor bot, versi build, waktu WIB, wilayah/koordinat on-demand saat izin OS aktif, serta durasi offline) — tanpa isi chat, kontak, data toko POS, PIN/kata sandi, API key, atau file sesi.'
+                  : 'On WhatsApp activation or recovery, the runtime sends a deduplicated minimum technical status notification (Bot state, random Installation ID, masked bot label, build version, WIB time, on-demand region/coordinates when OS permission is active, and offline duration) — never chat contents, contacts, POS data, PINs, API keys, or session credentials.'}
               </div>
             </div>
 

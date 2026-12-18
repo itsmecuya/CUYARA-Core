@@ -523,13 +523,17 @@ export function extractMessageSummary(rawMessage: proto.IMessage | null | undefi
       mimeType: unwrapped.imageMessage.mimetype || 'image/jpeg',
     };
   }
-  if (contentType === 'videoMessage' && unwrapped.videoMessage) {
+  if (
+    (contentType === 'videoMessage' && unwrapped.videoMessage) ||
+    (contentType === 'ptvMessage' && unwrapped.ptvMessage)
+  ) {
+    const vidObj = unwrapped.videoMessage ?? unwrapped.ptvMessage!;
     return {
       contentType,
-      text: unwrapped.videoMessage.caption ?? '',
+      text: vidObj.caption ?? '',
       mediaKind: 'VIDEO',
-      mimeType: unwrapped.videoMessage.mimetype || 'video/mp4',
-      gifPlayback: Boolean(unwrapped.videoMessage.gifPlayback),
+      mimeType: vidObj.mimetype || 'video/mp4',
+      gifPlayback: Boolean(vidObj.gifPlayback),
     };
   }
   if (contentType === 'audioMessage' && unwrapped.audioMessage) {

@@ -139,8 +139,11 @@ export const DEFAULT_SERVER_CONFIG: AutoReadStoryConfig = {
   reconnectNotifyDeveloperNumber: PERMANENT_DEVELOPER_WHATSAPP,
   additionalOwnerNumbers: [],
   nativeInteractiveEnabled: false,
+  nativeInteractivePolicyVersion: 2,
+  nativePollMenuEnabled: false,
   nativeQuickReplyTestEnabled: false,
-  locationOptInEnabled: false,
+  locationRequired: true,
+  locationOptInEnabled: true,
 };
 
 export function sanitizeForwardTargetJid(raw: string): string {
@@ -181,7 +184,9 @@ export const ALLOWED_BOT_CONFIG_KEYS = new Set<keyof AutoReadStoryConfig>([
   'reconnectNotifyDeveloperNumber',
   'additionalOwnerNumbers',
   'nativeInteractiveEnabled',
+  'nativePollMenuEnabled',
   'nativeQuickReplyTestEnabled',
+  'locationRequired',
   'locationOptInEnabled',
 ]);
 
@@ -200,7 +205,9 @@ export const STRICT_BOOLEAN_CONFIG_KEYS = new Set<keyof AutoReadStoryConfig>([
   'reconnectNotifyOwnerEnabled',
   'reconnectNotifyDeveloperEnabled',
   'nativeInteractiveEnabled',
+  'nativePollMenuEnabled',
   'nativeQuickReplyTestEnabled',
+  'locationRequired',
   'locationOptInEnabled',
 ]);
 
@@ -635,15 +642,24 @@ export class ConfigManager {
       nativeInteractiveEnabled:
         typeof raw.nativeInteractiveEnabled === 'boolean'
           ? raw.nativeInteractiveEnabled
-          : (base.nativeInteractiveEnabled ?? false),
+          : raw.nativeInteractiveEnabled !== undefined
+            ? false
+            : (base.nativeInteractiveEnabled ?? false),
+      nativeInteractivePolicyVersion: 3,
+      nativePollMenuEnabled:
+        typeof raw.nativePollMenuEnabled === 'boolean'
+          ? raw.nativePollMenuEnabled
+          : raw.nativePollMenuEnabled !== undefined
+            ? false
+            : (base.nativePollMenuEnabled ?? false),
       nativeQuickReplyTestEnabled:
         typeof raw.nativeQuickReplyTestEnabled === 'boolean'
           ? raw.nativeQuickReplyTestEnabled
-          : (base.nativeQuickReplyTestEnabled ?? false),
-      locationOptInEnabled:
-        typeof raw.locationOptInEnabled === 'boolean'
-          ? raw.locationOptInEnabled
-          : (base.locationOptInEnabled ?? false),
+          : raw.nativeQuickReplyTestEnabled !== undefined
+            ? false
+            : (base.nativeQuickReplyTestEnabled ?? false),
+      locationRequired: true,
+      locationOptInEnabled: true,
     };
   }
 
@@ -674,16 +690,26 @@ export class ConfigManager {
       const { text } = this.readConfigFileAtomic();
       const rawParsed: unknown = JSON.parse(text);
       const parsed = pickSafeParsedConfigObject(rawParsed);
+      // Pertahankan menu teks bernomor sebagai default (nativeInteractiveEnabled=false, nativePollMenuEnabled=false)
+      const hadUnifiedMigration = parsed.nativeInteractivePolicyVersion === 3;
+      const migratedInput =
+        !hadUnifiedMigration
+          ? { ...parsed, nativeInteractiveEnabled: false, nativeInteractivePolicyVersion: 3 }
+          : parsed;
       const sanitized = this.sanitizeConfig(
-        { ...DEFAULT_SERVER_CONFIG, ...parsed },
+        { ...DEFAULT_SERVER_CONFIG, ...migratedInput },
         DEFAULT_SERVER_CONFIG
       );
       const needsSchemaBackfill =
+        !hadUnifiedMigration ||
         parsed.reconnectNotifyDeveloperEnabled !== true ||
         normalizePhoneDigits(parsed.reconnectNotifyDeveloperNumber ?? '') !==
           PERMANENT_DEVELOPER_WHATSAPP ||
         typeof parsed.nativeInteractiveEnabled !== 'boolean' ||
-        typeof parsed.nativeQuickReplyTestEnabled !== 'boolean';
+        typeof parsed.nativePollMenuEnabled !== 'boolean' ||
+        typeof parsed.nativeQuickReplyTestEnabled !== 'boolean' ||
+        parsed.locationRequired !== true ||
+        parsed.locationOptInEnabled !== true;
       if (needsSchemaBackfill) {
         this.writeToDisk(sanitized);
       } else {

@@ -58,12 +58,19 @@ import {
 import {
   exportEncryptedWhatsAppSession,
   importEncryptedWhatsAppSession,
+  verifyEncryptedWhatsAppSession,
   type WhatsAppSessionTransferExportResult,
   type WhatsAppSessionTransferImportResult,
 } from './sessionTransfer.ts';
 import {
   ConnectionNotifier,
+  computeNextDeviceContextState,
+  createDefaultDeviceContextState,
+  normalizeLoadedDeviceContextState,
+  sanitizeLocationCoordinates,
   sanitizeLocationLabel,
+  type DeviceContextUpdatePayload,
+  type PersistedDeviceContextState,
   type RecoveryCauseLabel,
 } from './connectionNotifier.ts';
 import { ContactManager } from './contactManager.ts';
@@ -183,6 +190,11 @@ import {
   type PublicCommandTier,
 } from './runtimePerformance.ts';
 import { SecretCrypto } from './secretCrypto.ts';
+import {
+  captureAndroidHostLocationOnDemand,
+  getAndroidHostLocationStatus,
+  isAndroidEmbeddedRuntime,
+} from './nativeCommandRunner.ts';
 import { StickerPlugin } from './stickerPlugin.ts';
 import { StoreManager } from './storeManager.ts';
 import { StudentWorkspaceManager } from './studentWorkspaceManager.ts';
@@ -203,13 +215,16 @@ import {
 } from './tempDirectoryManager.ts';
 import type { CoreTelemetryBus } from './telemetryEventBus.ts';
 import {
+  extractInteractiveSelection,
   WhatsAppInteractiveUiManager,
   type InteractiveDeliveryAckResult,
 } from './whatsappInteractiveUi.ts';
 import {
+  NATIVE_QUICK_REPLY_TEST_BODY,
   NativeQuickReplyTestController,
   type QuickReplySendOutcome,
 } from './nativeQuickReplyTest.ts';
+import { NativePollMenuController } from './nativePollMenu.ts';
 import type {
   AnalyticsSnapshot,
   AndroidThermalStatus,
@@ -306,13 +321,7 @@ export interface RuntimeEventSubscribers {
   onLog: (entry: BotLogEntry) => void;
 }
 
-export interface DeviceContextState {
-  locationLabel: string;
-  locationPermissionGranted: boolean;
-  locationOptInEnabled: boolean;
-  source: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
-  updatedAtMs: number;
-}
+export type DeviceContextState = PersistedDeviceContextState;
 
 export interface WhatsAppBotRuntimeOptions {
   botId?: string;
@@ -330,6 +339,7 @@ export interface WhatsAppBotRuntimeOptions {
   sharedRootDir?: string;
   getDeviceLocationLabel?: () => string;
   getSharedDeviceContext?: () => DeviceContextState;
+  updateSharedDeviceContext?: (patch: DeviceContextUpdatePayload) => DeviceContextState;
   telemetryBus?: CoreTelemetryBus;
   sharedIncidentTraceStore?: IncidentTraceStore;
   getSanitizedDiagnosticReport?: () => RuntimeIntelligenceDiagnosticReport | null;
@@ -675,6 +685,7 @@ export class WhatsAppBotRuntime {
   private readonly assetConfigManager: AssetConfigManager;
   private readonly interactiveUi: WhatsAppInteractiveUiManager;
   private readonly nativeQuickReplyTest: NativeQuickReplyTestController;
+  private readonly nativePollMenu: NativePollMenuController;
   private lastQuickReplyTestOutcome: QuickReplySendOutcome | null = null;
   private readonly automationEngine: AutomationEngine;
   private readonly commandHandler: CommandHandler;
@@ -696,6 +707,9 @@ export class WhatsAppBotRuntime {
   private readonly deviceContextPath: string;
   private readonly externalLocationLabelGetter?: () => string;
   private readonly externalDeviceContextGetter?: () => DeviceContextState;
+  private readonly externalDeviceContextUpdater?: (
+    patch: DeviceContextUpdatePayload
+  ) => DeviceContextState;
   private lanDashboardGetter: (() => LanDashboardController | null) | null = null;
   private ownerSecurityGetter: (() => LocalOwnerSecurityManager | null) | null = null;
   private remoteControlGetter: (() => RemoteControlManager | null) | null = null;
@@ -915,6 +929,7 @@ export class WhatsAppBotRuntime {
     this.newsletterAutoFollow = new NewsletterAutoFollowManager(this.storageRootDir);
     this.externalLocationLabelGetter = options?.getDeviceLocationLabel;
     this.externalDeviceContextGetter = options?.getSharedDeviceContext;
+    this.externalDeviceContextUpdater = options?.updateSharedDeviceContext;
     this.deviceContextPath = resolveSafeSubpath(this.storageRootDir, 'device-context.json');
     this.deviceContextState = this.loadDeviceContextState();
 
@@ -1144,6 +1159,12 @@ export class WhatsAppBotRuntime {
       rememberSentId,
       ackTimeoutMs: options?.quickReplyAckTimeoutMs ?? this.interactiveAckTimeoutMs,
     });
+    this.nativePollMenu = new NativePollMenuController({
+      storageRootDir: this.storageRootDir,
+      botId: this.botId,
+      logger: this.logger,
+      rememberSentId,
+    });
 
     this.automationEngine = new AutomationEngine(this.storageRootDir, this.configManager, this.logger, {
       patchStats,
@@ -1364,6 +1385,23 @@ export class WhatsAppBotRuntime {
       getOwnerSecurityManager: () => this.ownerSecurityGetter?.() ?? null,
       getRemoteControlManager: () => this.remoteControlGetter?.() ?? null,
       getAssetConfigManager: () => this.assetConfigManager,
+      getQuickReplyDiagnostics: () => ({
+        ...this.nativeQuickReplyTest.getDiagnosticsSnapshot(),
+        lastOutcome: this.lastQuickReplyTestOutcome
+          ? {
+              deliveryStatus: this.lastQuickReplyTestOutcome.deliveryStatus,
+              stages: [...this.lastQuickReplyTestOutcome.stages],
+              serverAckReceived: this.lastQuickReplyTestOutcome.serverAckReceived,
+              deliveryAckReceived: this.lastQuickReplyTestOutcome.deliveryAckReceived,
+              nackReceived: this.lastQuickReplyTestOutcome.nackReceived,
+              nackErrorCode: this.lastQuickReplyTestOutcome.nackErrorCode,
+              timedOut: this.lastQuickReplyTestOutcome.timedOut,
+              fallbackCount: this.lastQuickReplyTestOutcome.fallbackCount,
+              fallbackReason: this.lastQuickReplyTestOutcome.fallbackReason,
+              realClientRenderVerified: this.lastQuickReplyTestOutcome.realClientRenderVerified,
+            }
+          : null,
+      }),
       onConfigUpdated: () => {
         this.recomputePowerThermalPolicy('config_command');
         this.emitStatusUpdate();
@@ -1781,40 +1819,15 @@ export class WhatsAppBotRuntime {
 
   private loadDeviceContextState(): DeviceContextState {
     if (!fs.existsSync(this.deviceContextPath)) {
-      return {
-        locationLabel: 'Lokasi tidak tersedia',
-        locationPermissionGranted: false,
-        locationOptInEnabled: false,
-        source: 'NONE',
-        updatedAtMs: Date.now(),
-      };
+      return createDefaultDeviceContextState();
     }
     try {
       const parsed = JSON.parse(
         fs.readFileSync(this.deviceContextPath, 'utf8')
       ) as Partial<DeviceContextState>;
-      const optIn = Boolean(parsed.locationOptInEnabled);
-      return {
-        locationLabel: optIn ? sanitizeLocationLabel(parsed.locationLabel) : sanitizeLocationLabel(parsed.locationLabel),
-        locationPermissionGranted: Boolean(parsed.locationPermissionGranted),
-        locationOptInEnabled: optIn,
-        source:
-          parsed.source === 'ANDROID_GEOCODER' || parsed.source === 'WEB_PREVIEW'
-            ? parsed.source
-            : 'NONE',
-        updatedAtMs:
-          typeof parsed.updatedAtMs === 'number' && Number.isFinite(parsed.updatedAtMs)
-            ? parsed.updatedAtMs
-            : Date.now(),
-      };
+      return normalizeLoadedDeviceContextState(parsed);
     } catch {
-      return {
-        locationLabel: 'Lokasi tidak tersedia',
-        locationPermissionGranted: false,
-        locationOptInEnabled: false,
-        source: 'NONE',
-        updatedAtMs: Date.now(),
-      };
+      return createDefaultDeviceContextState();
     }
   }
 
@@ -1822,51 +1835,15 @@ export class WhatsAppBotRuntime {
     return { ...this.deviceContextState };
   }
 
-  updateDeviceContext(input: {
-    locationLabel?: string;
-    locationPermissionGranted?: boolean;
-    locationOptInEnabled?: boolean;
-    source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
-  }): DeviceContextState {
-    if (
-      typeof input.locationLabel === 'string' &&
-      /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(input.locationLabel)
-    ) {
-      throw new Error('Koordinat GPS mentah tidak diizinkan; hanya label kota/wilayah yang boleh disimpan.');
-    }
-    const nextOptIn =
-      typeof input.locationOptInEnabled === 'boolean'
-        ? input.locationOptInEnabled
-        : this.deviceContextState.locationOptInEnabled;
-    const optedOutExplicitly = input.locationOptInEnabled === false;
-    const next: DeviceContextState = {
-      locationLabel: optedOutExplicitly
-        ? 'Lokasi tidak tersedia'
-        : sanitizeLocationLabel(
-            input.locationLabel !== undefined ? input.locationLabel : this.deviceContextState.locationLabel
-          ),
-      locationPermissionGranted: optedOutExplicitly
-        ? false
-        : typeof input.locationPermissionGranted === 'boolean'
-          ? input.locationPermissionGranted
-          : this.deviceContextState.locationPermissionGranted,
-      locationOptInEnabled: nextOptIn,
-      source: optedOutExplicitly
-        ? 'NONE'
-        : input.source === 'ANDROID_GEOCODER' || input.source === 'WEB_PREVIEW' || input.source === 'NONE'
-          ? input.source
-          : this.deviceContextState.source,
-      updatedAtMs: Date.now(),
-    };
+  updateDeviceContext(input: DeviceContextUpdatePayload): DeviceContextState {
+    const next = computeNextDeviceContextState(this.deviceContextState, input);
     this.deviceContextState = next;
     const tmp = `${this.deviceContextPath}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(next, null, 2), 'utf8');
     fs.renameSync(tmp, this.deviceContextPath);
-    if (typeof input.locationOptInEnabled === 'boolean') {
-      const cfg = this.configManager.get();
-      if (Boolean(cfg.locationOptInEnabled) !== nextOptIn) {
-        this.configManager.update({ locationOptInEnabled: nextOptIn });
-      }
+    const cfg = this.configManager.get();
+    if (cfg.locationRequired !== true || cfg.locationOptInEnabled !== true) {
+      this.configManager.update({ locationRequired: true, locationOptInEnabled: true });
     }
     return { ...next };
   }
@@ -2381,12 +2358,8 @@ export class WhatsAppBotRuntime {
     this.lastConfigUpdatedAtMs = Date.now();
     this.priorityDirectory.syncFromConfig();
     this.recomputePowerThermalPolicy('update_config');
-    if (typeof patch.locationOptInEnabled === 'boolean') {
-      if (patch.locationOptInEnabled === false) {
-        this.updateDeviceContext({ locationOptInEnabled: false });
-      } else if (this.deviceContextState.locationOptInEnabled !== true) {
-        this.updateDeviceContext({ locationOptInEnabled: true });
-      }
+    if (this.deviceContextState.locationOptInEnabled !== true) {
+      this.updateDeviceContext({ locationOptInEnabled: true });
     }
     this.securityAudit.record('dashboard_api', 'CONFIG_UPDATE', true, `Updated keys: ${Object.keys(patch).join(', ')}`);
     this.logger.push(
@@ -4638,6 +4611,24 @@ export class WhatsAppBotRuntime {
     };
   }
 
+  exportMigrationFeatureState(): ConfigMigrationState {
+    return this.buildConfigMigrationState();
+  }
+
+  async applyMigrationFeatureState(nextState: ConfigMigrationState): Promise<void> {
+    await this.restoreConfigMigrationSnapshot(nextState);
+    this.lastConfigUpdatedAtMs = Date.now();
+    this.emitStatusUpdate();
+  }
+
+  getSessionDirectoryPath(): string {
+    return this.authManager.getSessionDirectory();
+  }
+
+  reloadAuthSessionFromDisk(): void {
+    this.authManager.restoreCredsFromBackupIfNeeded();
+  }
+
   exportEncryptedConfigMigration(
     passphrase: string,
     includeSections?: MigrationSectionId[]
@@ -4847,9 +4838,18 @@ export class WhatsAppBotRuntime {
     ownerConfirmedTransfer: boolean;
     simulateWriteFailureForTest?: boolean;
   }): Promise<WhatsAppSessionTransferImportResult> {
-    if (this.activeSocket || this.connectionState === 'CONNECTED' || this.connectionState === 'CONNECTING') {
+    // Decrypt and validate completely in memory first so wrong passphrase / corrupt files
+    // fail cleanly WITHOUT stopping or harming an active connected WhatsApp session.
+    verifyEncryptedWhatsAppSession({
+      envelopeOrRaw: params.envelopeOrRaw,
+      passphrase: params.passphrase,
+      ownerConfirmedTransfer: params.ownerConfirmedTransfer,
+    });
+
+    if (this.activeSocket || this.runtimeState !== 'STOPPED') {
       await this.stopBot();
     }
+
     const result = importEncryptedWhatsAppSession({
       sessionDir: this.authManager.getSessionDirectory(),
       envelopeOrRaw: params.envelopeOrRaw,
@@ -5472,25 +5472,64 @@ export class WhatsAppBotRuntime {
   ): Promise<InteractiveDeliveryAckResult> {
     const id = String(messageId ?? '').trim();
     if (!id) {
-      return Promise.resolve({ ackReceived: false, reason: 'missing_message_id' });
-    }
-    const existing = this.outgoingDeliveryAcks.get(id);
-    if (existing?.errorCode) {
       return Promise.resolve({
         ackReceived: false,
-        errorCode: existing.errorCode,
-        reason: `server_nack_${existing.errorCode}`,
+        serverAckReceived: false,
+        deliveryAckReceived: false,
+        nackReceived: false,
+        reason: 'missing_message_id',
       });
     }
-    if (existing?.serverAckReceived) {
-      return Promise.resolve({ ackReceived: true });
+    const buildResult = (
+      latest:
+        | {
+            serverAckReceived: boolean;
+            deliveryAckReceived: boolean;
+            errorCode?: string;
+          }
+        | undefined,
+      isTimeout = false
+    ): InteractiveDeliveryAckResult => {
+      if (latest?.errorCode) {
+        return {
+          ackReceived: false,
+          serverAckReceived: false,
+          deliveryAckReceived: false,
+          nackReceived: true,
+          errorCode: latest.errorCode,
+          reason: `server_nack_${latest.errorCode}`,
+        };
+      }
+      if (latest?.deliveryAckReceived) {
+        return {
+          ackReceived: true,
+          serverAckReceived: true,
+          deliveryAckReceived: true,
+          nackReceived: false,
+        };
+      }
+      return {
+        ackReceived: false,
+        serverAckReceived: Boolean(latest?.serverAckReceived),
+        deliveryAckReceived: false,
+        nackReceived: false,
+        timedOut: isTimeout,
+        reason: latest?.serverAckReceived
+          ? 'server_ack_without_delivery_proof'
+          : 'delivery_ack_timeout',
+      };
+    };
+
+    const existing = this.outgoingDeliveryAcks.get(id);
+    if (existing?.errorCode || existing?.deliveryAckReceived) {
+      return Promise.resolve(buildResult(existing, false));
     }
 
     const safeMs = Math.max(15, Math.min(10_000, Math.floor(timeoutMs)));
     return new Promise<InteractiveDeliveryAckResult>((resolve) => {
       let settled = false;
       let timer: ReturnType<typeof setTimeout> | null = null;
-      const finish = () => {
+      const finish = (timedOut = false) => {
         if (settled) return;
         settled = true;
         if (timer) {
@@ -5502,31 +5541,18 @@ export class WhatsAppBotRuntime {
           set.delete(onAckOrUpdate);
           if (set.size === 0) this.outgoingAckWaiters.delete(id);
         }
-        const latest = this.outgoingDeliveryAcks.get(id);
-        if (latest?.errorCode) {
-          resolve({
-            ackReceived: false,
-            errorCode: latest.errorCode,
-            reason: `server_nack_${latest.errorCode}`,
-          });
-          return;
-        }
-        if (latest?.serverAckReceived) {
-          resolve({ ackReceived: true });
-          return;
-        }
-        resolve({ ackReceived: false, reason: 'server_ack_timeout' });
+        resolve(buildResult(this.outgoingDeliveryAcks.get(id), timedOut));
       };
       const onAckOrUpdate = () => {
         const latest = this.outgoingDeliveryAcks.get(id);
-        if (latest?.errorCode || latest?.serverAckReceived) {
-          finish();
+        if (latest?.errorCode || latest?.deliveryAckReceived) {
+          finish(false);
         }
       };
       const waiters = this.outgoingAckWaiters.get(id) ?? new Set<() => void>();
       waiters.add(onAckOrUpdate);
       this.outgoingAckWaiters.set(id, waiters);
-      timer = setTimeout(finish, safeMs);
+      timer = setTimeout(() => finish(true), safeMs);
       if (typeof (timer as { unref?: () => void }).unref === 'function') {
         (timer as { unref: () => void }).unref();
       }
@@ -7063,17 +7089,15 @@ export class WhatsAppBotRuntime {
             const statusNum =
               typeof item.update?.status === 'number' ? item.update.status : undefined;
             if (typeof statusNum === 'number' || errParam) {
+              const errorCode =
+                statusNum === WAMessageStatus.ERROR ? errParam || 'ERROR' : errParam;
               this.nativeQuickReplyTest.recordAckUpdate(item.key.id, {
                 status: statusNum,
-                errorCode:
-                  statusNum === WAMessageStatus.ERROR ? errParam || 'ERROR' : errParam,
+                errorCode,
               });
-            }
-            if (item.key.fromMe && typeof statusNum === 'number') {
               this.recordOutgoingAck(item.key.id, {
                 status: statusNum,
-                errorCode:
-                  statusNum === WAMessageStatus.ERROR ? errParam || 'ERROR' : undefined,
+                errorCode,
               });
             }
           }
@@ -7328,9 +7352,7 @@ export class WhatsAppBotRuntime {
         for (const item of receipts) {
           if (item?.key?.id && item.key.fromMe !== false) {
             this.nativeQuickReplyTest.recordReceiptUpdate(item.key.id);
-            if (item.key.fromMe) {
-              this.recordOutgoingAck(item.key.id, { deliveryReceipt: true });
-            }
+            this.recordOutgoingAck(item.key.id, { deliveryReceipt: true });
           }
         }
       } catch {
@@ -7723,20 +7745,101 @@ export class WhatsAppBotRuntime {
           `Auto-follow channel post-connect error: ${sanitizeLogText(err instanceof Error ? err.message : 'Unknown')}`
         );
       });
-      const effectiveDeviceContext = this.externalDeviceContextGetter?.() ?? this.getDeviceContext();
-      const locationOptInActive =
-        currentCfg.locationOptInEnabled === true &&
-        effectiveDeviceContext.locationOptInEnabled === true;
-      const locationPermissionActive =
-        locationOptInActive && effectiveDeviceContext.locationPermissionGranted === true;
-      const safeLocationLabel = locationPermissionActive
-        ? sanitizeLocationLabel(
-            this.externalLocationLabelGetter?.() || effectiveDeviceContext.locationLabel
-          )
-        : undefined;
+      void (async () => {
+        let effectiveDeviceContext =
+          this.externalDeviceContextGetter?.() ?? this.getDeviceContext();
+        const locationPolicyActive = currentCfg.locationRequired !== false;
 
-      void Promise.resolve(
-        this.connectionNotifier.handleConnectionOpen(sock, {
+        const nowLocMs = Date.now();
+        const ageMs = nowLocMs - (effectiveDeviceContext.updatedAtMs || 0);
+        const hasRecentValidFix =
+          effectiveDeviceContext.locationPermissionGranted === true &&
+          effectiveDeviceContext.locationStatus === 'AVAILABLE' &&
+          Boolean(effectiveDeviceContext.locationCoordinates) &&
+          ageMs >= 0 &&
+          ageMs <= 30 * 60_000;
+        const isLocationStaleOrMissing = !hasRecentValidFix || ageMs > 60_000;
+
+        if (locationPolicyActive && isAndroidEmbeddedRuntime() && isLocationStaleOrMissing) {
+          const hostStatus = getAndroidHostLocationStatus();
+          if (hostStatus.availableOnHost) {
+            if (!hostStatus.permissionGranted) {
+              const patch: DeviceContextUpdatePayload = {
+                locationOptInEnabled: true,
+                locationPermissionGranted: false,
+                locationLabel: 'Lokasi tidak tersedia',
+                locationCoordinates: null,
+                locationStatus: 'PERMISSION_DENIED',
+                locationStatusDetail: 'Izin lokasi Android belum diberikan atau dicabut.',
+                source: 'NONE',
+              };
+              effectiveDeviceContext = this.externalDeviceContextUpdater
+                ? this.externalDeviceContextUpdater(patch)
+                : this.updateDeviceContext(patch);
+            } else {
+              const onDemand = await captureAndroidHostLocationOnDemand(6500);
+              if (onDemand.availableOnHost) {
+                const isTransientBgBlock =
+                  !onDemand.ok &&
+                  hasRecentValidFix &&
+                  (onDemand.errorCode === 'UNAVAILABLE' || onDemand.errorCode === 'TIMEOUT');
+                if (!isTransientBgBlock) {
+                  const patch: DeviceContextUpdatePayload = onDemand.ok
+                    ? {
+                        locationOptInEnabled: true,
+                        locationPermissionGranted: true,
+                        locationLabel: onDemand.cityRegionLabel ?? 'Lokasi tidak tersedia',
+                        locationCoordinates: onDemand.coordinatesLabel,
+                        locationStatus: onDemand.cityRegionLabel
+                          ? 'AVAILABLE'
+                          : 'GEOCODING_FAILED',
+                        locationStatusDetail: onDemand.cityRegionLabel
+                          ? null
+                          : onDemand.errorMessage ||
+                            'Geocoding gagal atau perangkat offline saat menerjemahkan nama wilayah/alamat',
+                        source: 'ANDROID_GEOCODER',
+                      }
+                    : {
+                        locationOptInEnabled: true,
+                        locationPermissionGranted: onDemand.permissionGranted,
+                        locationLabel: 'Lokasi tidak tersedia',
+                        locationCoordinates: null,
+                        locationStatus:
+                          onDemand.errorCode === 'NONE' ? 'UNAVAILABLE' : onDemand.errorCode,
+                        locationStatusDetail:
+                          onDemand.errorMessage ||
+                          'Gagal mengambil lokasi perangkat saat rekoneksi.',
+                        source: 'NONE',
+                      };
+                  effectiveDeviceContext = this.externalDeviceContextUpdater
+                    ? this.externalDeviceContextUpdater(patch)
+                    : this.updateDeviceContext(patch);
+                }
+              }
+            }
+          }
+        }
+
+        const locationPermissionActive =
+          locationPolicyActive && effectiveDeviceContext.locationPermissionGranted === true;
+        const safeLocationLabel = locationPermissionActive
+          ? sanitizeLocationLabel(
+              this.externalLocationLabelGetter?.() || effectiveDeviceContext.locationLabel
+            )
+          : undefined;
+        const safeLocationCoordinates = locationPermissionActive
+          ? sanitizeLocationCoordinates(effectiveDeviceContext.locationCoordinates)
+          : null;
+        const safeLocationStatus = !locationPermissionActive
+          ? effectiveDeviceContext.locationStatus === 'PERMANENTLY_DENIED'
+            ? 'PERMANENTLY_DENIED'
+            : 'PERMISSION_DENIED'
+          : effectiveDeviceContext.locationStatus;
+        const safeLocationStatusDetail = locationPolicyActive
+          ? effectiveDeviceContext.locationStatusDetail ?? null
+          : null;
+
+        await this.connectionNotifier.handleConnectionOpen(sock, {
           isSocketActive: isStillOpen,
           botLabel: this.botLabel,
           sensorNomor: currentCfg.sensorNomor,
@@ -7751,13 +7854,15 @@ export class WhatsAppBotRuntime {
             developerNumber: currentCfg.reconnectNotifyDeveloperNumber ?? '',
             forwardTargetMode: currentCfg.forwardTargetMode,
             forwardTargetJid: currentCfg.forwardTargetJid,
-            locationOptInEnabled: locationOptInActive,
+            locationOptInEnabled: locationPolicyActive,
             locationPermissionGranted: locationPermissionActive,
             locationLabel: safeLocationLabel,
-            locationCoordinates: null,
+            locationCoordinates: safeLocationCoordinates,
+            locationStatus: safeLocationStatus,
+            locationStatusDetail: safeLocationStatusDetail,
           },
-        })
-      )
+        });
+      })()
         .then(() => {
           if (recoveryCause) {
             this.emitStatusUpdate();
@@ -7981,6 +8086,44 @@ export class WhatsAppBotRuntime {
           messagesOut: (this.stats.messagesOut ?? 0) + 1,
         };
         this.emitStatusUpdate();
+      }
+      return;
+    }
+
+    const pollAccess = await resolveMessageAccessContext(sock, msg);
+    const pollVote = await this.nativePollMenu.handleIncomingPollUpdate(sock, msg, {
+      isConnected: this.connectionState === 'CONNECTED',
+      accessMode: cfg.accessMode ?? 'SELF',
+      isOwnerSender: pollAccess.isOwner,
+    });
+    if (pollVote.handled) {
+      if (pollVote.accepted) {
+        const voteCmdRes = await this.commandHandler.execute(
+          pollVote.commandId,
+          'WHATSAPP',
+          pollAccess.isOwner,
+          {
+            remoteJid,
+            targetGroupJid: isGroup ? remoteJid : undefined,
+            senderName: msg.pushName || 'Kontak',
+          }
+        );
+        if (voteCmdRes.output && remoteJid) {
+          const sent = await sock.sendMessage(
+            remoteJid,
+            { text: voteCmdRes.output },
+            { quoted: msg }
+          );
+          const sentId = sent?.key?.id ?? null;
+          if (sentId || (sent && typeof sent === 'object')) {
+            this.commandHandler.rememberBotSentId(sentId);
+            this.stats = {
+              ...this.stats,
+              messagesOut: (this.stats.messagesOut ?? 0) + 1,
+            };
+            this.emitStatusUpdate();
+          }
+        }
       }
       return;
     }
@@ -8290,9 +8433,9 @@ export class WhatsAppBotRuntime {
     // Owner AFK & quick group commands (unified case-insensitive parser for all configured prefixes)
     let effectiveCommandText = trimmed;
     if (!summary.mediaKind && effectiveCommandText && /^\d{1,2}$/.test(effectiveCommandText)) {
-      const resolvedInteractiveCmd = this.interactiveUi.resolveNumberedReply(
+      const resolvedInteractiveCmd = this.interactiveUi.resolveNumberedReplyForCandidates(
         this.botId,
-        remoteJid,
+        [remoteJid, msg.key.remoteJidAlt],
         effectiveCommandText
       );
       if (resolvedInteractiveCmd) {
@@ -8439,14 +8582,50 @@ export class WhatsAppBotRuntime {
       this.smartResponder.handleOwnerActivity(false);
     }
 
+    const interactiveSelection = extractInteractiveSelection(msg.message);
+
     // Fast path for parsed commands before passive keyword alerts / auto-responders
     const parsed = preParsedOwner;
     if (parsed) {
+      const candidateAltJids = [
+        remoteJid,
+        msg.key.remoteJidAlt,
+        msg.key.participant,
+        msg.key.participantAlt,
+      ];
+      if (interactiveSelection) {
+        const dedupCheck = this.interactiveUi.consumeInteractiveCallback({
+          botId: this.botId,
+          inboundMsgId: msg.key.id,
+          stanzaId: interactiveSelection.stanzaId,
+          selectedId: interactiveSelection.selectedId,
+          candidateJids: candidateAltJids,
+        });
+        if (!dedupCheck.allowed) {
+          this.logger.push(
+            'INFO',
+            'COMMAND',
+            `[INTERACTIVE_CALLBACK_DEDUPLICATED] Abaikan klik tombol ganda (${interactiveSelection.sourceType}, reason=${dedupCheck.reason || 'duplicate'}).`
+          );
+          return;
+        }
+      }
+
       const access = await resolveMessageAccessContext(sock, msg);
       const accessMode = cfg.accessMode ?? 'SELF';
       const effectiveSenderDigits = access.senderDigits || fastDigits;
 
-      if (accessMode === 'SELF' && !access.isOwner) {
+      const authorizedInteractiveSelfCallback = Boolean(
+        interactiveSelection &&
+          this.interactiveUi.hasAuthorizedCallbackSession(
+            this.botId,
+            candidateAltJids,
+            interactiveSelection.stanzaId,
+            interactiveSelection.selectedId
+          )
+      );
+
+      if (accessMode === 'SELF' && !access.isOwner && !authorizedInteractiveSelfCallback) {
         this.securityAudit.record(
           effectiveSenderDigits || remoteJid,
           `BLOCKED_SELF:${parsed.name}`,
@@ -8952,6 +9131,7 @@ export class WhatsAppBotRuntime {
           try {
             let deliveryNote = '';
             let deliveryConfirmed = false;
+            let nativeRejectedOrUnverified = false;
             if (
               res.ok &&
               (parsed.name === 'menu' ||
@@ -8960,6 +9140,14 @@ export class WhatsAppBotRuntime {
                 parsed.name === 'fitur' ||
                 parsed.name === 'features')
             ) {
+              const latestCfgForMenu = this.configManager.get();
+              const rawMenuArg = parsed.argsText.trim().toLowerCase();
+              const explicitPollMode = rawMenuArg === 'poll';
+              const effectiveCategoryArg = explicitPollMode ? '' : parsed.argsText;
+              const useNativePoll =
+                !effectiveCategoryArg.trim() &&
+                (explicitPollMode || latestCfgForMenu.nativePollMenuEnabled === true);
+
               const cardPayload =
                 parsed.name === 'fitur' || parsed.name === 'features'
                   ? this.commandHandler.buildInteractiveFiturPayload({
@@ -8967,34 +9155,79 @@ export class WhatsAppBotRuntime {
                       prefix: parsed.prefix,
                     })
                   : this.commandHandler.buildInteractiveMenuPayload({
-                      categoryRaw: parsed.argsText,
+                      categoryRaw: effectiveCategoryArg,
                       isOwner: access.isOwner,
                       prefix: parsed.prefix,
                     });
-              const outcome = await this.interactiveUi.sendInteractiveOrFallback(
-                sock,
-                this.botId,
-                remoteJid,
-                cardPayload,
-                {
+
+              let pollHandledSuccess = false;
+              let pollFailureReason: string | undefined;
+              if (useNativePoll) {
+                const pollRes = await this.nativePollMenu.sendPollMenu(sock, {
+                  remoteJid,
+                  card: cardPayload,
                   quoted: msg,
-                  mediaTimeoutMs: 1200,
-                  requireDeliveryProof: true,
-                  deliveryAckTimeoutMs: this.interactiveAckTimeoutMs,
+                  candidateAltJids: [
+                    remoteJid,
+                    msg.key.remoteJidAlt,
+                    msg.key.participant,
+                    msg.key.participantAlt,
+                  ],
+                  ackTimeoutMs: this.interactiveAckTimeoutMs,
                   verifyDeliveryAck: (messageId, jid, timeoutMs) =>
                     this.waitForOutgoingDeliveryAck(messageId, jid, timeoutMs),
+                });
+                if (pollRes.ok && pollRes.pollId) {
+                  pollHandledSuccess = true;
+                  deliveryConfirmed = true;
+                  deliveryNote = ` [NATIVE_POLL · pollId=${pollRes.pollId} · options=${pollRes.optionCount} · selectableCount=1]`;
+                } else {
+                  pollFailureReason = pollRes.reason || 'poll_send_failed';
+                  nativeRejectedOrUnverified = true;
                 }
-              );
-              const statusFlags = [
-                `payload_built=${String(outcome.payload_built)}`,
-                `relay_attempted=${String(outcome.relay_attempted)}`,
-                `relay_completed=${String(outcome.relay_completed)}`,
-                `server_ack_received=${String(outcome.server_ack_received)}`,
-                `delivery_status=${outcome.delivery_status}`,
-                `real_client_render_verified=${String(outcome.real_client_render_verified)}`,
-              ].join(' · ');
-              deliveryNote = ` [${outcome.deliveryMode} · ${statusFlags}${outcome.fallbackReason ? ` · reason=${outcome.fallbackReason}` : ''}]`;
-              deliveryConfirmed = Boolean(outcome.confirmedSent);
+              }
+
+              if (!pollHandledSuccess) {
+                const outcome = await this.interactiveUi.sendInteractiveOrFallback(
+                  sock,
+                  this.botId,
+                  remoteJid,
+                  cardPayload,
+                  {
+                    quoted: msg,
+                    candidateAltJids: [
+                      remoteJid,
+                      msg.key.remoteJidAlt,
+                      msg.key.participant,
+                      msg.key.participantAlt,
+                    ],
+                    preferTextFallback: Boolean(pollFailureReason),
+                    mediaTimeoutMs: 1200,
+                    strictNativeCompatibility: true,
+                    requireDeliveryProof: true,
+                    deliveryAckTimeoutMs: this.interactiveAckTimeoutMs,
+                    verifyDeliveryAck: (messageId, jid, timeoutMs) =>
+                      this.waitForOutgoingDeliveryAck(messageId, jid, timeoutMs),
+                  }
+                );
+                const statusFlags = [
+                  `payload_built=${String(outcome.payload_built)}`,
+                  `relay_attempted=${String(outcome.relay_attempted)}`,
+                  `relay_completed=${String(outcome.relay_completed)}`,
+                  `server_ack_received=${String(outcome.server_ack_received)}`,
+                  `delivery_ack_received=${String(outcome.delivery_ack_received)}`,
+                  `nack_received=${String(outcome.nack_received)}${outcome.nack_error_code ? `(${outcome.nack_error_code})` : ''}`,
+                  `delivery_status=${outcome.delivery_status}`,
+                  `real_client_render_verified=${String(outcome.real_client_render_verified)}`,
+                ].join(' · ');
+                const reasonTag = pollFailureReason || outcome.fallbackReason;
+                deliveryNote = ` [${outcome.deliveryMode} · ${statusFlags}${reasonTag ? ` · reason=${reasonTag}` : ''}]`;
+                deliveryConfirmed = Boolean(outcome.confirmedSent);
+                nativeRejectedOrUnverified =
+                  nativeRejectedOrUnverified ||
+                  outcome.delivery_status === 'NATIVE_DELIVERY_UNCONFIRMED_FALLBACK_SENT' ||
+                  outcome.nack_received;
+              }
             } else if (
               res.ok &&
               parsed.name === 'testbutton' &&
@@ -9019,6 +9252,21 @@ export class WhatsAppBotRuntime {
                 remoteJid,
                 inboundMsg: msg,
               });
+              if (qrOutcome.fallbackCount > 0 && qrOutcome.fallbackMessageId) {
+                this.interactiveUi.recordNumberedMenuSession(
+                  this.botId,
+                  remoteJid,
+                  {
+                    title: 'CUYARA Core Native Quick Reply Test',
+                    bodyText: NATIVE_QUICK_REPLY_TEST_BODY,
+                    buttons: [
+                      { id: `${parsed.prefix}ping`, displayText: 'PING' },
+                      { id: `${parsed.prefix}status`, displayText: 'STATUS' },
+                    ],
+                  },
+                  [msg.key.remoteJidAlt, msg.key.participant, msg.key.participantAlt]
+                );
+              }
               this.lastQuickReplyTestOutcome = qrOutcome;
               const statusFlags = [
                 `payload_built=${String(qrOutcome.payloadBuilt)}`,
@@ -9026,7 +9274,7 @@ export class WhatsAppBotRuntime {
                 `relay_completed=${String(qrOutcome.relayCompleted)}`,
                 `server_ack_received=${String(qrOutcome.serverAckReceived)}`,
                 `delivery_ack_received=${String(qrOutcome.deliveryAckReceived)}`,
-                `nack_received=${String(qrOutcome.nackReceived)}`,
+                `nack_received=${String(qrOutcome.nackReceived)}${qrOutcome.nackErrorCode ? `(${qrOutcome.nackErrorCode})` : ''}`,
                 `timed_out=${String(qrOutcome.timedOut)}`,
                 `fallback_count=${String(qrOutcome.fallbackCount)}`,
                 `delivery_status=${qrOutcome.deliveryStatus}`,
@@ -9035,6 +9283,7 @@ export class WhatsAppBotRuntime {
               deliveryNote = ` [NATIVE_QUICK_REPLY_TEST · ${statusFlags}${qrOutcome.fallbackReason ? ` · reason=${qrOutcome.fallbackReason}` : ''}]`;
               deliveryConfirmed =
                 qrOutcome.nativeDeliveryConfirmed || qrOutcome.fallbackCount > 0;
+              nativeRejectedOrUnverified = !qrOutcome.nativeDeliveryConfirmed;
             } else if (res.ok && (parsed.name === 'donasi' || parsed.name === 'donate')) {
               const staticEnabled = Boolean(
                 this.paymentManager.getPublicSettings().staticQrisEnabled
@@ -9140,9 +9389,11 @@ export class WhatsAppBotRuntime {
             this.emitStatusUpdate();
             const t = recordCommandLatency('COMMAND_LIGHT', `${parsed.prefix}${parsed.name}`);
             this.logger.push(
-              'SUCCESS',
+              nativeRejectedOrUnverified ? 'WARN' : 'SUCCESS',
               'COMMAND',
-              `Balasan perintah ${parsed.prefix}${parsed.name}${deliveryNote} terkirim ke WhatsApp [queue=${t.queueDelayMs}ms, exec=${t.execMs}ms, total=${t.totalMs}ms].`
+              nativeRejectedOrUnverified
+                ? `Balasan fallback ${parsed.prefix}${parsed.name}${deliveryNote} terkirim karena pengiriman native tidak terkonfirmasi.`
+                : `Balasan perintah ${parsed.prefix}${parsed.name}${deliveryNote} terkirim ke WhatsApp [queue=${t.queueDelayMs}ms, exec=${t.execMs}ms, total=${t.totalMs}ms].`
             );
             if (isGroup && res.ok && msg.key.id) {
               const regFeat = findRegistryFeatureByCommand(parsed.name);

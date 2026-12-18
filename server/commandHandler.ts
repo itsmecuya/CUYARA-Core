@@ -111,6 +111,22 @@ export interface CommandRuntimeContext {
   getOwnerSecurityManager?: () => LocalOwnerSecurityManager | null;
   getRemoteControlManager?: () => RemoteControlManager | null;
   getAssetConfigManager?: () => AssetConfigManager | null;
+  getQuickReplyDiagnostics?: () => {
+    activeSessions: number;
+    respondedButtonsTotal: number;
+    lastOutcome: {
+      deliveryStatus: string;
+      stages: string[];
+      serverAckReceived: boolean;
+      deliveryAckReceived: boolean;
+      nackReceived: boolean;
+      nackErrorCode?: string;
+      timedOut: boolean;
+      fallbackCount: number;
+      fallbackReason?: string;
+      realClientRenderVerified: boolean;
+    } | null;
+  };
   onConfigUpdated?: () => void;
 }
 
@@ -850,6 +866,11 @@ const SET_KEY_MAP: Record<string, keyof AutoReadStoryConfig> = {
   testbutton: 'nativeQuickReplyTestEnabled',
   nativequickreplytest: 'nativeQuickReplyTestEnabled',
   quickreplytest: 'nativeQuickReplyTestEnabled',
+  interactive: 'nativeInteractiveEnabled',
+  nativeinteractive: 'nativeInteractiveEnabled',
+  pollmenu: 'nativePollMenuEnabled',
+  nativepoll: 'nativePollMenuEnabled',
+  poll: 'nativePollMenuEnabled',
 };
 
 const OWNER_ONLY_COMMANDS = new Set([
@@ -1427,7 +1448,7 @@ export class CommandHandler {
           ],
         },
       ],
-      buttons: [
+      fallbackButtons: [
         { id: `${prefix}fitur`, displayText: 'Daftar Fitur' },
         { id: `${prefix}donasi`, displayText: 'Donasi / QRIS' },
         ...(options.isOwner
@@ -1547,7 +1568,7 @@ export class CommandHandler {
           ],
         },
       ],
-      buttons: [
+      fallbackButtons: [
         { id: `${prefix}menu`, displayText: 'Menu Utama' },
         { id: `${prefix}donasi`, displayText: 'Donasi / QRIS' },
         ...(options.isOwner
@@ -1637,6 +1658,24 @@ export class CommandHandler {
                 : 'Access denied: configuration diagnostics are restricted to the bot owner.',
           };
         }
+        const rtDiag = this.ctx.getQuickReplyDiagnostics?.();
+        const lastOutcome = rtDiag?.lastOutcome ?? null;
+        const extraId = rtDiag
+          ? [
+              `• Sesi Quick Reply Aktif: ${rtDiag.activeSessions} (tombol diklik=${rtDiag.respondedButtonsTotal})`,
+              lastOutcome
+                ? `• Uji Terakhir: status=${lastOutcome.deliveryStatus} · serverAck=${String(lastOutcome.serverAckReceived)} · deliveryAck=${String(lastOutcome.deliveryAckReceived)} · nack=${String(lastOutcome.nackReceived)}${lastOutcome.nackErrorCode ? `(${lastOutcome.nackErrorCode})` : ''} · timeout=${String(lastOutcome.timedOut)} · fallback=${lastOutcome.fallbackCount}${lastOutcome.fallbackReason ? ` (${lastOutcome.fallbackReason})` : ''} · clientRenderVerified=${String(lastOutcome.realClientRenderVerified)}`
+                : '• Uji Terakhir: belum ada eksekusi pada sesi runtime saat ini',
+            ]
+          : [];
+        const extraEn = rtDiag
+          ? [
+              `• Active Quick Reply Sessions: ${rtDiag.activeSessions} (clicks=${rtDiag.respondedButtonsTotal})`,
+              lastOutcome
+                ? `• Last Test: status=${lastOutcome.deliveryStatus} · serverAck=${String(lastOutcome.serverAckReceived)} · deliveryAck=${String(lastOutcome.deliveryAckReceived)} · nack=${String(lastOutcome.nackReceived)}${lastOutcome.nackErrorCode ? `(${lastOutcome.nackErrorCode})` : ''} · timeout=${String(lastOutcome.timedOut)} · fallback=${lastOutcome.fallbackCount}${lastOutcome.fallbackReason ? ` (${lastOutcome.fallbackReason})` : ''} · clientRenderVerified=${String(lastOutcome.realClientRenderVerified)}`
+                : '• Last Test: no execution recorded in current runtime session',
+            ]
+          : [];
         return {
           ok: true,
           command: trimmed,
@@ -1648,6 +1687,7 @@ export class CommandHandler {
                   `• nativeInteractiveEnabled: ${String(nativeEnabled)}`,
                   `• Sumber Konfigurasi: ${sourceLabel}`,
                   `• Status Runtime: ${testEnabled ? 'SIAP (berlaku langsung tanpa restart)' : 'NONAKTIF (aktifkan dengan #set testbutton on)'}`,
+                  ...extraId,
                 ].join('\n')
               : [
                   '=== NATIVE QUICK REPLY DIAGNOSTICS (#testbutton) ===',
@@ -1655,6 +1695,7 @@ export class CommandHandler {
                   `• nativeInteractiveEnabled: ${String(nativeEnabled)}`,
                   `• Config Source: ${sourceLabel}`,
                   `• Runtime Status: ${testEnabled ? 'READY (applied live without restart)' : 'DISABLED (enable via #set testbutton on)'}`,
+                  ...extraEn,
                 ].join('\n'),
         };
       }
@@ -1756,7 +1797,7 @@ export class CommandHandler {
         `Whitelist / Blacklist: ${config.whiteList.length} / ${config.blackList.length}`,
         `Anti-Delete: ${config.antiDeleteMessage ? 'ON' : 'OFF'} · Anti-Edit: ${config.antiEditMessage ? 'ON' : 'OFF'}`,
         `View Once: ${config.viewOnce ? 'ON' : 'OFF'} · Download Story: ${config.downloadMediaStatus ? 'ON' : 'OFF'}`,
-        `Native Quick Reply Test (#testbutton): nativeQuickReplyTestEnabled=${String(config.nativeQuickReplyTestEnabled === true)} · nativeInteractiveEnabled=${String(config.nativeInteractiveEnabled === true)} · Sumber=${sourceLabel}`,
+        `Native Quick Reply Test (#testbutton): nativeQuickReplyTestEnabled=${String(config.nativeQuickReplyTestEnabled === true)} · nativePollMenuEnabled=${String(config.nativePollMenuEnabled === true)} · nativeInteractiveEnabled=${String(config.nativeInteractiveEnabled === true)} · Sumber=${sourceLabel}`,
         `Plugin: ${plugins?.autoResponders.length ?? 0} Auto-Responder · ${plugins?.scheduledTasks.length ?? 0} Jadwal`,
       ];
       return { ok: true, command: trimmed, output: lines.join('\n') };
@@ -1966,14 +2007,18 @@ export class CommandHandler {
           command: trimmed,
           output: [
             `Format: ${prefix}set <fitur> <on|off>`,
-            'Fitur: autoread, autolike, downloadstory, sensornomor, antitelpon, autokick, viewonce, antidelete, antiedit, testbutton',
+            'Fitur: autoread, autolike, downloadstory, sensornomor, antitelpon, autokick, viewonce, antidelete, antiedit, testbutton, pollmenu, interactive',
           ].join('\n'),
         };
       }
       const nextBool = rawVal === 'on';
       const updated = this.ctx.configManager.update({ [targetKey]: nextBool });
       this.ctx.onConfigUpdated?.();
-      if (targetKey === 'nativeQuickReplyTestEnabled') {
+      if (
+        targetKey === 'nativeQuickReplyTestEnabled' ||
+        targetKey === 'nativeInteractiveEnabled' ||
+        targetKey === 'nativePollMenuEnabled'
+      ) {
         const diag = this.ctx.configManager.getDiagnostics?.();
         const sourceLabel = diag
           ? `${diag.configSource} (${diag.configFileLabel})`

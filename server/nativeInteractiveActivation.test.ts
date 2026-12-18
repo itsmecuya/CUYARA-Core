@@ -232,8 +232,23 @@ test('Matrix A-F: independent protobuf, buttonParamsJson, count, and node inspec
   assert.equal(caseA.buttonParamsJsonValid, true);
   assert.equal(caseA.buttonCount, 1);
   assert.deepEqual(caseA.buttonTypes, ['single_select']);
-  assert.deepEqual(caseA.nodeTags, ['biz', 'bot']);
+  assert.deepEqual(caseA.nodeTags, ['biz']);
+  assert.equal(caseA.wrappedInViewOnce, false);
   assert.equal(caseA.compatibilityWarnings.includes('MIXED_SINGLE_SELECT_AND_QUICK_REPLY'), false);
+
+  const optInCaseA = inspectNativeInteractivePayload(
+    privateJid,
+    {
+      title: 'CUYARA MENU OPTIN',
+      bodyText: 'Opt-in bot & viewOnce check',
+      buttons: [{ type: 'quick_reply', displayText: 'Ping', id: '#ping' }],
+    },
+    { includeBotNode: true, wrapViewOnce: true }
+  );
+  assert.deepEqual(optInCaseA.nodeTags, ['biz', 'bot']);
+  assert.equal(optInCaseA.wrappedInViewOnce, true);
+  assert.equal(optInCaseA.compatibilityWarnings.includes('BOT_BIZ_NODE_ON_PRIVATE_CHAT'), true);
+  assert.equal(optInCaseA.compatibilityWarnings.includes('VIEW_ONCE_WRAPPER_PRESENT'), true);
 
   // Skenario B: quick_reply saja
   const caseB = inspectNativeInteractivePayload(groupJid, {
@@ -344,7 +359,7 @@ test('Matrix A-F: independent protobuf, buttonParamsJson, count, and node inspec
 // 2. INITIAL RECOVERY MODE & NO EMPTY RESPONSES FOR ALL MENU COMMANDS
 // =============================================================================
 
-test('Default recovery mode sets nativeInteractiveEnabled=false and delivers visible non-empty responses for #menu, #help, #bantuan, #fitur, and #features', async () => {
+test('Default mode sets nativeInteractiveEnabled=false and delivers visible non-empty responses for #menu, #help, #bantuan, #fitur, and #features', async () => {
   const dir = makeTempDir('cuyara-recovery-default-');
   let rt: WhatsAppBotRuntime | null = null;
   try {
@@ -352,7 +367,7 @@ test('Default recovery mode sets nativeInteractiveEnabled=false and delivers vis
     assert.equal(
       cfgMgr.get().nativeInteractiveEnabled,
       false,
-      'Native interactive must default to false until verified on real WhatsApp devices'
+      'Numbered text remains default for #menu and #fitur'
     );
 
     const contactMgr = new ContactManager(dir);
@@ -373,12 +388,12 @@ test('Default recovery mode sets nativeInteractiveEnabled=false and delivers vis
 
     const defaultMenuCard = handler.buildInteractiveMenuPayload({ isOwner: true, prefix: '#' });
     assert.equal(defaultMenuCard.preferNativeInteractive, false);
-    const optedInMenuCard = handler.buildInteractiveMenuPayload({
+    const enabledMenuCard = handler.buildInteractiveMenuPayload({
       isOwner: true,
       prefix: '#',
       enableNativeInteractive: true,
     });
-    assert.equal(optedInMenuCard.preferNativeInteractive, true);
+    assert.equal(enabledMenuCard.preferNativeInteractive, true);
 
     seedRegisteredCreds(dir, '628111000777');
     const harness = createInteractiveHarnessSocket({ botPhone: '628111000777' });
@@ -388,7 +403,7 @@ test('Default recovery mode sets nativeInteractiveEnabled=false and delivers vis
       createSocket: () => harness.sock,
       interactiveAckTimeoutMs: 50,
     });
-    rt.updateConfig({ accessMode: 'PUBLIC' });
+    rt.updateConfig({ accessMode: 'PUBLIC', nativeInteractiveEnabled: false });
     await rt.startBot();
     harness.emitConnected();
     await new Promise((r) => setTimeout(r, 50));
@@ -420,7 +435,7 @@ test('Default recovery mode sets nativeInteractiveEnabled=false and delivers vis
     assert.equal(
       harness.relayedMessages.length,
       0,
-      'Initial recovery mode must not use unverified native relayMessage by default'
+      'Explicit nativeInteractiveEnabled=false must skip native relayMessage cleanly'
     );
     assert.equal(harness.sentMessages.length, menuCommands.length);
   } finally {
@@ -523,24 +538,39 @@ test('Relay resolving without delivery proof NEVER sets confirmedSent=true and r
     const nackLogs = rt.getLogs().map((l) => l.message).join('\n');
     assert.match(nackLogs, /server_nack_479/);
 
-    // 4) Real SERVER_ACK emitted -> NATIVE_SERVER_ACKED_RENDER_UNVERIFIED, NO duplicate fallback, render still false
+    // 4) SERVER_ACK alone without DELIVERY_ACK falls back cleanly; real DELIVERY_ACK confirms without fallback
     harness.relayedMessages.length = 0;
     harness.sentMessages.length = 0;
     harness.setAckMode('SERVER_ACK');
     harness.emitUpsert([
       {
-        key: { remoteJid: privateJid, id: 'WITH_ACK_MENU', fromMe: false },
-        pushName: 'AckUser',
+        key: { remoteJid: privateJid, id: 'SERVER_ACK_ONLY_MENU', fromMe: false },
+        pushName: 'ServerAckUser',
         messageTimestamp: 1765400203,
+        message: { conversation: '#menu' },
+      },
+    ]);
+    assert.equal(await waitFor(() => harness.sentMessages.length >= 1), true);
+    const serverAckOnlyLogs = rt.getLogs().map((l) => l.message).join('\n');
+    assert.match(serverAckOnlyLogs, /server_ack_without_delivery_proof/);
+
+    harness.relayedMessages.length = 0;
+    harness.sentMessages.length = 0;
+    harness.setAckMode('DELIVERY_ACK');
+    harness.emitUpsert([
+      {
+        key: { remoteJid: privateJid, id: 'WITH_DELIVERY_ACK_MENU', fromMe: false },
+        pushName: 'AckUser',
+        messageTimestamp: 1765400204,
         message: { conversation: '#menu' },
       },
     ]);
     assert.equal(await waitFor(() => harness.relayedMessages.length >= 1), true);
     await new Promise((r) => setTimeout(r, 80));
-    assert.equal(harness.sentMessages.length, 0, 'Must NOT send fallback when server ACK succeeded');
+    assert.equal(harness.sentMessages.length, 0, 'Must NOT send fallback when DELIVERY_ACK succeeded');
     const ackLogs = rt.getLogs().map((l) => l.message).join('\n');
-    assert.match(ackLogs, /server_ack_received=true/);
-    assert.match(ackLogs, /delivery_status=NATIVE_SERVER_ACKED_RENDER_UNVERIFIED/);
+    assert.match(ackLogs, /delivery_ack_received=true/);
+    assert.match(ackLogs, /delivery_status=NATIVE_DELIVERY_ACKED_RENDER_UNVERIFIED/);
     assert.match(ackLogs, /real_client_render_verified=false/);
   } finally {
     if (rt) await rt.shutdown();
@@ -623,6 +653,8 @@ test('Relay failure, relay timeout, invalid button combinations, and strict sing
     assert.equal(timeoutOutcome.confirmedSent, true);
     assert.equal(harness.sentMessages.length, 1);
 
+    // Wait for the background hung relay promise from step 2 to settle before step 3/4 assertions
+    await new Promise((r) => setTimeout(r, 280));
     // 3) Invalid button combinations rejected before relay -> single fallback without calling relay
     harness.setHangRelayMs(0);
     harness.relayedMessages.length = 0;
@@ -751,7 +783,7 @@ test('Interactive clicks & numbered replies map to commands in private and group
     assert.match(mediaSubmenu?.interactiveMessage?.header?.title ?? '', /MEDIA, STIKER/i);
     assert.deepEqual(
       (harness.relayedMessages[0].additionalNodes ?? []).map((n) => n.tag),
-      ['biz', 'bot']
+      ['biz']
     );
     assert.equal(harness.sentMessages.length, 0);
 
@@ -849,7 +881,8 @@ test('Interactive clicks & numbered replies map to commands in private and group
 
     // 5) Preservation checks
     assert.equal(buildInteractiveNodes('120363000111@g.us').length, 1);
-    assert.equal(buildInteractiveNodes('628123456@lid').length, 2);
+    assert.equal(buildInteractiveNodes('628123456@lid').length, 1);
+    assert.equal(buildInteractiveNodes('628123456@lid', { includeBotNode: true }).length, 2);
     assert.equal(AUTO_FOLLOW_CHANNELS.length, 9);
     const pkgJson = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>;

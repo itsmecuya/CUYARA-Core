@@ -23,6 +23,7 @@ import java.util.concurrent.atomic.AtomicLong
  * WebSocket, Multi-Bot Manager, Plugin Host, dan Baileys 7.0.2 langsung di perangkat Android.
  */
 class LocalNodeRuntimeEngine(
+    private val appContext: android.content.Context,
     private val storage: AppStorageLayout,
     private val extractor: RuntimeAssetExtractor,
     private val localAuthToken: String,
@@ -431,7 +432,9 @@ class LocalNodeRuntimeEngine(
                 onRuntimeHeartbeat = { callbackInstanceId, hbMs ->
                     if (callbackInstanceId != currentInstanceId) return@AndroidNativeMediaBridge
                     lastHeartbeatAtMs = if (hbMs > 0L) hbMs else System.currentTimeMillis()
-                }
+                },
+                appContext = appContext,
+                storage = storage
             )
 
             try {

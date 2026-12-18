@@ -13,12 +13,15 @@ import android.os.Handler
 import android.os.Looper
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.location.LocationListenerCompat
 import androidx.core.location.LocationManagerCompat
+import androidx.core.location.LocationRequestCompat
 import androidx.core.os.CancellationSignal
 import org.json.JSONObject
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Penyedia lokasi GPS/Jaringan on-demand satu kali (single-shot) untuk CUYARA Core.
@@ -27,7 +30,11 @@ import java.util.concurrent.atomic.AtomicBoolean
  * - Memvalidasi koordinat, akurasi, serta kesegaran timestamp (maks. 60 detik).
  * - Tidak pernah melakukan fallback diam-diam ke IP geolocation.
  */
-class OnDemandLocationProvider(private val activity: Activity) {
+class OnDemandLocationProvider(
+    context: Context,
+    private val activity: Activity? = null
+) {
+    private val appCtx: Context = context.applicationContext
 
     companion object {
         private const val MIN_TIMEOUT_MS = 5_000L
@@ -43,6 +50,8 @@ class OnDemandLocationProvider(private val activity: Activity) {
     private val activeLock = Any()
     private var activeCancellationSignal: CancellationSignal? = null
     private var activeTimeoutRunnable: Runnable? = null
+    private var activeLocationManager: LocationManager? = null
+    private var activeUpdateListener: LocationListenerCompat? = null
 
     fun cancelActiveRequest() {
         synchronized(activeLock) {
@@ -54,6 +63,17 @@ class OnDemandLocationProvider(private val activity: Activity) {
                 // Ignore cancellation cleanup failure
             }
             activeCancellationSignal = null
+            val lm = activeLocationManager
+            val listener = activeUpdateListener
+            activeLocationManager = null
+            activeUpdateListener = null
+            if (lm != null && listener != null) {
+                try {
+                    LocationManagerCompat.removeUpdates(lm, listener)
+                } catch (_: Throwable) {
+                    // Ignore listener cleanup failure
+                }
+            }
         }
     }
 
@@ -71,7 +91,6 @@ class OnDemandLocationProvider(private val activity: Activity) {
         onResult: (JSONObject) -> Unit
     ) {
         val timeoutMs = rawTimeoutMs.coerceIn(MIN_TIMEOUT_MS, MAX_TIMEOUT_MS)
-        val appCtx = activity.applicationContext
 
         val fineGranted = ContextCompat.checkSelfPermission(
             appCtx,
@@ -86,13 +105,14 @@ class OnDemandLocationProvider(private val activity: Activity) {
             val prefs = appCtx.getSharedPreferences("cuyara_permissions_center", Context.MODE_PRIVATE)
             val alreadyAsked = prefs.getBoolean("location_asked", false)
             val rationale =
-                ActivityCompat.shouldShowRequestPermissionRationale(
-                    activity,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    activity,
-                    Manifest.permission.ACCESS_FINE_LOCATION
-                )
+                activity != null &&
+                    (ActivityCompat.shouldShowRequestPermissionRationale(
+                        activity,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                        activity,
+                        Manifest.permission.ACCESS_FINE_LOCATION
+                    ))
             val code = if (alreadyAsked && !rationale) "PERMANENTLY_DENIED" else "PERMISSION_DENIED"
             val msg = if (code == "PERMANENTLY_DENIED") {
                 "Izin lokasi ditolak permanen. Buka Pengaturan Aplikasi Android untuk mengizinkan Lokasi."
@@ -142,13 +162,15 @@ class OnDemandLocationProvider(private val activity: Activity) {
         cancelActiveRequest()
         val signal = CancellationSignal()
         val settled = AtomicBoolean(false)
-        val pendingCount = java.util.concurrent.atomic.AtomicInteger(candidates.size)
+        val probePendingCount = java.util.concurrent.atomic.AtomicInteger(candidates.size)
+        val activeListenersStarted = AtomicBoolean(false)
+        val lastFailureJson = AtomicReference<JSONObject?>(null)
 
         val timeoutRunnable = Runnable {
             if (settled.compareAndSet(false, true)) {
                 cancelActiveRequest()
                 onResult(
-                    buildErrorJson(
+                    lastFailureJson.get() ?: buildErrorJson(
                         "TIMEOUT",
                         "Waktu pencarian sinyal GPS habis (${timeoutMs / 1000} detik). Coba lagi di area terbuka.",
                         precisionLevel
@@ -157,13 +179,91 @@ class OnDemandLocationProvider(private val activity: Activity) {
             }
         }
 
+        val mainExecutor = ContextCompat.getMainExecutor(appCtx)
+        val updateListener = object : LocationListenerCompat {
+            override fun onLocationChanged(location: Location) {
+                if (settled.get()) return
+                val validationError = validateFix(location, precisionLevel)
+                if (validationError != null) {
+                    lastFailureJson.set(validationError)
+                    return
+                }
+                if (settled.compareAndSet(false, true)) {
+                    cancelActiveRequest()
+                    reverseGeocodeOptional(appCtx, location, precisionLevel, onResult)
+                }
+            }
+
+            override fun onLocationChanged(locations: MutableList<Location>) {
+                for (loc in locations) {
+                    if (settled.get()) return
+                    if (validateFix(loc, precisionLevel) == null) {
+                        onLocationChanged(loc)
+                        return
+                    }
+                }
+            }
+
+            override fun onProviderDisabled(provider: String) {
+                // Keep listening on remaining enabled providers until timeout
+            }
+        }
+
         synchronized(activeLock) {
             activeCancellationSignal = signal
             activeTimeoutRunnable = timeoutRunnable
+            activeLocationManager = locationManager
+            activeUpdateListener = updateListener
         }
         mainHandler.postDelayed(timeoutRunnable, timeoutMs)
 
-        val mainExecutor = ContextCompat.getMainExecutor(appCtx)
+        // Start active single-shot updates if the quick getCurrentLocation probe only yields null or stale cache.
+        val startActiveUpdatesIfNeeded = {
+            if (!settled.get() && activeListenersStarted.compareAndSet(false, true)) {
+                val request = LocationRequestCompat.Builder(1_000L)
+                    .setQuality(
+                        if (fineGranted) LocationRequestCompat.QUALITY_HIGH_ACCURACY
+                        else LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY
+                    )
+                    .setMinUpdateIntervalMillis(500L)
+                    .setMinUpdateDistanceMeters(0f)
+                    .build()
+                var startedAny = false
+                for (provider in candidates) {
+                    try {
+                        LocationManagerCompat.requestLocationUpdates(
+                            locationManager,
+                            provider,
+                            request,
+                            mainExecutor,
+                            updateListener
+                        )
+                        startedAny = true
+                    } catch (_: SecurityException) {
+                        lastFailureJson.set(
+                            buildErrorJson(
+                                "PERMISSION_DENIED",
+                                "Akses provider lokasi ditolak oleh sistem Android.",
+                                precisionLevel
+                            )
+                        )
+                    } catch (_: Throwable) {
+                        // Ignore provider not supporting requestLocationUpdates
+                    }
+                }
+                if (!startedAny && settled.compareAndSet(false, true)) {
+                    cancelActiveRequest()
+                    onResult(
+                        lastFailureJson.get() ?: buildErrorJson(
+                            "UNAVAILABLE",
+                            "Perangkat belum memperoleh perbaikan posisi GPS/jaringan saat ini.",
+                            precisionLevel
+                        )
+                    )
+                }
+            }
+        }
+
         for (provider in candidates) {
             try {
                 LocationManagerCompat.getCurrentLocation(
@@ -174,24 +274,17 @@ class OnDemandLocationProvider(private val activity: Activity) {
                 ) { location ->
                     if (settled.get()) return@getCurrentLocation
                     if (location == null) {
-                        if (pendingCount.decrementAndGet() <= 0 && settled.compareAndSet(false, true)) {
-                            cancelActiveRequest()
-                            onResult(
-                                buildErrorJson(
-                                    "UNAVAILABLE",
-                                    "Perangkat belum memperoleh perbaikan posisi GPS/jaringan saat ini.",
-                                    precisionLevel
-                                )
-                            )
+                        if (probePendingCount.decrementAndGet() <= 0) {
+                            startActiveUpdatesIfNeeded()
                         }
                         return@getCurrentLocation
                     }
 
                     val validationError = validateFix(location, precisionLevel)
                     if (validationError != null) {
-                        if (pendingCount.decrementAndGet() <= 0 && settled.compareAndSet(false, true)) {
-                            cancelActiveRequest()
-                            onResult(validationError)
+                        lastFailureJson.set(validationError)
+                        if (probePendingCount.decrementAndGet() <= 0) {
+                            startActiveUpdatesIfNeeded()
                         }
                         return@getCurrentLocation
                     }
@@ -202,26 +295,19 @@ class OnDemandLocationProvider(private val activity: Activity) {
                     }
                 }
             } catch (_: SecurityException) {
-                if (pendingCount.decrementAndGet() <= 0 && settled.compareAndSet(false, true)) {
-                    cancelActiveRequest()
-                    onResult(
-                        buildErrorJson(
-                            "PERMISSION_DENIED",
-                            "Akses provider lokasi ditolak oleh sistem Android.",
-                            precisionLevel
-                        )
+                lastFailureJson.set(
+                    buildErrorJson(
+                        "PERMISSION_DENIED",
+                        "Akses provider lokasi ditolak oleh sistem Android.",
+                        precisionLevel
                     )
+                )
+                if (probePendingCount.decrementAndGet() <= 0) {
+                    startActiveUpdatesIfNeeded()
                 }
             } catch (_: Throwable) {
-                if (pendingCount.decrementAndGet() <= 0 && settled.compareAndSet(false, true)) {
-                    cancelActiveRequest()
-                    onResult(
-                        buildErrorJson(
-                            "UNAVAILABLE",
-                            "Gagal memulai pembacaan provider lokasi perangkat.",
-                            precisionLevel
-                        )
-                    )
+                if (probePendingCount.decrementAndGet() <= 0) {
+                    startActiveUpdatesIfNeeded()
                 }
             }
         }
@@ -350,16 +436,17 @@ class OnDemandLocationProvider(private val activity: Activity) {
 
     private fun formatCityRegionLabel(address: Address?): String? {
         if (address == null) return null
+        val district = address.subLocality?.trim().takeUnless { it.isNullOrEmpty() }
         val city = address.subAdminArea?.trim().takeUnless { it.isNullOrEmpty() }
             ?: address.locality?.trim().takeUnless { it.isNullOrEmpty() }
         val region = address.adminArea?.trim().takeUnless { it.isNullOrEmpty() }
-        val parts = listOfNotNull(city, region).distinct()
+        val parts = listOfNotNull(district, city, region).distinct()
         if (parts.isEmpty()) return null
         val clean = parts.joinToString(", ")
             .replace(Regex("[\\u0000-\\u001F\\u007F]"), " ")
             .replace(Regex("\\s+"), " ")
             .trim()
-            .take(100)
+            .take(120)
         if (clean.isEmpty() || RAW_COORDS_REGEX.containsMatchIn(clean)) return null
         return clean
     }
@@ -371,6 +458,8 @@ class OnDemandLocationProvider(private val activity: Activity) {
     ): JSONObject {
         val nowMs = System.currentTimeMillis()
         val fixTs = location.time.takeIf { it > 0L } ?: nowMs
+        val coordsFormatted = String.format(Locale.US, "%.6f, %.6f", location.latitude, location.longitude)
+        val geocodeOk = !cityRegionLabel.isNullOrBlank()
         return JSONObject().apply {
             put("ok", true)
             put("source", "ANDROID_GPS")
@@ -378,10 +467,13 @@ class OnDemandLocationProvider(private val activity: Activity) {
             put("precisionLevel", precisionLevel)
             put("latitude", location.latitude)
             put("longitude", location.longitude)
+            put("coordinatesLabel", coordsFormatted)
             put("accuracyMeters", kotlin.math.round(location.accuracy.toDouble() * 10.0) / 10.0)
             put("timestampMs", fixTs)
             put("ageMs", kotlin.math.max(0L, nowMs - fixTs))
             put("cityRegionLabel", cityRegionLabel ?: JSONObject.NULL)
+            put("geocodeSucceeded", geocodeOk)
+            put("geocodeStatus", if (geocodeOk) "OK" else "FAILED")
             put("errorCode", JSONObject.NULL)
             put("errorMessage", JSONObject.NULL)
         }

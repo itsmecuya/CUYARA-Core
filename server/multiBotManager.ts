@@ -12,13 +12,35 @@ import {
 } from './configManager.ts';
 import { atomicWriteFileWithFsync } from './connectionResilience.ts';
 import { maskPhoneNumber, StructuredBotLogger } from './logger.ts';
+import {
+  applyStagedSessionToTarget,
+  buildFeatureNextState,
+  collectWhatsAppSessionBundle,
+  decryptAndVerifyFullMigration,
+  exportEncryptedFullMigration,
+  FULL_MIGRATION_FORMAT,
+  FULL_MIGRATION_WARNINGS,
+  FullMigrationError,
+  stageAndVerifySessionDirectory,
+  verifyRestoredSessionOnDisk,
+  type EncryptedFullMigrationEnvelope,
+  type FullMigrationBotSessionBundle,
+  type FullMigrationPreviewReport,
+  type FullMigrationRestoreResult,
+} from './fullMigration.ts';
+import { type ConfigMigrationState } from './configMigration.ts';
 import { PERMANENT_DEVELOPER_WHATSAPP } from './messageFormatter.ts';
 import { PaymentManager } from './paymentManager.ts';
 import { PluginStoreManager } from './pluginStore.ts';
 import { SecretCrypto } from './secretCrypto.ts';
 import { StoreManager } from './storeManager.ts';
 import { StudentWorkspaceManager } from './studentWorkspaceManager.ts';
-import { sanitizeLocationLabel } from './connectionNotifier.ts';
+import {
+  computeNextDeviceContextState,
+  createDefaultDeviceContextState,
+  normalizeLoadedDeviceContextState,
+  type DeviceContextUpdatePayload,
+} from './connectionNotifier.ts';
 import { CUYARA_FEATURE_REGISTRY } from '../src/core/groupFeatureRegistry.ts';
 import {
   LocalOwnerSecurityManager,
@@ -102,6 +124,7 @@ export class MultiBotManager {
   private readonly runtimeUnsubs = new Map<string, Array<() => void>>();
   private readonly lastBotStates = new Map<string, BotConnectionState>();
   private watchdogTimer: ReturnType<typeof setInterval> | null = null;
+  private fastBackpressureCheckTimer: ReturnType<typeof setTimeout> | null = null;
   private watchdogRunning = false;
   private unsubSharedLogger: (() => void) | null = null;
 
@@ -186,6 +209,9 @@ export class MultiBotManager {
       applyBackpressurePolicy: (policy) => {
         for (const rt of this.runtimes.values()) {
           rt.applyBackpressurePolicy(policy);
+        }
+        if (policy.level === 'CRITICAL') {
+          this.scheduleFastBackpressureRecoveryCheck();
         }
       },
       reconnectWhatsAppAccounts: () => this.reconnectEnabledBots(),
@@ -277,6 +303,8 @@ export class MultiBotManager {
       customCommandPrefix: cfg.customCommandPrefix ?? '',
       commandCaseInsensitive: cfg.commandCaseInsensitive !== false,
       nativeInteractiveEnabled: cfg.nativeInteractiveEnabled === true,
+      nativeInteractivePolicyVersion: 3,
+      nativePollMenuEnabled: cfg.nativePollMenuEnabled === true,
       nativeQuickReplyTestEnabled: cfg.nativeQuickReplyTestEnabled === true,
       privacySettings: cfg.privacySettings
         ? { ...cfg.privacySettings }
@@ -319,16 +347,27 @@ export class MultiBotManager {
         commandCaseInsensitive: parsed.commandCaseInsensitive !== false,
         reconnectNotifyDeveloperEnabled: true,
         reconnectNotifyDeveloperNumber: PERMANENT_DEVELOPER_WHATSAPP,
-        nativeInteractiveEnabled: parsed.nativeInteractiveEnabled === true,
+        nativeInteractiveEnabled:
+          parsed.nativeInteractivePolicyVersion === 3
+            ? parsed.nativeInteractiveEnabled === true
+            : false,
+        nativeInteractivePolicyVersion: 3,
+        nativePollMenuEnabled: parsed.nativePollMenuEnabled === true,
         nativeQuickReplyTestEnabled: parsed.nativeQuickReplyTestEnabled === true,
+        locationRequired: true,
+        locationOptInEnabled: true,
         privacySettings: sanitizePrivacySettings(
           parsed.privacySettings,
           DEFAULT_SERVER_CONFIG.privacySettings
         ),
       };
       if (
+        parsed.nativeInteractivePolicyVersion !== 3 ||
         typeof parsed.nativeInteractiveEnabled !== 'boolean' ||
-        typeof parsed.nativeQuickReplyTestEnabled !== 'boolean'
+        typeof parsed.nativePollMenuEnabled !== 'boolean' ||
+        typeof parsed.nativeQuickReplyTestEnabled !== 'boolean' ||
+        parsed.locationRequired !== true ||
+        parsed.locationOptInEnabled !== true
       ) {
         this.writeJsonAtomic(this.globalConfigPath, migrated);
       }
@@ -485,6 +524,7 @@ export class MultiBotManager {
       sharedRootDir: tenant.rootDir,
       getDeviceLocationLabel: () => this.deviceContext.locationLabel,
       getSharedDeviceContext: () => ({ ...this.deviceContext }),
+      updateSharedDeviceContext: (patch) => this.updateDeviceContext(patch),
       telemetryBus: this.telemetryBus,
       sharedIncidentTraceStore: this.incidentTraceStore,
       getSanitizedDiagnosticReport: () => this.runtimeIntelligence.buildSanitizedDiagnosticReport(),
@@ -538,39 +578,19 @@ export class MultiBotManager {
 
   private loadDeviceContext(): DeviceContextState {
     if (!fs.existsSync(this.deviceContextPath)) {
-      return {
-        locationLabel: 'Lokasi tidak tersedia',
-        locationPermissionGranted: false,
-        locationOptInEnabled: false,
-        source: 'NONE',
-        updatedAtMs: Date.now(),
-      };
+      return createDefaultDeviceContextState();
     }
     try {
       const parsed = JSON.parse(
         fs.readFileSync(this.deviceContextPath, 'utf8')
       ) as Partial<DeviceContextState>;
-      return {
-        locationLabel: sanitizeLocationLabel(parsed.locationLabel),
-        locationPermissionGranted: Boolean(parsed.locationPermissionGranted),
-        locationOptInEnabled: Boolean(parsed.locationOptInEnabled),
-        source:
-          parsed.source === 'ANDROID_GEOCODER' || parsed.source === 'WEB_PREVIEW'
-            ? parsed.source
-            : 'NONE',
-        updatedAtMs:
-          typeof parsed.updatedAtMs === 'number' && Number.isFinite(parsed.updatedAtMs)
-            ? parsed.updatedAtMs
-            : Date.now(),
-      };
+      const normalized = normalizeLoadedDeviceContextState(parsed);
+      if (parsed.locationOptInEnabled !== true) {
+        this.writeJsonAtomic(this.deviceContextPath, normalized);
+      }
+      return normalized;
     } catch {
-      return {
-        locationLabel: 'Lokasi tidak tersedia',
-        locationPermissionGranted: false,
-        locationOptInEnabled: false,
-        source: 'NONE',
-        updatedAtMs: Date.now(),
-      };
+      return createDefaultDeviceContextState();
     }
   }
 
@@ -578,54 +598,17 @@ export class MultiBotManager {
     return { ...this.deviceContext };
   }
 
-  updateDeviceContext(input: {
-    locationLabel?: string;
-    locationPermissionGranted?: boolean;
-    locationOptInEnabled?: boolean;
-    source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
-  }): DeviceContextState {
-    if (
-      typeof input.locationLabel === 'string' &&
-      /-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(input.locationLabel)
-    ) {
-      throw new Error('Koordinat GPS mentah tidak diizinkan; hanya label kota/wilayah yang boleh disimpan.');
-    }
-    const optedOutExplicitly = input.locationOptInEnabled === false;
-    const nextOptIn =
-      typeof input.locationOptInEnabled === 'boolean'
-        ? input.locationOptInEnabled
-        : this.deviceContext.locationOptInEnabled;
-    const next: DeviceContextState = {
-      locationLabel: optedOutExplicitly
-        ? 'Lokasi tidak tersedia'
-        : sanitizeLocationLabel(
-            input.locationLabel !== undefined ? input.locationLabel : this.deviceContext.locationLabel
-          ),
-      locationPermissionGranted: optedOutExplicitly
-        ? false
-        : typeof input.locationPermissionGranted === 'boolean'
-          ? input.locationPermissionGranted
-          : this.deviceContext.locationPermissionGranted,
-      locationOptInEnabled: nextOptIn,
-      source: optedOutExplicitly
-        ? 'NONE'
-        : input.source === 'ANDROID_GEOCODER' || input.source === 'WEB_PREVIEW' || input.source === 'NONE'
-          ? input.source
-          : this.deviceContext.source,
-      updatedAtMs: Date.now(),
-    };
+  updateDeviceContext(input: DeviceContextUpdatePayload): DeviceContextState {
+    const next = computeNextDeviceContextState(this.deviceContext, input);
     this.deviceContext = next;
     this.writeJsonAtomic(this.deviceContextPath, next);
-    if (typeof input.locationOptInEnabled === 'boolean') {
-      if (Boolean(this.globalConfig.locationOptInEnabled) !== nextOptIn) {
-        this.globalConfig = { ...this.globalConfig, locationOptInEnabled: nextOptIn };
-        this.writeJsonAtomic(this.globalConfigPath, this.globalConfig);
-      }
-      for (const rt of this.runtimes.values()) {
-        if (Boolean(rt.getConfig().locationOptInEnabled) !== nextOptIn) {
-          rt.updateConfig({ locationOptInEnabled: nextOptIn });
-        }
-      }
+    if (this.globalConfig.locationRequired !== true || this.globalConfig.locationOptInEnabled !== true) {
+      this.globalConfig = {
+        ...this.globalConfig,
+        locationRequired: true,
+        locationOptInEnabled: true,
+      };
+      this.writeJsonAtomic(this.globalConfigPath, this.globalConfig);
     }
     return { ...next };
   }
@@ -827,10 +810,17 @@ export class MultiBotManager {
         typeof safePatch.nativeInteractiveEnabled === 'boolean'
           ? safePatch.nativeInteractiveEnabled
           : this.globalConfig.nativeInteractiveEnabled === true,
+      nativeInteractivePolicyVersion: 3,
+      nativePollMenuEnabled:
+        typeof safePatch.nativePollMenuEnabled === 'boolean'
+          ? safePatch.nativePollMenuEnabled
+          : this.globalConfig.nativePollMenuEnabled === true,
       nativeQuickReplyTestEnabled:
         typeof safePatch.nativeQuickReplyTestEnabled === 'boolean'
           ? safePatch.nativeQuickReplyTestEnabled
           : this.globalConfig.nativeQuickReplyTestEnabled === true,
+      locationRequired: true,
+      locationOptInEnabled: true,
       emojis: Array.isArray(safePatch.emojis) ? [...safePatch.emojis] : [...this.globalConfig.emojis],
       blackList: Array.isArray(safePatch.blackList)
         ? [...safePatch.blackList]
@@ -847,13 +837,6 @@ export class MultiBotManager {
       privacySettings: nextPrivacy,
     };
     this.writeJsonAtomic(this.globalConfigPath, this.globalConfig);
-    if (typeof safePatch.locationOptInEnabled === 'boolean') {
-      if (safePatch.locationOptInEnabled === false) {
-        this.updateDeviceContext({ locationOptInEnabled: false });
-      } else if (this.deviceContext.locationOptInEnabled !== true) {
-        this.updateDeviceContext({ locationOptInEnabled: true });
-      }
-    }
 
     if (applyToExistingBots) {
       for (const rt of this.runtimes.values()) {
@@ -938,6 +921,8 @@ export class MultiBotManager {
       sharedStudentWorkspace: tenant.studentWorkspace,
       sharedRootDir: tenant.rootDir,
       getDeviceLocationLabel: () => this.deviceContext.locationLabel,
+      getSharedDeviceContext: () => ({ ...this.deviceContext }),
+      updateSharedDeviceContext: (patch) => this.updateDeviceContext(patch),
       telemetryBus: this.telemetryBus,
       sharedIncidentTraceStore: this.incidentTraceStore,
       getSanitizedDiagnosticReport: () => this.runtimeIntelligence.buildSanitizedDiagnosticReport(),
@@ -1554,7 +1539,304 @@ export class MultiBotManager {
     }
   }
 
+  private scheduleFastBackpressureRecoveryCheck(): void {
+    if (this.fastBackpressureCheckTimer) return;
+    this.fastBackpressureCheckTimer = setTimeout(() => {
+      this.fastBackpressureCheckTimer = null;
+      try {
+        this.runtimeIntelligence.getSnapshot();
+      } catch {
+        // Non-fatal backpressure re-evaluation guard
+      }
+    }, 4000);
+    if (typeof (this.fastBackpressureCheckTimer as { unref?: () => void }).unref === 'function') {
+      (this.fastBackpressureCheckTimer as { unref: () => void }).unref();
+    }
+  }
+
+  exportFullMigrationBundle(params: {
+    passphrase: string;
+    ownerConfirmed: boolean;
+  }): {
+    fileName: string;
+    envelope: EncryptedFullMigrationEnvelope;
+    botCount: number;
+    sessionsIncludedCount: number;
+    warnings: string[];
+  } {
+    const bots = this.registryRecords.map((rec) => {
+      const rt = this.runtimes.get(rec.id) ?? this.createRuntimeForRecord(rec);
+      return {
+        record: {
+          ...rec,
+          ownerUserId: rec.ownerUserId || 'admin',
+        },
+        featureState: rt.exportMigrationFeatureState(),
+        sessionDir: rt.getSessionDirectoryPath(),
+      };
+    });
+    return exportEncryptedFullMigration({
+      passphrase: params.passphrase,
+      ownerConfirmed: params.ownerConfirmed,
+      appVersion: '1.1.0',
+      baileysVersion: '7.0.2',
+      activeBotId: this.activeBotId,
+      globalConfig: this.cloneConfig(this.globalConfig),
+      bots,
+      sourceProduct: 'CUYARA Core',
+    });
+  }
+
+  previewFullMigrationBundle(params: {
+    envelopeOrRaw: unknown;
+    passphrase: string;
+    ownerConfirmed: boolean;
+  }): FullMigrationPreviewReport {
+    const { preview } = decryptAndVerifyFullMigration({
+      envelopeOrRaw: params.envelopeOrRaw,
+      passphrase: params.passphrase,
+      ownerConfirmed: params.ownerConfirmed,
+    });
+    return preview;
+  }
+
+  async importFullMigrationBundle(params: {
+    envelopeOrRaw: unknown;
+    passphrase: string;
+    ownerConfirmed: boolean;
+    autoReconnect?: boolean;
+    simulateApplyFailureForTest?: boolean;
+  }): Promise<FullMigrationRestoreResult> {
+    // Tahap 1-3: Validasi envelope, dekripsi AES-256-GCM, verifikasi auth tag, SHA-256, dan schema
+    // sepenuhnya di memori SEBELUM menghentikan bot aktif atau menyentuh disk.
+    const { payload } = decryptAndVerifyFullMigration({
+      envelopeOrRaw: params.envelopeOrRaw,
+      passphrase: params.passphrase,
+      ownerConfirmed: params.ownerConfirmed,
+    });
+
+    const stagingRoot = path.join(
+      this.storageRootDir,
+      `.migration_staging_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`
+    );
+
+    // Tahap 4: Siapkan staging & verifikasi file sesi WhatsApp di direktori sementara
+    const stagedSessionDirs = new Map<string, string>();
+    try {
+      await fs.promises.mkdir(stagingRoot, { recursive: true });
+      for (const bot of payload.bots) {
+        if (bot.whatsappSession) {
+          const stagedDir = await stageAndVerifySessionDirectory({
+            stagingRoot,
+            botId: bot.record.id,
+            session: bot.whatsappSession,
+          });
+          stagedSessionDirs.set(bot.record.id, stagedDir);
+        }
+      }
+    } catch (err) {
+      await fs.promises.rm(stagingRoot, { recursive: true, force: true }).catch(() => undefined);
+      throw err;
+    }
+
+    // Tahap 5: Simpan snapshot lengkap kondisi aktif untuk rollback atomik
+    const snapshotGlobalConfig = this.cloneConfig(this.globalConfig);
+    const snapshotActiveBotId = this.activeBotId;
+    const snapshotRegistry = this.registryRecords.map((r) => ({ ...r }));
+    const snapshotBotStates = new Map<string, ConfigMigrationState>();
+    const snapshotSessions = new Map<string, FullMigrationBotSessionBundle | null>();
+    const snapshotRunningBotIds = new Set<string>();
+
+    for (const rec of this.registryRecords) {
+      const rt = this.runtimes.get(rec.id) ?? this.createRuntimeForRecord(rec);
+      snapshotBotStates.set(rec.id, rt.exportMigrationFeatureState());
+      snapshotSessions.set(rec.id, collectWhatsAppSessionBundle(rt.getSessionDirectoryPath()));
+      const info = rt.getInfo();
+      if (info.connectionState !== 'DISCONNECTED' && info.runtimeState !== 'STOPPED') {
+        snapshotRunningBotIds.add(rec.id);
+      }
+    }
+
+    const createdTempBotIds: string[] = [];
+
+    try {
+      // Tahap 6: Hentikan semua runtime yang berjalan agar tidak menulis ke auth_info saat restore
+      await Promise.all(
+        Array.from(this.runtimes.values()).map((rt) => rt.stopBot().catch(() => undefined))
+      );
+
+      // Tahap 7a: Terapkan konfigurasi global & registry bot
+      const { nativeInteractivePolicyVersion: _ignoredPolicyVer, ...safeGlobalPatch } =
+        payload.globalConfig as AutoReadStoryConfig & { nativeInteractivePolicyVersion?: number };
+      this.updateGlobalConfig(safeGlobalPatch, false);
+      this.registryRecords = payload.bots.map((b) => ({ ...b.record }));
+      if (!this.registryRecords.some((r) => r.id === 'default')) {
+        this.registryRecords.unshift({
+          id: 'default',
+          label: 'Bot Utama',
+          ownerUserId: 'admin',
+          enabled: true,
+          isDefault: true,
+          createdAtMs: Date.now(),
+        });
+      }
+      this.activeBotId = this.registryRecords.some((r) => r.id === payload.activeBotId)
+        ? payload.activeBotId
+        : 'default';
+      this.saveRegistry();
+
+      // Tahap 7b: Terapkan konfigurasi fitur & sesi WhatsApp per bot
+      for (const bot of payload.bots) {
+        if (!this.runtimes.has(bot.record.id)) {
+          createdTempBotIds.push(bot.record.id);
+        }
+        const rt = this.runtimes.get(bot.record.id) ?? this.createRuntimeForRecord(bot.record);
+        const currentFeature = rt.exportMigrationFeatureState();
+        const nextFeature = buildFeatureNextState(currentFeature, bot.featureState);
+        await rt.applyMigrationFeatureState(nextFeature);
+
+        if (params.simulateApplyFailureForTest) {
+          throw new Error('Simulasi kegagalan disk saat menerapkan arsip migrasi penuh.');
+        }
+
+        const stagedDir = stagedSessionDirs.get(bot.record.id);
+        if (stagedDir) {
+          await applyStagedSessionToTarget(stagedDir, rt.getSessionDirectoryPath());
+          rt.reloadAuthSessionFromDisk();
+        }
+      }
+
+      // Tahap 8: Verifikasi hasil restore di disk sebelum aktivasi runtime
+      for (const bot of payload.bots) {
+        const rt = this.runtimes.get(bot.record.id);
+        if (!rt) {
+          throw new FullMigrationError(
+            'APPLY_FAILED',
+            `Runtime bot "${bot.record.id}" gagal diinisialisasi setelah restore.`
+          );
+        }
+        if (bot.whatsappSession) {
+          const verifiedOnDisk = await verifyRestoredSessionOnDisk(
+            rt.getSessionDirectoryPath(),
+            Object.keys(bot.whatsappSession.keyFiles).length
+          );
+          if (!verifiedOnDisk) {
+            throw new FullMigrationError(
+              'APPLY_FAILED',
+              `Verifikasi sesi WhatsApp di disk gagal untuk bot "${bot.record.id}".`
+            );
+          }
+        }
+      }
+    } catch (err) {
+      // Rollback atomik ke seluruh snapshot sebelumnya
+      try {
+        await Promise.all(
+          Array.from(this.runtimes.values()).map((rt) => rt.stopBot().catch(() => undefined))
+        );
+        for (const tempId of createdTempBotIds) {
+          const tempRt = this.runtimes.get(tempId);
+          if (tempRt) {
+            await tempRt.shutdown().catch(() => undefined);
+            this.runtimes.delete(tempId);
+          }
+        }
+        this.registryRecords = snapshotRegistry.map((r) => ({ ...r }));
+        this.activeBotId = snapshotActiveBotId;
+        this.saveRegistry();
+        const { nativeInteractivePolicyVersion: _ignoredRollbackVer, ...safeSnapshotGlobal } =
+          snapshotGlobalConfig as AutoReadStoryConfig & { nativeInteractivePolicyVersion?: number };
+        this.updateGlobalConfig(safeSnapshotGlobal, false);
+
+        for (const rec of this.registryRecords) {
+          const rt = this.runtimes.get(rec.id) ?? this.createRuntimeForRecord(rec);
+          const prevState = snapshotBotStates.get(rec.id);
+          if (prevState) {
+            await rt.applyMigrationFeatureState(prevState).catch(() => undefined);
+          }
+          const prevSess = snapshotSessions.get(rec.id);
+          if (prevSess) {
+            const rollbackStage = await stageAndVerifySessionDirectory({
+              stagingRoot: path.join(stagingRoot, '_rollback'),
+              botId: rec.id,
+              session: prevSess,
+            });
+            await applyStagedSessionToTarget(rollbackStage, rt.getSessionDirectoryPath());
+            rt.reloadAuthSessionFromDisk();
+          }
+          if (snapshotRunningBotIds.has(rec.id)) {
+            await rt.startBot().catch(() => undefined);
+          }
+        }
+      } catch {
+        // Best-effort rollback
+      } finally {
+        await fs.promises.rm(stagingRoot, { recursive: true, force: true }).catch(() => undefined);
+      }
+      if (err instanceof FullMigrationError) throw err;
+      throw new FullMigrationError(
+        'APPLY_FAILED',
+        err instanceof Error
+          ? `Restore gagal dan seluruh data dikembalikan ke kondisi sebelumnya: ${err.message}`
+          : 'Restore gagal dan seluruh data dikembalikan ke kondisi sebelumnya.'
+      );
+    }
+
+    // Tahap 9: Bersihkan staging directory setelah commit berhasil
+    await fs.promises.rm(stagingRoot, { recursive: true, force: true }).catch(() => undefined);
+
+    // Tahap 10: Aktivasi runtime bot yang enabled & memiliki sesi terdaftar
+    const reconnectedBotIds: string[] = [];
+    const botStatuses: FullMigrationRestoreResult['botStatuses'] = [];
+    const shouldReconnect = params.autoReconnect !== false;
+
+    for (const bot of payload.bots) {
+      const rt = this.runtimes.get(bot.record.id)!;
+      let errText: string | undefined;
+      if (shouldReconnect && bot.record.enabled && bot.whatsappSession) {
+        try {
+          await rt.startBot();
+          reconnectedBotIds.push(bot.record.id);
+        } catch (startErr) {
+          errText = startErr instanceof Error ? startErr.message : 'Gagal memulai runtime bot';
+        }
+      }
+      const info = rt.getInfo();
+      botStatuses.push({
+        botId: bot.record.id,
+        label: bot.record.label,
+        sessionRestored: Boolean(bot.whatsappSession),
+        meIdMasked: bot.whatsappSession?.meIdMasked ?? null,
+        connectionState: info.connectionState,
+        ...(errText ? { error: errText } : {}),
+      });
+    }
+
+    this.sharedLogger.push(
+      'SUCCESS',
+      'BACKUP',
+      `Migrasi penuh selesai (${payload.bots.length} bot, ${reconnectedBotIds.length} sesi diaktifkan).`
+    );
+    this.emitSnapshotUpdate();
+
+    return {
+      imported: true,
+      format: FULL_MIGRATION_FORMAT,
+      schemaVersion: payload.schemaVersion,
+      restoredBotsCount: payload.bots.length,
+      restoredSessionsCount: payload.bots.filter((b) => Boolean(b.whatsappSession)).length,
+      activeBotId: this.activeBotId,
+      reconnectedBotIds,
+      botStatuses,
+      warnings: FULL_MIGRATION_WARNINGS,
+    };
+  }
+
   async shutdownAll(): Promise<void> {
+    if (this.fastBackpressureCheckTimer) {
+      clearTimeout(this.fastBackpressureCheckTimer);
+      this.fastBackpressureCheckTimer = null;
+    }
     if (this.watchdogTimer) {
       clearInterval(this.watchdogTimer);
       this.watchdogTimer = null;

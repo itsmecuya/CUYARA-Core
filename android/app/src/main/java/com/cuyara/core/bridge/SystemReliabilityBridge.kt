@@ -10,6 +10,7 @@ import com.cuyara.core.service.StudentAlarmScheduler
 import com.cuyara.core.system.AppUpdateManager
 import com.cuyara.core.system.BackgroundReliabilityManager
 import org.json.JSONObject
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Bridge reliabilitas latar belakang & runtime lokal on-device (`window.__CuyaraCoreSystemBridge`).
@@ -32,12 +33,22 @@ class SystemReliabilityBridge(
     private val onRequestBluetoothPermission: () -> Unit = {},
     private val onPickMigrationFile: () -> Unit = {},
     private val onExportMigrationFile: (String, String) -> Unit = { _, _ -> },
-    private val onRequestOnDemandLocation: (Long) -> Unit = {}
+    private val onRequestOnDemandLocation: (Long) -> Unit = {},
+    private val onOpenLocationSettings: () -> Unit = {}
 ) {
     companion object {
         const val JS_INTERFACE_NAME = "__CuyaraCoreSystemBridge"
         private const val MANUAL_RESTART_DEBOUNCE_MS = 2500L
+        private const val MAX_CHUNKED_MIGRATION_BYTES = 16 * 1024 * 1024
+        private const val PICK_CHUNK_SIZE = 65536
     }
+
+    private data class ExportTransferBuffer(
+        val fileName: String,
+        val builder: StringBuilder
+    )
+
+    private val exportTransferBuffers = ConcurrentHashMap<String, ExportTransferBuffer>()
 
     @JavascriptInterface
     fun getReliabilityStatusJson(): String {
@@ -106,6 +117,11 @@ class SystemReliabilityBridge(
     }
 
     @JavascriptInterface
+    fun openLocationSourceSettings() {
+        webView.post { onOpenLocationSettings() }
+    }
+
+    @JavascriptInterface
     fun requestOnDemandLocation(timeoutMs: Double) {
         val bounded = if (timeoutMs.isFinite() && timeoutMs > 0) timeoutMs.toLong() else 15_000L
         webView.post { onRequestOnDemandLocation(bounded) }
@@ -135,6 +151,32 @@ class SystemReliabilityBridge(
     @JavascriptInterface
     fun exportMigrationFile(fileName: String, contentJson: String) {
         webView.post { onExportMigrationFile(fileName, contentJson) }
+    }
+
+    @JavascriptInterface
+    fun beginMigrationExport(transferId: String, fileName: String): Boolean {
+        if (transferId.isBlank() || exportTransferBuffers.size > 8) return false
+        exportTransferBuffers[transferId] = ExportTransferBuffer(fileName, StringBuilder())
+        return true
+    }
+
+    @JavascriptInterface
+    fun appendMigrationExportChunk(transferId: String, chunk: String): Boolean {
+        val entry = exportTransferBuffers[transferId] ?: return false
+        if (entry.builder.length + chunk.length > MAX_CHUNKED_MIGRATION_BYTES) {
+            exportTransferBuffers.remove(transferId)
+            return false
+        }
+        entry.builder.append(chunk)
+        return true
+    }
+
+    @JavascriptInterface
+    fun commitMigrationExport(transferId: String): Boolean {
+        val entry = exportTransferBuffers.remove(transferId) ?: return false
+        val fullJson = entry.builder.toString()
+        webView.post { onExportMigrationFile(entry.fileName, fullJson) }
+        return true
     }
 
     @JavascriptInterface
@@ -312,6 +354,52 @@ class SystemReliabilityBridge(
         val js = "window.__cuyaraOnMigrationFilePicked && window.__cuyaraOnMigrationFilePicked($safeJson);"
         webView.post {
             webView.evaluateJavascript(js, null)
+        }
+    }
+
+    fun dispatchMigrationFilePickedChunkedToWeb(fileName: String, sizeBytes: Int, contentText: String) {
+        val transferId = "pick-${System.nanoTime()}"
+        val totalChunks = ((contentText.length + PICK_CHUNK_SIZE - 1) / PICK_CHUNK_SIZE).coerceAtLeast(1)
+        val startJson = escapeInlineJsonForEvaluateJavascript(
+            JSONObject().apply {
+                put("transferId", transferId)
+                put("fileName", fileName)
+                put("sizeBytes", sizeBytes)
+                put("totalChunks", totalChunks)
+            }.toString()
+        )
+        webView.post {
+            webView.evaluateJavascript(
+                "window.__cuyaraOnMigrationFilePickedChunkStart && window.__cuyaraOnMigrationFilePickedChunkStart($startJson);",
+                null
+            )
+            var idx = 0
+            var offset = 0
+            while (offset < contentText.length) {
+                val end = kotlin.math.min(offset + PICK_CHUNK_SIZE, contentText.length)
+                val chunkPayload = escapeInlineJsonForEvaluateJavascript(
+                    JSONObject().apply {
+                        put("transferId", transferId)
+                        put("index", idx)
+                        put("chunk", contentText.substring(offset, end))
+                    }.toString()
+                )
+                webView.evaluateJavascript(
+                    "window.__cuyaraOnMigrationFilePickedChunkData && window.__cuyaraOnMigrationFilePickedChunkData($chunkPayload);",
+                    null
+                )
+                offset = end
+                idx += 1
+            }
+            val endJson = escapeInlineJsonForEvaluateJavascript(
+                JSONObject().apply {
+                    put("transferId", transferId)
+                }.toString()
+            )
+            webView.evaluateJavascript(
+                "window.__cuyaraOnMigrationFilePickedChunkEnd && window.__cuyaraOnMigrationFilePickedChunkEnd($endJson);",
+                null
+            )
         }
     }
 

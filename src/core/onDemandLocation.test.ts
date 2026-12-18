@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   captureOnDemandDeviceLocation,
-  disableLocationOptInAndClear,
+  evaluateMandatoryLocationGate,
   sanitizeCityRegionLabel,
-  syncOptInDeviceLocationToBackend,
+  syncMandatoryDeviceLocationToBackend,
   validateLocationFix,
   type OnDemandLocationFix,
 } from './onDemandLocation.ts';
+import type { AppPermissionsSnapshot } from './reliabilityBridge.ts';
 import { controlApiClient } from './controlApiClient.ts';
 
 test('GPS-FIX-VALIDATION: accepts fresh accurate coordinates and rejects zero, invalid accuracy, or stale cache (>60s)', () => {
@@ -160,15 +161,18 @@ test('GPS-BRIDGE-ON-DEMAND: routes native GPS results and honest failures withou
   }
 });
 
-test('GPS-BACKEND-SYNC: never sends latitude/longitude and clears location when opt-in is OFF', async () => {
+test('GPS-BACKEND-SYNC: mandatory policy syncs region/coordinates ONLY when permission granted and reports honest errors without faking', async () => {
   const sentPayloads: Array<Record<string, unknown>> = [];
   const origUpdate = controlApiClient.updateDeviceContext;
   controlApiClient.updateDeviceContext = (async (input: Record<string, unknown>) => {
     sentPayloads.push(input);
     return {
       locationLabel: String(input.locationLabel ?? 'Lokasi tidak tersedia'),
+      locationCoordinates: (input.locationCoordinates as string | null | undefined) ?? null,
       locationPermissionGranted: Boolean(input.locationPermissionGranted),
-      locationOptInEnabled: Boolean(input.locationOptInEnabled),
+      locationOptInEnabled: true,
+      locationStatus: (input.locationStatus as 'AVAILABLE') ?? 'PERMISSION_DENIED',
+      locationStatusDetail: (input.locationStatusDetail as string | null | undefined) ?? null,
       source: (input.source as 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE') ?? 'NONE',
       updatedAtMs: Date.now(),
     };
@@ -188,24 +192,156 @@ test('GPS-BACKEND-SYNC: never sends latitude/longitude and clears location when 
       cityRegionLabel: 'Jakarta Selatan, DKI Jakarta',
     };
 
-    // Opt-in OFF -> does NOT leak city label or lat/lon
-    await syncOptInDeviceLocationToBackend(fix, false);
-    assert.equal(sentPayloads[0].locationOptInEnabled, false);
+    // 1) Permission denied -> NEVER leaks coordinates or label even though mandatory policy is active
+    await syncMandatoryDeviceLocationToBackend(
+      {
+        ok: false,
+        source: 'NONE',
+        precisionLevel: 'NONE',
+        errorCode: 'PERMISSION_DENIED',
+        errorMessage: 'Izin lokasi ditolak.',
+        timestampMs: Date.now(),
+      },
+      { permissionGranted: false }
+    );
+    assert.equal(sentPayloads[0].locationOptInEnabled, true);
+    assert.equal(sentPayloads[0].locationPermissionGranted, false);
     assert.equal(sentPayloads[0].locationLabel, 'Lokasi tidak tersedia');
-    assert.equal('latitude' in sentPayloads[0], false);
-    assert.equal('longitude' in sentPayloads[0], false);
+    assert.equal(sentPayloads[0].locationCoordinates, null);
+    assert.equal(sentPayloads[0].locationStatus, 'PERMISSION_DENIED');
 
-    // Opt-in ON -> sends sanitized city label only, NEVER lat/lon
-    await syncOptInDeviceLocationToBackend(fix, true);
+    // 2) Permission granted with region + coordinates -> transmits BOTH cleanly
+    await syncMandatoryDeviceLocationToBackend(fix, { permissionGranted: true });
     assert.equal(sentPayloads[1].locationOptInEnabled, true);
+    assert.equal(sentPayloads[1].locationPermissionGranted, true);
     assert.equal(sentPayloads[1].locationLabel, 'Jakarta Selatan, DKI Jakarta');
-    assert.equal('latitude' in sentPayloads[1], false);
-    assert.equal('longitude' in sentPayloads[1], false);
+    assert.equal(sentPayloads[1].locationCoordinates, '-6.200000, 106.800000');
+    assert.equal(sentPayloads[1].locationStatus, 'AVAILABLE');
 
-    await disableLocationOptInAndClear();
-    assert.equal(sentPayloads[2].locationOptInEnabled, false);
+    // 3) Geocoding failed -> honest GEOCODING_FAILED + coordinates, NEVER fabricates label
+    await syncMandatoryDeviceLocationToBackend(
+      { ...fix, cityRegionLabel: null },
+      { permissionGranted: true }
+    );
     assert.equal(sentPayloads[2].locationLabel, 'Lokasi tidak tersedia');
+    assert.equal(sentPayloads[2].locationCoordinates, '-6.200000, 106.800000');
+    assert.equal(sentPayloads[2].locationStatus, 'GEOCODING_FAILED');
+
+    // 4) GPS disabled -> honest GPS_DISABLED status & clears coordinates
+    await syncMandatoryDeviceLocationToBackend(
+      {
+        ok: false,
+        source: 'NONE',
+        precisionLevel: 'NONE',
+        errorCode: 'GPS_DISABLED',
+        errorMessage: 'GPS perangkat nonaktif.',
+        timestampMs: Date.now(),
+      },
+      { permissionGranted: true }
+    );
+    assert.equal(sentPayloads[3].locationCoordinates, null);
+    assert.equal(sentPayloads[3].locationStatus, 'GPS_DISABLED');
   } finally {
     controlApiClient.updateDeviceContext = origUpdate;
   }
+});
+
+test('MANDATORY-LOCATION-GATE: blocks dashboard on missing/revoked/permanently-denied permission, verifies after grant, and handles GPS errors honestly without bypass', () => {
+  const basePerms: AppPermissionsSnapshot = {
+    isNativeAndroid: true,
+    androidSdk: 34,
+    notifications: { state: 'GRANTED', granted: true, required: true },
+    location: { state: 'NOT_REQUESTED', granted: false, required: true },
+    bluetooth: { state: 'NOT_REQUESTED', granted: false, required: false },
+    batteryOptimization: { state: 'GRANTED', granted: true, required: true },
+  };
+
+  // 1) Initial NOT_REQUESTED -> hard block with request dialog enabled, zero acknowledge bypass
+  const g1 = evaluateMandatoryLocationGate({
+    permissions: basePerms,
+    verifying: false,
+    verifiedOnce: false,
+    lastResult: null,
+    acknowledgedHardwareFailure: false,
+  });
+  assert.equal(g1.shouldBlockDashboard, true);
+  assert.equal(g1.phase, 'PERMISSION_REQUIRED');
+  assert.equal(g1.canRequestDialog, true);
+  assert.equal(g1.canAcknowledgeHardwareError, false);
+
+  // 2) Revoked / PERMANENTLY_DENIED -> still hard block even if acknowledgedHardwareFailure was stale true
+  const gPermDenied = evaluateMandatoryLocationGate({
+    permissions: {
+      ...basePerms,
+      location: { state: 'PERMANENTLY_DENIED', granted: false, required: true },
+    },
+    verifying: false,
+    verifiedOnce: true,
+    lastResult: null,
+    acknowledgedHardwareFailure: true,
+  });
+  assert.equal(gPermDenied.shouldBlockDashboard, true);
+  assert.equal(gPermDenied.isPermanentlyDenied, true);
+  assert.equal(gPermDenied.canAcknowledgeHardwareError, false);
+
+  // 3) Granted, before location verification finishes -> blocks in VERIFYING phase
+  const gVerifying = evaluateMandatoryLocationGate({
+    permissions: {
+      ...basePerms,
+      location: { state: 'GRANTED', granted: true, required: true },
+    },
+    verifying: true,
+    verifiedOnce: false,
+    lastResult: null,
+    acknowledgedHardwareFailure: false,
+  });
+  assert.equal(gVerifying.shouldBlockDashboard, true);
+  assert.equal(gVerifying.phase, 'VERIFYING');
+
+  // 4) Granted + GPS_DISABLED -> shows honest GPS_ATTENTION_REQUIRED before dashboard
+  const gGpsOff = evaluateMandatoryLocationGate({
+    permissions: {
+      ...basePerms,
+      location: { state: 'GRANTED', granted: true, required: true },
+    },
+    verifying: false,
+    verifiedOnce: true,
+    lastResult: {
+      ok: false,
+      source: 'NONE',
+      precisionLevel: 'NONE',
+      errorCode: 'GPS_DISABLED',
+      errorMessage: 'GPS mati.',
+      timestampMs: Date.now(),
+    },
+    acknowledgedHardwareFailure: false,
+  });
+  assert.equal(gGpsOff.shouldBlockDashboard, true);
+  assert.equal(gGpsOff.phase, 'GPS_ATTENTION_REQUIRED');
+  assert.equal(gGpsOff.canAcknowledgeHardwareError, true);
+
+  // 5) Granted + verified fresh fix -> opens dashboard cleanly
+  const gVerified = evaluateMandatoryLocationGate({
+    permissions: {
+      ...basePerms,
+      location: { state: 'GRANTED', granted: true, required: true },
+    },
+    verifying: false,
+    verifiedOnce: true,
+    lastResult: {
+      ok: true,
+      source: 'ANDROID_GPS',
+      provider: 'gps',
+      precisionLevel: 'PRECISE',
+      latitude: -5.4,
+      longitude: 105.2,
+      accuracyMeters: 12,
+      timestampMs: Date.now(),
+      ageMs: 200,
+      cityRegionLabel: 'Bandar Lampung, Lampung',
+    },
+    acknowledgedHardwareFailure: false,
+  });
+  assert.equal(gVerified.shouldBlockDashboard, false);
+  assert.equal(gVerified.phase, 'GRANTED_VERIFIED');
 });

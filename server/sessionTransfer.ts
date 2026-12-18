@@ -78,7 +78,7 @@ export interface WhatsAppSessionTransferImportResult {
   requiresReconnect: boolean;
 }
 
-const SAFE_KEY_FILENAME_REGEX = /^[a-zA-Z0-9._-]+\.json$/;
+const SAFE_KEY_FILENAME_REGEX = /^[a-zA-Z0-9._@+=-]+\.json$/;
 
 const PROTOCOL_LIMITATIONS = [
   'Kunci Android Keystore perangkat asal tidak pernah disalin karena terikat ke hardware masing-masing HP.',
@@ -248,13 +248,16 @@ export function exportEncryptedWhatsAppSession(params: {
   };
 }
 
-export function importEncryptedWhatsAppSession(params: {
-  sessionDir: string;
+export function verifyEncryptedWhatsAppSession(params: {
   envelopeOrRaw: unknown;
   passphrase: string;
   ownerConfirmedTransfer: boolean;
-  simulateWriteFailureForTest?: boolean;
-}): WhatsAppSessionTransferImportResult {
+}): {
+  credsJson: string;
+  parsedCreds: { valid: boolean; registered: boolean; meId: string | null };
+  incomingKeyFiles: Array<[string, string]>;
+  meIdMasked: string | null;
+} {
   if (params.ownerConfirmedTransfer !== true) {
     throw new SessionTransferError(
       'CONFIRMATION_REQUIRED',
@@ -356,6 +359,28 @@ export function importEncryptedWhatsAppSession(params: {
     }
   }
 
+  return {
+    credsJson: payload.credsJson,
+    parsedCreds,
+    incomingKeyFiles,
+    meIdMasked: maskMeId(parsedCreds.meId) || payload.meIdMasked || null,
+  };
+}
+
+export function importEncryptedWhatsAppSession(params: {
+  sessionDir: string;
+  envelopeOrRaw: unknown;
+  passphrase: string;
+  ownerConfirmedTransfer: boolean;
+  simulateWriteFailureForTest?: boolean;
+}): WhatsAppSessionTransferImportResult {
+  const verified = verifyEncryptedWhatsAppSession({
+    envelopeOrRaw: params.envelopeOrRaw,
+    passphrase: params.passphrase,
+    ownerConfirmedTransfer: params.ownerConfirmedTransfer,
+  });
+  const { credsJson, incomingKeyFiles, meIdMasked } = verified;
+
   const resolvedDir = path.resolve(params.sessionDir);
   fs.mkdirSync(resolvedDir, { recursive: true });
 
@@ -377,8 +402,8 @@ export function importEncryptedWhatsAppSession(params: {
       }
     }
 
-    atomicWriteFileWithFsync(path.join(resolvedDir, 'creds.json'), payload.credsJson);
-    atomicWriteFileWithFsync(path.join(resolvedDir, 'creds.json.bak'), payload.credsJson);
+    atomicWriteFileWithFsync(path.join(resolvedDir, 'creds.json'), credsJson);
+    atomicWriteFileWithFsync(path.join(resolvedDir, 'creds.json.bak'), credsJson);
 
     for (const [keyName, keyContent] of incomingKeyFiles) {
       if (params.simulateWriteFailureForTest) {
@@ -395,14 +420,13 @@ export function importEncryptedWhatsAppSession(params: {
       throw new Error('Simulated disk write failure during session transfer');
     }
 
-    const meIdMasked = maskMeId(parsedCreds.meId) || payload.meIdMasked || null;
     const now = Date.now();
     const meta = {
       schemaVersion: 2,
       namespace: 'transferred',
       registered: true,
       meIdMasked,
-      credsSha256: crypto.createHash('sha256').update(payload.credsJson, 'utf8').digest('hex'),
+      credsSha256: crypto.createHash('sha256').update(credsJson, 'utf8').digest('hex'),
       keysFilesCount: incomingKeyFiles.length,
       savedAtMs: now,
       backupUpdatedAtMs: now,

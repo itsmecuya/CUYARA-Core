@@ -16,8 +16,9 @@ import type { DeviceContextState } from '../core/autoReadStoryTypes';
 import { controlApiClient } from '../core/controlApiClient';
 import {
   captureOnDemandDeviceLocation,
-  disableLocationOptInAndClear,
-  syncOptInDeviceLocationToBackend,
+  formatLocationCoordinates,
+  openDeviceLocationSettings,
+  syncMandatoryDeviceLocationToBackend,
   type OnDemandLocationResult,
 } from '../core/onDemandLocation';
 import {
@@ -25,7 +26,6 @@ import {
   readAppPermissionsStatus,
   requestNativeBluetoothPermission,
   requestNativeLocationPermission,
-  setNativeLocationOptIn,
   subscribeAppPermissions,
   type AppPermissionItemStatus,
   type AppPermissionsSnapshot,
@@ -72,13 +72,52 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
     readAppPermissionsStatus()
   );
   const [deviceContext, setDeviceContext] = useState<DeviceContextState | null>(null);
-  const [optInBusy, setOptInBusy] = useState(false);
   const [capturingLocation, setCapturingLocation] = useState(false);
   const [locationResult, setLocationResult] = useState<OnDemandLocationResult | null>(null);
 
   const loadDeviceContext = useCallback(async () => {
     try {
       const ctx = await controlApiClient.getDeviceContext();
+      const latestPerms = readAppPermissionsStatus();
+      if (
+        latestPerms.isNativeAndroid &&
+        !latestPerms.location.granted &&
+        (ctx.locationPermissionGranted ||
+          (ctx.locationStatus !== 'PERMISSION_DENIED' &&
+            ctx.locationStatus !== 'PERMANENTLY_DENIED'))
+      ) {
+        const deniedStatus =
+          latestPerms.location.state === 'PERMANENTLY_DENIED'
+            ? 'PERMANENTLY_DENIED'
+            : 'PERMISSION_DENIED';
+        const synced = await controlApiClient.updateDeviceContext({
+          locationOptInEnabled: true,
+          locationPermissionGranted: false,
+          locationLabel: 'Lokasi tidak tersedia',
+          locationCoordinates: null,
+          locationStatus: deniedStatus,
+          locationStatusDetail: 'Izin lokasi Android ditolak atau dicabut.',
+          source: 'NONE',
+        });
+        setDeviceContext(synced);
+        return;
+      }
+      if (
+        latestPerms.isNativeAndroid &&
+        latestPerms.location.granted &&
+        (!ctx.locationPermissionGranted ||
+          ctx.locationStatus === 'PERMISSION_DENIED' ||
+          ctx.locationStatus === 'PERMANENTLY_DENIED')
+      ) {
+        const res = await captureOnDemandDeviceLocation(15_000);
+        setLocationResult(res);
+        await syncMandatoryDeviceLocationToBackend(res, {
+          permissionGranted: true,
+        });
+        const repaired = await controlApiClient.getDeviceContext();
+        setDeviceContext(repaired);
+        return;
+      }
       setDeviceContext(ctx);
     } catch {
       // Non-fatal in preview or pre-auth state
@@ -109,37 +148,19 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
     };
   }, [bridge, refresh]);
 
-  const optInEnabled = Boolean(deviceContext?.locationOptInEnabled);
-
-  const handleToggleOptIn = async (enabled: boolean) => {
-    setOptInBusy(true);
-    try {
-      if (!enabled) {
-        await disableLocationOptInAndClear();
-        setLocationResult(null);
-      } else {
-        setNativeLocationOptIn(true);
-        await controlApiClient.updateDeviceContext({
-          locationOptInEnabled: true,
-          locationPermissionGranted: snapshot.location.granted,
-        });
-      }
-      await loadDeviceContext();
-    } finally {
-      setOptInBusy(false);
-    }
-  };
-
   const handleCaptureLocationNow = async () => {
     setCapturingLocation(true);
     try {
       const res = await captureOnDemandDeviceLocation(15_000);
       setLocationResult(res);
-      setSnapshot(readAppPermissionsStatus());
-      if (res.ok && optInEnabled) {
-        await syncOptInDeviceLocationToBackend(res, true);
-        await loadDeviceContext();
-      }
+      const latestSnapshot = readAppPermissionsStatus();
+      setSnapshot(latestSnapshot);
+      await syncMandatoryDeviceLocationToBackend(res, {
+        permissionGranted: latestSnapshot.isNativeAndroid
+          ? latestSnapshot.location.granted
+          : res.ok || res.errorCode !== 'PERMISSION_DENIED',
+      });
+      await loadDeviceContext();
     } finally {
       setCapturingLocation(false);
     }
@@ -176,12 +197,12 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
     },
     {
       key: 'location',
-      title: isId ? 'Lokasi / GPS Perangkat (Opsional)' : 'Device Location / GPS (Optional)',
-      status: snapshot.location,
+      title: isId ? 'Lokasi / GPS Perangkat (Wajib)' : 'Device Location / GPS (Required)',
+      status: { ...snapshot.location, required: snapshot.isNativeAndroid },
       icon: MapPin,
       purpose: isId
-        ? 'Opsional & hanya diminta saat Anda menekan tombol. Tanpa background tracking dan tanpa fallback lokasi IP.'
-        : 'Optional and only requested when you tap the button. No background tracking and no IP location fallback.',
+        ? 'Wajib untuk verifikasi perangkat dan metadata lokasi pada notifikasi developer (on-demand tanpa background tracking).'
+        : 'Required for device verification and developer notifications (on-demand, no background tracking).',
       actionLabel: isId ? 'Minta Izin Lokasi / GPS' : 'Request Location / GPS',
       onRequest: () => {
         requestNativeLocationPermission();
@@ -332,7 +353,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
         })}
       </div>
 
-      {/* On-Demand GPS Diagnostic & Opt-In Privacy Control */}
+      {/* Mandatory On-Demand GPS Diagnostic */}
       <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1E293B] pb-3">
           <div className="space-y-1">
@@ -340,84 +361,89 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
               <LocateFixed className="h-4 w-4 text-cyan-400" />
               <h4 className="text-sm font-semibold text-[#F1F5F9]">
                 {isId
-                  ? 'GPS Perangkat On-Demand & Kontrol Privasi Lokasi'
-                  : 'On-Demand Device GPS & Location Privacy Control'}
+                  ? 'GPS Perangkat On-Demand & Kebijakan Lokasi Wajib'
+                  : 'On-Demand Device GPS & Mandatory Location Policy'}
               </h4>
             </div>
             <p className="text-xs text-[#94A3B8]">
               {isId
-                ? 'Lokasi perangkat hanya diambil satu kali saat Anda menekan tombol. Tanpa polling latar belakang dan tanpa mengganti lokasi gagal dengan IP.'
-                : 'Device location is only queried once on user request, with no background polling or silent IP geolocation fallback.'}
+                ? 'Lokasi wajib aktif secara default namun hanya diambil on-demand saat verifikasi/koneksi, tanpa polling latar belakang dan tanpa fallback IP.'
+                : 'Location policy is mandatory by default and queried on-demand during verification/connect only, with no background polling or IP fallback.'}
             </p>
           </div>
           <span
             className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold ${
-              optInEnabled
+              snapshot.location.granted || !snapshot.isNativeAndroid
                 ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                : 'border-slate-600/50 bg-slate-800/70 text-slate-300'
+                : 'border-rose-500/40 bg-rose-500/10 text-rose-300'
             }`}
           >
             <Lock className="h-3 w-3" />
-            {optInEnabled
-              ? isId
-                ? 'Opt-In Lokasi: AKTIF'
-                : 'Location Opt-In: ON'
+            {snapshot.isNativeAndroid
+              ? snapshot.location.granted
+                ? isId
+                  ? 'Kebijakan Wajib · Izin AKTIF'
+                  : 'Mandatory · Permission GRANTED'
+                : isId
+                  ? 'Kebijakan Wajib · Izin DIPERLUKAN'
+                  : 'Mandatory · Permission REQUIRED'
               : isId
-                ? 'Opt-In Lokasi: NONAKTIF (Default)'
-                : 'Location Opt-In: OFF (Default)'}
+                ? 'Kebijakan Lokasi: WAJIB'
+                : 'Location Policy: MANDATORY'}
           </span>
         </div>
 
-        <label className="flex items-start gap-3 rounded-lg border border-[#1E293B] bg-[#070B12]/70 p-3.5 cursor-pointer">
-          <input
-            type="checkbox"
-            disabled={optInBusy}
-            checked={optInEnabled}
-            onChange={(e) => void handleToggleOptIn(e.target.checked)}
-            className="mt-0.5 accent-emerald-500"
-          />
-          <div className="space-y-1 text-xs">
-            <span className="block font-semibold text-[#F1F5F9]">
-              {isId
-                ? 'Izinkan Label Kota/Wilayah Opsional Pada Konteks & Notifikasi (Opt-In)'
-                : 'Allow Optional City/Region Label in Device Context & Notifications (Opt-In)'}
-            </span>
-            <span className="block leading-relaxed text-[#94A3B8]">
-              {isId
-                ? 'Tujuan: membantu pemilik mengenali perangkat pada laporan aktivasi/rekoneksi. Data yang dikirim hanyalah nama kota/wilayah tersanitasi (TIDAK PERNAH mengirim koordinat GPS mentah). Mematikan opsi ini langsung menghapus cache lokasi.'
-                : 'Purpose: helps the owner identify the host device. Only a sanitized city/region label is sent (never raw GPS coordinates). Turning this off clears cached location immediately.'}
-            </span>
-          </div>
-        </label>
-
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-[#94A3B8]">
-            {isId ? 'Status konteks saat ini: ' : 'Current context label: '}
-            <span className="font-mono text-[#E2E8F0]">
-              {optInEnabled
-                ? deviceContext?.locationLabel || 'Lokasi tidak tersedia'
-                : isId
-                  ? 'Disembunyikan (Opt-In Nonaktif)'
-                  : 'Hidden (Opt-In Off)'}
-            </span>
+          <div className="space-y-0.5 text-xs text-[#94A3B8]">
+            <div>
+              {isId ? 'Status konteks saat ini: ' : 'Current context status: '}
+              <span className="font-mono text-[#E2E8F0]">
+                {deviceContext?.locationStatus === 'GEOCODING_FAILED'
+                  ? isId
+                    ? `Geocoding gagal (${deviceContext.locationCoordinates || 'koordinat tidak tersedia'})`
+                    : `Geocoding failed (${deviceContext.locationCoordinates || 'coordinates unavailable'})`
+                  : deviceContext?.locationStatus &&
+                      deviceContext.locationStatus !== 'AVAILABLE'
+                    ? `${deviceContext.locationStatus}: ${deviceContext.locationStatusDetail || deviceContext.locationLabel || 'Lokasi tidak tersedia'}`
+                    : deviceContext?.locationLabel || 'Lokasi tidak tersedia'}
+              </span>
+            </div>
+            {deviceContext?.locationCoordinates ? (
+              <div>
+                {isId ? 'Koordinat tersimpan: ' : 'Saved coordinates: '}
+                <span className="font-mono text-[#22D3EE]">{deviceContext.locationCoordinates}</span>
+              </div>
+            ) : null}
           </div>
-          <button
-            type="button"
-            disabled={capturingLocation}
-            onClick={() => void handleCaptureLocationNow()}
-            className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-50"
-          >
-            <LocateFixed className="h-3.5 w-3.5" />
-            <span>
-              {capturingLocation
-                ? isId
-                  ? 'Mengambil Sinyal GPS...'
-                  : 'Acquiring GPS Fix...'
-                : isId
-                  ? 'Ambil Lokasi GPS Sekarang'
-                  : 'Capture GPS Location Now'}
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {snapshot.isNativeAndroid && (
+              <button
+                type="button"
+                onClick={() => openDeviceLocationSettings()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#334155] bg-[#162033] px-3 py-2 text-xs font-semibold text-[#CBD5E1] transition hover:border-cyan-500/40"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>{isId ? 'Setelan GPS' : 'GPS Settings'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={capturingLocation}
+              onClick={() => void handleCaptureLocationNow()}
+              className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 disabled:opacity-50"
+            >
+              <LocateFixed className="h-3.5 w-3.5" />
+              <span>
+                {capturingLocation
+                  ? isId
+                    ? 'Mengambil Sinyal GPS...'
+                    : 'Acquiring GPS Fix...'
+                  : isId
+                    ? 'Ambil Lokasi GPS Sekarang'
+                    : 'Capture GPS Location Now'}
+              </span>
+            </button>
+          </div>
         </div>
 
         {locationResult ? (
@@ -431,10 +457,17 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
               </p>
               <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 text-[#CBD5E1]">
                 <p>
-                  {isId ? 'Wilayah: ' : 'Region: '}
+                  {isId ? 'Wilayah/Alamat: ' : 'Region/Address: '}
                   <span className="font-semibold text-[#F1F5F9]">
                     {locationResult.cityRegionLabel ||
-                      (isId ? 'Sinyal GPS valid (nama kota offline)' : 'Valid GPS fix (offline city lookup)')}
+                      (isId ? 'Geocoding gagal (nama wilayah/alamat tidak tersedia)' : 'Geocoding failed (address unavailable)')}
+                  </span>
+                </p>
+                <p>
+                  {isId ? 'Koordinat GPS: ' : 'GPS Coordinates: '}
+                  <span className="font-mono text-[#22D3EE]">
+                    {formatLocationCoordinates(locationResult.latitude, locationResult.longitude) ||
+                      (isId ? 'Tidak valid' : 'Invalid')}
                   </span>
                 </p>
                 <p>
@@ -452,13 +485,6 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
                   <span className="font-mono">{Math.round(locationResult.ageMs / 1000)} dtk</span>
                 </p>
               </div>
-              {!optInEnabled ? (
-                <p className="text-[11px] text-amber-300">
-                  {isId
-                    ? 'Catatan: hasil ini hanya ditampilkan lokal di layar dan TIDAK disimpan ke konteks notifikasi karena Opt-In Lokasi sedang nonaktif.'
-                    : 'Note: kept local only because Location Opt-In is OFF.'}
-                </p>
-              ) : null}
             </div>
           ) : (
             <div className="rounded-lg border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs space-y-2">

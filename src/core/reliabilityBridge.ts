@@ -105,11 +105,15 @@ export interface NativeSystemReliabilityBridge {
   openUnknownSourcesSettings?(): boolean;
   getPermissionsStatusJson?(): string;
   requestLocationPermission?(): void;
+  openLocationSourceSettings?(): void;
   requestOnDemandLocation?(timeoutMs: number): void;
   setLocationOptInEnabled?(enabled: boolean): string;
   clearCachedLocation?(): string;
   pickMigrationFile?(): void;
   exportMigrationFile?(fileName: string, contentJson: string): void;
+  beginMigrationExport?(transferId: string, fileName: string): boolean;
+  appendMigrationExportChunk?(transferId: string, chunk: string): boolean;
+  commitMigrationExport?(transferId: string): boolean;
   requestBluetoothPermission?(): void;
 }
 
@@ -879,7 +883,7 @@ export function getDefaultPermissionsSnapshot(
     location: {
       state: isNativeAndroid ? 'NOT_REQUESTED' : 'UNAVAILABLE',
       granted: false,
-      required: false,
+      required: true,
       fineGranted: false,
       coarseGranted: false,
     },
@@ -925,6 +929,12 @@ export function requestNativeLocationPermission(): void {
   }
 }
 
+export function openNativeLocationSourceSettings(): void {
+  if (typeof window !== 'undefined') {
+    window.__CuyaraCoreSystemBridge?.openLocationSourceSettings?.();
+  }
+}
+
 export function requestNativeBluetoothPermission(): void {
   if (typeof window !== 'undefined') {
     window.__CuyaraCoreSystemBridge?.requestBluetoothPermission?.();
@@ -946,10 +956,52 @@ const migrationFilePickSubscribers = new Set<(payload: NativeMigrationFilePickRe
 const migrationFileSaveSubscribers = new Set<(payload: NativeMigrationFileSaveResult) => void>();
 const onDemandLocationSubscribers = new Set<(payload: Record<string, unknown>) => void>();
 
+const migrationPickChunkBuffers = new Map<
+  string,
+  { fileName: string; sizeBytes: number; totalChunks: number; chunks: string[] }
+>();
+
 function ensureMigrationPickDispatcher(): void {
   if (typeof window === 'undefined') return;
   window.__cuyaraOnMigrationFilePicked = (payload) => {
     migrationFilePickSubscribers.forEach((cb) => cb(payload));
+  };
+  const win = window as unknown as Record<string, ((p: Record<string, unknown>) => void) | undefined>;
+  win.__cuyaraOnMigrationFilePickedChunkStart = (payload) => {
+    const id = String(payload?.transferId ?? '');
+    if (!id) return;
+    migrationPickChunkBuffers.set(id, {
+      fileName: String(payload?.fileName ?? 'migration.cuyara.mig.enc'),
+      sizeBytes: typeof payload?.sizeBytes === 'number' ? payload.sizeBytes : 0,
+      totalChunks: typeof payload?.totalChunks === 'number' ? payload.totalChunks : 1,
+      chunks: [],
+    });
+  };
+  win.__cuyaraOnMigrationFilePickedChunkData = (payload) => {
+    const id = String(payload?.transferId ?? '');
+    const entry = id ? migrationPickChunkBuffers.get(id) : undefined;
+    const idx = typeof payload?.index === 'number' ? payload.index : -1;
+    if (entry && idx >= 0 && typeof payload?.chunk === 'string') {
+      entry.chunks[idx] = payload.chunk;
+    }
+  };
+  win.__cuyaraOnMigrationFilePickedChunkEnd = (payload) => {
+    const id = String(payload?.transferId ?? '');
+    const entry = id ? migrationPickChunkBuffers.get(id) : undefined;
+    if (id) migrationPickChunkBuffers.delete(id);
+    if (!entry) return;
+    const fullText = entry.chunks.join('');
+    const assembled: NativeMigrationFilePickResult = {
+      ok: fullText.length > 0,
+      cancelled: false,
+      fileName: entry.fileName,
+      sizeBytes: entry.sizeBytes || fullText.length,
+      contentText: fullText,
+      ...(fullText.length === 0
+        ? { errorCode: 'EMPTY_FILE', errorMessage: 'Berkas yang dipilih kosong (0 byte).' }
+        : {}),
+    };
+    migrationFilePickSubscribers.forEach((cb) => cb(assembled));
   };
 }
 
@@ -1036,16 +1088,41 @@ export function exportNativeMigrationFile(
       resolve(payload);
     };
     migrationFileSaveSubscribers.add(onSaved);
-    window.__CuyaraCoreSystemBridge?.exportMigrationFile?.(fileName, contentJson);
+    const bridge = window.__CuyaraCoreSystemBridge;
+    const CHUNK_SIZE = 65536;
+    if (
+      contentJson.length > CHUNK_SIZE &&
+      typeof bridge?.beginMigrationExport === 'function' &&
+      typeof bridge?.appendMigrationExportChunk === 'function' &&
+      typeof bridge?.commitMigrationExport === 'function'
+    ) {
+      const transferId = `exp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      let chunkOk = bridge.beginMigrationExport(transferId, fileName);
+      for (let offset = 0; chunkOk && offset < contentJson.length; offset += CHUNK_SIZE) {
+        chunkOk = bridge.appendMigrationExportChunk(
+          transferId,
+          contentJson.slice(offset, offset + CHUNK_SIZE)
+        );
+      }
+      if (chunkOk && bridge.commitMigrationExport(transferId)) {
+        return;
+      }
+      window.clearTimeout(timer);
+      migrationFileSaveSubscribers.delete(onSaved);
+      resolve({
+        ok: false,
+        errorCode: 'FILE_TOO_LARGE',
+        errorMessage: 'Gagal mengirim data ekspor terpecah ke bridge penyimpanan Android.',
+      });
+      return;
+    }
+    bridge?.exportMigrationFile?.(fileName, contentJson);
   });
 }
 
-export function setNativeLocationOptIn(enabled: boolean): void {
+export function setNativeLocationOptIn(_enabled: boolean): void {
   if (typeof window !== 'undefined') {
-    window.__CuyaraCoreSystemBridge?.setLocationOptInEnabled?.(enabled);
-    if (!enabled) {
-      window.__CuyaraCoreSystemBridge?.clearCachedLocation?.();
-    }
+    window.__CuyaraCoreSystemBridge?.setLocationOptInEnabled?.(true);
   }
 }
 

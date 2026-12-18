@@ -170,6 +170,20 @@ export interface WhatsAppPrivacyStatusSnapshot {
 
 export type ThermalState = 'NORMAL' | 'MODERATE' | 'HIGH' | 'CRITICAL';
 
+export type DeviceLocationStatus =
+  | 'AVAILABLE'
+  | 'OPT_IN_DISABLED'
+  | 'PERMISSION_DENIED'
+  | 'PERMANENTLY_DENIED'
+  | 'GPS_DISABLED'
+  | 'GEOCODING_FAILED'
+  | 'TIMEOUT'
+  | 'UNAVAILABLE'
+  | 'STALE_LOCATION'
+  | 'INVALID_COORDINATES'
+  | 'UNSUPPORTED'
+  | 'NOT_CAPTURED';
+
 export type AndroidThermalStatus =
   | 'NONE'
   | 'LIGHT'
@@ -236,7 +250,10 @@ export interface AutoReadStoryConfig {
   reconnectNotifyDeveloperNumber?: string;
   additionalOwnerNumbers?: AdditionalOwnerRecipient[];
   nativeInteractiveEnabled?: boolean;
+  nativeInteractivePolicyVersion?: number;
+  nativePollMenuEnabled?: boolean;
   nativeQuickReplyTestEnabled?: boolean;
+  locationRequired?: boolean;
   locationOptInEnabled?: boolean;
 }
 

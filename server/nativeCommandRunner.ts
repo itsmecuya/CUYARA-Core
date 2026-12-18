@@ -23,6 +23,8 @@ export interface AndroidNativeHostBridge {
   renderAudioCardPngJson?: (paramsJson: string) => string;
   convertImageFormatJson?: (paramsJson: string) => string;
   compositeQrLogoJson?: (paramsJson: string) => string;
+  getHostLocationStatusJson?: () => string;
+  startOnDemandLocationJob?: (timeoutMs: number) => string;
   notifyServerListening?: (port: number) => void;
   notifyServerError?: (message: string) => void;
 }
@@ -290,5 +292,177 @@ export async function runMediaCommand(
   return {
     stdout: String(res.stdout ?? ''),
     stderr: String(res.stderr ?? ''),
+  };
+}
+
+export interface AndroidHostLocationCaptureOutcome {
+  availableOnHost: boolean;
+  permissionGranted: boolean;
+  ok: boolean;
+  cityRegionLabel: string | null;
+  coordinatesLabel: string | null;
+  errorCode:
+    | 'PERMISSION_DENIED'
+    | 'PERMANENTLY_DENIED'
+    | 'GPS_DISABLED'
+    | 'TIMEOUT'
+    | 'UNAVAILABLE'
+    | 'GEOCODING_FAILED'
+    | 'NONE';
+  errorMessage: string | null;
+}
+
+export function getAndroidHostLocationStatus(): {
+  availableOnHost: boolean;
+  permissionGranted: boolean;
+  optInEnabled: boolean;
+} {
+  const host = getAndroidHostBridge();
+  if (!host || typeof host.getHostLocationStatusJson !== 'function') {
+    return { availableOnHost: false, permissionGranted: false, optInEnabled: false };
+  }
+  try {
+    const parsed = JSON.parse(host.getHostLocationStatusJson() || '{}') as {
+      permissionGranted?: boolean;
+      optInEnabled?: boolean;
+    };
+    return {
+      availableOnHost: true,
+      permissionGranted: Boolean(parsed.permissionGranted),
+      optInEnabled: Boolean(parsed.optInEnabled),
+    };
+  } catch {
+    return { availableOnHost: false, permissionGranted: false, optInEnabled: false };
+  }
+}
+
+export async function captureAndroidHostLocationOnDemand(
+  timeoutMs = 7000
+): Promise<AndroidHostLocationCaptureOutcome> {
+  const host = getAndroidHostBridge();
+  if (
+    !host ||
+    typeof host.startOnDemandLocationJob !== 'function' ||
+    typeof host.pollJobResult !== 'function'
+  ) {
+    return {
+      availableOnHost: false,
+      permissionGranted: false,
+      ok: false,
+      cityRegionLabel: null,
+      coordinatesLabel: null,
+      errorCode: 'NONE',
+      errorMessage: null,
+    };
+  }
+
+  const boundedTimeoutMs = Math.max(5_000, Math.min(20_000, Math.round(timeoutMs)));
+  let jobId = '';
+  try {
+    const startRaw = host.startOnDemandLocationJob(boundedTimeoutMs);
+    const parsed = JSON.parse(startRaw || '{}') as { jobId?: string; error?: string };
+    if (parsed.error || !parsed.jobId) {
+      return {
+        availableOnHost: true,
+        permissionGranted: false,
+        ok: false,
+        cityRegionLabel: null,
+        coordinatesLabel: null,
+        errorCode: 'UNAVAILABLE',
+        errorMessage: parsed.error || 'Gagal memulai pengambilan lokasi on-demand.',
+      };
+    }
+    jobId = String(parsed.jobId).trim();
+  } catch (err) {
+    return {
+      availableOnHost: true,
+      permissionGranted: false,
+      ok: false,
+      cityRegionLabel: null,
+      coordinatesLabel: null,
+      errorCode: 'UNAVAILABLE',
+      errorMessage: err instanceof Error ? err.message : 'Gagal memulai job lokasi Android.',
+    };
+  }
+
+  const deadline = Date.now() + boundedTimeoutMs + 2500;
+  while (Date.now() < deadline) {
+    try {
+      const pollRaw = host.pollJobResult(jobId);
+      const status = JSON.parse(pollRaw || '{}') as HostJobStatus;
+      if (status.status === 'COMPLETED' || status.status === 'FAILED') {
+        const locJson = JSON.parse(status.stdout || '{}') as {
+          ok?: boolean;
+          cityRegionLabel?: unknown;
+          coordinatesLabel?: unknown;
+          errorCode?: unknown;
+          errorMessage?: unknown;
+        };
+        if (locJson.ok === true) {
+          const city =
+            typeof locJson.cityRegionLabel === 'string' && locJson.cityRegionLabel.trim()
+              ? locJson.cityRegionLabel.trim()
+              : null;
+          const coords =
+            typeof locJson.coordinatesLabel === 'string' && locJson.coordinatesLabel.trim()
+              ? locJson.coordinatesLabel.trim()
+              : null;
+          return {
+            availableOnHost: true,
+            permissionGranted: true,
+            ok: Boolean(coords),
+            cityRegionLabel: city,
+            coordinatesLabel: coords,
+            errorCode: city ? 'NONE' : 'GEOCODING_FAILED',
+            errorMessage: city
+              ? null
+              : 'Geocoding gagal atau perangkat offline saat menerjemahkan nama wilayah/alamat',
+          };
+        }
+        const rawCode = String(locJson.errorCode ?? 'UNAVAILABLE').toUpperCase();
+        const errCode: AndroidHostLocationCaptureOutcome['errorCode'] =
+          rawCode === 'PERMISSION_DENIED' ||
+          rawCode === 'PERMANENTLY_DENIED' ||
+          rawCode === 'GPS_DISABLED' ||
+          rawCode === 'TIMEOUT'
+            ? (rawCode as AndroidHostLocationCaptureOutcome['errorCode'])
+            : 'UNAVAILABLE';
+        const permGranted =
+          errCode !== 'PERMISSION_DENIED' && errCode !== 'PERMANENTLY_DENIED';
+        return {
+          availableOnHost: true,
+          permissionGranted: permGranted,
+          ok: false,
+          cityRegionLabel: null,
+          coordinatesLabel: null,
+          errorCode: errCode,
+          errorMessage:
+            typeof locJson.errorMessage === 'string' && locJson.errorMessage.trim()
+              ? locJson.errorMessage.trim()
+              : 'Gagal mengambil lokasi perangkat.',
+        };
+      }
+    } catch {
+      return {
+        availableOnHost: true,
+        permissionGranted: false,
+        ok: false,
+        cityRegionLabel: null,
+        coordinatesLabel: null,
+        errorCode: 'UNAVAILABLE',
+        errorMessage: 'Respons lokasi Android tidak valid.',
+      };
+    }
+    await delayMs(60);
+  }
+
+  return {
+    availableOnHost: true,
+    permissionGranted: true,
+    ok: false,
+    cityRegionLabel: null,
+    coordinatesLabel: null,
+    errorCode: 'TIMEOUT',
+    errorMessage: 'Waktu pengambilan lokasi perangkat habis (timeout).',
   };
 }

@@ -222,7 +222,7 @@ class MainActivity : AppCompatActivity() {
 
         reliabilityManager = BackgroundReliabilityManager(applicationContext, storageLayout)
         reliabilityManager.ensureNotificationChannel()
-        onDemandLocationProvider = OnDemandLocationProvider(this)
+        onDemandLocationProvider = OnDemandLocationProvider(applicationContext, this)
 
         appUpdateManager = AppUpdateManager(applicationContext) { progressJson ->
             if (::systemBridge.isInitialized) {
@@ -315,7 +315,8 @@ class MainActivity : AppCompatActivity() {
             onRequestBluetoothPermission = { requestBluetoothPermissionsOrSettings() },
             onPickMigrationFile = { launchNativeMigrationFilePicker() },
             onExportMigrationFile = { fileName, contentJson -> launchNativeMigrationFileExporter(fileName, contentJson) },
-            onRequestOnDemandLocation = { timeoutMs -> requestOnDemandLocationCapture(timeoutMs) }
+            onRequestOnDemandLocation = { timeoutMs -> requestOnDemandLocationCapture(timeoutMs) },
+            onOpenLocationSettings = { reliabilityManager.openLocationSourceSettings(this) }
         )
         webView.addJavascriptInterface(systemBridge, SystemReliabilityBridge.JS_INTERFACE_NAME)
 
@@ -698,6 +699,10 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 val text = String(rawBytes, Charsets.UTF_8).removePrefix("\uFEFF")
+                if (text.length > 96_000 && ::systemBridge.isInitialized) {
+                    systemBridge.dispatchMigrationFilePickedChunkedToWeb(displayName, rawBytes.size, text)
+                    return@execute
+                }
                 resultJson.put("ok", true)
                 resultJson.put("cancelled", false)
                 resultJson.put("fileName", displayName)
@@ -805,11 +810,27 @@ class MainActivity : AppCompatActivity() {
         if (!::onDemandLocationProvider.isInitialized) return
         onDemandLocationProvider.captureSingleFix(timeoutMs) { resultJson ->
             if (isFinishing || isDestroyed) return@captureSingleFix
-            if (resultJson.optBoolean("ok", false) && reliabilityManager.isLocationOptInEnabled()) {
-                val cityLabel = resultJson.optString("cityRegionLabel", "").trim()
-                val precision = resultJson.optString("precisionLevel", "")
-                if (cityLabel.isNotEmpty() && cityLabel != "null") {
-                    reliabilityManager.saveOptInLocationLabel(cityLabel, precision)
+            if (reliabilityManager.isLocationOptInEnabled()) {
+                if (resultJson.optBoolean("ok", false)) {
+                    val cityLabel = resultJson.optString("cityRegionLabel", "").trim()
+                        .takeUnless { it.isEmpty() || it == "null" }
+                    val coordsLabel = resultJson.optString("coordinatesLabel", "").trim()
+                        .takeUnless { it.isEmpty() || it == "null" }
+                    val precision = resultJson.optString("precisionLevel", "")
+                    val locStatus = if (cityLabel != null) "AVAILABLE" else "GEOCODING_FAILED"
+                    val locDetail = if (cityLabel != null) null else "Geocoding gagal atau perangkat offline saat menerjemahkan alamat"
+                    reliabilityManager.saveOptInLocationDetails(
+                        cityRegionLabel = cityLabel,
+                        coordinatesLabel = coordsLabel,
+                        precisionLevel = precision,
+                        locationStatus = locStatus,
+                        statusDetail = locDetail
+                    )
+                } else {
+                    reliabilityManager.recordOptInLocationFailure(
+                        resultJson.optString("errorCode", "UNAVAILABLE"),
+                        resultJson.optString("errorMessage", "Gagal mengambil lokasi perangkat.")
+                    )
                 }
             }
             if (::systemBridge.isInitialized) {
@@ -889,7 +910,7 @@ class MainActivity : AppCompatActivity() {
                 put("granted", locationGranted)
                 put("fineGranted", fineGranted)
                 put("coarseGranted", coarseGranted)
-                put("required", false)
+                put("required", true)
             })
             put("bluetooth", JSONObject().apply {
                 put("state", bluetoothState)

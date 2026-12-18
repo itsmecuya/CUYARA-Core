@@ -267,7 +267,7 @@ export class RuntimeIntelligenceService {
   private currentDiagnosisStatus: RuntimeHealthDiagnosisStatus | null = null;
   private previousDiagnosisStatus: RuntimeHealthDiagnosisStatus | null = null;
   private diagnosisChangedAtMs = 0;
-  private readonly resourceOverrideForTests?: () => Partial<RuntimeResourceMetrics>;
+  private resourceOverrideForTests?: () => Partial<RuntimeResourceMetrics>;
 
   constructor(
     storageRootDir: string,
@@ -306,6 +306,11 @@ export class RuntimeIntelligenceService {
 
   setHooks(partialHooks: Partial<RuntimeIntelligenceHooks>): void {
     this.hooks = { ...this.hooks, ...partialHooks };
+  }
+
+  /** Test-only hook to stabilize host OS RAM/CPU metrics while keeping real V8 heap measurements intact. */
+  setResourceOverrideForTests(override?: () => Partial<RuntimeResourceMetrics>): void {
+    this.resourceOverrideForTests = override;
   }
 
   private createEmptyAccountState(): PersistedAccountIsolationState {
@@ -650,21 +655,42 @@ export class RuntimeIntelligenceService {
     const highTriggers: string[] = [];
     const elevatedTriggers: string[] = [];
 
-    if (osFreeRatio < 0.08) criticalTriggers.push(`osFreeRatio=${round1(osFreeRatio * 100)}%`);
-    else if (osFreeRatio < 0.14) highTriggers.push(`osFreeRatio=${round1(osFreeRatio * 100)}%`);
-    else if (osFreeRatio < 0.22) elevatedTriggers.push(`osFreeRatio=${round1(osFreeRatio * 100)}%`);
+    const ramCriticallyCorroborated =
+      resources.osFreeRamMb < 160 ||
+      heapRatio > 0.78 ||
+      (resources.osFreeRamMb < 256 &&
+        (resources.eventLoopLagMs > 180 || resources.cpuPercent > 80));
+    if (osFreeRatio < 0.08 && ramCriticallyCorroborated) {
+      criticalTriggers.push(`osFreeRatio=${round1(osFreeRatio * 100)}%`);
+    } else if (osFreeRatio < 0.14) {
+      highTriggers.push(`osFreeRatio=${round1(osFreeRatio * 100)}%`);
+    } else if (osFreeRatio < 0.22) {
+      elevatedTriggers.push(`osFreeRatio=${round1(osFreeRatio * 100)}%`);
+    }
 
     if (heapRatio > 0.9) criticalTriggers.push(`heap=${round1(heapRatio * 100)}%`);
     else if (heapRatio > 0.8) highTriggers.push(`heap=${round1(heapRatio * 100)}%`);
     else if (heapRatio > 0.7) elevatedTriggers.push(`heap=${round1(heapRatio * 100)}%`);
 
-    if (resources.eventLoopLagMs > 300) criticalTriggers.push(`eventLoopLag=${resources.eventLoopLagMs}ms`);
-    else if (resources.eventLoopLagMs > 180) highTriggers.push(`eventLoopLag=${resources.eventLoopLagMs}ms`);
-    else if (resources.eventLoopLagMs > 90) elevatedTriggers.push(`eventLoopLag=${resources.eventLoopLagMs}ms`);
+    const memoryPressuredForLagOrCpu = resources.osFreeRamMb < 256 || heapRatio > 0.78;
+    if (
+      resources.eventLoopLagMs > 1500 ||
+      (resources.eventLoopLagMs > 300 && memoryPressuredForLagOrCpu)
+    ) {
+      criticalTriggers.push(`eventLoopLag=${resources.eventLoopLagMs}ms`);
+    } else if (resources.eventLoopLagMs > 180) {
+      highTriggers.push(`eventLoopLag=${resources.eventLoopLagMs}ms`);
+    } else if (resources.eventLoopLagMs > 90) {
+      elevatedTriggers.push(`eventLoopLag=${resources.eventLoopLagMs}ms`);
+    }
 
-    if (resources.cpuPercent > 90) criticalTriggers.push(`cpu=${resources.cpuPercent}%`);
-    else if (resources.cpuPercent > 80) highTriggers.push(`cpu=${resources.cpuPercent}%`);
-    else if (resources.cpuPercent > 65) elevatedTriggers.push(`cpu=${resources.cpuPercent}%`);
+    if (resources.cpuPercent > 90 && memoryPressuredForLagOrCpu) {
+      criticalTriggers.push(`cpu=${resources.cpuPercent}%`);
+    } else if (resources.cpuPercent > 80) {
+      highTriggers.push(`cpu=${resources.cpuPercent}%`);
+    } else if (resources.cpuPercent > 65) {
+      elevatedTriggers.push(`cpu=${resources.cpuPercent}%`);
+    }
 
     if (queueSummary.backloggedQueues.length > 0) {
       elevatedTriggers.push(`backlogs=${queueSummary.backloggedQueues.length}`);

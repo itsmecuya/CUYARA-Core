@@ -20,6 +20,9 @@ import type {
   ConfigMigrationApplySummary,
   ConfigMigrationExportResult,
   ConfigMigrationPreviewReport,
+  FullMigrationExportResult,
+  FullMigrationPreviewReport,
+  FullMigrationRestoreResult,
   MigrationConflictStrategy,
   MigrationSectionId,
   WhatsAppSessionTransferExportResult,
@@ -66,7 +69,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
   onSyncConfigState,
 }) => {
   const isId = language === 'id';
-  const [subMode, setSubMode] = useState<'export' | 'import' | 'session'>('export');
+  const [subMode, setSubMode] = useState<'full' | 'export' | 'import' | 'session'>('full');
   const useNativePicker = hasNativeMigrationFilePicker();
   const useNativeExporter = hasNativeMigrationFileExporter();
 
@@ -128,6 +131,29 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
   } | null>(null);
   const [sessionImportResult, setSessionImportResult] =
     useState<WhatsAppSessionTransferImportResult | null>(null);
+
+  // Unified Full Migration state (.cuyara.full.enc: multi-bot config + WA sessions)
+  const [fullExportPass, setFullExportPass] = useState('');
+  const [fullExportConfirmPass, setFullExportConfirmPass] = useState('');
+  const [fullExportConfirmed, setFullExportConfirmed] = useState(false);
+  const [fullExporting, setFullExporting] = useState(false);
+  const [fullExportError, setFullExportError] = useState<string | null>(null);
+  const [fullExportResult, setFullExportResult] = useState<FullMigrationExportResult | null>(null);
+  const [fullSaveNotice, setFullSaveNotice] = useState<string | null>(null);
+
+  const [fullImportText, setFullImportText] = useState('');
+  const [fullFileName, setFullFileName] = useState<string | null>(null);
+  const [fullFileSizeBytes, setFullFileSizeBytes] = useState<number | null>(null);
+  const [pickingFullFile, setPickingFullFile] = useState(false);
+  const [fullImportPass, setFullImportPass] = useState('');
+  const [fullImportConfirmed, setFullImportConfirmed] = useState(false);
+  const [fullPreviewing, setFullPreviewing] = useState(false);
+  const [fullImporting, setFullImporting] = useState(false);
+  const [fullImportError, setFullImportError] = useState<{ title: string; message: string } | null>(
+    null
+  );
+  const [fullPreviewReport, setFullPreviewReport] = useState<FullMigrationPreviewReport | null>(null);
+  const [fullRestoreResult, setFullRestoreResult] = useState<FullMigrationRestoreResult | null>(null);
 
   const toggleExportSection = (id: MigrationSectionId) => {
     setExportSections((prev) =>
@@ -527,6 +553,24 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
     if (!file) return;
     setSessionImportError(null);
     setSessionImportResult(null);
+    if (file.size === 0) {
+      setSessionFileName(file.name);
+      setSessionFileSizeBytes(0);
+      setSessionImportError({
+        title: isId ? 'Berkas Rusak atau Kosong' : 'Corrupt or Empty File',
+        message: isId ? 'Berkas sesi yang dipilih berukuran 0 byte.' : 'Selected session file is empty (0 bytes).',
+      });
+      return;
+    }
+    if (file.size > MAX_MIGRATION_BYTES) {
+      setSessionImportError({
+        title: isId ? 'Berkas Terlalu Besar' : 'File Too Large',
+        message: isId
+          ? `Ukuran berkas sesi melebihi batas 16 MB (${formatBytesLabel(file.size)}).`
+          : `Session file exceeds 16 MB limit (${formatBytesLabel(file.size)}).`,
+      });
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
@@ -595,6 +639,199 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
       });
     } finally {
       setSessionImporting(false);
+    }
+  };
+
+  const handleFullExportSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFullExportError(null);
+    setFullSaveNotice(null);
+    if (!fullExportConfirmed) {
+      setFullExportError(
+        isId
+          ? 'Centang konfirmasi pemilik sebelum mengekspor arsip migrasi penuh.'
+          : 'Confirm owner consent before exporting full migration archive.'
+      );
+      return;
+    }
+    const passErr = validateMigrationPassphrase(fullExportPass, fullExportConfirmPass, true);
+    if (passErr) {
+      setFullExportError(passErr);
+      return;
+    }
+    setFullExporting(true);
+    try {
+      const res = await controlApiClient.exportFullMigration({
+        passphrase: fullExportPass,
+        ownerConfirmed: true,
+      });
+      setFullExportResult(res);
+      setFullExportPass('');
+      setFullExportConfirmPass('');
+      await saveExportFile(
+        res.fileName,
+        JSON.stringify(res.envelope, null, 2),
+        setFullSaveNotice,
+        setFullExportError
+      );
+    } catch (err) {
+      setFullExportError(
+        err instanceof Error ? err.message : 'Gagal mengekspor arsip migrasi penuh.'
+      );
+    } finally {
+      setFullExporting(false);
+    }
+  };
+
+  const handlePickNativeFullFile = async () => {
+    setPickingFullFile(true);
+    setFullImportError(null);
+    try {
+      const res = await pickNativeMigrationFile();
+      if (res.cancelled) return;
+      if (!res.ok || typeof res.contentText !== 'string') {
+        const classified = classifyMigrationError({
+          code: res.errorCode || 'FILE_READ_ERROR',
+          message: res.errorMessage || 'Gagal membaca berkas migrasi penuh.',
+        });
+        setFullImportError({
+          title: isId ? classified.titleId : classified.titleEn,
+          message: classified.message,
+        });
+        return;
+      }
+      setFullFileName(res.fileName || 'backup.cuyara.full.enc');
+      setFullFileSizeBytes(
+        typeof res.sizeBytes === 'number' ? res.sizeBytes : res.contentText.length
+      );
+      setFullImportText(res.contentText);
+      setFullPreviewReport(null);
+      setFullRestoreResult(null);
+    } finally {
+      setPickingFullFile(false);
+    }
+  };
+
+  const handleFullFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setFullImportError(null);
+    setFullPreviewReport(null);
+    setFullRestoreResult(null);
+    if (file.size === 0) {
+      setFullImportError({
+        title: isId ? 'Berkas Kosong' : 'Empty File',
+        message: isId ? 'Berkas berukuran 0 byte.' : 'Selected file is empty (0 bytes).',
+      });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setFullFileName(file.name);
+        setFullFileSizeBytes(file.size);
+        setFullImportText(reader.result);
+      }
+    };
+    reader.readAsText(file, 'UTF-8');
+  };
+
+  const handleFullPreview = async () => {
+    setFullImportError(null);
+    setFullRestoreResult(null);
+    if (!fullImportConfirmed) {
+      setFullImportError({
+        title: isId ? 'Konfirmasi Diperlukan' : 'Confirmation Required',
+        message: isId
+          ? 'Centang pernyataan konfirmasi pemilik terlebih dahulu.'
+          : 'Confirm owner acknowledgement first.',
+      });
+      return;
+    }
+    const { parsed, error, errorCode } = extractMigrationEnvelopeFromText(fullImportText);
+    if (error || !parsed) {
+      const classified = classifyMigrationError({ code: errorCode || 'CORRUPT_FILE', message: error });
+      setFullImportError({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
+      return;
+    }
+    if (fullImportPass.length < 8) {
+      setFullImportError({
+        title: isId ? 'Passphrase Diperlukan' : 'Passphrase Required',
+        message: isId ? 'Passphrase minimal 8 karakter.' : 'Passphrase must be at least 8 characters.',
+      });
+      return;
+    }
+    setFullPreviewing(true);
+    try {
+      const report = await controlApiClient.previewFullMigration({
+        envelope: parsed,
+        passphrase: fullImportPass,
+        ownerConfirmed: true,
+      });
+      setFullPreviewReport(report);
+    } catch (err) {
+      const classified = classifyMigrationError(err);
+      setFullImportError({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
+    } finally {
+      setFullPreviewing(false);
+    }
+  };
+
+  const handleFullImportSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFullImportError(null);
+    if (!fullImportConfirmed) {
+      setFullImportError({
+        title: isId ? 'Konfirmasi Diperlukan' : 'Confirmation Required',
+        message: isId
+          ? 'Centang pernyataan konfirmasi pemilik terlebih dahulu.'
+          : 'Confirm owner acknowledgement first.',
+      });
+      return;
+    }
+    const { parsed, error, errorCode } = extractMigrationEnvelopeFromText(fullImportText);
+    if (error || !parsed) {
+      const classified = classifyMigrationError({ code: errorCode || 'CORRUPT_FILE', message: error });
+      setFullImportError({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
+      return;
+    }
+    if (fullImportPass.length < 8) {
+      setFullImportError({
+        title: isId ? 'Passphrase Diperlukan' : 'Passphrase Required',
+        message: isId ? 'Passphrase minimal 8 karakter.' : 'Passphrase must be at least 8 characters.',
+      });
+      return;
+    }
+    setFullImporting(true);
+    try {
+      const res = await controlApiClient.importFullMigration({
+        envelope: parsed,
+        passphrase: fullImportPass,
+        ownerConfirmed: true,
+        autoReconnect: true,
+      });
+      setFullRestoreResult(res);
+      setFullImportPass('');
+      if (onSyncConfigState) {
+        await onSyncConfigState();
+      }
+    } catch (err) {
+      const classified = classifyMigrationError(err);
+      setFullImportError({
+        title: isId ? classified.titleId : classified.titleEn,
+        message: classified.message,
+      });
+    } finally {
+      setFullImporting(false);
     }
   };
 
@@ -675,6 +912,18 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
         <div className="mt-4 flex flex-wrap gap-1 rounded-lg border border-[#1E293B] bg-[#070B12] p-1 text-xs w-fit">
           <button
             type="button"
+            onClick={() => setSubMode('full')}
+            className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-semibold whitespace-nowrap transition-colors ${
+              subMode === 'full'
+                ? 'bg-[#8B5CF6] text-white'
+                : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+            }`}
+          >
+            <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{isId ? 'Migrasi Penuh (Sesi + Konfig)' : 'Full Migration (Session + Config)'}</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setSubMode('export')}
             className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-semibold whitespace-nowrap transition-colors ${
               subMode === 'export'
@@ -711,6 +960,254 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
           </button>
         </div>
       </CoreCard>
+
+      {/* FULL MIGRATION FLOW (MULTI-BOT CONFIG + WHATSAPP SESSIONS) */}
+      {subMode === 'full' && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <CoreCard>
+            <CoreSectionHeader
+              title={isId ? 'Ekspor Penuh (.cuyara.full.enc)' : 'Full Export (.cuyara.full.enc)'}
+              subtitle={
+                isId
+                  ? 'Ekspor konfigurasi global, seluruh bot, fitur masing-masing bot, dan sesi WhatsApp multi-device dalam satu arsip terenkripsi AES-256-GCM + gzip.'
+                  : 'Export global config, all bots, per-bot features, and WhatsApp sessions in one encrypted archive.'
+              }
+            />
+            <form onSubmit={handleFullExportSubmit} className="mt-4 space-y-4">
+              <label className="flex items-start gap-2.5 rounded-lg border border-[#1E293B] bg-[#070B12] p-3 text-xs text-[#CBD5E1] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={fullExportConfirmed}
+                  onChange={(e) => setFullExportConfirmed(e.target.checked)}
+                  className="mt-0.5 rounded border-[#334155]"
+                />
+                <span>
+                  {isId
+                    ? 'Saya pemilik akun dan memahami arsip ini berisi sesi WhatsApp aktif + konfigurasi penuh (tidak menyertakan cache, log, atau Android Keystore).'
+                    : 'I am the owner and understand this archive includes active WhatsApp sessions and full configs.'}
+                </span>
+              </label>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-medium text-[#CBD5E1]">
+                    {isId ? 'Passphrase Enkripsi' : 'Encryption Passphrase'}
+                  </label>
+                  <input
+                    type="password"
+                    value={fullExportPass}
+                    onChange={(e) => setFullExportPass(e.target.value)}
+                    placeholder={isId ? 'Minimal 8 karakter...' : 'At least 8 characters...'}
+                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-medium text-[#CBD5E1]">
+                    {isId ? 'Konfirmasi Passphrase' : 'Confirm Passphrase'}
+                  </label>
+                  <input
+                    type="password"
+                    value={fullExportConfirmPass}
+                    onChange={(e) => setFullExportConfirmPass(e.target.value)}
+                    placeholder={isId ? 'Ulangi passphrase...' : 'Repeat passphrase...'}
+                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                  />
+                </div>
+              </div>
+
+              {fullExportError && (
+                <CoreErrorBanner
+                  title={isId ? 'Ekspor Penuh Gagal' : 'Full Export Failed'}
+                  message={fullExportError}
+                />
+              )}
+              {fullSaveNotice && (
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#6EE7B7]">
+                  {fullSaveNotice}
+                </div>
+              )}
+              {fullExportResult && (
+                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3 text-xs text-[#94A3B8] space-y-1">
+                  <p className="font-semibold text-[#F1F5F9]">{fullExportResult.fileName}</p>
+                  <p>
+                    {isId
+                      ? `${fullExportResult.botCount} bot · ${fullExportResult.sessionsIncludedCount} sesi WhatsApp termasuk`
+                      : `${fullExportResult.botCount} bots · ${fullExportResult.sessionsIncludedCount} WhatsApp sessions included`}
+                  </p>
+                </div>
+              )}
+
+              <CoreActionButton
+                type="submit"
+                disabled={fullExporting}
+                variant="primary"
+                icon={<Download className="h-4 w-4" />}
+              >
+                {fullExporting
+                  ? isId
+                    ? 'Mengenkripsi & Menyimpan...'
+                    : 'Encrypting & Saving...'
+                  : isId
+                    ? 'Ekspor & Simpan ke Perangkat'
+                    : 'Export & Save to Device'}
+              </CoreActionButton>
+            </form>
+          </CoreCard>
+
+          <CoreCard>
+            <CoreSectionHeader
+              title={isId ? 'Impor Penuh & Pulihkan Sesi' : 'Full Import & Restore'}
+              subtitle={
+                isId
+                  ? 'Validasi integritas, preview isi arsip, lalu pulihkan secara atomik (rollback otomatis jika gagal).'
+                  : 'Verify integrity, preview archive, then restore atomically with automatic rollback.'
+              }
+            />
+            <form onSubmit={handleFullImportSubmit} className="mt-4 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                {useNativePicker ? (
+                  <CoreActionButton
+                    type="button"
+                    variant="secondary"
+                    disabled={pickingFullFile}
+                    onClick={handlePickNativeFullFile}
+                    icon={<Upload className="h-4 w-4" />}
+                  >
+                    {pickingFullFile
+                      ? isId
+                        ? 'Membuka Pemilih Android...'
+                        : 'Opening Android Picker...'
+                      : isId
+                        ? 'Pilih Berkas (.cuyara.full.enc)'
+                        : 'Choose File (.cuyara.full.enc)'}
+                  </CoreActionButton>
+                ) : (
+                  <input
+                    type="file"
+                    accept=".enc,.json,application/json,application/octet-stream"
+                    onChange={handleFullFileSelected}
+                    className="text-xs text-[#CBD5E1]"
+                  />
+                )}
+                {fullFileName && (
+                  <span className="text-xs text-[#22D3EE] font-mono">
+                    {fullFileName}
+                    {fullFileSizeBytes != null ? ` (${formatBytesLabel(fullFileSizeBytes)})` : ''}
+                  </span>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-medium text-[#CBD5E1]">
+                  {isId ? 'Passphrase Arsip' : 'Archive Passphrase'}
+                </label>
+                <input
+                  type="password"
+                  value={fullImportPass}
+                  onChange={(e) => setFullImportPass(e.target.value)}
+                  placeholder={isId ? 'Masukkan passphrase arsip...' : 'Enter archive passphrase...'}
+                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                />
+              </div>
+
+              <label className="flex items-start gap-2.5 rounded-lg border border-[#1E293B] bg-[#070B12] p-3 text-xs text-[#CBD5E1] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={fullImportConfirmed}
+                  onChange={(e) => setFullImportConfirmed(e.target.checked)}
+                  className="mt-0.5 rounded border-[#334155]"
+                />
+                <span>
+                  {isId
+                    ? 'Saya menyetujui pemulihan penuh konfigurasi dan sesi WhatsApp secara atomik (sesi aktif saat ini tidak akan dirusak jika passphrase salah/berkas korup).'
+                    : 'I approve atomic full restore of configuration and WhatsApp sessions.'}
+                </span>
+              </label>
+
+              {fullImportError && (
+                <CoreErrorBanner
+                  title={fullImportError.title}
+                  message={fullImportError.message}
+                />
+              )}
+
+              {fullPreviewReport && (
+                <div className="rounded-lg border border-[#06B6D4]/40 bg-[#06B6D4]/8 p-3 text-xs text-[#CBD5E1] space-y-1.5">
+                  <p className="font-semibold text-[#22D3EE]">
+                    {isId ? 'Pratinjau Arsip Tervalidasi' : 'Validated Archive Preview'} (v
+                    {fullPreviewReport.schemaVersion})
+                  </p>
+                  <p>
+                    App {fullPreviewReport.appVersion} · Baileys {fullPreviewReport.baileysVersion} ·{' '}
+                    {fullPreviewReport.botCount} bot ({fullPreviewReport.sessionsIncludedCount} sesi WA)
+                  </p>
+                  <ul className="space-y-1 font-mono text-[11px] text-[#94A3B8]">
+                    {fullPreviewReport.bots.map((b) => (
+                      <li key={b.botId}>
+                        • {b.botId} ({b.label}) —{' '}
+                        {b.hasSession
+                          ? `WA=${b.meIdMasked ?? 'masked'}, keys=${b.keyFilesCount}`
+                          : 'tanpa sesi'}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {fullRestoreResult && (
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#6EE7B7] space-y-1.5">
+                  <p className="font-semibold">
+                    {isId
+                      ? `Restore Selesai: ${fullRestoreResult.restoredBotsCount} bot, ${fullRestoreResult.restoredSessionsCount} sesi dipulihkan`
+                      : `Restore Complete: ${fullRestoreResult.restoredBotsCount} bots, ${fullRestoreResult.restoredSessionsCount} sessions`}
+                  </p>
+                  <ul className="space-y-1 font-mono text-[11px]">
+                    {fullRestoreResult.botStatuses.map((st) => (
+                      <li key={st.botId}>
+                        • {st.botId}: status={st.connectionState}
+                        {st.meIdMasked ? ` (${st.meIdMasked})` : ''}
+                        {st.error ? ` · err=${st.error}` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-2">
+                <CoreActionButton
+                  type="button"
+                  variant="secondary"
+                  disabled={fullPreviewing || !fullImportText.trim()}
+                  onClick={handleFullPreview}
+                  icon={<FileCheck2 className="h-4 w-4" />}
+                >
+                  {fullPreviewing
+                    ? isId
+                      ? 'Memvalidasi...'
+                      : 'Validating...'
+                    : isId
+                      ? 'Validasi & Pratinjau'
+                      : 'Validate & Preview'}
+                </CoreActionButton>
+                <CoreActionButton
+                  type="submit"
+                  variant="primary"
+                  disabled={fullImporting || !fullImportText.trim()}
+                  icon={<ShieldCheck className="h-4 w-4" />}
+                >
+                  {fullImporting
+                    ? isId
+                      ? 'Memulihkan Atomik...'
+                      : 'Restoring...'
+                    : isId
+                      ? 'Pulihkan & Sambungkan Ulang'
+                      : 'Restore & Reconnect'}
+                </CoreActionButton>
+              </div>
+            </form>
+          </CoreCard>
+        </div>
+      )}
 
       {/* EXPORT FLOW */}
       {subMode === 'export' && (

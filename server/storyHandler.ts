@@ -3782,11 +3782,15 @@ export class StoryAndMediaHandler {
       kind = 'IMAGE';
       mimeType = unwrapped.imageMessage.mimetype || 'image/jpeg';
       caption = unwrapped.imageMessage.caption || undefined;
-    } else if (contentType === 'videoMessage' && unwrapped.videoMessage) {
+    } else if (
+      (contentType === 'videoMessage' && unwrapped.videoMessage) ||
+      (contentType === 'ptvMessage' && unwrapped.ptvMessage)
+    ) {
+      const vidObj = unwrapped.videoMessage ?? unwrapped.ptvMessage!;
       kind = 'VIDEO';
-      mimeType = unwrapped.videoMessage.mimetype || 'video/mp4';
-      caption = unwrapped.videoMessage.caption || undefined;
-      gifPlayback = Boolean(unwrapped.videoMessage.gifPlayback);
+      mimeType = vidObj.mimetype || 'video/mp4';
+      caption = vidObj.caption || undefined;
+      gifPlayback = Boolean(vidObj.gifPlayback);
     } else if (contentType === 'audioMessage' && unwrapped.audioMessage) {
       kind = 'AUDIO';
       mimeType = unwrapped.audioMessage.mimetype || 'audio/ogg; codecs=opus';
@@ -3928,9 +3932,10 @@ export class StoryAndMediaHandler {
           return { outcome: null, transientFailure: true };
         }
 
-        const senderDigits =
-          normalizePhoneDigits((senderJid.split('@')[0] ?? 'unknown').split(':')[0] ?? 'unknown') ||
-          'unknown';
+        const rawSenderUser = (senderJid.split('@')[0] ?? 'unknown').split(':')[0] ?? 'unknown';
+        const senderDigits = isLidJid(senderJid)
+          ? rawSenderUser.replace(/\D/g, '') || 'unknown'
+          : normalizePhoneDigits(rawSenderUser) || 'unknown';
         const subFolder =
           source === 'VIEW_ONCE' ? path.join('viewonce', senderDigits) : path.join('status', senderDigits);
         const targetDir = this.configManager.getConfiguredDownloadDir(subFolder);

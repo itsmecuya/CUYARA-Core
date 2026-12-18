@@ -536,31 +536,50 @@ test('/api/system/device-context accepts sanitized city/region labels and reject
     assert.equal(initialJson.locationLabel, 'Lokasi tidak tersedia');
     assert.equal(initialJson.locationPermissionGranted, false);
 
-    // Reject raw GPS coordinates
+    // Reject raw GPS coordinates in locationLabel
     const badRes = await fetch(`${baseHttp}/api/system/device-context`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         locationLabel: '-5.429451, 105.261042',
         locationPermissionGranted: true,
+        locationOptInEnabled: true,
         source: 'ANDROID_GEOCODER',
       }),
     });
     assert.equal(badRes.status, 400);
 
-    // Accept sanitized city/region label
+    // Reject storing locationCoordinates when permission is not granted
+    const unconsentedCoordsRes = await fetch(`${baseHttp}/api/system/device-context`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        locationCoordinates: '-5.429451, 105.261042',
+        locationPermissionGranted: false,
+      }),
+    });
+    assert.equal(unconsentedCoordsRes.status, 400);
+
+    // Accept sanitized city/region label and coordinates when opt-in and OS permission are both active
     const goodRes = await fetch(`${baseHttp}/api/system/device-context`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         locationLabel: 'Kota Bandar Lampung, Lampung',
+        locationCoordinates: '-5.429451, 105.261042',
         locationPermissionGranted: true,
+        locationOptInEnabled: true,
         source: 'ANDROID_GEOCODER',
       }),
     });
     assert.equal(goodRes.status, 200);
-    const goodJson = (await goodRes.json()) as { locationLabel: string; source: string };
+    const goodJson = (await goodRes.json()) as {
+      locationLabel: string;
+      locationCoordinates: string | null;
+      source: string;
+    };
     assert.equal(goodJson.locationLabel, 'Kota Bandar Lampung, Lampung');
+    assert.equal(goodJson.locationCoordinates, '-5.429451, 105.261042');
     assert.equal(goodJson.source, 'ANDROID_GEOCODER');
   } finally {
     await handle.close();

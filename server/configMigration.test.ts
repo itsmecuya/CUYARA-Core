@@ -23,6 +23,10 @@ import {
 } from './sessionTransfer.ts';
 import { encryptBackupBundle } from './smartResponder.ts';
 import { WhatsAppBotRuntime } from './whatsappRuntime.ts';
+import {
+  exportNativeMigrationFile,
+  pickNativeMigrationFile,
+} from '../src/core/reliabilityBridge.ts';
 
 function makeBaseState(overrides?: Partial<ConfigMigrationState>): ConfigMigrationState {
   return {
@@ -52,6 +56,8 @@ function makeBaseState(overrides?: Partial<ConfigMigrationState>): ConfigMigrati
       commandCaseInsensitive: true,
       privacySettings: { ...DEFAULT_PRIVACY_SETTINGS },
       downloadFolder: 'core_downloads',
+      locationRequired: true,
+      locationOptInEnabled: true,
     },
     priorityEntries: [
       {
@@ -632,6 +638,198 @@ test('CORE-SESSION-TRANSFER-01: Isolated encrypted WhatsApp session transfer exc
     assert.ok(imported.protocolLimitations.length >= 2);
     assert.equal(fs.readFileSync(path.join(dstAuthDir, 'creds.json'), 'utf8'), srcCreds);
     assert.equal(fs.existsSync(path.join(dstAuthDir, '.keystore_core_master.enc')), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('CORE-SESSION-TRANSFER-02: preserves Baileys sender-key@g.us filenames, guards active runtime on bad passphrase/corrupt file, never logs secrets, and handles >2MB chunked SAF bridge transfer', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cuyara-sess-xfer2-'));
+  const srcDir = path.join(dir, 'src_runtime');
+  const dstDir = path.join(dir, 'dst_runtime');
+  const srcAuthDir = path.join(srcDir, 'auth_info_baileys');
+  fs.mkdirSync(srcAuthDir, { recursive: true });
+  fs.mkdirSync(dstDir, { recursive: true });
+
+  const pass = 'UltraSecretTransferPassphrase!2026';
+  const credsSecretToken = 'NOISE_PRIV_TEST_SECRET_KEY_MATERIAL_DO_NOT_LOG';
+  const groupKeyName = 'sender-key-120363001999@g.us--628123456789--0.json';
+  const base64KeyName = 'session-628123456789.0+1=.json';
+
+  try {
+    const srcCreds = JSON.stringify({
+      registered: true,
+      me: { id: '628123456789:1@s.whatsapp.net', name: 'SourceBot' },
+      noiseKey: { private: credsSecretToken },
+    });
+    fs.writeFileSync(path.join(srcAuthDir, 'creds.json'), srcCreds, 'utf8');
+    fs.writeFileSync(
+      path.join(srcAuthDir, groupKeyName),
+      JSON.stringify({ groupKey: 'group-sender-key-ok' }),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(srcAuthDir, base64KeyName),
+      JSON.stringify({ ratchet: 'signal-ratchet-ok' }),
+      'utf8'
+    );
+
+    const exported = exportEncryptedWhatsAppSession({
+      sessionDir: srcAuthDir,
+      passphrase: pass,
+      ownerConfirmedTransfer: true,
+    });
+    assert.equal(exported.keyFilesCount, 2);
+
+    // Prepare destination runtime with an existing active connected session
+    const dstRt = new WhatsAppBotRuntime(dstDir, {
+      botId: 'dst-live',
+      networkConnectivityProbe: async () => true,
+      createSocket: () =>
+        ({
+          user: { id: '628999111000:1@s.whatsapp.net', name: 'LivePhone' },
+          ev: {
+            on: () => undefined,
+            off: () => undefined,
+            removeAllListeners: () => undefined,
+          },
+          end: () => undefined,
+          ws: { close: () => undefined },
+        }) as unknown as import('@whiskeysockets/baileys').WASocket,
+    });
+    const dstAuthDir = dstRt.getInfo().sessionDirectory;
+    fs.mkdirSync(dstAuthDir, { recursive: true });
+    const existingCreds = JSON.stringify({
+      registered: true,
+      me: { id: '628999111000:1@s.whatsapp.net', name: 'LivePhone' },
+    });
+    fs.writeFileSync(path.join(dstAuthDir, 'creds.json'), existingCreds, 'utf8');
+    await dstRt.startBot();
+
+    try {
+      let stopCallsBeforeFailure = 0;
+      const origStopBot = dstRt.stopBot.bind(dstRt);
+      dstRt.stopBot = async () => {
+        stopCallsBeforeFailure += 1;
+        return origStopBot();
+      };
+
+      // Wrong passphrase MUST fail WITHOUT calling stopBot() or modifying active session!
+      await assert.rejects(
+        () =>
+          dstRt.importEncryptedSessionTransfer({
+            envelopeOrRaw: exported.envelope,
+            passphrase: 'WrongTransferPassphrase!999',
+            ownerConfirmedTransfer: true,
+          }),
+        (err: unknown) => err instanceof SessionTransferError && err.code === 'WRONG_PASSPHRASE'
+      );
+      assert.equal(stopCallsBeforeFailure, 0);
+      assert.equal(fs.readFileSync(path.join(dstAuthDir, 'creds.json'), 'utf8'), existingCreds);
+
+      // Corrupt ciphertext MUST also fail WITHOUT calling stopBot() or modifying active session!
+      await assert.rejects(
+        () =>
+          dstRt.importEncryptedSessionTransfer({
+            envelopeOrRaw: { ...exported.envelope, ciphertextB64: 'AAAA' },
+            passphrase: pass,
+            ownerConfirmedTransfer: true,
+          }),
+        (err: unknown) => err instanceof SessionTransferError && err.code === 'WRONG_PASSPHRASE'
+      );
+      assert.equal(stopCallsBeforeFailure, 0);
+      assert.equal(fs.readFileSync(path.join(dstAuthDir, 'creds.json'), 'utf8'), existingCreds);
+
+      // Valid import tears down running socket safely and writes ALL key files including @g.us and +/=
+      const imported = await dstRt.importEncryptedSessionTransfer({
+        envelopeOrRaw: exported.envelope,
+        passphrase: pass,
+        ownerConfirmedTransfer: true,
+      });
+      assert.equal(stopCallsBeforeFailure, 1);
+      assert.equal(imported.appliedFilesCount, 3);
+      assert.equal(fs.existsSync(path.join(dstAuthDir, groupKeyName)), true);
+      assert.equal(fs.existsSync(path.join(dstAuthDir, base64KeyName)), true);
+      assert.equal(fs.readFileSync(path.join(dstAuthDir, 'creds.json'), 'utf8'), srcCreds);
+
+      // Verify NO passphrase, noise key secret, or raw creds content was logged anywhere
+      const allLogs = [
+        ...dstRt.getLogs().map((l) => l.message),
+        ...dstRt.getSecurityAuditLogs().map((a) => `${a.action} ${a.detail}`),
+      ].join('\n');
+      assert.equal(allLogs.includes(pass), false);
+      assert.equal(allLogs.includes('WrongTransferPassphrase!999'), false);
+      assert.equal(allLogs.includes(credsSecretToken), false);
+    } finally {
+      await dstRt.shutdown();
+    }
+
+    // Verify chunked >2 MB SAF bridge export + pick round-trip
+    const prevWindow = (globalThis as Record<string, unknown>).window;
+    const buffers = new Map<string, { fileName: string; chunks: string[] }>();
+    const largePayload = JSON.stringify({
+      format: SESSION_TRANSFER_FORMAT,
+      pad: 'A'.repeat(2_200_000),
+    });
+    const winMock: Record<string, unknown> = {
+      setTimeout: globalThis.setTimeout.bind(globalThis),
+      clearTimeout: globalThis.clearTimeout.bind(globalThis),
+    };
+    winMock.__CuyaraCoreSystemBridge = {
+      beginMigrationExport: (transferId: string, fileName: string) => {
+        buffers.set(transferId, { fileName, chunks: [] });
+        return true;
+      },
+      appendMigrationExportChunk: (transferId: string, chunk: string) => {
+        buffers.get(transferId)?.chunks.push(chunk);
+        return true;
+      },
+      commitMigrationExport: (transferId: string) => {
+        const entry = buffers.get(transferId);
+        if (!entry) return false;
+        const assembled = entry.chunks.join('');
+        setTimeout(() => {
+          const cb = winMock.__cuyaraOnMigrationFileSaved as ((p: Record<string, unknown>) => void) | undefined;
+          cb?.({ ok: true, fileName: entry.fileName, sizeBytes: assembled.length });
+        }, 5);
+        return true;
+      },
+      exportMigrationFile: () => {
+        throw new Error('Should use chunked path for >64KB payload');
+      },
+      pickMigrationFile: () => {
+        setTimeout(() => {
+          const w = winMock as Record<string, ((p: Record<string, unknown>) => void) | undefined>;
+          w.__cuyaraOnMigrationFilePickedChunkStart?.({
+            transferId: 't-big',
+            fileName: 'big.cuyara.session.enc',
+            sizeBytes: largePayload.length,
+            totalChunks: 34,
+          });
+          let idx = 0;
+          for (let off = 0; off < largePayload.length; off += 65536) {
+            w.__cuyaraOnMigrationFilePickedChunkData?.({
+              transferId: 't-big',
+              index: idx++,
+              chunk: largePayload.slice(off, off + 65536),
+            });
+          }
+          w.__cuyaraOnMigrationFilePickedChunkEnd?.({ transferId: 't-big' });
+        }, 5);
+      },
+    };
+    (globalThis as Record<string, unknown>).window = winMock;
+    try {
+      const saved = await exportNativeMigrationFile('big.cuyara.session.enc', largePayload);
+      assert.equal(saved.ok, true);
+      assert.equal(saved.sizeBytes, largePayload.length);
+      const picked = await pickNativeMigrationFile();
+      assert.equal(picked.ok, true);
+      assert.equal(picked.contentText, largePayload);
+    } finally {
+      if (prevWindow === undefined) delete (globalThis as Record<string, unknown>).window;
+      else (globalThis as Record<string, unknown>).window = prevWindow;
+    }
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

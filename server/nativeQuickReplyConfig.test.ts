@@ -108,7 +108,7 @@ async function startConnectedRuntime(
   return rt;
 }
 
-test('Regression 1: Default install stays false and unconfigured bot rejects #testbutton with safe diagnostics', async () => {
+test('Regression 1: Default install keeps numbered text as default (nativeInteractiveEnabled=false, nativeQuickReplyTestEnabled=false)', async () => {
   assert.equal(DEFAULT_SERVER_CONFIG.nativeQuickReplyTestEnabled, false);
   assert.equal(DEFAULT_SERVER_CONFIG.nativeInteractiveEnabled, false);
   assert.equal(DEFAULT_AUTOREADSTORY_CONFIG.nativeQuickReplyTestEnabled, false);
@@ -149,7 +149,7 @@ test('Regression 1: Default install stays false and unconfigured bot rejects #te
   await rt.stopBot();
 });
 
-test('Regression 2: Legacy config.json and global-config.json migrate missing flags to false without auto-enabling', () => {
+test('Regression 2: Legacy config.json and global-config.json migrate missing interactive flags to false', () => {
   const dir = makeTempDir('cuyara-qr-cfg2-');
   const legacyConfig = {
     autoReadStatus: true,
@@ -385,7 +385,7 @@ test('Regression 5: Official HTTP API endpoints (/api/bot/config, /api/bots/:bot
     const baseUrl = `http://127.0.0.1:${handle.port}`;
     const headers = { 'Content-Type': 'application/json' };
 
-    // 1. Fresh server defaults to false
+    // 1. Fresh server defaults both nativeQuickReplyTestEnabled and nativeInteractiveEnabled to false
     const initDiagRes = await fetch(`${baseUrl}/api/bot/config/diagnostics`);
     assert.equal(initDiagRes.status, 200);
     const initDiag = (await initDiagRes.json()) as Record<string, unknown>;
@@ -430,7 +430,7 @@ test('Regression 5: Official HTTP API endpoints (/api/bot/config, /api/bots/:bot
     assert.equal(putActiveRes.status, 200);
     assert.equal(activeRuntime.getConfig().nativeQuickReplyTestEnabled, false);
 
-    // 4. PUT /api/bots/global-config rejects non-boolean flag garbage with HTTP 400 and leaves flags false
+    // 4. PUT /api/bots/global-config rejects non-boolean flag garbage with HTTP 400 and preserves existing values
     const putGlobalBadRes = await fetch(`${baseUrl}/api/bots/global-config`, {
       method: 'PUT',
       headers,
@@ -709,7 +709,7 @@ test('Regression 6 (Security Audit): Auth, cross-bot isolation, RBAC, allowlist/
     assert.equal(globalJsonDisk.includes('injectedGlobal'), false);
     assert.equal(globalJsonDisk.includes('secretKey'), false);
 
-    // 4. Bot A update stays isolated from Bot B & default, and never enables nativeInteractiveEnabled
+    // 4. Bot A update stays isolated from Bot B & default
     const validUpdateA = await fetch(`${baseUrl}/api/bots/${botAId}/config`, {
       method: 'PUT',
       headers: userAHeaders,

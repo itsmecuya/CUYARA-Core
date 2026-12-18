@@ -1473,6 +1473,39 @@ export const controlApiClient = {
         body: JSON.stringify(params),
       }
     ),
+  exportFullMigration: (params: { passphrase: string; ownerConfirmed: boolean }) =>
+    apiJson<import('./autoReadStoryTypes').FullMigrationExportResult>(
+      '/api/system/migration/full/export',
+      {
+        method: 'POST',
+        body: JSON.stringify(params),
+      }
+    ),
+  previewFullMigration: (params: {
+    envelope: unknown;
+    passphrase: string;
+    ownerConfirmed: boolean;
+  }) =>
+    apiJson<import('./autoReadStoryTypes').FullMigrationPreviewReport>(
+      '/api/system/migration/full/preview',
+      {
+        method: 'POST',
+        body: JSON.stringify(params),
+      }
+    ),
+  importFullMigration: (params: {
+    envelope: unknown;
+    passphrase: string;
+    ownerConfirmed: boolean;
+    autoReconnect?: boolean;
+  }) =>
+    apiJson<import('./autoReadStoryTypes').FullMigrationRestoreResult>(
+      '/api/system/migration/full/import',
+      {
+        method: 'POST',
+        body: JSON.stringify(params),
+      }
+    ),
   getAnalytics: (options?: { signal?: AbortSignal; timeoutMs?: number; maxAttempts?: number }) =>
     apiJson<AnalyticsSnapshot>('/api/bot/analytics', options),
   getSystemMonitor: (options?: { signal?: AbortSignal; timeoutMs?: number; maxAttempts?: number }) =>
@@ -1827,13 +1860,16 @@ export const controlApiClient = {
   // User Guide Doc
   getUserGuideDoc: () => apiJson<{ content: string }>('/api/bot/docs/user-guide'),
 
-  // Sanitized Device City/Region Context (never raw GPS coordinates)
+  // Device City/Region & Optional GPS Context (explicit opt-in & OS permission required)
   getDeviceContext: () =>
     apiJson<import('./autoReadStoryTypes').DeviceContextState>('/api/system/device-context'),
   updateDeviceContext: (input: {
     locationLabel?: string;
+    locationCoordinates?: string | null;
     locationPermissionGranted?: boolean;
     locationOptInEnabled?: boolean;
+    locationStatus?: import('./autoReadStoryTypes').DeviceLocationStatus;
+    locationStatusDetail?: string | null;
     source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
   }) =>
     apiJson<import('./autoReadStoryTypes').DeviceContextState>('/api/system/device-context', {

@@ -63,7 +63,7 @@ function createQuickReplyHarnessSocket(options?: {
   botPhone?: string;
   failRelayWith?: Error | null;
   hangRelayMs?: number;
-  ackMode?: 'NONE' | 'SERVER_ACK_ONLY' | 'DELIVERY_ACK' | 'NACK_479' | 'RECEIPT' | 'FOREIGN_ACK_ONLY';
+  ackMode?: 'NONE' | 'SERVER_ACK_ONLY' | 'DELIVERY_ACK' | 'NACK_479' | 'NACK_405' | 'RECEIPT' | 'FOREIGN_ACK_ONLY';
   ackDelayMs?: number;
 }) {
   const ev = new EventEmitter();
@@ -137,6 +137,13 @@ function createQuickReplyHarnessSocket(options?: {
                 update: { status: WAMessageStatus.ERROR, messageStubParameters: ['479'] },
               },
             ]);
+          } else if (ackMode === 'NACK_405') {
+            ev.emit('messages.update', [
+              {
+                key: { remoteJid: jid, fromMe: true, id: msgId },
+                update: { status: WAMessageStatus.ERROR, messageStubParameters: ['405'] },
+              },
+            ]);
           } else if (ackMode === 'RECEIPT') {
             ev.emit('message-receipt.update', [
               {
@@ -193,8 +200,8 @@ async function startConnectedRuntime(
   return rt;
 }
 
-// 1. Default config nonaktif
-test('Test 1: nativeQuickReplyTestEnabled defaults to false and stays isolated from nativeInteractiveEnabled', () => {
+// 1. Default config #testbutton opt-in vs unified nativeInteractiveEnabled
+test('Test 1: nativeQuickReplyTestEnabled and nativeInteractiveEnabled default to false', () => {
   assert.equal(DEFAULT_SERVER_CONFIG.nativeQuickReplyTestEnabled, false);
   assert.equal(DEFAULT_SERVER_CONFIG.nativeInteractiveEnabled, false);
   assert.equal(DEFAULT_AUTOREADSTORY_CONFIG.nativeQuickReplyTestEnabled, false);
@@ -295,7 +302,10 @@ test('Test 3: #testbutton runs when nativeQuickReplyTestEnabled=true in connecte
       } as WAMessage,
     ],
   });
-  await new Promise((r) => setTimeout(r, 80));
+  const deadline = Date.now() + 500;
+  while (Date.now() < deadline && !rt.getLastQuickReplyTestOutcome()) {
+    await new Promise((r) => setTimeout(r, 15));
+  }
 
   assert.equal(harness.relayedMessages.length, 1);
   assert.equal(harness.relayedMessages[0].jid, '628222333444@s.whatsapp.net');
@@ -1036,5 +1046,300 @@ test('Test 15: Enabling nativeQuickReplyTestEnabled leaves #menu, #fitur, #help,
   assert.ok(sentTexts.some((t) => /pong! CUYARA Core/i.test(t)));
   assert.ok(sentTexts.some((t) => /MENU|CUYARA/i.test(t)));
   assert.ok(sentTexts.some((t) => /FITUR|PANDUAN/i.test(t)));
+  await rt.stopBot();
+});
+
+test('Test 16: #testbutton text fallback supports numbered reply (1 -> #ping) and PN/LID button click correlation', async () => {
+  const dir = makeTempDir('cuyara-qr-t16-');
+  const harness = createQuickReplyHarnessSocket({ ackMode: 'NACK_479', ackDelayMs: 5 });
+  const rt = await startConnectedRuntime(dir, harness, {
+    configPatch: {
+      nativeQuickReplyTestEnabled: true,
+      nativeInteractiveEnabled: false,
+      accessMode: 'PUBLIC',
+    },
+    quickReplyAckTimeoutMs: 120,
+  });
+
+  const lidJid = '1234567890@lid';
+  const pnJid = '628222333444@s.whatsapp.net';
+
+  // 1) #testbutton gets NACK 479 -> sends clear numbered text fallback
+  harness.ev.emit('messages.upsert', {
+    type: 'notify',
+    messages: [
+      {
+        key: { remoteJid: lidJid, participantAlt: pnJid, fromMe: false, id: 'IN_T16_1' },
+        message: { conversation: '#testbutton' },
+      } as WAMessage,
+    ],
+  });
+  const fbDeadline = Date.now() + 500;
+  while (Date.now() < fbDeadline && harness.sentMessages.length < 1) {
+    await new Promise((r) => setTimeout(r, 15));
+  }
+  assert.equal(harness.sentMessages.length, 1);
+  assert.match(String(harness.sentMessages[0].payload.text ?? ''), /1\.\s*\*PING\*/i);
+
+  // 2) User replies "1" -> resolves to #ping automatically
+  harness.ev.emit('messages.upsert', {
+    type: 'notify',
+    messages: [
+      {
+        key: { remoteJid: lidJid, fromMe: false, id: 'IN_T16_NUM_1' },
+        message: { conversation: '1' },
+      } as WAMessage,
+    ],
+  });
+  const pingDeadline = Date.now() + 500;
+  while (Date.now() < pingDeadline && harness.sentMessages.length < 2) {
+    await new Promise((r) => setTimeout(r, 15));
+  }
+  assert.equal(harness.sentMessages.length, 2);
+  assert.match(String(harness.sentMessages[1].payload.text ?? ''), /pong! CUYARA Core/i);
+
+  // 3) Wrapped ephemeral quick_reply click from same user PN alias referencing stanzaId correlates cleanly
+  const sentMsgId = harness.relayedMessages[0]?.messageId;
+  assert.ok(sentMsgId);
+  harness.ev.emit('messages.upsert', {
+    type: 'notify',
+    messages: [
+      {
+        key: {
+          remoteJid: pnJid,
+          remoteJidAlt: lidJid,
+          fromMe: false,
+          id: 'IN_T16_BTN',
+        },
+        message: {
+          ephemeralMessage: {
+            message: {
+              interactiveResponseMessage: {
+                body: { text: 'STATUS' },
+                contextInfo: { stanzaId: sentMsgId },
+                nativeFlowResponseMessage: {
+                  name: 'quick_reply',
+                  paramsJson: JSON.stringify({ id: QUICK_REPLY_TEST_BUTTON_STATUS_ID }),
+                },
+              },
+            },
+          },
+        },
+      } as WAMessage,
+    ],
+  });
+  const statusDeadline = Date.now() + 500;
+  while (Date.now() < statusDeadline && harness.sentMessages.length < 3) {
+    await new Promise((r) => setTimeout(r, 15));
+  }
+  assert.equal(harness.sentMessages.length, 3);
+  assert.match(String(harness.sentMessages[2].payload.text ?? ''), /Quick Reply: STATUS CONNECTED/i);
+  await rt.stopBot();
+});
+
+test('Test 17: Owner-sent .testbutton in @lid private chat correlates recipient PN click, nested ephemeral->deviceSentMessage clicks, and diag output', async () => {
+  const dir = makeTempDir('cuyara-qr-t17-');
+  const lidJid = '123456789012@lid';
+  const pnJid = '628333444555@s.whatsapp.net';
+  const harness = createQuickReplyHarnessSocket({ ackMode: 'DELIVERY_ACK', ackDelayMs: 5 });
+  // Return undefined initially so senderDigits isn't pre-populated at send time, forcing PN/LID alt correlation
+  (harness.sock.signalRepository as { lidMapping: { getPNForLID: (j: string) => Promise<string | undefined>; getLIDForPN: (j: string) => Promise<string | undefined> } }).lidMapping.getPNForLID = async () => undefined;
+
+  const rt = await startConnectedRuntime(dir, harness, {
+    configPatch: { nativeQuickReplyTestEnabled: true, accessMode: 'SELF' },
+    quickReplyAckTimeoutMs: 120,
+  });
+
+  // Owner types .testbutton in approved @lid private chat with remoteJidAlt set
+  harness.ev.emit('messages.upsert', {
+    type: 'notify',
+    messages: [
+      {
+        key: { remoteJid: lidJid, remoteJidAlt: pnJid, fromMe: true, id: 'IN_T17_OWNER' },
+        message: { conversation: '.testbutton' },
+      } as WAMessage,
+    ],
+  });
+  await new Promise((r) => setTimeout(r, 60));
+  const testMsgId = harness.relayedMessages[0]?.messageId!;
+  assert.ok(testMsgId);
+
+  // Nested ephemeralMessage -> deviceSentMessage -> interactiveResponseMessage extraction
+  const nestedExtracted = extractStrictQuickReplyResponse({
+    ephemeralMessage: {
+      message: {
+        deviceSentMessage: {
+          destinationJid: lidJid,
+          message: {
+            interactiveResponseMessage: {
+              body: { text: 'PING' },
+              contextInfo: { stanzaId: testMsgId },
+              nativeFlowResponseMessage: {
+                name: 'quick_reply',
+                paramsJson: JSON.stringify({ id: QUICK_REPLY_TEST_BUTTON_PING_ID }),
+              },
+            },
+          },
+        },
+      },
+    },
+  });
+  assert.equal(nestedExtracted.kind, 'BUTTON_RESPONSE');
+  if (nestedExtracted.kind === 'BUTTON_RESPONSE') {
+    assert.equal(nestedExtracted.buttonId, QUICK_REPLY_TEST_BUTTON_PING_ID);
+  }
+
+  // Recipient clicks PING from PN JID even under SELF mode and fromMe:false
+  harness.ev.emit('messages.upsert', {
+    type: 'notify',
+    messages: [
+      {
+        key: { remoteJid: pnJid, fromMe: false, id: 'CLICK_T17_PN' },
+        message: {
+          interactiveResponseMessage: {
+            body: { text: 'PING' },
+            contextInfo: { stanzaId: testMsgId },
+            nativeFlowResponseMessage: {
+              name: 'quick_reply',
+              paramsJson: JSON.stringify({ id: QUICK_REPLY_TEST_BUTTON_PING_ID }),
+            },
+          },
+        },
+      } as WAMessage,
+    ],
+  });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(harness.sentMessages.length, 1);
+  assert.equal(harness.sentMessages[0].payload.text, 'CUYARA Core Quick Reply: PONG.');
+
+  // .testbutton diag includes honest delivery & session counts
+  const diagRes = await rt.executeCommand('.testbutton diag', 'WHATSAPP', true);
+  assert.equal(diagRes.ok, true);
+  assert.match(diagRes.output, /DELIVERY_ACK_RECEIVED/);
+  assert.match(diagRes.output, /clientRenderVerified=false/);
+  await rt.stopBot();
+});
+
+test('Test 18: Server NACK 405 across .testbutton, #menu, and #fitur + #menu/#fitur callback dedup & PN/LID/remoteJidAlt matching', async () => {
+  const dir = makeTempDir('cuyara-qr-t18-405-');
+  const lidJid = '555444333222@lid';
+  const pnJid = '628444555666@s.whatsapp.net';
+  const harness = createQuickReplyHarnessSocket({ ackMode: 'NACK_405', ackDelayMs: 5 });
+
+  // Verify default payload generation omits <bot biz_bot="1"> and viewOnce wrapper
+  const validation = validateQuickReplyTestPayload(lidJid, buildDefaultQuickReplyTestInput());
+  assert.equal(validation.wrappedInViewOnce, false);
+  assert.equal(validation.messageContent.viewOnceMessage, undefined);
+  assert.ok(validation.messageContent.interactiveMessage);
+  assert.deepEqual(
+    validation.additionalNodes.map((n) => n.tag),
+    ['biz']
+  );
+
+  const rt = await startConnectedRuntime(dir, harness, {
+    configPatch: {
+      nativeQuickReplyTestEnabled: true,
+      nativeInteractiveEnabled: true,
+      accessMode: 'SELF',
+    },
+    quickReplyAckTimeoutMs: 120,
+  });
+
+  // 1) .testbutton gets server NACK 405 -> honest DELIVERY_UNVERIFIED + WARN log + 1 fallback
+  harness.ev.emit('messages.upsert', {
+    type: 'notify',
+    messages: [
+      {
+        key: { remoteJid: lidJid, remoteJidAlt: pnJid, fromMe: true, id: 'IN_T18_TB' },
+        message: { conversation: '.testbutton' },
+      } as WAMessage,
+    ],
+  });
+  await new Promise((r) => setTimeout(r, 70));
+  assert.equal(harness.relayedMessages.length, 1);
+  assert.equal(harness.sentMessages.length, 1);
+  const tbFb = String(harness.sentMessages[0].payload.text ?? '');
+  assert.match(tbFb, /DELIVERY_UNVERIFIED/);
+  assert.match(tbFb, /server_nack_405/);
+  assert.equal(rt.getLastQuickReplyTestOutcome()?.nackErrorCode, '405');
+  assert.equal(rt.getLastQuickReplyTestOutcome()?.nativeDeliveryConfirmed, false);
+
+  // 2) #menu & #fitur use the SAME native interactive pipeline, get NACK 405 -> honest single fallback
+  harness.relayedMessages.length = 0;
+  harness.sentMessages.length = 0;
+  for (const [idx, cmd] of ['#menu', '#fitur'].entries()) {
+    const beforeSend = harness.sentMessages.length;
+    harness.ev.emit('messages.upsert', {
+      type: 'notify',
+      messages: [
+        {
+          key: { remoteJid: lidJid, remoteJidAlt: pnJid, fromMe: true, id: `IN_T18_MENU_${idx}` },
+          message: { conversation: cmd },
+        } as WAMessage,
+      ],
+    });
+    const dl = Date.now() + 500;
+    while (Date.now() < dl && harness.sentMessages.length < beforeSend + 1) {
+      await new Promise((r) => setTimeout(r, 15));
+    }
+  }
+  assert.equal(harness.relayedMessages.length, 2, 'Both #menu and #fitur must attempt unified native relay');
+  for (const relayed of harness.relayedMessages) {
+    assert.deepEqual(
+      (relayed.additionalNodes ?? []).map((n) => n.tag),
+      ['biz']
+    );
+    const encoded = WAProto.Message.encode(relayed.message).finish();
+    const decoded = WAProto.Message.decode(encoded);
+    assert.equal(decoded.viewOnceMessage, null);
+    assert.ok(decoded.interactiveMessage?.nativeFlowMessage);
+  }
+  assert.equal(harness.sentMessages.length, 2);
+  for (const sent of harness.sentMessages) {
+    const text = String(sent.payload.text ?? '');
+    assert.match(text, /server_nack_405/);
+    assert.match(text, /DELIVERY_UNVERIFIED/);
+  }
+  const logsText = rt.getLogs().map((l) => `${l.severity}:${l.message}`).join('\n');
+  assert.match(logsText, /WARN:Balasan fallback \.testbutton .*server_nack_405/);
+  assert.match(logsText, /WARN:Balasan fallback #menu .*server_nack_405/);
+  assert.match(logsText, /WARN:Balasan fallback #fitur .*server_nack_405/);
+
+  // 3) #menu interactive callback from PN alias matches @lid session even under SELF mode & deduplicates duplicate click
+  const menuStanzaId = harness.relayedMessages[0]?.messageId!;
+  harness.sentMessages.length = 0;
+  for (const clickId of ['MENU_CLICK_1', 'MENU_CLICK_2_DUP']) {
+    harness.ev.emit('messages.upsert', {
+      type: 'notify',
+      messages: [
+        {
+          key: {
+            remoteJid: pnJid,
+            remoteJidAlt: lidJid,
+            fromMe: false,
+            id: clickId,
+          },
+          message: {
+            interactiveResponseMessage: {
+              body: { text: 'Media, Stiker & Dokumen' },
+              contextInfo: { stanzaId: menuStanzaId },
+              nativeFlowResponseMessage: {
+                name: 'single_select',
+                paramsJson: JSON.stringify({ id: '#menu media', display_text: 'Media, Stiker & Dokumen' }),
+              },
+            },
+          },
+        } as WAMessage,
+      ],
+    });
+    await new Promise((r) => setTimeout(r, 40));
+  }
+  assert.equal(
+    harness.sentMessages.length,
+    1,
+    'Duplicate interactive callback click on same (stanzaId, buttonId) must produce exactly ONE reply'
+  );
+  assert.match(String(harness.sentMessages[0].payload.text ?? ''), /MEDIA, STIKER/i);
+
   await rt.stopBot();
 });

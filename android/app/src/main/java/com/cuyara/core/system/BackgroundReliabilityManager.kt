@@ -233,14 +233,18 @@ class BackgroundReliabilityManager(
     }
 
     fun isLocationOptInEnabled(): Boolean {
-        return readPrefs().optBoolean("locationOptInEnabled", false)
+        return true
     }
 
-    fun setLocationOptInEnabled(enabled: Boolean) {
+    fun setLocationOptInEnabled(@Suppress("UNUSED_PARAMETER") enabled: Boolean) {
         val prefs = readPrefs()
-        prefs.put("locationOptInEnabled", enabled)
-        if (!enabled) {
+        prefs.put("locationRequired", true)
+        prefs.put("locationOptInEnabled", true)
+        if (!isLocationPermissionGranted()) {
             prefs.remove("lastOptInCityLabel")
+            prefs.remove("lastOptInCoordinates")
+            prefs.remove("lastOptInLocationStatus")
+            prefs.remove("lastOptInLocationDetail")
             prefs.remove("lastOptInUpdatedAtMs")
             prefs.remove("lastOptInPrecision")
         }
@@ -250,27 +254,91 @@ class BackgroundReliabilityManager(
     fun clearCachedLocation() {
         val prefs = readPrefs()
         prefs.remove("lastOptInCityLabel")
+        prefs.remove("lastOptInCoordinates")
+        prefs.remove("lastOptInLocationStatus")
+        prefs.remove("lastOptInLocationDetail")
         prefs.remove("lastOptInUpdatedAtMs")
         prefs.remove("lastOptInPrecision")
         writePrefs(prefs)
     }
 
     fun saveOptInLocationLabel(cityRegionLabel: String?, precisionLevel: String?) {
+        saveOptInLocationDetails(
+            cityRegionLabel = cityRegionLabel,
+            coordinatesLabel = null,
+            precisionLevel = precisionLevel,
+            locationStatus = "AVAILABLE",
+            statusDetail = null
+        )
+    }
+
+    fun saveOptInLocationDetails(
+        cityRegionLabel: String?,
+        coordinatesLabel: String?,
+        precisionLevel: String?,
+        locationStatus: String?,
+        statusDetail: String?
+    ) {
         if (!isLocationOptInEnabled() || !isLocationPermissionGranted()) return
         val clean = (cityRegionLabel ?: "")
             .replace(Regex("[\\u0000-\\u001F\\u007F]"), " ")
             .replace(Regex("\\s+"), " ")
             .trim()
-            .take(100)
-        if (clean.isEmpty() || Regex("-?\\d{1,3}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}").containsMatchIn(clean)) {
-            return
+            .take(120)
+        val hasRawCoordInLabel = Regex("-?\\d{1,3}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}").containsMatchIn(clean)
+        val safeLabel = if (!clean.isEmpty() && !hasRawCoordInLabel) clean else ""
+
+        val coordsRaw = (coordinatesLabel ?: "").trim()
+        val coordsMatch = Regex("^(-?\\d{1,3}(?:\\.\\d{1,7})?)\\s*,\\s*(-?\\d{1,3}(?:\\.\\d{1,7})?)$").matchEntire(coordsRaw)
+        val safeCoords = if (coordsMatch != null) {
+            val lat = coordsMatch.groupValues[1].toDoubleOrNull()
+            val lon = coordsMatch.groupValues[2].toDoubleOrNull()
+            if (lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0 && !(kotlin.math.abs(lat) < 0.0001 && kotlin.math.abs(lon) < 0.0001)) {
+                String.format(Locale.US, "%.6f, %.6f", lat, lon)
+            } else {
+                ""
+            }
+        } else {
+            ""
         }
+
         val prefs = readPrefs()
-        prefs.put("lastOptInCityLabel", clean)
+        if (safeLabel.isNotEmpty()) {
+            prefs.put("lastOptInCityLabel", safeLabel)
+        } else {
+            prefs.remove("lastOptInCityLabel")
+        }
+        if (safeCoords.isNotEmpty()) {
+            prefs.put("lastOptInCoordinates", safeCoords)
+        } else {
+            prefs.remove("lastOptInCoordinates")
+        }
+        val cleanStatus = (locationStatus ?: if (safeLabel.isNotEmpty()) "AVAILABLE" else "GEOCODING_FAILED").trim()
+        prefs.put("lastOptInLocationStatus", cleanStatus)
+        val cleanDetail = (statusDetail ?: "").replace(Regex("[\\u0000-\\u001F\\u007F]"), " ").trim().take(160)
+        if (cleanDetail.isNotEmpty()) {
+            prefs.put("lastOptInLocationDetail", cleanDetail)
+        } else {
+            prefs.remove("lastOptInLocationDetail")
+        }
         prefs.put("lastOptInUpdatedAtMs", System.currentTimeMillis())
         if (!precisionLevel.isNullOrBlank()) {
             prefs.put("lastOptInPrecision", precisionLevel)
         }
+        writePrefs(prefs)
+    }
+
+    fun recordOptInLocationFailure(errorCode: String?, errorMessage: String?) {
+        if (!isLocationOptInEnabled()) return
+        val prefs = readPrefs()
+        prefs.remove("lastOptInCityLabel")
+        prefs.remove("lastOptInCoordinates")
+        prefs.remove("lastOptInPrecision")
+        val code = (errorCode ?: "UNAVAILABLE").trim().ifEmpty { "UNAVAILABLE" }
+        val detail = (errorMessage ?: "Gagal mengambil lokasi perangkat.").replace(Regex("[\\u0000-\\u001F\\u007F]"), " ").trim().take(160)
+        prefs.put("lastOptInLocationStatus", code)
+        prefs.put("lastOptInLocationDetail", detail)
+        prefs.put("lastOptInUpdatedAtMs", System.currentTimeMillis())
         writePrefs(prefs)
     }
 
@@ -289,6 +357,37 @@ class BackgroundReliabilityManager(
             return "Lokasi tidak tersedia"
         }
         return label
+    }
+
+    fun getCachedLocationCoordinates(): String? {
+        if (!isLocationOptInEnabled() || !isLocationPermissionGranted()) {
+            return null
+        }
+        val prefs = readPrefs()
+        val coords = prefs.optString("lastOptInCoordinates", "").trim()
+        val updatedAtMs = prefs.optLong("lastOptInUpdatedAtMs", 0L)
+        if (coords.isEmpty() || updatedAtMs <= 0L) {
+            return null
+        }
+        val ageMs = System.currentTimeMillis() - updatedAtMs
+        if (ageMs < 0L || ageMs > 30L * 60L * 1000L) {
+            return null
+        }
+        return coords
+    }
+
+    fun getCachedLocationStatus(): String {
+        if (!isLocationOptInEnabled()) return "OPT_IN_DISABLED"
+        if (!isLocationPermissionGranted()) return "PERMISSION_DENIED"
+        val prefs = readPrefs()
+        val status = prefs.optString("lastOptInLocationStatus", "").trim()
+        return status.ifEmpty { "NOT_CAPTURED" }
+    }
+
+    fun getCachedLocationDetail(): String? {
+        if (!isLocationOptInEnabled()) return null
+        val detail = readPrefs().optString("lastOptInLocationDetail", "").trim()
+        return detail.ifEmpty { null }
     }
 
     fun getBackendUrl(): String {
@@ -397,11 +496,23 @@ class BackgroundReliabilityManager(
             put("hasOemAutostartScreen", hasOemAutostartScreen())
             put("autostartConfirmedByUser", autostartConfirmed)
             put("locationPermissionGranted", locationGranted)
-            put("locationOptInEnabled", isLocationOptInEnabled())
+            put("locationRequired", true)
+            put("locationOptInEnabled", true)
             put("deviceLocationLabel", locationLabel)
+            put("deviceLocationCoordinates", getCachedLocationCoordinates() ?: JSONObject.NULL)
+            put("deviceLocationStatus", getCachedLocationStatus())
+            put("deviceLocationDetail", getCachedLocationDetail() ?: JSONObject.NULL)
             put("allRequiredReady", allRequired)
             put("setupCompleted", isSetupCompleted() && allRequired)
         }
+    }
+
+    fun openLocationSourceSettings(activity: Activity) {
+        val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+        if (tryStartActivity(activity, intent)) {
+            return
+        }
+        openAppDetailsSettings(activity)
     }
 
     fun openAppNotificationSettings(activity: Activity) {

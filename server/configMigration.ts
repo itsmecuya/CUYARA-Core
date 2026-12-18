@@ -486,7 +486,11 @@ function extractNormalizedSections(
     excludesSecrets: true,
     config:
       rawObj.config && typeof rawObj.config === 'object' && !Array.isArray(rawObj.config)
-        ? (rawObj.config as Partial<AutoReadStoryConfig>)
+        ? {
+            ...(rawObj.config as Partial<AutoReadStoryConfig>),
+            locationRequired: true,
+            locationOptInEnabled: true,
+          }
         : undefined,
     priorityEntries: Array.isArray(rawObj.priorityEntries)
       ? (rawObj.priorityEntries as PriorityContactEntry[])
@@ -1448,24 +1452,31 @@ export function applyConfigMigration(params: {
   let skippedCount = 0;
   let renamedCount = 0;
 
-  if (selectedSet.has('config') && payload.config) {
-    const curRec = next.config as unknown as Record<string, unknown>;
-    for (const [k, v] of Object.entries(payload.config)) {
-      if (v === undefined) continue;
-      if (strategy === 'SKIP_EXISTING' || strategy === 'RENAME_DUPLICATES') {
-        if (curRec[k] === undefined) {
+    if (selectedSet.has('config') && payload.config) {
+      const curRec = next.config as unknown as Record<string, unknown>;
+      const normalizedIncomingConfig: Record<string, unknown> = {
+        ...payload.config,
+        locationRequired: true,
+        locationOptInEnabled: true,
+      };
+      for (const [k, v] of Object.entries(normalizedIncomingConfig)) {
+        if (v === undefined) continue;
+        if (strategy === 'SKIP_EXISTING' || strategy === 'RENAME_DUPLICATES') {
+          if (curRec[k] === undefined) {
+            curRec[k] = v;
+            addedCount += 1;
+          } else if (JSON.stringify(curRec[k]) !== JSON.stringify(v)) {
+            skippedCount += 1;
+          }
+        } else {
+          if (JSON.stringify(curRec[k]) !== JSON.stringify(v)) overwrittenCount += 1;
           curRec[k] = v;
-          addedCount += 1;
-        } else if (JSON.stringify(curRec[k]) !== JSON.stringify(v)) {
-          skippedCount += 1;
         }
-      } else {
-        if (JSON.stringify(curRec[k]) !== JSON.stringify(v)) overwrittenCount += 1;
-        curRec[k] = v;
       }
+      curRec.locationRequired = true;
+      curRec.locationOptInEnabled = true;
+      appliedSections.push('config');
     }
-    appliedSections.push('config');
-  }
 
   if (selectedSet.has('priorityEntries') && payload.priorityEntries) {
     const merged = mergeArrayByKey({

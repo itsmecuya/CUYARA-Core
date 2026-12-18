@@ -21,6 +21,7 @@ import {
 import { formatIndonesianDateTimeWithZone } from './timeFormat.ts';
 import type {
   AdditionalOwnerRecipient,
+  DeviceLocationStatus,
   ForwardTargetMode,
   ReconnectNotificationDeliveryStatus,
   ReconnectNotificationRecipientResult,
@@ -43,6 +44,8 @@ export interface ReconnectNotificationConfigInput {
   locationPermissionGranted?: boolean;
   locationLabel?: string;
   locationCoordinates?: string | null;
+  locationStatus?: DeviceLocationStatus | null;
+  locationStatusDetail?: string | null;
   cuyaraVersion?: string;
 }
 
@@ -102,7 +105,205 @@ export function sanitizeLocationCoordinates(rawCoords: unknown): string | null {
   const lon = Number(match[2]);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+  if (Math.abs(lat) < 0.0001 && Math.abs(lon) < 0.0001) return null;
   return `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+}
+
+export interface PersistedDeviceContextState {
+  locationLabel: string;
+  locationCoordinates: string | null;
+  locationPermissionGranted: boolean;
+  locationOptInEnabled: boolean;
+  locationStatus: DeviceLocationStatus;
+  locationStatusDetail?: string | null;
+  source: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
+  updatedAtMs: number;
+}
+
+export interface DeviceContextUpdatePayload {
+  locationLabel?: string;
+  locationCoordinates?: string | null;
+  locationPermissionGranted?: boolean;
+  locationOptInEnabled?: boolean;
+  locationStatus?: DeviceLocationStatus;
+  locationStatusDetail?: string | null;
+  source?: 'ANDROID_GEOCODER' | 'WEB_PREVIEW' | 'NONE';
+}
+
+const VALID_LOCATION_STATUSES = new Set<DeviceLocationStatus>([
+  'AVAILABLE',
+  'OPT_IN_DISABLED',
+  'PERMISSION_DENIED',
+  'PERMANENTLY_DENIED',
+  'GPS_DISABLED',
+  'GEOCODING_FAILED',
+  'TIMEOUT',
+  'UNAVAILABLE',
+  'STALE_LOCATION',
+  'INVALID_COORDINATES',
+  'UNSUPPORTED',
+  'NOT_CAPTURED',
+]);
+
+function sanitizeStatusDetail(raw: unknown): string | null {
+  const clean = String(raw ?? '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160);
+  return clean || null;
+}
+
+export function createDefaultDeviceContextState(): PersistedDeviceContextState {
+  return {
+    locationLabel: 'Lokasi tidak tersedia',
+    locationCoordinates: null,
+    locationPermissionGranted: false,
+    locationOptInEnabled: true,
+    locationStatus: 'PERMISSION_DENIED',
+    locationStatusDetail: null,
+    source: 'NONE',
+    updatedAtMs: Date.now(),
+  };
+}
+
+export function normalizeLoadedDeviceContextState(
+  raw: Partial<PersistedDeviceContextState> | null | undefined
+): PersistedDeviceContextState {
+  if (!raw || typeof raw !== 'object') {
+    return createDefaultDeviceContextState();
+  }
+  const permission = Boolean(raw.locationPermissionGranted);
+  const cleanCoords = permission ? sanitizeLocationCoordinates(raw.locationCoordinates) : null;
+  const cleanLabel =
+    permission && typeof raw.locationLabel === 'string' && raw.locationLabel.trim()
+      ? sanitizeLocationLabel(raw.locationLabel)
+      : 'Lokasi tidak tersedia';
+  const status: DeviceLocationStatus = !permission
+    ? raw.locationStatus === 'PERMANENTLY_DENIED'
+      ? 'PERMANENTLY_DENIED'
+      : 'PERMISSION_DENIED'
+    : raw.locationStatus &&
+        raw.locationStatus !== 'OPT_IN_DISABLED' &&
+        VALID_LOCATION_STATUSES.has(raw.locationStatus)
+      ? raw.locationStatus
+      : cleanCoords || (cleanLabel && cleanLabel !== 'Lokasi tidak tersedia' && cleanLabel !== 'Lokasi tidak diizinkan')
+        ? 'AVAILABLE'
+        : 'NOT_CAPTURED';
+  return {
+    locationLabel: permission ? cleanLabel : 'Lokasi tidak tersedia',
+    locationCoordinates: cleanCoords,
+    locationPermissionGranted: permission,
+    locationOptInEnabled: true,
+    locationStatus: status,
+    locationStatusDetail: sanitizeStatusDetail(raw.locationStatusDetail),
+    source:
+      permission && (raw.source === 'ANDROID_GEOCODER' || raw.source === 'WEB_PREVIEW')
+        ? raw.source
+        : 'NONE',
+    updatedAtMs:
+      typeof raw.updatedAtMs === 'number' && Number.isFinite(raw.updatedAtMs)
+        ? raw.updatedAtMs
+        : Date.now(),
+  };
+}
+
+export function computeNextDeviceContextState(
+  prev: PersistedDeviceContextState,
+  input: DeviceContextUpdatePayload
+): PersistedDeviceContextState {
+  if (typeof input.locationLabel === 'string' && RAW_COORDINATE_PAIR_REGEX.test(input.locationLabel)) {
+    throw new Error(
+      'Koordinat GPS mentah tidak boleh disisipkan ke locationLabel; gunakan field locationCoordinates setelah izin lokasi diberikan.'
+    );
+  }
+  // Kebijakan lokasi wajib aktif (locationRequired=true); status izin Android tetap tidak pernah dipalsukan.
+  const nextPermission =
+    typeof input.locationPermissionGranted === 'boolean'
+      ? input.locationPermissionGranted
+      : prev.locationPermissionGranted;
+
+  if (input.locationCoordinates !== undefined && input.locationCoordinates !== null && String(input.locationCoordinates).trim() !== '') {
+    if (!nextPermission) {
+      throw new Error(
+        'Koordinat GPS hanya boleh disimpan jika izin lokasi Android telah diberikan.'
+      );
+    }
+    if (!sanitizeLocationCoordinates(input.locationCoordinates)) {
+      throw new Error('Koordinat GPS tidak valid atau bernilai nol.');
+    }
+  }
+
+  if (!nextPermission) {
+    const deniedStatus: DeviceLocationStatus =
+      input.locationStatus === 'PERMANENTLY_DENIED' ? 'PERMANENTLY_DENIED' : 'PERMISSION_DENIED';
+    return {
+      locationLabel: 'Lokasi tidak tersedia',
+      locationCoordinates: null,
+      locationPermissionGranted: false,
+      locationOptInEnabled: true,
+      locationStatus: deniedStatus,
+      locationStatusDetail: sanitizeStatusDetail(input.locationStatusDetail),
+      source: 'NONE',
+      updatedAtMs: Date.now(),
+    };
+  }
+
+  const nextCoords =
+    input.locationCoordinates === null
+      ? null
+      : input.locationCoordinates !== undefined
+        ? sanitizeLocationCoordinates(input.locationCoordinates)
+        : prev.locationCoordinates ?? null;
+  const rawLabelCandidate =
+    input.locationLabel !== undefined ? input.locationLabel : prev.locationLabel;
+  const nextLabel =
+    typeof rawLabelCandidate === 'string' && rawLabelCandidate.trim()
+      ? sanitizeLocationLabel(rawLabelCandidate)
+      : 'Lokasi tidak tersedia';
+  const hasRealLabel =
+    Boolean(nextLabel) &&
+    nextLabel !== 'Lokasi tidak tersedia' &&
+    nextLabel !== 'Lokasi tidak diizinkan';
+
+  let nextStatus: DeviceLocationStatus;
+  if (
+    input.locationStatus &&
+    input.locationStatus !== 'OPT_IN_DISABLED' &&
+    VALID_LOCATION_STATUSES.has(input.locationStatus)
+  ) {
+    nextStatus = input.locationStatus;
+  } else if (hasRealLabel || nextCoords) {
+    nextStatus = 'AVAILABLE';
+  } else {
+    nextStatus = 'NOT_CAPTURED';
+  }
+
+  const isErrorWithoutFix =
+    nextStatus === 'GPS_DISABLED' ||
+    nextStatus === 'TIMEOUT' ||
+    nextStatus === 'UNAVAILABLE' ||
+    nextStatus === 'STALE_LOCATION' ||
+    nextStatus === 'INVALID_COORDINATES' ||
+    nextStatus === 'UNSUPPORTED';
+
+  return {
+    locationLabel: isErrorWithoutFix ? 'Lokasi tidak tersedia' : nextLabel,
+    locationCoordinates: isErrorWithoutFix ? null : nextCoords,
+    locationPermissionGranted: true,
+    locationOptInEnabled: true,
+    locationStatus: nextStatus,
+    locationStatusDetail:
+      input.locationStatusDetail !== undefined
+        ? sanitizeStatusDetail(input.locationStatusDetail)
+        : prev.locationStatusDetail ?? null,
+    source: isErrorWithoutFix
+      ? 'NONE'
+      : input.source === 'ANDROID_GEOCODER' || input.source === 'WEB_PREVIEW' || input.source === 'NONE'
+        ? input.source
+        : prev.source,
+    updatedAtMs: Date.now(),
+  };
 }
 
 export function formatLocalConnectionTimestamp(ms: number): string {
@@ -384,6 +585,8 @@ export class ConnectionNotifier {
     locationPermissionGranted?: boolean;
     locationLabel?: string | null;
     locationCoordinates?: string | null;
+    locationStatus?: DeviceLocationStatus | null;
+    locationStatusDetail?: string | null;
     cuyaraVersion?: string;
   }): string {
     const maskedPhone = params.phoneDigits
@@ -408,10 +611,14 @@ export class ConnectionNotifier {
           ? formatOfflineDurationLabel(params.offlineDurationMs)
           : null,
       isReconnect,
-      locationOptInEnabled: Boolean(params.locationOptInEnabled),
+      locationOptInEnabled: true,
       locationPermissionGranted: Boolean(params.locationPermissionGranted),
-      locationLabel: params.locationLabel,
-      locationCoordinates: null,
+      locationLabel: params.locationPermissionGranted ? params.locationLabel : undefined,
+      locationCoordinates: params.locationPermissionGranted
+        ? sanitizeLocationCoordinates(params.locationCoordinates)
+        : null,
+      locationStatus: params.locationStatus ?? null,
+      locationStatusDetail: params.locationStatusDetail ?? null,
     });
   }
 
@@ -490,10 +697,12 @@ export class ConnectionNotifier {
       sensorNomor: params.sensorNomor,
       timestampMs: now,
       eventLabel: 'Uji Coba Notifikasi Operasional',
-      locationOptInEnabled: cfg.locationOptInEnabled,
+      locationOptInEnabled: cfg.locationOptInEnabled !== false,
       locationPermissionGranted: cfg.locationPermissionGranted,
       locationLabel: cfg.locationLabel,
-      locationCoordinates: null,
+      locationCoordinates: cfg.locationCoordinates,
+      locationStatus: cfg.locationStatus,
+      locationStatusDetail: cfg.locationStatusDetail,
       cuyaraVersion: cfg.cuyaraVersion,
     });
 
@@ -616,10 +825,12 @@ export class ConnectionNotifier {
       recoveryCause: params.recoveryCause,
       eventLabel: params.eventLabel,
       offlineDurationMs: params.offlineDurationMs,
-      locationOptInEnabled: cfg.locationOptInEnabled,
+      locationOptInEnabled: cfg.locationOptInEnabled !== false,
       locationPermissionGranted: cfg.locationPermissionGranted,
       locationLabel: cfg.locationLabel,
-      locationCoordinates: null,
+      locationCoordinates: cfg.locationCoordinates,
+      locationStatus: cfg.locationStatus,
+      locationStatusDetail: cfg.locationStatusDetail,
       cuyaraVersion: cfg.cuyaraVersion,
     });
 

@@ -241,7 +241,7 @@ export async function startCuyaraServer(options?: {
       res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
       res.setHeader(
         'Access-Control-Allow-Headers',
-        'Authorization, Content-Type, x-bot-id, x-cuyara-request-id, x-cuyara-host-id, x-cuyara-csrf, x-cuyara-local-token, x-cuyara-dashboard-token, x-cuyara-remote-token, x-cuyara-remote-transport, x-cuyara-owner-token, x-cuyara-owner-reauth'
+        'Authorization, Content-Type, x-bot-id, x-business-role, x-cuyara-request-id, x-cuyara-host-id, x-cuyara-csrf, x-cuyara-local-token, x-cuyara-dashboard-token, x-cuyara-remote-token, x-cuyara-remote-transport, x-cuyara-owner-token, x-cuyara-owner-reauth'
       );
     }
 
