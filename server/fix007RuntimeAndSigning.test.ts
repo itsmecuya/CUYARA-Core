@@ -414,6 +414,10 @@ test('FIX-007 Part B & C: Android Gradle, Manifest, and CI workflow preserve SDK
     'utf8'
   );
   const ciYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'ci-build.yml'), 'utf8');
+  const releaseYml = fs.readFileSync(
+    path.join(rootDir, '.github', 'workflows', 'release-build.yml'),
+    'utf8'
+  );
   const rootGitignore = fs.readFileSync(path.join(rootDir, '.gitignore'), 'utf8');
   const androidGitignore = fs.readFileSync(path.join(rootDir, 'android', '.gitignore'), 'utf8');
 
@@ -436,12 +440,13 @@ test('FIX-007 Part B & C: Android Gradle, Manifest, and CI workflow preserve SDK
   // Manifest must not hardcode conflicting package authority strings
   assert.equal(/android:authorities="com\.cuyara\.(?:lite|core)/.test(manifest), false);
 
-  // CI workflow handles optional consistent Debug keystore without hardcoded secrets
+  // Debug CI workflow handles optional consistent Debug keystore; Release workflow handles permanent Release keystore
   assert.match(ciYml, /CUYARA_CORE_DEBUG_KEYSTORE_BASE64/);
   assert.match(ciYml, /CUYARA_CORE_DEBUG_STORE_FILE/);
   assert.match(ciYml, /keytool -printcert -jarfile/);
   assert.match(ciYml, /cuyara-core-debug\.jks/);
-  assert.match(ciYml, /cuyara-core-release\.jks/);
+  assert.match(releaseYml, /cuyara-core-release\.jks/);
+  assert.match(releaseYml, /CUYARA_CORE_STORE_FILE/);
   assert.match(rootGitignore, /android\/debug-keystore\.properties/);
   assert.match(androidGitignore, /debug-keystore\.properties/);
 });
@@ -449,7 +454,10 @@ test('FIX-007 Part B & C: Android Gradle, Manifest, and CI workflow preserve SDK
 test('FIX-009 Task G: Release signing fails fast when missing, keeps Debug independent, blocks secret leakage into assets/Git, and ships custody docs', () => {
   const rootDir = process.cwd();
   const appGradle = fs.readFileSync(path.join(rootDir, 'android', 'app', 'build.gradle.kts'), 'utf8');
-  const ciYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'ci-build.yml'), 'utf8');
+  const releaseYml = fs.readFileSync(
+    path.join(rootDir, '.github', 'workflows', 'release-build.yml'),
+    'utf8'
+  );
   const rootGitignore = fs.readFileSync(path.join(rootDir, '.gitignore'), 'utf8');
   const androidGitignore = fs.readFileSync(path.join(rootDir, 'android', '.gitignore'), 'utf8');
   const bundleScript = fs.readFileSync(path.join(rootDir, 'scripts', 'bundle-project-zip.mjs'), 'utf8');
@@ -478,17 +486,23 @@ test('FIX-009 Task G: Release signing fails fast when missing, keeps Debug indep
   assert.match(bundleScript, /FORBIDDEN_ASSET_PATTERNS/);
   assert.match(bundleScript, /isForbiddenSecretAsset/);
 
-  // CI validates incomplete Core release secrets, restricts temp file permissions, verifies apksigner + package ID, and cleans up
-  assert.match(ciYml, /CUYARA_CORE_KEYSTORE_BASE64/);
-  assert.match(ciYml, /CUYARA_CORE_STORE_PASSWORD/);
-  assert.match(ciYml, /CUYARA_CORE_KEY_ALIAS/);
-  assert.match(ciYml, /CUYARA_CORE_KEY_PASSWORD/);
-  assert.match(ciYml, /CUYARA_CORE_EXPECTED_CERT_SHA256/);
-  assert.equal(ciYml.includes('CUYARA_LITE_'), false, 'Core CI must not reference CUYARA_LITE_* secrets');
-  assert.match(ciYml, /chmod 600/);
-  assert.match(ciYml, /apksigner/);
-  assert.match(ciYml, /com\.cuyara\.core/);
-  assert.match(ciYml, /if:\s*always\(\)/);
+  // Release CI validates incomplete Core release secrets, restricts temp file permissions, verifies apksigner v2/v3 + SHA-256 + package ID + ARM64 + 16KB ELF, and stays independent of Debug
+  assert.match(releaseYml, /CUYARA_CORE_KEYSTORE_BASE64/);
+  assert.match(releaseYml, /CUYARA_CORE_STORE_PASSWORD/);
+  assert.match(releaseYml, /CUYARA_CORE_KEY_ALIAS/);
+  assert.match(releaseYml, /CUYARA_CORE_KEY_PASSWORD/);
+  assert.match(releaseYml, /CUYARA_CORE_EXPECTED_CERT_SHA256/);
+  assert.equal(releaseYml.includes('CUYARA_LITE_'), false, 'Core Release CI must not reference CUYARA_LITE_* secrets');
+  assert.equal(releaseYml.includes('assembleDebug'), false, 'Core Release CI must not run assembleDebug');
+  assert.equal(releaseYml.includes('android-apk'), false, 'Core Release CI must not depend on Debug job');
+  assert.match(releaseYml, /chmod 600/);
+  assert.match(releaseYml, /apksigner/);
+  assert.match(releaseYml, /APK Signature Scheme v2\): true/);
+  assert.match(releaseYml, /APK Signature Scheme v3\): true/);
+  assert.match(releaseYml, /com\.cuyara\.core/);
+  assert.match(releaseYml, /arm64-v8a/);
+  assert.match(releaseYml, /0x4000/);
+  assert.match(releaseYml, /if:\s*always\(\)/);
 
   // Documentation exists and does not store real secrets
   assert.equal(fs.existsSync(releaseDocPath), true);
@@ -523,7 +537,10 @@ test('FIX-009 Task G: Release signing fails fast when missing, keeps Debug indep
 test('CUYARA Core v1.1.0 (Build 2): Gradle metadata, package.json, welcome config, Developer Hub manifest, CI APK naming, and CHANGELOG.md match Core release candidate contract', () => {
   const rootDir = process.cwd();
   const appGradle = fs.readFileSync(path.join(rootDir, 'android', 'app', 'build.gradle.kts'), 'utf8');
-  const ciYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'ci-build.yml'), 'utf8');
+  const releaseYml = fs.readFileSync(
+    path.join(rootDir, '.github', 'workflows', 'release-build.yml'),
+    'utf8'
+  );
   const pkgJson = JSON.parse(
     fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8')
   ) as { version?: string };
@@ -556,7 +573,8 @@ test('CUYARA Core v1.1.0 (Build 2): Gradle metadata, package.json, welcome confi
   assert.equal(productJson.packageName, 'com.cuyara.core');
   assert.equal(productJson.version, '1.1.0');
   assert.equal(productJson.versionCode, 2);
-  assert.match(ciYml, /CUYARA\.Core\.v\$\{RELEASE_VERSION_NAME\}\.\$\{RELEASE_VERSION_CODE\}\.apk/);
+  assert.match(releaseYml, /CUYARA\.Core\.v\$\{RELEASE_VERSION_NAME\}\.\$\{RELEASE_VERSION_CODE\}\.apk/);
+  assert.match(releaseYml, /\$\{RELEASE_APK\}\.sha256/);
 
   assert.equal(fs.existsSync(changelogPath), true, 'CHANGELOG.md must exist');
   const changelog = fs.readFileSync(changelogPath, 'utf8');
@@ -696,6 +714,10 @@ test('CUYARA-CI-SECURITY-BUNDLE-FIX-01: packaging filters block all signing/keys
 test('CUYARA-CI-SECURITY-BUNDLE-FIX-01: CI workflow restores bundled artifact into android/app/src/main/assets and enforces pre/post-upload & APK no-keystore gates', () => {
   const rootDir = process.cwd();
   const ciYml = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'ci-build.yml'), 'utf8');
+  const releaseYml = fs.readFileSync(
+    path.join(rootDir, '.github', 'workflows', 'release-build.yml'),
+    'utf8'
+  );
   const assetsRoot = path.join(rootDir, 'android', 'app', 'src', 'main', 'assets');
 
   // Verify actual bundled assets on disk are clean and complete
@@ -707,21 +729,27 @@ test('CUYARA-CI-SECURITY-BUNDLE-FIX-01: CI workflow restores bundled artifact in
     })
   );
 
-  // Verify CI restores cuyara-core-web-and-project-zip into android/app/src/main/assets (not workspace root!)
+  // Verify Debug CI restores cuyara-core-web-and-project-zip and Release CI restores cuyara-core-release-web-and-project-zip into android/app/src/main/assets
   assert.match(
     ciYml,
     /name:\s*cuyara-core-web-and-project-zip\s*\n\s*path:\s*android\/app\/src\/main\/assets\b/
   );
-  // Pre-upload & post-download fail-closed asset checks
+  assert.match(
+    releaseYml,
+    /name:\s*cuyara-core-release-web-and-project-zip\s*\n\s*path:\s*android\/app\/src\/main\/assets\b/
+  );
+  // Pre-upload & post-download fail-closed asset checks on both Debug and Release workflows
   assert.match(ciYml, /Verify bundled runtime assets & fail if any signing secrets leaked/);
   assert.match(ciYml, /Verify bundled runtime assets present and no keystores leaked/);
+  assert.match(releaseYml, /Verify bundled runtime assets & fail if any signing secrets leaked/);
+  assert.match(releaseYml, /Verify bundled runtime assets present and no keystores leaked/);
   // Debug & Release APK archive leak checks
   assert.match(
     ciYml,
     /! unzip -l "\$APK_PATH" \| grep -iE "\\\.\(jks\|keystore\|p12\|pfx\|pem\|key\|pk8\|mobileprovision\)\$\|keystore\\\.properties/
   );
   assert.match(
-    ciYml,
+    releaseYml,
     /! unzip -l "\$RELEASE_APK" \| grep -iE "\\\.\(jks\|keystore\|p12\|pfx\|pem\|key\|pk8\|mobileprovision\)\$\|keystore\\\.properties/
   );
 });

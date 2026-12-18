@@ -384,14 +384,29 @@ test('Android CI Readiness: complete Gradle 9.3.1 Wrapper, AGP 9.1.1 compatibili
   assert.equal(/\bgradlew\b/.test(androidGitignore), false);
 
   const ciYml = readRepoFile('.github', 'workflows', 'ci-build.yml');
+  const releaseYml = readRepoFile('.github', 'workflows', 'release-build.yml');
+
+  // Debug workflow (ci-build.yml)
   assert.match(ciYml, /\.\/gradlew --version --no-daemon/);
   assert.match(ciYml, /\.\/gradlew :app:dependencies --configuration debugRuntimeClasspath/);
   assert.match(ciYml, /\.\/gradlew assembleDebug --no-daemon --stacktrace/);
-  assert.match(ciYml, /\.\/gradlew assembleRelease --no-daemon --stacktrace/);
   assert.match(ciYml, /name:\s*cuyara-core-debug-apk/);
   assert.match(ciYml, /android-apk:\s*\n\s*name:\s*Build Android Debug APK/);
-  assert.match(ciYml, /android-release-apk:\s*\n\s*name:\s*Build Android Release APK/);
   assert.match(ciYml, /retention-days:\s*7/);
   assert.match(ciYml, /com\.cuyara\.core\.debug/);
+  assert.equal(ciYml.includes('assembleRelease'), false, 'Debug CI workflow must not invoke assembleRelease');
   assert.equal(/^\s*run:\s*gradle\s+/m.test(ciYml), false, 'CI must invoke ./gradlew wrapper rather than global gradle');
+
+  // Release-only workflow (release-build.yml)
+  assert.match(releaseYml, /\.\/gradlew --version --no-daemon/);
+  assert.match(releaseYml, /\.\/gradlew :app:dependencies --configuration releaseRuntimeClasspath/);
+  assert.match(releaseYml, /\.\/gradlew assembleRelease --no-daemon --stacktrace/);
+  assert.match(releaseYml, /name:\s*cuyara-core-release-apk/);
+  assert.match(releaseYml, /android-release-apk:\s*\n\s*name:\s*Build Signed Android Release APK/);
+  assert.match(releaseYml, /needs:\s*prepare-release-assets/);
+  assert.match(releaseYml, /retention-days:\s*3/);
+  assert.match(releaseYml, /com\.cuyara\.core/);
+  assert.equal(releaseYml.includes('assembleDebug'), false, 'Release workflow must not invoke assembleDebug');
+  assert.equal(releaseYml.includes('android-apk'), false, 'Release workflow must not depend on Debug job android-apk');
+  assert.equal(/^\s*run:\s*gradle\s+/m.test(releaseYml), false, 'Release CI must invoke ./gradlew wrapper rather than global gradle');
 });
