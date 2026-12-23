@@ -566,7 +566,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
   const getStatusBadge = (status: PluginRuntimeRecord['status']) => {
     if (status === 'ACTIVE') {
-      return 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]';
+      return 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]';
     }
     if (status === 'ERROR') {
       return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]';
@@ -579,7 +579,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
   const getTrustBadge = (trustLevel?: PluginRuntimeRecord['trustLevel']) => {
     if (trustLevel === 'BUILTIN' || trustLevel === 'BUNDLED_VERIFIED' || trustLevel === 'STORE_CATALOG_VERIFIED') {
-      return 'border-[#9333EA]/40 bg-[#9333EA]/10 text-[#C084FC]';
+      return 'border-[#10B981]/40 bg-[#10B981]/10 text-[#34D399]';
     }
     if (trustLevel === 'OWNER_APPROVED') {
       return 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]';

@@ -541,7 +541,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       <span
                         className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                           healthScore >= 80
-                            ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
+                            ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
                             : healthScore >= 50
                             ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
                             : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
@@ -554,7 +554,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                         <span
                           className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                             intelAcc.diagnosisStatus === 'HEALTHY'
-                              ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
+                              ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
                               : intelAcc.diagnosisStatus === 'RECOVERING' ||
                                   intelAcc.diagnosisStatus === 'HIGH_LOAD'
                                 ? 'border-[#C084FC]/45 bg-[#A855F7]/10 text-[#C084FC]'

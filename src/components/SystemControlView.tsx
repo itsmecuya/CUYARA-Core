@@ -1493,7 +1493,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         <div className="min-w-0">
                           <span
                             className={`font-mono font-semibold ${
-                              item.outcome === 'SUCCESS' ? 'text-[#C084FC]' : 'text-[#FB7185]'
+                              item.outcome === 'SUCCESS' ? 'text-[#34D399]' : 'text-[#FB7185]'
                             }`}
                           >
                             [{item.actionTaken ?? item.subsystem}]

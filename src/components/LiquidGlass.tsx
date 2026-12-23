@@ -152,6 +152,149 @@ export function GlassIconButton({
   );
 }
 
+export interface FocusWrapInput {
+  currentIndex: number;
+  totalCount: number;
+  shiftKey: boolean;
+}
+
+/**
+ * Computes which focusable element index should receive focus when Tab / Shift+Tab
+ * reaches the boundary of a modal or drawer focus trap. Returns null when the
+ * browser can perform normal sequential tab movement inside the container.
+ */
+export function computeFocusTrapWrapIndex({
+  currentIndex,
+  totalCount,
+  shiftKey,
+}: FocusWrapInput): number | null {
+  if (totalCount <= 0) return null;
+  if (currentIndex < 0) return shiftKey ? totalCount - 1 : 0;
+  if (shiftKey && currentIndex === 0) return totalCount - 1;
+  if (!shiftKey && currentIndex === totalCount - 1) return 0;
+  return null;
+}
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+let activeScrollLockCount = 0;
+let savedBodyOverflow = '';
+
+export function acquireBodyScrollLock(): () => void {
+  if (typeof document === 'undefined') {
+    return () => undefined;
+  }
+  if (activeScrollLockCount === 0) {
+    savedBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+  activeScrollLockCount += 1;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    activeScrollLockCount = Math.max(0, activeScrollLockCount - 1);
+    if (activeScrollLockCount === 0) {
+      document.body.style.overflow = savedBodyOverflow;
+      savedBodyOverflow = '';
+    }
+  };
+}
+
+export function getActiveBodyScrollLockCount(): number {
+  return activeScrollLockCount;
+}
+
+function getFocusableElements(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true'
+  );
+}
+
+export function useDialogAccessibility({
+  open,
+  onClose,
+  containerRef,
+  closeOnEscape = true,
+  initialFocusRef,
+}: {
+  open: boolean;
+  onClose: () => void;
+  containerRef: React.RefObject<HTMLElement | null>;
+  closeOnEscape?: boolean;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
+}) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (!open || typeof window === 'undefined' || typeof document === 'undefined') return;
+
+    const triggerEl =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const releaseScrollLock = acquireBodyScrollLock();
+
+    const focusTimer = window.requestAnimationFrame(() => {
+      const container = containerRef.current;
+      if (!container) return;
+      if (initialFocusRef?.current && container.contains(initialFocusRef.current)) {
+        initialFocusRef.current.focus();
+        return;
+      }
+      const focusables = getFocusableElements(container);
+      if (focusables.length > 0) {
+        focusables[0].focus();
+      } else {
+        container.focus();
+      }
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && closeOnEscape) {
+        e.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const container = containerRef.current;
+      if (!container) return;
+      const focusables = getFocusableElements(container);
+      if (focusables.length === 0) {
+        e.preventDefault();
+        container.focus();
+        return;
+      }
+      const currentIndex = focusables.indexOf(document.activeElement as HTMLElement);
+      const wrapIndex = computeFocusTrapWrapIndex({
+        currentIndex,
+        totalCount: focusables.length,
+        shiftKey: e.shiftKey,
+      });
+      if (wrapIndex !== null) {
+        e.preventDefault();
+        focusables[wrapIndex].focus();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      releaseScrollLock();
+      if (triggerEl && triggerEl.isConnected) {
+        triggerEl.focus();
+      }
+    };
+  }, [open, closeOnEscape, containerRef, initialFocusRef]);
+}
+
 export interface GlassModalProps {
   open: boolean;
   onClose: () => void;
@@ -159,6 +302,9 @@ export interface GlassModalProps {
   subtitle?: string;
   children: React.ReactNode;
   maxWidthClass?: string;
+  closeOnBackdrop?: boolean;
+  closeOnEscape?: boolean;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
 }
 
 export function GlassModal({
@@ -168,42 +314,57 @@ export function GlassModal({
   subtitle,
   children,
   maxWidthClass = 'max-w-lg',
+  closeOnBackdrop = true,
+  closeOnEscape = true,
+  initialFocusRef,
 }: GlassModalProps) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const reactId = React.useId();
+  const titleId = `${reactId}-modal-title`;
+  const subtitleId = subtitle ? `${reactId}-modal-subtitle` : undefined;
+
+  useDialogAccessibility({
+    open,
+    onClose,
+    containerRef: panelRef,
+    closeOnEscape,
+    initialFocusRef,
+  });
 
   if (!open) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/80 p-4 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      onClick={onClose}
+      role="presentation"
+      onClick={closeOnBackdrop ? onClose : undefined}
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-2xl lg-modal-glass overflow-hidden`}
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={subtitleId}
+        tabIndex={-1}
+        className={`flex max-h-[calc(100dvh-2rem)] w-full ${maxWidthClass} flex-col rounded-2xl lg-modal-glass overflow-hidden focus:outline-none`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
           <div className="min-w-0">
-            <h2 className="font-display text-base font-bold text-[#F8FAFC]">{title}</h2>
+            <h2 id={titleId} className="font-display text-base font-bold text-[#F8FAFC]">
+              {title}
+            </h2>
             {subtitle ? (
-              <p className="mt-0.5 text-xs text-[#A1A1AA]">{subtitle}</p>
+              <p id={subtitleId} className="mt-0.5 text-xs text-[#A1A1AA]">
+                {subtitle}
+              </p>
             ) : null}
           </div>
           <GlassIconButton label="Close dialog" onClick={onClose} className="h-9 w-9">
             <X className="h-4 w-4" aria-hidden="true" />
           </GlassIconButton>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="overflow-y-auto p-5">{children}</div>
       </div>
     </div>
   );
@@ -215,6 +376,9 @@ export interface GlassDrawerProps {
   ariaLabel: string;
   side?: 'left' | 'right';
   widthClass?: string;
+  closeOnBackdrop?: boolean;
+  closeOnEscape?: boolean;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
   children: React.ReactNode;
 }
 
@@ -224,30 +388,37 @@ export function GlassDrawer({
   ariaLabel,
   side = 'right',
   widthClass = 'max-w-xl',
+  closeOnBackdrop = true,
+  closeOnEscape = true,
+  initialFocusRef,
   children,
 }: GlassDrawerProps) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  const drawerRef = useRef<HTMLElement | null>(null);
+
+  useDialogAccessibility({
+    open,
+    onClose,
+    containerRef: drawerRef,
+    closeOnEscape,
+    initialFocusRef,
+  });
 
   if (!open) return null;
 
   return (
     <div
       className={`fixed inset-0 z-50 flex ${side === 'left' ? 'justify-start' : 'justify-end'} bg-[#030303]/80 backdrop-blur-xs`}
-      role="dialog"
-      aria-modal="true"
-      aria-label={ariaLabel}
-      onClick={onClose}
+      role="presentation"
+      onClick={closeOnBackdrop ? onClose : undefined}
     >
       <aside
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={ariaLabel}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={`flex h-full w-full ${widthClass} flex-col lg-modal-glass ${
+        className={`flex h-dvh max-h-dvh w-full ${widthClass} flex-col lg-modal-glass focus:outline-none ${
           side === 'left' ? 'border-r border-l-0' : 'border-l border-r-0'
         } border-white/[0.08]`}
       >

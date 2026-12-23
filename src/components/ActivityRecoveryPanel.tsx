@@ -236,7 +236,7 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
                       : ev.severity === 'WARN'
                         ? 'text-[#FBBF24]'
                         : ev.severity === 'SUCCESS'
-                          ? 'text-[#C084FC]'
+                          ? 'text-[#34D399]'
                           : 'text-[#C084FC]';
                   return (
                     <button
@@ -574,7 +574,7 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
                     <ShieldAlert
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        item.lifecycleState === 'READY' ? 'text-[#C084FC]' : 'text-[#FB7185]'
+                        item.lifecycleState === 'READY' ? 'text-[#34D399]' : 'text-[#FB7185]'
                       }`}
                     />
                     <span className="text-[#F8FAFC]">

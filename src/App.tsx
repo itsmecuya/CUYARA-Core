@@ -1,4 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useDialogAccessibility } from './components/LiquidGlass';
 import type {
   AnalyticsSnapshot,
   AutoReadStoryConfig,
@@ -427,6 +428,7 @@ export default function App() {
   const [pairingMode, setPairingMode] = useState<PairingMode>('QR');
   const [pairingPhoneNumber, setPairingPhoneNumber] = useState('');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const mobileDrawerRef = useRef<HTMLElement | null>(null);
   const [splashDismissed, setSplashDismissed] = useState(() => {
     if (typeof window === 'undefined') return true;
     return new URLSearchParams(window.location.search).get('autostart') === '1';
@@ -810,16 +812,13 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!mobileNavOpen || typeof window === 'undefined') return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileNavOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileNavOpen]);
+  const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
+
+  useDialogAccessibility({
+    open: mobileNavOpen,
+    onClose: closeMobileNav,
+    containerRef: mobileDrawerRef,
+  });
 
   useEffect(() => {
     if (
@@ -2130,6 +2129,7 @@ export default function App() {
                     <button
                       key={item.id}
                       type="button"
+                      aria-current={active ? 'page' : undefined}
                       onClick={() => navigateToSection(item.id)}
                       className={`flex w-full min-h-[40px] items-center gap-3 rounded-xl px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] ${
                         active
@@ -2194,10 +2194,18 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
             className="fixed inset-0 bg-[#030303]/80 backdrop-blur-xs"
-            onClick={() => setMobileNavOpen(false)}
+            onClick={closeMobileNav}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-white/[0.08] lg-modal-glass">
+          <aside
+            id="mobile-nav-drawer"
+            ref={mobileDrawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lang === 'id' ? 'Menu navigasi' : 'Navigation menu'}
+            tabIndex={-1}
+            className="relative z-10 flex h-dvh max-h-dvh w-72 max-w-[85vw] flex-col border-r border-white/[0.08] lg-modal-glass focus:outline-none"
+          >
             <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-5">
               <div className="flex items-center gap-2.5">
                 <AppMark
@@ -2270,6 +2278,7 @@ export default function App() {
                         <button
                           key={item.id}
                           type="button"
+                          aria-current={active ? 'page' : undefined}
                           onClick={() => navigateToSection(item.id)}
                           className={`flex w-full min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium ${
                             active
@@ -2297,7 +2306,7 @@ export default function App() {
                 );
               })}
             </nav>
-            <div className="border-t border-white/[0.08] p-4 grid grid-cols-2 gap-2">
+            <div className="border-t border-white/[0.08] p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -2333,6 +2342,8 @@ export default function App() {
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation menu"
+              aria-expanded={mobileNavOpen}
+              aria-controls="mobile-nav-drawer"
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] text-[#F8FAFC] lg:hidden active:scale-[0.96]"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
@@ -2834,7 +2845,7 @@ export default function App() {
             );
           })()}
 
-        <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 pt-6 pb-24 sm:px-8 sm:pt-8 lg:pb-8">
+        <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 pt-6 pb-[calc(5.75rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-8 lg:pb-8">
           <ErrorBoundary
             resetKey={`${activeSection}:${activeBotId}:${navEpoch}`}
             title={
@@ -3263,6 +3274,7 @@ export default function App() {
               <button
                 key={dockItem.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => navigateToSection(dockItem.id)}
                 className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium transition-colors ${
                   active ? 'text-[#C084FC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
@@ -3279,16 +3291,37 @@ export default function App() {
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen(true)}
-            className="flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium text-[#A1A1AA] hover:text-[#F8FAFC]"
-          >
-            <span className="flex h-7 w-10 items-center justify-center rounded-lg border border-transparent">
-              <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
-            </span>
-            <span className="truncate">{lang === 'id' ? 'Menu' : 'Menu'}</span>
-          </button>
+          {(() => {
+            const isDrawerSectionActive =
+              mobileNavOpen ||
+              (activeSection !== 'dashboard' &&
+                activeSection !== 'bots' &&
+                activeSection !== 'pairing' &&
+                activeSection !== 'logs');
+            return (
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-expanded={mobileNavOpen}
+                aria-controls="mobile-nav-drawer"
+                aria-label={lang === 'id' ? 'Buka semua menu' : 'Open all menus'}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium transition-colors ${
+                  isDrawerSectionActive ? 'text-[#C084FC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-10 items-center justify-center rounded-lg transition-colors ${
+                    isDrawerSectionActive
+                      ? 'bg-[#9333EA]/20 border border-[#A855F7]/35'
+                      : 'border border-transparent'
+                  }`}
+                >
+                  <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
+                <span className="truncate">{lang === 'id' ? 'Menu' : 'Menu'}</span>
+              </button>
+            );
+          })()}
         </nav>
       </div>
     </div>

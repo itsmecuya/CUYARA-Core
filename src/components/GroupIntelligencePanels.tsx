@@ -1240,7 +1240,7 @@ export const MultiAccountManagerPanel: React.FC<{
   }, [overview, selectedBotId]);
 
   const statusBadgeStyle = (state: MultiAccountAutomationItem['normalizedState']) => {
-    if (state === 'CONNECTED') return 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]';
+    if (state === 'CONNECTED') return 'border-[#10B981]/50 bg-[#10B981]/10 text-[#34D399]';
     if (state === 'ERROR') return 'border-[#FB7185]/50 bg-[#FB7185]/10 text-[#FB7185]';
     if (state === 'PAIRING' || state === 'CONNECTING' || state === 'RECOVERING') {
       return 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#FBBF24]';

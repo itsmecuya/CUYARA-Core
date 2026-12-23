@@ -1022,7 +1022,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 />
               )}
               {fullSaveNotice && (
-                <div className="rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 px-3 py-2 text-xs text-[#6EE7B7]">
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#34D399]">
                   {fullSaveNotice}
                 </div>
               )}
@@ -1155,7 +1155,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               )}
 
               {fullRestoreResult && (
-                <div className="rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 p-3 text-xs text-[#6EE7B7] space-y-1.5">
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#34D399] space-y-1.5">
                   <p className="font-semibold">
                     {isId
                       ? `Restore Selesai: ${fullRestoreResult.restoredBotsCount} bot, ${fullRestoreResult.restoredSessionsCount} sesi dipulihkan`

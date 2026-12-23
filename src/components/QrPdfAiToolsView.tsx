@@ -1034,7 +1034,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           href={latestQr.hostedUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 underline hover:text-[#6EE7B7]"
+                          className="inline-flex items-center gap-1 underline hover:text-[#D8B4FE]"
                         >
                           <span>{latestQr.hostedUrl}</span>
                           <ExternalLink className="h-3 w-3 shrink-0" />

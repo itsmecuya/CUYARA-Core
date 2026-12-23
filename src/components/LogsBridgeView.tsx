@@ -11,6 +11,16 @@ import type { MockAutoReadStoryBridge } from '../core/botBridge';
 import type { BackendReliabilitySnapshot } from '../core/backendReliability';
 import { formatIndonesianDateTime, formatIndonesianTimeOnly } from '../core/timeFormat';
 import {
+  DEFAULT_LOG_WINDOW_SIZE,
+  formatExportedLogsText,
+  getLogConnectionTone,
+  getLogReliabilityBadgeTone,
+  getLogSeverityFilterClass,
+  getLogSeverityTextColor,
+  getVisibleLogWindow,
+  shouldAutoScrollLogs,
+} from '../core/logsViewModel';
+import {
   Trash2,
   Download,
   FlaskConical,
@@ -92,39 +102,6 @@ function formatTerminalTime(timestampMs: number): string {
   return formatIndonesianTimeOnly(timestampMs);
 }
 
-function getSeverityTextColor(severity: BotLogSeverity): string {
-  switch (severity) {
-    case 'SUCCESS':
-      return 'text-[#C084FC]';
-    case 'WARN':
-      return 'text-[#FBBF24]';
-    case 'ERROR':
-      return 'text-[#FB7185]';
-    case 'INFO':
-    default:
-      return 'text-[#C084FC]';
-  }
-}
-
-function getSeverityFilterClass(sev: 'ALL' | BotLogSeverity, active: boolean): string {
-  if (!active) {
-    return 'text-[#A1A1AA] hover:text-[#F8FAFC]';
-  }
-  switch (sev) {
-    case 'INFO':
-      return 'bg-[#A855F7]/20 text-[#C084FC] border border-[#A855F7]/50';
-    case 'SUCCESS':
-      return 'bg-[#9333EA]/20 text-[#C084FC] border border-[#9333EA]/50';
-    case 'WARN':
-      return 'bg-[#F59E0B]/20 text-[#FBBF24] border border-[#F59E0B]/50';
-    case 'ERROR':
-      return 'bg-[#F43F5E]/20 text-[#FB7185] border border-[#F43F5E]/50';
-    case 'ALL':
-    default:
-      return 'bg-[#9333EA] text-[#F8FAFC]';
-  }
-}
-
 export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
   info,
   config,
@@ -153,6 +130,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
   const [showAllLogs, setShowAllLogs] = useState(false);
 
   const terminalRef = useRef<HTMLDivElement | null>(null);
+  const pendingScrollAnchorRef = useRef<{ prevScrollHeight: number; prevScrollTop: number } | null>(null);
 
   useEffect(() => {
     setAutoScroll(defaultAutoScroll);
@@ -180,6 +158,11 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
     return [...filteredLogs].sort((a, b) => a.timestampMs - b.timestampMs);
   }, [filteredLogs]);
 
+  const logWindow = useMemo(
+    () => getVisibleLogWindow(chronologicalLogs, showAllLogs, DEFAULT_LOG_WINDOW_SIZE),
+    [chronologicalLogs, showAllLogs]
+  );
+
   const scrollToBottom = () => {
     const el = terminalRef.current;
     if (!el) return;
@@ -187,10 +170,18 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
   };
 
   useEffect(() => {
-    if (autoScroll && !userScrolledUp) {
+    const el = terminalRef.current;
+    const anchor = pendingScrollAnchorRef.current;
+    if (el && anchor) {
+      const delta = el.scrollHeight - anchor.prevScrollHeight;
+      el.scrollTop = Math.max(0, anchor.prevScrollTop + delta);
+      pendingScrollAnchorRef.current = null;
+      return;
+    }
+    if (shouldAutoScrollLogs({ autoScroll, userScrolledUp })) {
       scrollToBottom();
     }
-  }, [chronologicalLogs, autoScroll, userScrolledUp]);
+  }, [chronologicalLogs, showAllLogs, autoScroll, userScrolledUp]);
 
   const handleTerminalScroll = () => {
     const el = terminalRef.current;
@@ -221,13 +212,20 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
     scrollToBottom();
   };
 
+  const handleToggleShowAllLogs = () => {
+    const el = terminalRef.current;
+    if (el) {
+      pendingScrollAnchorRef.current = {
+        prevScrollHeight: el.scrollHeight,
+        prevScrollTop: el.scrollTop,
+      };
+    }
+    setUserScrolledUp(true);
+    setShowAllLogs((prev) => !prev);
+  };
+
   const handleExportLogs = () => {
-    const content = chronologicalLogs
-      .map(
-        (l) =>
-          `[${formatIndonesianDateTime(l.timestampMs)}] [${l.category}] [${l.severity}] ${l.message}`
-      )
-      .join('\n');
+    const content = formatExportedLogsText(chronologicalLogs, formatIndonesianDateTime);
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -235,7 +233,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
     a.href = url;
     a.download = `cuyara-${safeBotSlug}-running-bot-${Date.now()}.txt`;
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const isLiveStreaming = !info.isMock && wsConnected;
@@ -246,19 +244,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
       info.connectionState === 'CONNECTING' ||
       info.connectionState === 'NETWORK_OFFLINE');
 
-  const connectionTone =
-    info.connectionState === 'CONNECTED'
-      ? 'text-[#C084FC] border-[#9333EA]/40 bg-[#9333EA]/10'
-      : info.connectionState === 'ERROR' || info.connectionState === 'LOGGED_OUT'
-      ? 'text-[#FB7185] border-[#F43F5E]/40 bg-[#F43F5E]/10'
-      : info.connectionState === 'NETWORK_OFFLINE'
-      ? 'text-[#C084FC] border-[#A855F7]/40 bg-[#A855F7]/10'
-      : info.connectionState === 'RECONNECTING' ||
-        info.connectionState === 'CONNECTING' ||
-        info.connectionState === 'QR_REQUIRED' ||
-        info.connectionState === 'PAIRING_CODE_REQUIRED'
-      ? 'text-[#FBBF24] border-[#F59E0B]/40 bg-[#F59E0B]/10'
-      : 'text-[#A1A1AA] border-white/[0.08] bg-[#030303]';
+  const connectionTone = getLogConnectionTone(info.connectionState);
 
   const handleProbeAndRecover = async () => {
     if (!onRetryBackend || probingBackend) return;
@@ -291,13 +277,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
     }
   };
 
-  const reliabilityBadgeTone =
-    reliabilitySnap?.lifecycleState === 'READY'
-      ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
-      : reliabilitySnap?.lifecycleState === 'STARTING' ||
-          reliabilitySnap?.lifecycleState === 'RESTARTING'
-        ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
-        : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]';
+  const reliabilityBadgeTone = getLogReliabilityBadgeTone(reliabilitySnap?.lifecycleState);
 
   return (
     <div className="space-y-4">
@@ -525,8 +505,8 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
             </span>
 
             {isLiveStreaming ? (
-              <span className="inline-flex items-center gap-1.5 rounded border border-[#9333EA]/45 bg-[#9333EA]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#C084FC]">
-                <span className="h-2 w-2 rounded-full bg-[#9333EA] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#10B981]/45 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#34D399]">
+                <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
                 <span>LIVE</span>
               </span>
             ) : info.isMock ? (
@@ -602,7 +582,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                   key={sev}
                   type="button"
                   onClick={() => setSeverityFilter(sev)}
-                  className={`rounded px-2 py-1 font-semibold transition-colors ${getSeverityFilterClass(
+                  className={`rounded px-2 py-1 font-semibold transition-colors ${getLogSeverityFilterClass(
                     sev,
                     severityFilter === sev
                   )}`}
@@ -671,24 +651,34 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
               </div>
             ) : (
               <div className="space-y-0.5">
-                {!showAllLogs && chronologicalLogs.length > 120 && (
-                  <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-[11px] text-[#A1A1AA]">
+                {chronologicalLogs.length > DEFAULT_LOG_WINDOW_SIZE && (
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-[11px] text-[#A1A1AA]">
                     <span>
-                      {lang === 'id'
-                        ? `Menampilkan 120 baris terbaru dari ${chronologicalLogs.length} log (optimasi WebView).`
-                        : `Showing latest 120 of ${chronologicalLogs.length} logs (WebView performance mode).`}
+                      {logWindow.isWindowed
+                        ? lang === 'id'
+                          ? `Menampilkan ${logWindow.visibleEntries.length} baris terbaru dari ${chronologicalLogs.length} log (optimasi WebView).`
+                          : `Showing latest ${logWindow.visibleEntries.length} of ${chronologicalLogs.length} logs (WebView performance mode).`
+                        : lang === 'id'
+                          ? `Menampilkan seluruh ${chronologicalLogs.length} baris log.`
+                          : `Showing all ${chronologicalLogs.length} log lines.`}
                     </span>
                     <button
                       type="button"
-                      onClick={() => setShowAllLogs(true)}
+                      onClick={handleToggleShowAllLogs}
                       className="shrink-0 font-semibold text-[#C084FC] hover:text-[#D8B4FE]"
                     >
-                      {lang === 'id' ? 'Tampilkan Semua' : 'Show All'}
+                      {logWindow.isWindowed
+                        ? lang === 'id'
+                          ? `Tampilkan Semua (${chronologicalLogs.length})`
+                          : `Show All (${chronologicalLogs.length})`
+                        : lang === 'id'
+                          ? `Ringkas ${DEFAULT_LOG_WINDOW_SIZE} Terbaru`
+                          : `Collapse to Latest ${DEFAULT_LOG_WINDOW_SIZE}`}
                     </button>
                   </div>
                 )}
-                {(showAllLogs ? chronologicalLogs : chronologicalLogs.slice(-120)).map((entry) => {
-                  const sevColor = getSeverityTextColor(entry.severity);
+                {logWindow.visibleEntries.map((entry) => {
+                  const sevColor = getLogSeverityTextColor(entry.severity);
                   return (
                     <div
                       key={entry.id}
@@ -791,13 +781,19 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[#A1A1AA]">
                   <span
                     className={`inline-flex items-center gap-1.5 font-semibold ${
-                      commandResult.ok ? 'text-[#C084FC]' : 'text-[#FB7185]'
+                      commandResult.ok ? 'text-[#34D399]' : 'text-[#FB7185]'
                     }`}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {commandResult.ok ? (
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
                     <span>{commandResult.command || commandInput}</span>
                   </span>
-                  <span>{commandResult.ok ? 'OK' : 'REJECTED'}</span>
+                  <span className={commandResult.ok ? 'text-[#34D399]' : 'text-[#FB7185]'}>
+                    {commandResult.ok ? 'OK' : 'REJECTED'}
+                  </span>
                 </div>
                 {commandResult.output && (
                   <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words text-[#E4E4E7]">

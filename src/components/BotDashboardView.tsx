@@ -1711,7 +1711,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     : entry.severity === 'WARN'
                     ? 'text-[#FBBF24]'
                     : entry.severity === 'SUCCESS'
-                    ? 'text-[#C084FC]'
+                    ? 'text-[#34D399]'
                     : 'text-[#C084FC]';
                 return (
                   <div key={entry.id} className="flex items-start gap-3 py-3">
@@ -1806,7 +1806,11 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 text-xs">
             <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3">
               <p className="text-[10px] uppercase text-[#A1A1AA]">WhatsApp Aktif</p>
-              <p className="mt-1 font-mono text-sm font-bold text-[#C084FC] tabular-nums">
+              <p
+                className={`mt-1 font-mono text-sm font-bold tabular-nums ${
+                  opsSummary && opsSummary.waConnectedCount > 0 ? 'text-[#34D399]' : 'text-[#F8FAFC]'
+                }`}
+              >
                 {opsSummary ? `${opsSummary.waConnectedCount} / ${opsSummary.waTotalCount}` : '—'}
               </p>
             </div>
@@ -1815,7 +1819,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               <p
                 className={`mt-1 font-mono text-sm font-bold ${
                   opsSummary?.remoteTunnelState === 'CONNECTED'
-                    ? 'text-[#C084FC]'
+                    ? 'text-[#34D399]'
                     : opsSummary?.remoteTunnelState === 'ERROR'
                       ? 'text-[#FB7185]'
                       : opsSummary?.remoteMode === 'DISABLED'

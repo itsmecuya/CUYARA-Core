@@ -504,7 +504,7 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                     {reliabilitySnap.diagnostics.slice(0, 12).map((d) => (
                       <li key={d.id} className="py-2 space-y-1">
                         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                          <span className={d.lifecycleState === 'READY' ? 'text-[#C084FC]' : 'text-[#FB7185]'}>
+                          <span className={d.lifecycleState === 'READY' ? 'text-[#34D399]' : 'text-[#FB7185]'}>
                             {d.domain} {d.endpoint}
                           </span>
                           <span className="text-[#71717A]">{d.localTime}</span>
