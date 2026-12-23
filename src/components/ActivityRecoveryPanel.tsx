@@ -142,9 +142,9 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
         </div>
 
         {systemMonitor ? (
-          <p className="mt-3 text-xs text-[#94A3B8]">
+          <p className="mt-3 text-xs text-[#A1A1AA]">
             {isId ? 'Status Worker:' : 'Worker Status:'}{' '}
-            <span className="font-mono text-[#22D3EE]">
+            <span className="font-mono text-[#C084FC]">
               {systemMonitor.powerThermal?.thermalState ?? 'NORMAL'}
             </span>{' '}
             ·{' '}
@@ -171,7 +171,7 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[200px]">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]"
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]"
               aria-hidden="true"
             />
             <input
@@ -179,7 +179,7 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isId ? 'Cari aktivitas atau kategori...' : 'Search activity or category...'}
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] py-2 pl-9 pr-3 text-xs text-[#F1F5F9] focus:border-[#06B6D4] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] py-2 pl-9 pr-3 text-xs text-[#F8FAFC] focus:border-[#A855F7] focus:outline-none"
             />
           </div>
 
@@ -187,7 +187,7 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
             aria-label={isId ? 'Filter kategori aktivitas' : 'Filter activity category'}
-            className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#06B6D4] focus:outline-none"
+            className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#A855F7] focus:outline-none"
           >
             <option value="ALL">{isId ? 'Semua Kategori' : 'All Categories'}</option>
             {categories.map((cat) => (
@@ -197,7 +197,7 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
             ))}
           </select>
 
-          <div className="inline-flex rounded-lg border border-[#1E293B] bg-[#070B12] p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#030303] p-0.5 text-xs">
             {(['ALL', 'INFO', 'SUCCESS', 'WARN', 'ERROR'] as const).map((lvl) => (
               <button
                 key={lvl}
@@ -205,8 +205,8 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
                 onClick={() => setLevelFilter(lvl)}
                 className={`rounded-md px-2.5 py-1.5 font-medium whitespace-nowrap ${
                   levelFilter === lvl
-                    ? 'bg-[#06B6D4] text-[#042F2E]'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-[#A855F7] text-[#F8FAFC]'
+                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                 }`}
               >
                 {lvl}
@@ -227,7 +227,7 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
             />
           ) : (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              <div className="lg:col-span-7 max-h-96 overflow-y-auto rounded-xl border border-[#1E293B] bg-[#070B12] divide-y divide-[#1E293B]">
+              <div className="lg:col-span-7 max-h-96 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#030303] divide-y divide-white/[0.08]">
                 {filteredEvents.map((ev) => {
                   const active = selectedEvent?.id === ev.id;
                   const levelCls =
@@ -236,28 +236,28 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
                       : ev.severity === 'WARN'
                         ? 'text-[#FBBF24]'
                         : ev.severity === 'SUCCESS'
-                          ? 'text-[#34D399]'
-                          : 'text-[#22D3EE]';
+                          ? 'text-[#C084FC]'
+                          : 'text-[#C084FC]';
                   return (
                     <button
                       key={ev.id}
                       type="button"
                       onClick={() => setSelectedEvent(ev)}
                       className={`w-full text-left px-3.5 py-2.5 transition-colors flex items-start justify-between gap-3 ${
-                        active ? 'bg-[#131D2E]' : 'hover:bg-[#0E1523]'
+                        active ? 'bg-[#13121A]' : 'hover:bg-[#0D0D12]'
                       }`}
                     >
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex items-center gap-2 text-[11px] font-mono">
                           <span className={`font-semibold ${levelCls}`}>{ev.severity}</span>
-                          <span className="text-[#64748B]">·</span>
-                          <span className="text-[#94A3B8]">{ev.category}</span>
+                          <span className="text-[#71717A]">·</span>
+                          <span className="text-[#A1A1AA]">{ev.category}</span>
                         </div>
-                        <p className="text-xs text-[#F1F5F9] line-clamp-2 break-words">
+                        <p className="text-xs text-[#F8FAFC] line-clamp-2 break-words">
                           {ev.message}
                         </p>
                       </div>
-                      <span className="font-mono text-[10px] text-[#64748B] shrink-0 tabular-nums">
+                      <span className="font-mono text-[10px] text-[#71717A] shrink-0 tabular-nums">
                         {formatIndonesianTimeOnly(ev.timestampMs)}
                       </span>
                     </button>
@@ -265,39 +265,39 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
                 })}
               </div>
 
-              <div className="lg:col-span-5 rounded-xl border border-[#1E293B] bg-[#070B12] p-4">
+              <div className="lg:col-span-5 rounded-xl border border-white/[0.08] bg-[#030303] p-4">
                 {selectedEvent ? (
                   <div className="space-y-3 text-xs">
-                    <div className="flex items-center justify-between gap-2 border-b border-[#1E293B] pb-2">
-                      <span className="font-semibold text-[#F1F5F9]">
+                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+                      <span className="font-semibold text-[#F8FAFC]">
                         {isId ? 'Detail Event' : 'Event Detail'}
                       </span>
-                      <span className="font-mono text-[11px] text-[#22D3EE]">
+                      <span className="font-mono text-[11px] text-[#C084FC]">
                         {selectedEvent.category}
                       </span>
                     </div>
-                    <p className="text-xs leading-relaxed text-[#CBD5E1] break-words">
+                    <p className="text-xs leading-relaxed text-[#E4E4E7] break-words">
                       {selectedEvent.message}
                     </p>
-                    <dl className="space-y-1 font-mono text-[11px] text-[#94A3B8]">
+                    <dl className="space-y-1 font-mono text-[11px] text-[#A1A1AA]">
                       <div className="flex justify-between gap-2">
                         <dt>Level:</dt>
-                        <dd className="text-[#F1F5F9]">{selectedEvent.severity}</dd>
+                        <dd className="text-[#F8FAFC]">{selectedEvent.severity}</dd>
                       </div>
                       <div className="flex justify-between gap-2">
                         <dt>Timestamp:</dt>
-                        <dd className="text-[#F1F5F9]">
+                        <dd className="text-[#F8FAFC]">
                           {formatIndonesianDateTime(selectedEvent.timestampMs)}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-2">
                         <dt>Event ID:</dt>
-                        <dd className="text-[#64748B] truncate max-w-[180px]">{selectedEvent.id}</dd>
+                        <dd className="text-[#71717A] truncate max-w-[180px]">{selectedEvent.id}</dd>
                       </div>
                     </dl>
                   </div>
                 ) : (
-                  <div className="flex h-full min-h-[140px] items-center justify-center text-center text-xs text-[#64748B]">
+                  <div className="flex h-full min-h-[140px] items-center justify-center text-center text-xs text-[#71717A]">
                     {isId
                       ? 'Ketuk salah satu baris aktivitas untuk melihat detail lengkap.'
                       : 'Select an activity row to inspect full details.'}
@@ -446,18 +446,18 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
         </div>
 
         {/* Latest Incident Box */}
-        <div className="mt-4 rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-2">
+        <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F1F5F9]">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
               {latestErrorMessage ? (
                 <AlertTriangle className="h-4 w-4 text-[#FBBF24]" />
               ) : (
-                <CheckCircle2 className="h-4 w-4 text-[#34D399]" />
+                <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
               )}
               <span>{isId ? 'Diagnosa Insiden Terakhir' : 'Latest Incident Diagnosis'}</span>
             </span>
             {reliabilitySnap.lastError?.correlationId ? (
-              <span className="font-mono text-[11px] text-[#64748B]">
+              <span className="font-mono text-[11px] text-[#71717A]">
                 id:{reliabilitySnap.lastError.correlationId}
               </span>
             ) : null}
@@ -467,14 +467,14 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
             <div className="space-y-1.5 text-xs">
               <p className="text-[#FB7185] font-mono break-words">{latestErrorMessage}</p>
               {reliabilitySnap.lastError?.recoveryAction ? (
-                <p className="text-[#94A3B8]">
-                  <strong className="text-[#F1F5F9]">Rekomendasi:</strong>{' '}
+                <p className="text-[#A1A1AA]">
+                  <strong className="text-[#F8FAFC]">Rekomendasi:</strong>{' '}
                   {reliabilitySnap.lastError.recoveryAction}
                 </p>
               ) : null}
             </div>
           ) : (
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               {isId
                 ? 'Tidak ada error aktif terdeteksi pada runtime lokal, bridge API, maupun socket WhatsApp.'
                 : 'No active errors detected across local runtime, API bridge, or WhatsApp socket.'}
@@ -517,7 +517,7 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
         </div>
 
         {actionResult ? (
-          <p className="mt-3 text-xs text-[#34D399] font-medium">{actionResult}</p>
+          <p className="mt-3 text-xs text-[#C084FC] font-medium">{actionResult}</p>
         ) : null}
         {actionError ? (
           <p className="mt-3 text-xs text-[#FB7185] font-medium">{actionError}</p>
@@ -535,12 +535,12 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
                 : 'OpenPluginHost isolates plugin errors from the core WhatsApp runtime.'
             }
           />
-          <ul className="mt-3 divide-y divide-[#1E293B]">
+          <ul className="mt-3 divide-y divide-white/[0.08]">
             {failedPlugins.map((p) => (
               <li key={p.id} className="py-2.5 flex items-start gap-2.5 text-xs">
                 <PlugZap className="h-4 w-4 text-[#FB7185] shrink-0 mt-0.5" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#F1F5F9]">
+                  <p className="font-semibold text-[#F8FAFC]">
                     {p.name} ({p.id})
                   </p>
                   <p className="font-mono text-[11px] text-[#FB7185] break-words">{p.lastError}</p>
@@ -567,24 +567,24 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
             />
           </div>
         ) : (
-          <div className="mt-4 rounded-xl border border-[#1E293B] bg-[#070B12] divide-y divide-[#1E293B]">
+          <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#030303] divide-y divide-white/[0.08]">
             {reliabilitySnap.diagnostics.slice(0, 15).map((item) => (
               <div key={item.id} className="p-3 text-xs space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
                     <ShieldAlert
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        item.lifecycleState === 'READY' ? 'text-[#34D399]' : 'text-[#FB7185]'
+                        item.lifecycleState === 'READY' ? 'text-[#C084FC]' : 'text-[#FB7185]'
                       }`}
                     />
-                    <span className="text-[#F1F5F9]">
+                    <span className="text-[#F8FAFC]">
                       {item.domain} {item.endpoint}
                     </span>
                   </span>
-                  <span className="font-mono text-[10px] text-[#64748B]">{item.localTime}</span>
+                  <span className="font-mono text-[10px] text-[#71717A]">{item.localTime}</span>
                 </div>
-                <p className="text-[#94A3B8]">{item.message}</p>
-                <p className="font-mono text-[10px] text-[#64748B]">
+                <p className="text-[#A1A1AA]">{item.message}</p>
+                <p className="font-mono text-[10px] text-[#71717A]">
                   {item.category} · id:{item.correlationId}
                   {item.recoveryAction ? ` · ${item.recoveryAction}` : ''}
                 </p>

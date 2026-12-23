@@ -184,15 +184,15 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1E293B] bg-[#0E1523] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-3">
         <div className="flex gap-1.5">
           <button
             type="button"
             onClick={() => setSubTab('finance')}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               subTab === 'finance'
-                ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                : 'border-white/[0.08] bg-[#13121A] text-slate-300'
             }`}
           >
             Laporan Laba Rugi & Biaya
@@ -202,8 +202,8 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
             onClick={() => setSubTab('ai')}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               subTab === 'ai'
-                ? 'border-[#06B6D4] bg-[#06B6D4]/15 text-[#06B6D4]'
-                : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                ? 'border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]'
+                : 'border-white/[0.08] bg-[#13121A] text-slate-300'
             }`}
           >
             AI Business Assistant
@@ -220,7 +220,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                   reportStoreScope
                 )
               }
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs text-white"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
             >
               <option value="DAILY">Hari Ini</option>
               <option value="WEEKLY">7 Hari Terakhir</option>
@@ -231,7 +231,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
               onChange={(e) =>
                 onChangeReportFilter(reportPeriod, e.target.value as 'ACTIVE' | 'ALL')
               }
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs text-white"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
             >
               <option value="ACTIVE">Toko Aktif ({activeStore?.name})</option>
               <option value="ALL">Konsolidasi Semua Toko</option>
@@ -239,9 +239,9 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
             <button
               type="button"
               onClick={handleExportReportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-1.5 text-xs text-slate-200 hover:border-[#06B6D4]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 hover:border-[#A855F7]"
             >
-              <Download className="h-3.5 w-3.5 text-[#06B6D4]" /> Export CSV
+              <Download className="h-3.5 w-3.5 text-[#A855F7]" /> Export CSV
             </button>
           </div>
         )}
@@ -265,7 +265,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
 
               {report && (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                  <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
                     <div className="text-xs text-slate-400">Omzet Bersih</div>
                     <div className="mt-1 text-lg font-bold text-white">
                       {formatRp(report.netRevenue)}
@@ -274,7 +274,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       Bruto {formatRp(report.grossSales)} · Diskon {formatRp(report.discountsTotal)}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
                     <div className="text-xs text-slate-400">HPP / Modal Terjual</div>
                     <div className="mt-1 text-lg font-bold text-cyan-300">
                       {formatRp(report.cogsTotal)}
@@ -283,16 +283,16 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       Belanja Stok: {formatRp(report.purchaseSpendTotal)}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
                     <div className="text-xs text-slate-400">Laba Kotor</div>
-                    <div className="mt-1 text-lg font-bold text-[#34D399]">
+                    <div className="mt-1 text-lg font-bold text-[#C084FC]">
                       {formatRp(report.grossProfit)}
                     </div>
                     <div className="mt-1 text-[11px] text-slate-400">
                       Margin Kotor: {report.grossMarginPercent}%
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
                     <div className="text-xs text-slate-400">Biaya Operasional</div>
                     <div className="mt-1 text-lg font-bold text-amber-300">
                       {formatRp(report.operationalExpensesTotal)}
@@ -301,7 +301,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       Refund Tercatat: {formatRp(report.refundsTotal)}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
                     <div className="text-xs text-slate-400">Laba Bersih (Net Profit)</div>
                     <div className="mt-1 text-lg font-bold text-white">
                       {report.netProfit !== null ? formatRp(report.netProfit) : 'Data HPP Belum Lengkap'}
@@ -315,9 +315,9 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 {/* Operational Expenses */}
-                <div className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-5">
+                <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-5">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <Plus className="h-4 w-4 text-[#10B981]" />
+                    <Plus className="h-4 w-4 text-[#C084FC]" />
                     Catat Biaya Operasional
                   </h3>
                   <form onSubmit={handleRecordExpense} className="space-y-2">
@@ -325,7 +325,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       <select
                         value={expCat}
                         onChange={(e) => setExpCat(e.target.value as ExpenseCategory)}
-                        className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                        className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                       >
                         <option value="RENT">RENT (Sewa)</option>
                         <option value="UTILITIES">UTILITIES (Listrik/Internet)</option>
@@ -342,7 +342,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         value={expAmount}
                         onChange={(e) => setExpAmount(e.target.value)}
                         placeholder="Nominal (Rp) *"
-                        className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                        className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                       />
                     </div>
                     <input
@@ -351,29 +351,29 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       value={expTitle}
                       onChange={(e) => setExpTitle(e.target.value)}
                       placeholder="Judul biaya (mis. Listrik Toko Mei) *"
-                      className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                     />
                     <input
                       type="text"
                       value={expNote}
                       onChange={(e) => setExpNote(e.target.value)}
                       placeholder="Catatan tambahan"
-                      className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                     />
                     <button
                       type="submit"
                       disabled={busy || !canWriteFinance}
-                      className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+                      className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
                     >
                       Simpan Biaya Operasional
                     </button>
                   </form>
 
-                  <div className="max-h-48 space-y-1.5 overflow-y-auto border-t border-[#1E293B] pt-3">
+                  <div className="max-h-48 space-y-1.5 overflow-y-auto border-t border-white/[0.08] pt-3">
                     {storeExpenses.map((ex) => (
                       <div
                         key={ex.id}
-                        className="flex items-center justify-between rounded border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs"
+                        className="flex items-center justify-between rounded border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs"
                       >
                         <div>
                           <div className="font-medium text-white">
@@ -415,20 +415,20 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                 </div>
 
                 {/* Breakdowns */}
-                <div className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-7">
+                <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-7">
                   <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <BarChart3 className="h-4 w-4 text-[#06B6D4]" />
+                    <BarChart3 className="h-4 w-4 text-[#A855F7]" />
                     Breakdown Multi-Dimensi (Kategori, Toko, Metode Bayar)
                   </h3>
                   {report && (
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div className="rounded-lg border border-[#1E293B] bg-[#131D2E] p-3">
+                      <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
                         <div className="mb-2 text-xs font-semibold text-slate-300">Per Toko</div>
                         <div className="space-y-1.5 text-xs">
                           {report.byStore.map((s) => (
                             <div key={s.storeId} className="flex justify-between">
                               <span className="text-slate-200">{s.storeName}</span>
-                              <span className="font-semibold text-[#34D399]">
+                              <span className="font-semibold text-[#C084FC]">
                                 {formatRp(s.revenue)}
                               </span>
                             </div>
@@ -436,7 +436,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         </div>
                       </div>
 
-                      <div className="rounded-lg border border-[#1E293B] bg-[#131D2E] p-3">
+                      <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
                         <div className="mb-2 text-xs font-semibold text-slate-300">
                           Metode Pembayaran
                         </div>
@@ -458,7 +458,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         </div>
                       </div>
 
-                      <div className="rounded-lg border border-[#1E293B] bg-[#131D2E] p-3 sm:col-span-2">
+                      <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3 sm:col-span-2">
                         <div className="mb-2 text-xs font-semibold text-slate-300">
                           Laba Kotor per Kategori
                         </div>
@@ -470,7 +470,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                               </span>
                               <span className="text-slate-300">
                                 Omzet {formatRp(c.revenue)} · Laba{' '}
-                                <span className="font-semibold text-[#34D399]">
+                                <span className="font-semibold text-[#C084FC]">
                                   {formatRp(c.grossProfit)}
                                 </span>
                               </span>
@@ -495,10 +495,10 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
               AI Business Assistant membutuhkan izin ai:query (peran saat ini: {activeRole}).
             </div>
           ) : (
-            <div className="space-y-4 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+            <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
               <div>
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Bot className="h-4 w-4 text-[#06B6D4]" />
+                  <Bot className="h-4 w-4 text-[#A855F7]" />
                   AI Business Assistant — Terhubung Data Aktual {activeStore?.name}
                 </h3>
                 <p className="mt-1 text-xs text-slate-400">
@@ -517,7 +517,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                     key={preset}
                     type="button"
                     onClick={() => setAiQuestion(preset)}
-                    className="rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1 text-[11px] text-slate-300 hover:border-[#06B6D4]"
+                    className="rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1 text-[11px] text-slate-300 hover:border-[#A855F7]"
                   >
                     {preset}
                   </button>
@@ -530,19 +530,19 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                   value={aiQuestion}
                   onChange={(e) => setAiQuestion(e.target.value)}
                   placeholder="Tanyakan analisis bisnis aktual..."
-                  className="flex-1 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#06B6D4] px-4 py-2 text-xs font-semibold text-[#070B12]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#030303]"
                 >
                   <Send className="h-3.5 w-3.5" /> Tanya AI
                 </button>
               </form>
 
               {aiResponse && (
-                <div className="space-y-3 border-t border-[#1E293B] pt-3">
+                <div className="space-y-3 border-t border-white/[0.08] pt-3">
                   {aiResponse.warnings.map((w, idx) => (
                     <div
                       key={idx}
@@ -552,7 +552,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                     </div>
                   ))}
 
-                  <div className="rounded-xl border border-[#1E293B] bg-[#131D2E] p-4">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#13121A] p-4">
                     <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Jawaban AI Business Assistant</span>
                       <span>
@@ -569,10 +569,10 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       {aiResponse.citations.map((c, i) => (
                         <div
                           key={i}
-                          className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1 text-[11px]"
+                          className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 text-[11px]"
                         >
                           <span className="text-slate-400">{c.label}: </span>
-                          <span className="font-semibold text-[#34D399]">{c.value}</span>
+                          <span className="font-semibold text-[#C084FC]">{c.value}</span>
                         </div>
                       ))}
                     </div>
@@ -588,7 +588,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         return (
                           <div
                             key={act.id}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] p-3 text-xs"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3 text-xs"
                           >
                             <div>
                               <div className="font-semibold text-white">{act.title}</div>
@@ -603,7 +603,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                                 type="button"
                                 disabled={busy || !canExecuteAi}
                                 onClick={() => handleApplyDraftAction(act)}
-                                className="rounded-lg bg-[#10B981] px-3 py-1.5 text-[11px] font-semibold text-[#070B12] disabled:opacity-40"
+                                className="rounded-lg bg-[#9333EA] px-3 py-1.5 text-[11px] font-semibold text-[#030303] disabled:opacity-40"
                               >
                                 Setujui & Terapkan Draft
                               </button>

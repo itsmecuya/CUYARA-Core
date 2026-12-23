@@ -44,7 +44,7 @@ export const DEPENDENCY_GROUPS: DependencyDocGroup[] = [
       {
         name: 'tailwindcss & @tailwindcss/vite (^4.3.3)',
         role: 'Styling System',
-        notes: 'Tema Obsidian Emerald Core (#070B12 / #0E1523 / #10B981 / #06B6D4).',
+        notes: 'Tema Obsidian Emerald Core (#030303 / #0D0D12 / #9333EA / #A855F7).',
       },
       {
         name: 'vite & typescript',

@@ -64,10 +64,10 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
     <div
       role="region"
       aria-label={isId ? 'Gerbang Wajib Izin Lokasi' : 'Mandatory Location Permission Gate'}
-      className="min-h-screen w-full bg-[#070B12] text-[#F1F5F9] flex items-center justify-center p-4 sm:p-6"
+      className="min-h-screen w-full bg-[#030303] text-[#F8FAFC] flex items-center justify-center p-4 sm:p-6"
     >
-      <div className="w-full max-w-xl rounded-2xl border border-[#10B981]/35 bg-[#0B111C] shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden">
-        <div className="border-b border-[#1E293B] bg-[#0E1523] px-5 py-4 sm:px-6">
+      <div className="w-full max-w-xl rounded-2xl border border-[#9333EA]/35 bg-[#0B111C] shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden">
+        <div className="border-b border-white/[0.08] bg-[#0D0D12] px-5 py-4 sm:px-6">
           <div className="flex items-start gap-3">
             <AppMark size={40} />
             <div className="min-w-0 space-y-1.5">
@@ -80,7 +80,7 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
                   {badgeText}
                 </span>
               </div>
-              <h1 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#F1F5F9]">
+              <h1 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#F8FAFC]">
                 {isId ? evaluation.titleId : evaluation.titleEn}
               </h1>
             </div>
@@ -88,7 +88,7 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
         </div>
 
         <div className="space-y-4 px-5 py-5 sm:px-6">
-          <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 space-y-2">
+          <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-2">
             <div className="flex items-start gap-3">
               <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300">
                 {evaluation.phase === 'VERIFYING' ? (
@@ -99,9 +99,9 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 )}
               </span>
-              <div className="space-y-1.5 text-xs leading-relaxed text-[#CBD5E1]">
+              <div className="space-y-1.5 text-xs leading-relaxed text-[#E4E4E7]">
                 <p>{isId ? evaluation.messageId : evaluation.messageEn}</p>
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   {isId
                     ? 'Mengapa izin ini wajib: CUYARA Core menyertakan wilayah dan koordinat perangkat pada notifikasi teknis koneksi/aktivasi developer agar identitas runtime terverifikasi. Lokasi diambil secara on-demand tanpa pelacakan latar belakang.'
                     : 'Why this is required: CUYARA Core includes verified region and device coordinates in developer connection/activation notifications. Location is queried strictly on-demand with no background tracking.'}
@@ -111,14 +111,14 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono">
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5 flex items-center justify-between">
-              <span className="text-[#94A3B8]">{isId ? 'Izin Android' : 'Android Permission'}</span>
-              <span className={loc.granted ? 'text-[#34D399] font-semibold' : 'text-[#FB7185] font-semibold'}>
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 flex items-center justify-between">
+              <span className="text-[#A1A1AA]">{isId ? 'Izin Android' : 'Android Permission'}</span>
+              <span className={loc.granted ? 'text-[#C084FC] font-semibold' : 'text-[#FB7185] font-semibold'}>
                 {loc.granted ? 'GRANTED' : loc.state}
               </span>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5 flex items-center justify-between">
-              <span className="text-[#94A3B8]">{isId ? 'Dashboard Utama' : 'Main Dashboard'}</span>
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 flex items-center justify-between">
+              <span className="text-[#A1A1AA]">{isId ? 'Dashboard Utama' : 'Main Dashboard'}</span>
               <span className="text-[#FBBF24] font-semibold">
                 {isId ? 'TERKUNCI' : 'LOCKED'}
               </span>
@@ -134,7 +134,7 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
                   onClick={
                     evaluation.isPermanentlyDenied ? onOpenAppSettings : onRequestLocationPermission
                   }
-                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#10B981] px-4 py-2.5 text-xs font-bold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-2.5 text-xs font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
                 >
                   <LocateFixed className="h-4 w-4" aria-hidden="true" />
                   <span>
@@ -152,9 +152,9 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
                   <button
                     type="button"
                     onClick={onOpenAppSettings}
-                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#334155] bg-[#131D2E] px-3.5 py-2 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.14] bg-[#13121A] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60"
                   >
-                    <ExternalLink className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                     <span>
                       {isId ? 'Buka Pengaturan Aplikasi' : 'Open App Settings'}
                     </span>
@@ -164,7 +164,7 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
                     type="button"
                     disabled={verifying}
                     onClick={onReverify}
-                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#1E293B] bg-[#0E1523] px-3.5 py-2 text-xs font-semibold text-[#22D3EE] hover:border-[#06B6D4] disabled:opacity-50"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0D12] px-3.5 py-2 text-xs font-semibold text-[#C084FC] hover:border-[#A855F7] disabled:opacity-50"
                   >
                     <RefreshCw
                       className={`h-3.5 w-3.5 ${verifying ? 'animate-spin' : ''}`}
@@ -195,7 +195,7 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
                   <button
                     type="button"
                     onClick={onOpenLocationSettings}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-[#052E16] hover:bg-amber-300"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2 text-xs font-bold text-[#F8FAFC] hover:bg-amber-300"
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{isId ? 'Buka Pengaturan GPS' : 'Open GPS Settings'}</span>
@@ -221,7 +221,7 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
                     <button
                       type="button"
                       onClick={onContinueWithRecordedHardwareStatus}
-                      className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#334155] bg-[#0E1523] px-3.5 py-2 text-xs font-medium text-[#CBD5E1] hover:border-[#10B981]/50"
+                      className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-white/[0.14] bg-[#0D0D12] px-3.5 py-2 text-xs font-medium text-[#E4E4E7] hover:border-[#9333EA]/50"
                     >
                       <span>
                         {isId

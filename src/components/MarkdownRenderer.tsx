@@ -76,8 +76,8 @@ const SafeMarkdownImage: React.FC<{
 
   if (!safeSrc || failed) {
     return (
-      <span className="my-1 inline-flex items-center gap-1.5 rounded-md border border-[#1E293B] bg-[#131D2E] px-2.5 py-1 text-xs text-[#94A3B8]">
-        <ImageOff className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+      <span className="my-1 inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#13121A] px-2.5 py-1 text-xs text-[#A1A1AA]">
+        <ImageOff className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
         <span>{alt || 'Image'}</span>
       </span>
     );
@@ -100,7 +100,7 @@ const SafeMarkdownImage: React.FC<{
       className={
         isBadge
           ? 'inline-block max-w-full align-middle my-1 mx-0.5 rounded'
-          : 'my-3 inline-block max-w-full rounded-lg border border-[#1E293B]/70'
+          : 'my-3 inline-block max-w-full rounded-lg border border-white/[0.056]'
       }
     />
   );
@@ -123,15 +123,15 @@ function renderSyntaxTokens(code: string): React.ReactNode {
         parts.push(line.slice(lastIndex, match.index));
       }
       const token = match[0];
-      let cls = 'text-[#F1F5F9]';
+      let cls = 'text-[#F8FAFC]';
       if (token.startsWith('//') || token.startsWith('#') || token.startsWith('/*')) {
-        cls = 'text-[#94A3B8] italic';
+        cls = 'text-[#A1A1AA] italic';
       } else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
-        cls = 'text-[#34D399]';
+        cls = 'text-[#C084FC]';
       } else if (/^\d/.test(token)) {
         cls = 'text-[#FBBF24]';
       } else {
-        cls = 'text-[#22D3EE] font-medium';
+        cls = 'text-[#C084FC] font-medium';
       }
       parts.push(
         <span key={`${lineIdx}-${tokIdx++}`} className={cls}>
@@ -168,25 +168,25 @@ const CodeBlock: React.FC<{ language?: string; code: string }> = ({ language, co
   };
 
   return (
-    <div className="my-4 w-full max-w-full overflow-hidden rounded-xl border border-[#1E293B] bg-[#070B12]">
-      <div className="flex items-center justify-between border-b border-[#1E293B] bg-[#131D2E]/70 px-3.5 py-2">
-        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#94A3B8]">
+    <div className="my-4 w-full max-w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#030303]">
+      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#13121A]/70 px-3.5 py-2">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
           {language || 'code'}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium text-[#94A3B8] hover:text-[#F1F5F9]"
+          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium text-[#A1A1AA] hover:text-[#F8FAFC]"
         >
           {copied ? (
-            <Check className="h-3 w-3 text-[#34D399]" aria-hidden="true" />
+            <Check className="h-3 w-3 text-[#C084FC]" aria-hidden="true" />
           ) : (
             <Copy className="h-3 w-3" aria-hidden="true" />
           )}
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className="w-full max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#F1F5F9]">
+      <pre className="w-full max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#F8FAFC]">
         <code>{renderSyntaxTokens(code)}</code>
       </pre>
     </div>
@@ -199,7 +199,7 @@ interface MarkdownRendererProps {
 
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown }) => {
   return (
-    <div className="cuyara-markdown min-w-0 w-full max-w-full space-y-4 text-sm leading-relaxed text-[#F1F5F9] [overflow-wrap:anywhere]">
+    <div className="cuyara-markdown min-w-0 w-full max-w-full space-y-4 text-sm leading-relaxed text-[#F8FAFC] [overflow-wrap:anywhere]">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, [rehypeSanitize, CUYARA_SANITIZE_SCHEMA]]}
@@ -218,66 +218,66 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown }) 
             );
           },
           h1: ({ children }) => (
-            <h1 className="font-display mt-6 mb-3 border-b border-[#1E293B] pb-2.5 text-2xl font-extrabold tracking-tight text-[#F1F5F9] sm:text-3xl">
+            <h1 className="font-display mt-6 mb-3 border-b border-white/[0.08] pb-2.5 text-2xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-3xl">
               {children}
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="font-display mt-7 mb-3 border-b border-[#1E293B] pb-2 text-xl font-bold tracking-tight text-[#F1F5F9]">
+            <h2 className="font-display mt-7 mb-3 border-b border-white/[0.08] pb-2 text-xl font-bold tracking-tight text-[#F8FAFC]">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="font-display mt-5 mb-2 text-lg font-semibold text-[#F1F5F9]">
+            <h3 className="font-display mt-5 mb-2 text-lg font-semibold text-[#F8FAFC]">
               {children}
             </h3>
           ),
           h4: ({ children }) => (
-            <h4 className="font-display mt-4 mb-1.5 text-base font-semibold text-[#F1F5F9]">
+            <h4 className="font-display mt-4 mb-1.5 text-base font-semibold text-[#F8FAFC]">
               {children}
             </h4>
           ),
           h5: ({ children }) => (
-            <h5 className="font-display mt-3 mb-1 text-sm font-semibold text-[#34D399]">
+            <h5 className="font-display mt-3 mb-1 text-sm font-semibold text-[#C084FC]">
               {children}
             </h5>
           ),
           h6: ({ children }) => (
-            <h6 className="font-display mt-3 mb-1 text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+            <h6 className="font-display mt-3 mb-1 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
               {children}
             </h6>
           ),
           p: ({ children }) => (
-            <p className="max-w-full text-sm leading-relaxed text-[#F1F5F9]/90 break-words [overflow-wrap:anywhere]">
+            <p className="max-w-full text-sm leading-relaxed text-[#F8FAFC]/90 break-words [overflow-wrap:anywhere]">
               {children}
             </p>
           ),
           strong: ({ children }) => (
-            <strong className="font-semibold text-[#F1F5F9]">{children}</strong>
+            <strong className="font-semibold text-[#F8FAFC]">{children}</strong>
           ),
-          em: ({ children }) => <em className="italic text-[#F1F5F9]/90">{children}</em>,
+          em: ({ children }) => <em className="italic text-[#F8FAFC]/90">{children}</em>,
           del: ({ children }) => (
-            <del className="line-through text-[#94A3B8]">{children}</del>
+            <del className="line-through text-[#A1A1AA]">{children}</del>
           ),
           sub: ({ children }) => (
-            <sub className="text-xs text-[#94A3B8]">{children}</sub>
+            <sub className="text-xs text-[#A1A1AA]">{children}</sub>
           ),
           sup: ({ children }) => (
-            <sup className="text-xs text-[#94A3B8]">{children}</sup>
+            <sup className="text-xs text-[#A1A1AA]">{children}</sup>
           ),
-          hr: () => <hr className="my-6 border-t border-[#1E293B]" />,
+          hr: () => <hr className="my-6 border-t border-white/[0.08]" />,
           blockquote: ({ children }) => (
-            <blockquote className="my-4 rounded-r-lg border-l-2 border-[#10B981] bg-[#131D2E]/70 px-4 py-3 text-sm text-[#94A3B8]">
+            <blockquote className="my-4 rounded-r-lg border-l-2 border-[#9333EA] bg-[#13121A]/70 px-4 py-3 text-sm text-[#A1A1AA]">
               {children}
             </blockquote>
           ),
           ul: ({ children }) => (
-            <ul className="my-3 list-disc space-y-1.5 pl-6 text-sm text-[#F1F5F9]/90">
+            <ul className="my-3 list-disc space-y-1.5 pl-6 text-sm text-[#F8FAFC]/90">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="my-3 list-decimal space-y-1.5 pl-6 text-sm text-[#F1F5F9]/90">
+            <ol className="my-3 list-decimal space-y-1.5 pl-6 text-sm text-[#F8FAFC]/90">
               {children}
             </ol>
           ),
@@ -291,14 +291,14 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown }) 
                 readOnly
                 disabled
                 aria-label={checked ? 'Completed task' : 'Pending task'}
-                className="mr-2 h-3.5 w-3.5 align-middle accent-[#10B981]"
+                className="mr-2 h-3.5 w-3.5 align-middle accent-[#9333EA]"
               />
             );
           },
           a: ({ href, children, title }) => {
             const safeHref = resolveMarkdownHref(href);
             if (!safeHref) {
-              return <span className="text-[#94A3B8]">{children}</span>;
+              return <span className="text-[#A1A1AA]">{children}</span>;
             }
             const isAnchor = safeHref.startsWith('#');
             return (
@@ -307,7 +307,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown }) 
                 title={title}
                 target={isAnchor ? undefined : '_blank'}
                 rel={isAnchor ? undefined : 'noopener noreferrer'}
-                className="inline break-words [overflow-wrap:anywhere] font-medium text-[#34D399] underline decoration-[#10B981]/40 underline-offset-2 transition-colors hover:text-[#F1F5F9]"
+                className="inline break-words [overflow-wrap:anywhere] font-medium text-[#C084FC] underline decoration-[#9333EA]/40 underline-offset-2 transition-colors hover:text-[#F8FAFC]"
               >
                 {children}
               </a>
@@ -323,28 +323,28 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown }) 
             />
           ),
           table: ({ children }) => (
-            <div className="my-4 w-full max-w-full overflow-x-auto rounded-xl border border-[#1E293B] bg-[#070B12]/80">
+            <div className="my-4 w-full max-w-full overflow-x-auto rounded-xl border border-white/[0.08] bg-[#030303]/80">
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 {children}
               </table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="border-b border-[#1E293B] bg-[#131D2E] text-[#F1F5F9]">
+            <thead className="border-b border-white/[0.08] bg-[#13121A] text-[#F8FAFC]">
               {children}
             </thead>
           ),
           tbody: ({ children }) => (
-            <tbody className="divide-y divide-[#1E293B]">{children}</tbody>
+            <tbody className="divide-y divide-white/[0.08]">{children}</tbody>
           ),
-          tr: ({ children }) => <tr className="hover:bg-[#131D2E]/40">{children}</tr>,
+          tr: ({ children }) => <tr className="hover:bg-[#13121A]/40">{children}</tr>,
           th: ({ children }) => (
-            <th className="px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-[#F1F5F9] whitespace-nowrap">
+            <th className="px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-wider text-[#F8FAFC] whitespace-nowrap">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="px-4 py-2.5 align-top text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
+            <td className="px-4 py-2.5 align-top text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
               {children}
             </td>
           ),
@@ -357,7 +357,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ markdown }) 
               return <CodeBlock language={match?.[1]} code={text} />;
             }
             return (
-              <code className="break-words [overflow-wrap:anywhere] rounded border border-[#1E293B] bg-[#131D2E] px-1.5 py-0.5 font-mono text-xs text-[#22D3EE]">
+              <code className="break-words [overflow-wrap:anywhere] rounded border border-white/[0.08] bg-[#13121A] px-1.5 py-0.5 font-mono text-xs text-[#C084FC]">
                 {text}
               </code>
             );

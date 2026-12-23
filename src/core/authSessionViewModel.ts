@@ -78,7 +78,7 @@ export function resolveAuthSessionDisplay(options: {
         language === 'id'
           ? 'Tersimpan · Memulihkan sesi…'
           : 'Saved · Restoring session…',
-      toneClass: 'font-medium text-[#22D3EE]',
+      toneClass: 'font-medium text-[#C084FC]',
     };
   }
 
@@ -102,7 +102,7 @@ export function resolveAuthSessionDisplay(options: {
       hasSavedSession: false,
       label:
         language === 'id' ? 'Memeriksa status sesi…' : 'Checking auth session…',
-      toneClass: 'font-medium text-[#94A3B8]',
+      toneClass: 'font-medium text-[#A1A1AA]',
     };
   }
 

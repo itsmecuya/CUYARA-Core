@@ -67,10 +67,10 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
     <div className="space-y-4">
       {/* Top KPI Grid */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Omzet 30 Hari</span>
-            <DollarSign className="h-4 w-4 text-[#10B981]" />
+            <DollarSign className="h-4 w-4 text-[#C084FC]" />
           </div>
           <div className="mt-2 text-xl font-semibold text-white">
             {canReadFinance && report ? formatRp(report.netRevenue) : 'Terkunci (RBAC)'}
@@ -82,12 +82,12 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Laba Kotor & Margin</span>
-            <TrendingUp className="h-4 w-4 text-[#34D399]" />
+            <TrendingUp className="h-4 w-4 text-[#C084FC]" />
           </div>
-          <div className="mt-2 text-xl font-semibold text-[#34D399]">
+          <div className="mt-2 text-xl font-semibold text-[#C084FC]">
             {canReadFinance && report ? formatRp(report.grossProfit) : 'Terkunci'}
           </div>
           <div className="mt-1 text-xs text-slate-400">
@@ -97,10 +97,10 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Pesanan Aktif & Piutang</span>
-            <ShoppingBag className="h-4 w-4 text-[#06B6D4]" />
+            <ShoppingBag className="h-4 w-4 text-[#A855F7]" />
           </div>
           <div className="mt-2 text-xl font-semibold text-white">
             {pendingOrders.length} Diproses
@@ -112,7 +112,7 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Inventori & Pelanggan</span>
             <Boxes className="h-4 w-4 text-amber-400" />
@@ -128,7 +128,7 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
 
       {/* Shift & Offline Queue Status Bar */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Status Kasir / POS
@@ -136,7 +136,7 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('pos')}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-2.5 py-1 text-xs font-medium text-[#34D399] hover:bg-[#10B981]/20"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 px-2.5 py-1 text-xs font-medium text-[#C084FC] hover:bg-[#9333EA]/20"
             >
               Buka Kasir <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -164,7 +164,7 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
         </div>
 
         {/* Low Stock Alert Card */}
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-amber-300">
               <AlertTriangle className="h-3.5 w-3.5" />
@@ -173,7 +173,7 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('catalog')}
-              className="text-xs text-[#06B6D4] hover:underline"
+              className="text-xs text-[#A855F7] hover:underline"
             >
               Kelola Stok
             </button>
@@ -187,7 +187,7 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
               {lowStockProducts.slice(0, 4).map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs"
                 >
                   <span className="truncate font-medium text-slate-200">
                     {p.name} <span className="text-slate-500">({p.sku})</span>
@@ -202,16 +202,16 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
         </div>
 
         {/* Multi-Store Quick Comparison */}
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-slate-400">
-              <Store className="h-3.5 w-3.5 text-[#10B981]" />
+              <Store className="h-3.5 w-3.5 text-[#C084FC]" />
               Ringkasan Multi-Toko ({snapshot.stores.filter((s) => s.status === 'ACTIVE').length})
             </span>
             <button
               type="button"
               onClick={() => onNavigateTab('settings')}
-              className="text-xs text-[#06B6D4] hover:underline"
+              className="text-xs text-[#A855F7] hover:underline"
             >
               Kelola Cabang
             </button>
@@ -225,12 +225,12 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
               return (
                 <div
                   key={st.id}
-                  className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs"
                 >
                   <span className="truncate text-slate-200">
                     {st.name}{' '}
                     {st.id === snapshot.activeStoreId && (
-                      <span className="text-[#34D399]">(Aktif)</span>
+                      <span className="text-[#C084FC]">(Aktif)</span>
                     )}
                   </span>
                   <span className="shrink-0 font-medium text-slate-300">
@@ -245,22 +245,22 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
 
       {/* Recent Orders & Top Products */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <CreditCard className="h-4 w-4 text-[#06B6D4]" />
+              <CreditCard className="h-4 w-4 text-[#A855F7]" />
               Pesanan Terbaru ({activeStore?.name})
             </h3>
             <button
               type="button"
               onClick={() => onNavigateTab('orders')}
-              className="text-xs text-[#34D399] hover:underline"
+              className="text-xs text-[#C084FC] hover:underline"
             >
               Lihat Semua
             </button>
           </div>
           {storeOrders.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#1E293B] p-6 text-center text-xs text-slate-400">
+            <div className="rounded-lg border border-dashed border-white/[0.08] p-6 text-center text-xs text-slate-400">
               Belum ada pesanan tercatat untuk toko ini. Mulai transaksi melalui Kasir POS, WhatsApp Bot, atau buat pesanan manual.
             </div>
           ) : (
@@ -268,7 +268,7 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
               {storeOrders.slice(0, 6).map((ord) => (
                 <div
                   key={ord.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-white">
@@ -303,26 +303,26 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
           )}
         </div>
 
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Users className="h-4 w-4 text-[#10B981]" />
+              <Users className="h-4 w-4 text-[#C084FC]" />
               Produk Terlaris & Performa
             </h3>
             <button
               type="button"
               onClick={() => onNavigateTab('finance')}
-              className="text-xs text-[#06B6D4] hover:underline"
+              className="text-xs text-[#A855F7] hover:underline"
             >
               Analisis Laba Rugi
             </button>
           </div>
           {!canReadFinance ? (
-            <div className="rounded-lg border border-[#1E293B] bg-[#131D2E] p-4 text-xs text-slate-400">
+            <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-4 text-xs text-slate-400">
               Data analitik margin produk disembunyikan untuk peran {activeRole}.
             </div>
           ) : !report || report.topProducts.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[#1E293B] p-6 text-center text-xs text-slate-400">
+            <div className="rounded-lg border border-dashed border-white/[0.08] p-6 text-center text-xs text-slate-400">
               Belum ada data penjualan produk dalam periode 30 hari terakhir.
             </div>
           ) : (
@@ -330,10 +330,10 @@ export const BusinessDashboardTab: React.FC<BusinessDashboardTabProps> = ({
               {report.topProducts.slice(0, 6).map((tp, idx) => (
                 <div
                   key={tp.productId}
-                  className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
                 >
                   <div>
-                    <span className="mr-2 font-semibold text-[#34D399]">#{idx + 1}</span>
+                    <span className="mr-2 font-semibold text-[#C084FC]">#{idx + 1}</span>
                     <span className="font-medium text-white">{tp.name}</span>
                     <span className="ml-2 text-slate-500">({tp.sku})</span>
                   </div>

@@ -480,7 +480,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             <div
               className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${
                 info.connectionState === 'NETWORK_OFFLINE' || info.connectionState === 'RECONNECTING'
-                  ? 'border-[#06B6D4]/45 bg-[#06B6D4]/10'
+                  ? 'border-[#A855F7]/45 bg-[#A855F7]/10'
                   : 'border-[#F59E0B]/45 bg-[#F59E0B]/10'
               }`}
             >
@@ -490,14 +490,14 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 ) : (
                   <AlertTriangle
                     className={`h-4 w-4 shrink-0 mt-0.5 ${
-                      info.connectionState === 'RECONNECTING' ? 'text-[#22D3EE]' : 'text-[#FBBF24]'
+                      info.connectionState === 'RECONNECTING' ? 'text-[#C084FC]' : 'text-[#FBBF24]'
                     }`}
                   />
                 )}
                 <div className="min-w-0">
                   <p
                     className={`font-semibold ${
-                      info.connectionState === 'RECONNECTING' ? 'text-[#22D3EE]' : 'text-[#FBBF24]'
+                      info.connectionState === 'RECONNECTING' ? 'text-[#C084FC]' : 'text-[#FBBF24]'
                     }`}
                   >
                     {info.connectionState === 'NETWORK_OFFLINE'
@@ -512,7 +512,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       ? 'Koneksi WhatsApp terputus'
                       : `WhatsApp connection ${info.connectionState.toLowerCase()}`}
                   </p>
-                  <p className="text-[#CBD5E1]">
+                  <p className="text-[#E4E4E7]">
                     {info.connectionState === 'NETWORK_OFFLINE'
                       ? isId
                         ? 'Bot otomatis tersambung kembali saat internet aktif tanpa perlu pairing ulang.'
@@ -530,7 +530,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={onReconnect}
-                  className="rounded-lg bg-[#10B981] px-3 py-1.5 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45"
+                  className="rounded-lg bg-[#9333EA] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
                 >
                   {copy.controls.reconnect}
                 </button>
@@ -538,7 +538,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenSystemControlTab('recovery')}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-1.5 font-medium text-[#22D3EE] hover:border-[#06B6D4]/50"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 font-medium text-[#C084FC] hover:border-[#A855F7]/50"
                   >
                     {isId ? 'Pusat Pemulihan' : 'Recovery Center'}
                   </button>
@@ -555,7 +555,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   <p className="font-semibold text-[#FB7185]">
                     {erroredPlugins.length} {isId ? 'plugin mengalami error terisolasi' : 'plugin error(s) isolated'}
                   </p>
-                  <p className="text-[#CBD5E1] truncate">
+                  <p className="text-[#E4E4E7] truncate">
                     {erroredPlugins[0]?.name}: {erroredPlugins[0]?.lastError}
                   </p>
                 </div>
@@ -564,7 +564,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('plugins-ecosystem')}
-                  className="rounded-lg border border-[#F43F5E]/45 bg-[#070B12] px-3 py-1.5 font-semibold text-[#FB7185] hover:bg-[#131D2E]"
+                  className="rounded-lg border border-[#F43F5E]/45 bg-[#030303] px-3 py-1.5 font-semibold text-[#FB7185] hover:bg-[#13121A]"
                 >
                   {isId ? 'Buka Plugin Host' : 'Open Plugin Host'}
                 </button>
@@ -572,7 +572,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenTechnicalDrawer('plugins')}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-1.5 font-medium text-[#22D3EE]"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 font-medium text-[#C084FC]"
                   >
                     {isId ? 'Detail Error' : 'Inspect'}
                   </button>
@@ -586,19 +586,19 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
       {/* Hero Control Center Panel */}
       <motion.section
         {...fadeUp(0)}
-        className="relative overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0E1523] cuyara-control-grid shadow-[0_18px_50px_rgba(2,6,23,0.65)]"
+        className="relative overflow-hidden rounded-3xl lg-surface-elevated cuyara-control-grid"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#10B981]/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#A855F7]/65 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#10B981]/12 blur-3xl"
+          className="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-[#9333EA]/12 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 -bottom-24 h-64 w-64 rounded-full bg-[#06B6D4]/8 blur-3xl"
+          className="pointer-events-none absolute -left-28 -bottom-28 h-64 w-64 rounded-full bg-[#A855F7]/6 blur-3xl"
         />
 
         <div className="relative grid grid-cols-1 items-stretch lg:grid-cols-12">
@@ -615,16 +615,16 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     }
                   />
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
-                      <span className="font-display font-bold tracking-wide text-[#34D399]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
+                      <span className="font-display font-bold tracking-wide text-[#C084FC]">
                         {copy.appTitle}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono text-[#F1F5F9]">
+                      <span className="font-mono text-[#F8FAFC]">
                         {installedInfo.packageName}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono text-[#F1F5F9]">
+                      <span className="font-mono text-[#F8FAFC]">
                         {formatInstalledVersionLabel(installedInfo)}
                       </span>
                       {isPrerelease && (
@@ -633,11 +633,11 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                         </span>
                       )}
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono text-[#22D3EE]">
+                      <span className="font-mono text-[#C084FC]">
                         {activeBotLabel} ({botOperationalLabel})
                       </span>
                     </div>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#94A3B8]">
+                    <p className="mt-0.5 font-mono text-[11px] text-[#A1A1AA]">
                       {copy.appSubtitle}
                     </p>
                   </div>
@@ -646,14 +646,14 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 {/* Integrated Mode Toggle + Technical Inspector trigger */}
                 <div className="flex flex-wrap items-center gap-2">
                   {onChangeExperienceMode && (
-                    <div className="inline-flex rounded-lg border border-[#1E293B] bg-[#070B12] p-0.5 text-[11px]">
+                    <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#030303] p-0.5 text-[11px]">
                       <button
                         type="button"
                         onClick={() => onChangeExperienceMode('BEGINNER')}
                         className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
                           preferences.experienceMode === 'BEGINNER'
-                            ? 'bg-[#10B981] text-[#052E16]'
-                            : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                            ? 'bg-[#9333EA] text-[#F8FAFC]'
+                            : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                         }`}
                       >
                         {isId ? 'Mode Pemula' : 'Guided'}
@@ -663,8 +663,8 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                         onClick={() => onChangeExperienceMode('ADVANCED')}
                         className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
                           preferences.experienceMode === 'ADVANCED'
-                            ? 'bg-[#06B6D4] text-[#042F2E]'
-                            : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                            ? 'bg-[#A855F7] text-[#F8FAFC]'
+                            : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                         }`}
                       >
                         {isId ? 'Mode Teknis' : 'Technical'}
@@ -675,7 +675,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenTechnicalDrawer('runtime')}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1 text-[11px] font-semibold text-[#22D3EE] hover:border-[#06B6D4]/60"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1 text-[11px] font-semibold text-[#C084FC] hover:border-[#A855F7]/60"
                     >
                       <Activity className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{isId ? 'Inspector' : 'Drawer'}</span>
@@ -685,10 +685,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               </div>
 
               <div className="space-y-1.5 max-w-2xl">
-                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#F1F5F9] sm:text-3xl [text-wrap:balance]">
+                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-3xl [text-wrap:balance]">
                   {copy.dashboard.heroTitle}
                 </h2>
-                <p className="text-sm leading-relaxed text-[#94A3B8]">
+                <p className="text-sm leading-relaxed text-[#A1A1AA]">
                   {copy.dashboard.heroDesc}
                 </p>
               </div>
@@ -701,7 +701,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10'
                       : guidedStep.tone === 'warning'
                       ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10'
-                      : 'border-[#10B981]/35 bg-[#10B981]/10'
+                      : 'border-[#9333EA]/35 bg-[#9333EA]/10'
                   }`}
                 >
                   <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -711,7 +711,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                           ? 'text-[#FB7185]'
                           : guidedStep.tone === 'warning'
                           ? 'text-[#FBBF24]'
-                          : 'text-[#34D399]'
+                          : 'text-[#C084FC]'
                       }`}
                       aria-hidden="true"
                     />
@@ -722,28 +722,28 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                             ? 'text-[#FB7185]'
                             : guidedStep.tone === 'warning'
                             ? 'text-[#FBBF24]'
-                            : 'text-[#34D399]'
+                            : 'text-[#C084FC]'
                         }`}
                       >
                         {guidedStep.stepLabel}
                       </p>
-                      <p className="text-sm font-semibold text-[#F1F5F9]">{guidedStep.title}</p>
-                      <p className="text-xs leading-relaxed text-[#CBD5E1]">{guidedStep.desc}</p>
+                      <p className="text-sm font-semibold text-[#F8FAFC]">{guidedStep.title}</p>
+                      <p className="text-xs leading-relaxed text-[#E4E4E7]">{guidedStep.desc}</p>
                     </div>
                   </div>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={guidedStep.onAction}
-                    className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45"
+                    className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg bg-[#9333EA] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
                   >
                     <span>{guidedStep.actionLabel}</span>
                   </button>
                 </div>
               ) : (
-                <div className="rounded-xl border border-[#06B6D4]/30 bg-[#070B12]/90 p-3.5 space-y-2.5 text-xs">
+                <div className="rounded-xl border border-[#A855F7]/30 bg-[#030303]/90 p-3.5 space-y-2.5 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#22D3EE]">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#C084FC]">
                       {isId ? 'Telemetri Mode Teknis (Live)' : 'Technical Mode Live Telemetry'}
                     </span>
                     {onOpenTechnicalDrawer && (
@@ -753,7 +753,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                             key={tabKey}
                             type="button"
                             onClick={() => onOpenTechnicalDrawer(tabKey)}
-                            className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-0.5 text-[#94A3B8] hover:border-[#06B6D4]/50 hover:text-[#22D3EE]"
+                            className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-0.5 text-[#A1A1AA] hover:border-[#A855F7]/50 hover:text-[#C084FC]"
                           >
                             {tabKey}
                           </button>
@@ -762,22 +762,22 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     )}
                   </div>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono text-[11px]">
-                    <div className="rounded-lg border border-[#1E293B] bg-[#0E1523]/80 px-2.5 py-1.5">
-                      <p className="text-[10px] text-[#94A3B8]">Node RSS / Heap</p>
-                      <p className="font-semibold text-[#F1F5F9] tabular-nums">
+                    <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12]/80 px-2.5 py-1.5">
+                      <p className="text-[10px] text-[#A1A1AA]">Node RSS / Heap</p>
+                      <p className="font-semibold text-[#F8FAFC] tabular-nums">
                         {systemMonitor
                           ? `${systemMonitor.memoryRssMb}/${systemMonitor.heapUsedMb} MB`
                           : '--'}
                       </p>
                     </div>
-                    <div className="rounded-lg border border-[#1E293B] bg-[#0E1523]/80 px-2.5 py-1.5">
+                    <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12]/80 px-2.5 py-1.5">
                       <div className="flex items-center justify-between gap-1">
-                        <p className="text-[10px] text-[#94A3B8]">OpenPluginHost</p>
+                        <p className="text-[10px] text-[#A1A1AA]">OpenPluginHost</p>
                         {pluginRegistryState?.status === 'ERROR' && onRetryPluginRegistry ? (
                           <button
                             type="button"
                             onClick={onRetryPluginRegistry}
-                            className="text-[9px] text-[#22D3EE] underline hover:text-[#67E8F9]"
+                            className="text-[9px] text-[#C084FC] underline hover:text-[#D8B4FE]"
                           >
                             {isId ? 'Coba lagi' : 'Retry'}
                           </button>
@@ -802,7 +802,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                           className={`font-semibold tabular-nums ${
                             pluginRegistryState?.status === 'ERROR'
                               ? 'text-[#FBBF24]'
-                              : 'text-[#34D399]'
+                              : 'text-[#C084FC]'
                           }`}
                           title={
                             pluginRegistryState?.status === 'ERROR'
@@ -820,17 +820,17 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                         </p>
                       )}
                     </div>
-                    <div className="rounded-lg border border-[#1E293B] bg-[#0E1523]/80 px-2.5 py-1.5">
-                      <p className="text-[10px] text-[#94A3B8]">Total Observed</p>
-                      <p className="font-semibold text-[#22D3EE] tabular-nums">
+                    <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12]/80 px-2.5 py-1.5">
+                      <p className="text-[10px] text-[#A1A1AA]">Total Observed</p>
+                      <p className="font-semibold text-[#C084FC] tabular-nums">
                         {analyticsSnapshot
                           ? `${analyticsSnapshot.messagesIn}in/${analyticsSnapshot.storiesRead}st`
                           : `${safeStats.messagesIn ?? 0}in/${safeStats.storiesRead}st`}
                       </p>
                     </div>
-                    <div className="rounded-lg border border-[#1E293B] bg-[#0E1523]/80 px-2.5 py-1.5">
-                      <p className="text-[10px] text-[#94A3B8]">WS / Reconnect</p>
-                      <p className="font-semibold text-[#F1F5F9] tabular-nums">
+                    <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12]/80 px-2.5 py-1.5">
+                      <p className="text-[10px] text-[#A1A1AA]">WS / Reconnect</p>
+                      <p className="font-semibold text-[#F8FAFC] tabular-nums">
                         {wsConnected ? 'WS ON' : 'POLL'} · {info.reconnectAttempts ?? 0}x
                       </p>
                     </div>
@@ -840,8 +840,8 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
 
               {/* Scannable 3-layer status strip: App/Backend vs Background Service vs Power/Thermal */}
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
-                <div className="rounded-xl border border-[#1E293B] bg-[#070B12]/85 px-3 py-2.5">
-                  <p className="text-[10px] font-mono uppercase tracking-wide text-[#94A3B8]">
+                <div className="rounded-xl border border-white/[0.08] bg-[#030303]/85 px-3 py-2.5">
+                  <p className="text-[10px] font-mono uppercase tracking-wide text-[#A1A1AA]">
                     {lang === 'id' ? 'Runtime Node.js' : 'Node.js Runtime'}
                   </p>
                   <p
@@ -849,7 +849,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       info.isMock
                         ? 'text-[#FBBF24]'
                         : backendReachable
-                        ? 'text-[#34D399]'
+                        ? 'text-[#C084FC]'
                         : hostStateUpper === 'RESTARTING' || hostStateUpper === 'STARTING'
                         ? 'text-[#FBBF24]'
                         : 'text-[#FB7185]'
@@ -861,7 +861,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       ? `${runtimeLifecycleLabel} · ${wsConnected ? 'WS Live' : 'Polling'}`
                       : runtimeLifecycleLabel}
                   </p>
-                  <p className="mt-0.5 truncate font-mono text-[10px] text-[#94A3B8]">
+                  <p className="mt-0.5 truncate font-mono text-[10px] text-[#A1A1AA]">
                     WA: {info.connectionState}
                     {localRuntimeStatus?.instanceId
                       ? ` · ${localRuntimeStatus.instanceId.slice(-8)}`
@@ -874,14 +874,14 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenBackgroundSetup}
-                  className="rounded-xl border border-[#1E293B] bg-[#070B12]/85 px-3 py-2.5 text-left hover:border-[#10B981]/50 transition-colors"
+                  className="rounded-xl border border-white/[0.08] bg-[#030303]/85 px-3 py-2.5 text-left hover:border-[#9333EA]/50 transition-colors"
                 >
-                  <p className="text-[10px] font-mono uppercase tracking-wide text-[#94A3B8]">
+                  <p className="text-[10px] font-mono uppercase tracking-wide text-[#A1A1AA]">
                     {lang === 'id' ? 'Izin Latar' : 'Background Guard'}
                   </p>
                   <p
                     className={`mt-0.5 font-mono font-semibold ${
-                      reliabilityStatus?.allRequiredReady ? 'text-[#34D399]' : 'text-[#FBBF24]'
+                      reliabilityStatus?.allRequiredReady ? 'text-[#C084FC]' : 'text-[#FBBF24]'
                     }`}
                   >
                     {reliabilityStatus?.allRequiredReady
@@ -892,7 +892,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       ? 'Perlu Konfigurasi'
                       : 'Setup Required'}
                   </p>
-                  <p className="mt-0.5 truncate font-mono text-[10px] text-[#94A3B8]">
+                  <p className="mt-0.5 truncate font-mono text-[10px] text-[#A1A1AA]">
                     {lang === 'id' ? 'Ketuk untuk cek izin' : 'Tap to inspect'}
                   </p>
                 </button>
@@ -900,9 +900,9 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('system-control')}
-                  className="rounded-xl border border-[#1E293B] bg-[#070B12]/85 px-3 py-2.5 text-left hover:border-[#06B6D4]/50 transition-colors"
+                  className="rounded-xl border border-white/[0.08] bg-[#030303]/85 px-3 py-2.5 text-left hover:border-[#A855F7]/50 transition-colors"
                 >
-                  <p className="text-[10px] font-mono uppercase tracking-wide text-[#94A3B8]">
+                  <p className="text-[10px] font-mono uppercase tracking-wide text-[#A1A1AA]">
                     {lang === 'id' ? 'Daya & Termal' : 'Power & Thermal'}
                   </p>
                   <p
@@ -911,12 +911,12 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                         ? 'text-[#FB7185]'
                         : thermalState === 'MODERATE'
                         ? 'text-[#FBBF24]'
-                        : 'text-[#34D399]'
+                        : 'text-[#C084FC]'
                     }`}
                   >
                     {activeBatteryMode} · {thermalState}
                   </p>
-                  <p className="mt-0.5 truncate font-mono text-[10px] text-[#94A3B8]">
+                  <p className="mt-0.5 truncate font-mono text-[10px] text-[#A1A1AA]">
                     {powerThermal?.lastTemperatureC !== null && powerThermal?.lastTemperatureC !== undefined
                       ? `${powerThermal.lastTemperatureC}°C${
                           powerThermal.lastBatteryPercent !== null
@@ -931,7 +931,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {pairingSuccessNotice && (
-                <div className="w-full rounded-xl border border-[#10B981]/45 bg-[#10B981]/10 px-3.5 py-2.5 text-xs text-[#34D399] flex items-center justify-between gap-2">
+                <div className="w-full rounded-xl border border-[#9333EA]/45 bg-[#9333EA]/10 px-3.5 py-2.5 text-xs text-[#C084FC] flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 font-medium">
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{pairingSuccessNotice}</span>
@@ -940,7 +940,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     <button
                       type="button"
                       onClick={onDismissPairingSuccessNotice}
-                      className="text-[11px] font-mono underline hover:text-[#F1F5F9]"
+                      className="text-[11px] font-mono underline hover:text-[#F8FAFC]"
                     >
                       {lang === 'id' ? 'Tutup' : 'Dismiss'}
                     </button>
@@ -952,7 +952,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 type="button"
                 disabled={isStartBotButtonDisabled(info, busy)}
                 onClick={onStart}
-                className="cuyara-btn-interactive inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] shadow-[0_0_24px_rgba(16,185,129,0.28)] hover:bg-[#34D399] disabled:opacity-45 whitespace-nowrap"
+                className="cuyara-btn-interactive inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(147,51,234,0.28)] hover:bg-[#A855F7] disabled:opacity-45 whitespace-nowrap"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -972,7 +972,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     info.unifiedConnectionState !== 'SESSION_RESTORING')
                 }
                 onClick={onStop}
-                className="cuyara-btn-interactive inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#1E293B] bg-[#131D2E] px-4 py-2 text-xs font-semibold text-[#F1F5F9] hover:border-[#F43F5E]/60 disabled:opacity-45 whitespace-nowrap"
+                className="cuyara-btn-interactive inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#F43F5E]/60 disabled:opacity-45 whitespace-nowrap"
               >
                 <Square className="h-3.5 w-3.5 text-[#FB7185]" aria-hidden="true" />
                 <span>{copy.controls.stop}</span>
@@ -982,9 +982,9 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 type="button"
                 disabled={busy}
                 onClick={onReconnect}
-                className="cuyara-btn-interactive inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#1E293B] bg-[#131D2E] px-4 py-2 text-xs font-semibold text-[#F1F5F9] hover:border-[#06B6D4]/60 disabled:opacity-45 whitespace-nowrap"
+                className="cuyara-btn-interactive inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#A855F7]/60 disabled:opacity-45 whitespace-nowrap"
               >
-                <RotateCw className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                <RotateCw className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                 <span>{copy.controls.reconnect}</span>
               </button>
             </div>
@@ -992,11 +992,11 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
 
           {/* Right Status Panel */}
           <div
-            className={`border-t border-[#1E293B] bg-[#070B12]/75 ${cardPadding} lg:col-span-5 lg:border-l lg:border-t-0 flex flex-col justify-between gap-5 backdrop-blur-sm`}
+            className={`border-t border-white/[0.08] bg-[#08080C]/75 ${cardPadding} lg:col-span-5 lg:border-l lg:border-t-0 flex flex-col justify-between gap-5`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="space-y-1.5">
-                <p className="text-xs font-medium text-[#94A3B8]">
+                <p className="text-xs font-medium text-[#A1A1AA]">
                   {copy.dashboard.runtimeStatusTitle}
                 </p>
                 <BotConnectionStateBadge
@@ -1011,42 +1011,42 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   desiredState={info.desiredState}
                 />
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F1F5F9]">
-                <Cpu className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F8FAFC]">
+                <Cpu className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                 <span>{runtimeLifecycleLabel}</span>
               </span>
             </div>
 
-            <dl className="divide-y divide-[#1E293B]/80 border-y border-[#1E293B]/80 text-xs">
+            <dl className="divide-y divide-white/[0.064] border-y border-white/[0.064] text-xs">
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">{lang === 'id' ? 'Bot Aktif' : 'Active Bot'}</dt>
-                <dd className="font-mono font-medium text-[#F1F5F9] text-right">
+                <dt className="text-[#A1A1AA]">{lang === 'id' ? 'Bot Aktif' : 'Active Bot'}</dt>
+                <dd className="font-mono font-medium text-[#F8FAFC] text-right">
                   {activeBotLabel} ({info.connectionState})
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">{copy.dashboard.connectedNumberLabel}</dt>
-                <dd className="font-mono font-medium text-[#F1F5F9] text-right">
+                <dt className="text-[#A1A1AA]">{copy.dashboard.connectedNumberLabel}</dt>
+                <dd className="font-mono font-medium text-[#F8FAFC] text-right">
                   {maskedConnectedPhone}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">{copy.dashboard.sessionStatusLabel}</dt>
+                <dt className="text-[#A1A1AA]">{copy.dashboard.sessionStatusLabel}</dt>
                 <dd className={`text-right ${authSessionDisplay.toneClass}`}>
                   {authSessionDisplay.label}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">Bridge Runtime</dt>
-                <dd className="font-mono text-[#22D3EE] text-right break-words max-w-[230px]">
+                <dt className="text-[#A1A1AA]">Bridge Runtime</dt>
+                <dd className="font-mono text-[#C084FC] text-right break-words max-w-[230px]">
                   {info.isMock ? 'Mock Adapter (Preview)' : info.runtimeLabel}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">
+                <dt className="text-[#A1A1AA]">
                   {lang === 'id' ? 'Uptime & Pesan (Masuk / Keluar)' : 'Uptime & Messages (In / Out)'}
                 </dt>
-                <dd className="font-mono text-[#F1F5F9] text-right tabular-nums">
+                <dd className="font-mono text-[#F8FAFC] text-right tabular-nums">
                   {liveUptimeMs > 0
                     ? `${Math.floor(liveUptimeMs / 60000)}m ${Math.floor((liveUptimeMs % 60000) / 1000)}s`
                     : '0m 0s'}{' '}
@@ -1054,15 +1054,15 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">
+                <dt className="text-[#A1A1AA]">
                   {lang === 'id' ? 'Bahasa, Mode & Daya' : 'Language, Mode & Power'}
                 </dt>
-                <dd className="font-mono text-[#F1F5F9] text-right">
+                <dd className="font-mono text-[#F8FAFC] text-right">
                   {config.language.toUpperCase()} · {config.accessMode ?? 'SELF'} · {activeBatteryMode}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">
+                <dt className="text-[#A1A1AA]">
                   {lang === 'id' ? 'Recovery Reconnect' : 'Reconnect Recovery'}
                 </dt>
                 <dd className="font-mono text-right">
@@ -1071,23 +1071,23 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       info.reconnectRecoveryStatus === 'EXHAUSTED'
                         ? 'text-[#FB7185]'
                         : info.reconnectRecoveryStatus === 'WAITING_NETWORK'
-                        ? 'text-[#22D3EE]'
+                        ? 'text-[#C084FC]'
                         : info.reconnectRecoveryStatus === 'RECONNECTING'
                         ? 'text-[#FBBF24]'
                         : info.reconnectRecoveryStatus === 'RECOVERED'
-                        ? 'text-[#34D399]'
-                        : 'text-[#F1F5F9]'
+                        ? 'text-[#C084FC]'
+                        : 'text-[#F8FAFC]'
                     }`}
                   >
                     {info.reconnectRecoveryStatus ?? 'IDLE'}
                   </span>
-                  <span className="text-[#94A3B8]">
+                  <span className="text-[#A1A1AA]">
                     {' '}
                     (#{info.reconnectAttempts ?? 0}
                     {info.networkState ? ` · ${info.networkState}` : ''})
                   </span>
                   {info.lastReconnectReason && (
-                    <span className="block text-[10px] text-[#94A3B8] truncate max-w-[230px]">
+                    <span className="block text-[10px] text-[#A1A1AA] truncate max-w-[230px]">
                       {info.lastReconnectReason}
                     </span>
                   )}
@@ -1095,10 +1095,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               </div>
               {info.latencySummary && (
                 <div className="flex items-center justify-between gap-3 py-2.5">
-                  <dt className="text-[#94A3B8]">
+                  <dt className="text-[#A1A1AA]">
                     {lang === 'id' ? 'Latensi & Antrean' : 'Latency & Queues'}
                   </dt>
-                  <dd className="font-mono text-[11px] text-[#F1F5F9] text-right tabular-nums">
+                  <dd className="font-mono text-[11px] text-[#F8FAFC] text-right tabular-nums">
                     avg {info.latencySummary.avgLatencyMs}ms · max {info.latencySummary.maxLatencyMs}ms
                     {info.latencySummary.slowHandlersCount > 0 && (
                       <span className="text-[#FBBF24]">
@@ -1107,7 +1107,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       </span>
                     )}
                     {info.queueSummary && (
-                      <span className="block text-[10px] text-[#94A3B8]">
+                      <span className="block text-[10px] text-[#A1A1AA]">
                         Q: st {info.queueSummary.storyPending} · md {info.queueSummary.mediaPending} · bg{' '}
                         {info.queueSummary.backgroundPending} · ai {info.queueSummary.aiReplyPending}
                       </span>
@@ -1116,10 +1116,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 </div>
               )}
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[#94A3B8]">
+                <dt className="text-[#A1A1AA]">
                   {lang === 'id' ? 'Trigger & Privasi WA' : 'Trigger & WA Privacy'}
                 </dt>
-                <dd className="font-mono text-[11px] text-[#F1F5F9] text-right">
+                <dd className="font-mono text-[11px] text-[#F8FAFC] text-right">
                   {(config.commandTriggerMode ?? 'PREFIX_OPTIONAL') === 'PREFIX_OPTIONAL'
                     ? lang === 'id'
                       ? 'Prefix Opsional'
@@ -1134,7 +1134,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                         config.privacySettings?.markOnlineOnConnect ??
                         false)
                         ? 'text-[#FBBF24]'
-                        : 'text-[#34D399]'
+                        : 'text-[#C084FC]'
                     }
                   >
                     {(info.privacySummary?.markOnlineOnConnect ??
@@ -1176,7 +1176,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               )}
               {reliabilityStatus && (
                 <div className="flex items-center justify-between gap-3 py-2.5">
-                  <dt className="text-[#94A3B8]">
+                  <dt className="text-[#A1A1AA]">
                     {lang === 'id' ? 'Izin Latar Belakang' : 'Background Guard'}
                   </dt>
                   <dd className="text-right">
@@ -1185,7 +1185,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       onClick={onOpenBackgroundSetup}
                       className={`font-mono font-semibold underline decoration-dotted underline-offset-4 ${
                         reliabilityStatus.allRequiredReady
-                          ? 'text-[#34D399]'
+                          ? 'text-[#C084FC]'
                           : 'text-[#FBBF24]'
                       }`}
                     >
@@ -1202,8 +1202,8 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               )}
             </dl>
 
-            <div className="flex items-start gap-2 text-[11px] leading-relaxed text-[#94A3B8]">
-              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10B981]" aria-hidden="true" />
+            <div className="flex items-start gap-2 text-[11px] leading-relaxed text-[#A1A1AA]">
+              <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C084FC]" aria-hidden="true" />
               <span className="break-all">
                 {lang === 'id'
                   ? `Direktori sesi: ${info.sessionDirectory} (tersimpan lokal & terisolasi di Core).`
@@ -1218,60 +1218,60 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
       <motion.section
         {...fadeUp(0.05)}
         aria-label={copy.dashboard.quickStatsTitle}
-        className="overflow-hidden rounded-2xl border border-[#1E293B] bg-[#0E1523]"
+        className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D12]"
       >
-        <div className="grid grid-cols-1 divide-y divide-[#1E293B] sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x">
+        <div className="grid grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x">
           <div className="p-5">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#94A3B8]">Auto Read Status</p>
-              <Eye className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+              <p className="text-xs font-medium text-[#A1A1AA]">Auto Read Status</p>
+              <Eye className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
             </div>
-            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F1F5F9]">
+            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F8FAFC]">
               {safeStats.storiesRead}
             </p>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               {config.autoReadStatus ? 'ON · Siap membaca status' : 'OFF · Dinonaktifkan'}
             </p>
           </div>
 
-          <div className="p-5 sm:border-l sm:border-[#1E293B] xl:border-l-0">
+          <div className="p-5 sm:border-l sm:border-white/[0.08] xl:border-l-0">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#94A3B8]">Auto Like Status</p>
-              <Heart className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+              <p className="text-xs font-medium text-[#A1A1AA]">Auto Like Status</p>
+              <Heart className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
             </div>
-            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F1F5F9]">
+            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F8FAFC]">
               {safeStats.storiesLiked}
             </p>
-            <p className="mt-1 truncate text-xs text-[#94A3B8]">
+            <p className="mt-1 truncate text-xs text-[#A1A1AA]">
               Emoji: {safeEmojis.length > 0 ? safeEmojis.join(' ') : '-'}
             </p>
           </div>
 
-          <div className="p-5 sm:border-t sm:border-[#1E293B] xl:border-t-0">
+          <div className="p-5 sm:border-t sm:border-white/[0.08] xl:border-t-0">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#94A3B8]">Download Media &amp; View Once</p>
-              <Download className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
+              <p className="text-xs font-medium text-[#A1A1AA]">Download Media &amp; View Once</p>
+              <Download className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
             </div>
-            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F1F5F9]">
+            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F8FAFC]">
               {safeStats.mediaDownloaded + safeStats.viewOnceCaptured}
             </p>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               {safeStats.mediaDownloaded} story · {safeStats.viewOnceCaptured} view-once
             </p>
           </div>
 
-          <div className="p-5 sm:border-l sm:border-t sm:border-[#1E293B] xl:border-l-0 xl:border-t-0">
+          <div className="p-5 sm:border-l sm:border-t sm:border-white/[0.08] xl:border-l-0 xl:border-t-0">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-medium text-[#94A3B8]">Proteksi &amp; Plugin Bot</p>
+              <p className="text-xs font-medium text-[#A1A1AA]">Proteksi &amp; Plugin Bot</p>
               <PhoneOff className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
             </div>
-            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F1F5F9]">
+            <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[#F8FAFC]">
               {safeStats.callsRejected +
                 safeStats.groupKicks +
                 (safeStats.deletedCaptured ?? 0) +
                 (safeStats.editedCaptured ?? 0)}
             </p>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               {safeStats.callsRejected} call · {safeStats.deletedCaptured ?? 0} del ·{' '}
               {safeStats.editedCaptured ?? 0} edit · {safeStats.stickersCreated ?? 0} stiker
             </p>
@@ -1356,22 +1356,22 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               onClick={card.onClick}
               className={`cuyara-btn-interactive group flex min-h-[68px] items-center gap-3.5 rounded-xl border p-4 text-left ${
                 card.primary
-                  ? 'border-[#10B981]/50 bg-[#131D2E] hover:border-[#34D399]'
-                  : 'border-[#1E293B] bg-[#0E1523] hover:border-[#10B981]/50 hover:bg-[#131D2E]'
+                  ? 'border-[#9333EA]/50 bg-[#13121A] hover:border-[#A855F7]'
+                  : 'border-white/[0.08] bg-[#0D0D12] hover:border-[#9333EA]/50 hover:bg-[#13121A]'
               }`}
             >
               <span
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
                   card.primary
-                    ? 'border-[#10B981]/40 bg-[#10B981] text-[#052E16]'
-                    : 'border-[#1E293B] bg-[#070B12] text-[#22D3EE]'
+                    ? 'border-[#9333EA]/40 bg-[#9333EA] text-[#F8FAFC]'
+                    : 'border-white/[0.08] bg-[#030303] text-[#C084FC]'
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#F1F5F9]">{card.label}</p>
-                <p className="truncate text-xs text-[#94A3B8]">{card.desc}</p>
+                <p className="text-sm font-semibold text-[#F8FAFC]">{card.label}</p>
+                <p className="truncate text-xs text-[#A1A1AA]">{card.desc}</p>
               </div>
             </button>
           );
@@ -1382,16 +1382,16 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
       <motion.section
         {...fadeUp(0.1)}
         data-testid="connection-diagnostics-panel"
-        className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-6 space-y-4"
+        className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
           <div>
-            <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+            <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
               {isId
                 ? 'Diagnostik Sesi, Pemulihan Otomatis & Notifikasi Reconnect'
                 : 'Session Persistence, Auto-Recovery & Reconnect Notification Diagnostics'}
             </h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               {isId
                 ? 'Status real-time penyimpanan kredensial, pemulihan jaringan/boot Android, dan pengiriman notifikasi WA (tanpa menampilkan rahasia/token).'
                 : 'Live credential persistence status, Android network/boot recovery state, and WA reconnect delivery telemetry (credentials redacted).'}
@@ -1401,7 +1401,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenSystemControlTab('settings')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-medium text-[#22D3EE] hover:border-[#10B981]/50 hover:text-[#34D399]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-medium text-[#C084FC] hover:border-[#9333EA]/50 hover:text-[#C084FC]"
             >
               <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isId ? 'Atur Notifikasi Reconnect' : 'Reconnect Notifications'}</span>
@@ -1558,21 +1558,21 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
           ];
 
           const toneClass = (tone?: 'emerald' | 'amber' | 'rose' | 'cyan' | 'neutral') => {
-            if (tone === 'emerald') return 'text-[#34D399]';
+            if (tone === 'emerald') return 'text-[#C084FC]';
             if (tone === 'amber') return 'text-[#FBBF24]';
             if (tone === 'rose') return 'text-[#FB7185]';
-            if (tone === 'cyan') return 'text-[#22D3EE]';
-            return 'text-[#F1F5F9]';
+            if (tone === 'cyan') return 'text-[#C084FC]';
+            return 'text-[#F8FAFC]';
           };
 
           return (
-            <dl className="grid grid-cols-1 gap-x-6 divide-y divide-[#1E293B]/70 border-y border-[#1E293B]/70 md:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-x-6 divide-y divide-white/[0.056] border-y border-white/[0.056] md:grid-cols-2">
               {rows.map((row) => (
                 <div
                   key={row.label}
                   className="flex items-center justify-between gap-3 py-2.5 text-xs"
                 >
-                  <dt className="text-[#94A3B8] shrink-0">{row.label}</dt>
+                  <dt className="text-[#A1A1AA] shrink-0">{row.label}</dt>
                   <dd
                     className={`font-mono text-right break-words min-w-0 tabular-nums font-medium ${toneClass(
                       row.tone
@@ -1589,13 +1589,13 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
 
       {/* Dual Section: Active Features + Recent Logs */}
       <motion.section {...fadeUp(0.12)} className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-6 lg:col-span-5 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-3 border-b border-[#1E293B] pb-3.5">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 lg:col-span-5 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
             <div>
-              <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+              <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
                 {copy.dashboard.featureSummaryTitle}
               </h3>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#A1A1AA]">
                 {lang === 'id'
                   ? 'Konfigurasi aktif yang berjalan pada runtime lokal perangkat'
                   : 'Active configuration running on the local device runtime'}
@@ -1604,47 +1604,47 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('features')}
-              className="text-xs font-medium text-[#10B981] hover:text-[#34D399] shrink-0"
+              className="text-xs font-medium text-[#C084FC] hover:text-[#C084FC] shrink-0"
             >
               {lang === 'id' ? 'Atur Fitur' : 'Configure'}
             </button>
           </div>
 
-          <div className="divide-y divide-[#1E293B]/70">
+          <div className="divide-y divide-white/[0.056]">
             {featureSummary.map((item) => (
               <div key={item.label} className="flex items-center justify-between py-2.5 text-xs">
-                <span className="text-[#F1F5F9]">{item.label}</span>
+                <span className="text-[#F8FAFC]">{item.label}</span>
                 <span className="inline-flex items-center gap-2 font-mono">
                   <PulseStatusDot
                     active={item.active}
                     tone={item.active ? 'success' : 'muted'}
                   />
-                  <span className={item.active ? 'text-[#34D399]' : 'text-[#94A3B8]'}>
+                  <span className={item.active ? 'text-[#C084FC]' : 'text-[#A1A1AA]'}>
                     {item.active ? 'ON' : 'OFF'}
                   </span>
                 </span>
               </div>
             ))}
             <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
-              <span className="text-[#F1F5F9]">Filter &amp; Prioritas</span>
+              <span className="text-[#F8FAFC]">Filter &amp; Prioritas</span>
               <button
                 type="button"
                 onClick={() => onNavigate('lists')}
-                className="font-mono text-[#94A3B8] hover:text-[#10B981] text-right transition-colors"
+                className="font-mono text-[#A1A1AA] hover:text-[#C084FC] text-right transition-colors"
               >
                 {safeBlackList.length} black · {safeWhiteList.length} white ·{' '}
                 <span className="text-[#FBBF24]">{(config?.priorityNumbers ?? []).length} prioritas</span>
               </button>
             </div>
             <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
-              <span className="inline-flex items-center gap-1.5 text-[#F1F5F9]">
-                <GitBranch className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[#F8FAFC]">
+                <GitBranch className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                 <span>Tujuan Penerusan (#tujuan)</span>
               </span>
               <button
                 type="button"
                 onClick={() => onNavigate('routing-control')}
-                className="font-mono text-[#22D3EE] hover:underline text-right break-all"
+                className="font-mono text-[#C084FC] hover:underline text-right break-all"
                 title={lang === 'id' ? 'Buka Destination Manager (#tujuan)' : 'Open Destination Manager'}
               >
                 {config.forwardTargetMode ?? 'OWNER'}
@@ -1654,10 +1654,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               </button>
             </div>
             <div className="flex items-center justify-between py-2.5 text-xs">
-              <span className="text-[#F1F5F9]">Mode Akses (#self / #public)</span>
+              <span className="text-[#F8FAFC]">Mode Akses (#self / #public)</span>
               <span
                 className={`font-mono font-semibold ${
-                  (config.accessMode ?? 'SELF') === 'SELF' ? 'text-[#FBBF24]' : 'text-[#34D399]'
+                  (config.accessMode ?? 'SELF') === 'SELF' ? 'text-[#FBBF24]' : 'text-[#C084FC]'
                 }`}
               >
                 {config.accessMode ?? 'SELF'}
@@ -1666,13 +1666,13 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-6 lg:col-span-7 flex flex-col">
-          <div className="flex items-center justify-between gap-4 border-b border-[#1E293B] pb-3.5">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 lg:col-span-7 flex flex-col">
+          <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-3.5">
             <div>
-              <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+              <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
                 {copy.dashboard.recentLogsTitle}
               </h3>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#A1A1AA]">
                 {lang === 'id'
                   ? 'Pemantauan aktivitas bot dan sistem secara real-time (data sensitif disanitasi)'
                   : 'Real-time bot & system activity monitoring (sensitive data redacted)'}
@@ -1681,7 +1681,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('logs')}
-              className="text-xs font-medium text-[#22D3EE] hover:text-[#34D399] shrink-0"
+              className="text-xs font-medium text-[#C084FC] hover:text-[#C084FC] shrink-0"
             >
               {lang === 'id' ? 'Lihat Semua' : 'View All'}
             </button>
@@ -1689,13 +1689,13 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
 
           {recentLogs.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center py-10 text-center space-y-2">
-              <ScrollText className="h-6 w-6 text-[#94A3B8]" aria-hidden="true" />
-              <p className="text-xs text-[#94A3B8]">
+              <ScrollText className="h-6 w-6 text-[#A1A1AA]" aria-hidden="true" />
+              <p className="text-xs text-[#A1A1AA]">
                 {lang === 'id' ? 'Belum ada aktivitas tercatat.' : 'No runtime activity recorded yet.'}
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#1E293B]">
+            <div className="divide-y divide-white/[0.08]">
               {recentLogs.map((entry) => {
                 const SeverityIcon =
                   entry.severity === 'ERROR'
@@ -1711,8 +1711,8 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     : entry.severity === 'WARN'
                     ? 'text-[#FBBF24]'
                     : entry.severity === 'SUCCESS'
-                    ? 'text-[#34D399]'
-                    : 'text-[#22D3EE]';
+                    ? 'text-[#C084FC]'
+                    : 'text-[#C084FC]';
                 return (
                   <div key={entry.id} className="flex items-start gap-3 py-3">
                     <SeverityIcon
@@ -1720,10 +1720,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       aria-hidden="true"
                     />
                     <div className="min-w-0 flex-1 space-y-0.5">
-                      <p className="text-xs leading-relaxed text-[#F1F5F9] break-words">
+                      <p className="text-xs leading-relaxed text-[#F8FAFC] break-words">
                         {entry.message}
                       </p>
-                      <p className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+                      <p className="font-mono text-[11px] text-[#A1A1AA] tabular-nums">
                         {formatIndonesianTimeOnly(entry.timestampMs)}{' '}
                         · {entry.category}
                       </p>
@@ -1740,16 +1740,16 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
       {!info.isMock && (
         <motion.section
           {...fadeUp(0.13)}
-          className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-6 space-y-4"
+          className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
             <div className="flex items-center gap-2.5">
-              <Globe className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />
+              <Globe className="h-5 w-5 text-[#C084FC]" aria-hidden="true" />
               <div>
-                <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+                <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
                   {isId ? 'Status Remote & Ringkasan Operasional' : 'Remote & Operational Summary'}
                 </h3>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#A1A1AA]">
                   {isId
                     ? 'Kesehatan tunnel jarak jauh, sesi WhatsApp aktif, dan pemulihan koneksi 1-klik'
                     : 'Cross-network tunnel health, active WhatsApp sessions, and 1-click connection recovery'}
@@ -1761,7 +1761,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenSystemControlTab('security')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/12 px-3 py-1.5 text-xs font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/20"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/12 px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#A855F7]/20"
                 >
                   <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isId ? 'Kelola Remote' : 'Manage Remote'}</span>
@@ -1786,7 +1786,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     })
                     .finally(() => setRecoveringOps(false));
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
               >
                 <RotateCw
                   className={`h-3.5 w-3.5 ${recoveringOps ? 'animate-spin' : ''}`}
@@ -1798,45 +1798,45 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
           </div>
 
           {opsFeedback && (
-            <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#34D399]">
+            <div className="rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 px-3 py-2 text-xs text-[#C084FC]">
               {opsFeedback}
             </div>
           )}
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 text-xs">
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3">
-              <p className="text-[10px] uppercase text-[#94A3B8]">WhatsApp Aktif</p>
-              <p className="mt-1 font-mono text-sm font-bold text-[#34D399] tabular-nums">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3">
+              <p className="text-[10px] uppercase text-[#A1A1AA]">WhatsApp Aktif</p>
+              <p className="mt-1 font-mono text-sm font-bold text-[#C084FC] tabular-nums">
                 {opsSummary ? `${opsSummary.waConnectedCount} / ${opsSummary.waTotalCount}` : '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3">
-              <p className="text-[10px] uppercase text-[#94A3B8]">Tunnel Remote</p>
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3">
+              <p className="text-[10px] uppercase text-[#A1A1AA]">Tunnel Remote</p>
               <p
                 className={`mt-1 font-mono text-sm font-bold ${
                   opsSummary?.remoteTunnelState === 'CONNECTED'
-                    ? 'text-[#34D399]'
+                    ? 'text-[#C084FC]'
                     : opsSummary?.remoteTunnelState === 'ERROR'
                       ? 'text-[#FB7185]'
                       : opsSummary?.remoteMode === 'DISABLED'
-                        ? 'text-[#94A3B8]'
+                        ? 'text-[#A1A1AA]'
                         : 'text-[#FBBF24]'
                 }`}
               >
                 {opsSummary ? opsSummary.remoteTunnelState : '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3">
-              <p className="text-[10px] uppercase text-[#94A3B8]">Client Remote</p>
-              <p className="mt-1 font-mono text-sm font-bold text-[#22D3EE] tabular-nums">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3">
+              <p className="text-[10px] uppercase text-[#A1A1AA]">Client Remote</p>
+              <p className="mt-1 font-mono text-sm font-bold text-[#C084FC] tabular-nums">
                 {opsSummary
                   ? `${opsSummary.remoteOnlineDevices} online · ${opsSummary.remoteActiveDevices} aktif`
                   : '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3">
-              <p className="text-[10px] uppercase text-[#94A3B8]">LAN #DASBOR</p>
-              <p className="mt-1 font-mono text-sm font-bold text-[#F1F5F9]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3">
+              <p className="text-[10px] uppercase text-[#A1A1AA]">LAN #DASBOR</p>
+              <p className="mt-1 font-mono text-sm font-bold text-[#F8FAFC]">
                 {opsSummary
                   ? opsSummary.lanRunning
                     ? `AKTIF (${opsSummary.lanActiveTokens} token)`
@@ -1844,18 +1844,18 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   : '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3">
-              <p className="text-[10px] uppercase text-[#94A3B8]">RAM / Event Loop</p>
-              <p className="mt-1 font-mono text-sm font-bold text-[#F1F5F9] tabular-nums">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3">
+              <p className="text-[10px] uppercase text-[#A1A1AA]">RAM / Event Loop</p>
+              <p className="mt-1 font-mono text-sm font-bold text-[#F8FAFC] tabular-nums">
                 {opsSummary ? `${opsSummary.memoryRssMb}MB · ${opsSummary.eventLoopLagMs}ms` : '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3">
-              <p className="text-[10px] uppercase text-[#94A3B8]">Skor Kesehatan</p>
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3">
+              <p className="text-[10px] uppercase text-[#A1A1AA]">Skor Kesehatan</p>
               <p
                 className={`mt-1 font-mono text-sm font-bold tabular-nums ${
                   opsSummary?.healthGrade === 'OPTIMAL'
-                    ? 'text-[#34D399]'
+                    ? 'text-[#C084FC]'
                     : opsSummary?.healthGrade === 'CRITICAL'
                       ? 'text-[#FB7185]'
                       : 'text-[#FBBF24]'
@@ -1871,14 +1871,14 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
       {/* Feature Readiness Matrix */}
       <motion.section
         {...fadeUp(0.14)}
-        className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-6 space-y-4"
+        className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
           <div>
-            <h3 className="font-display text-base font-semibold text-[#F1F5F9]">
+            <h3 className="font-display text-base font-semibold text-[#F8FAFC]">
               {lang === 'id' ? 'Status Kesiapan Fitur & Alat Pribadi' : 'Feature & Personal Tools Readiness'}
             </h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               {lang === 'id'
                 ? 'Status aktual setiap modul berdasarkan konfigurasi dan ketersediaan runtime perangkat'
                 : 'Actual module readiness based on current configuration and device runtime state'}
@@ -1888,9 +1888,9 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenSystemControlTab('settings')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-medium text-[#94A3B8] hover:border-[#10B981]/50 hover:text-[#F1F5F9]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] hover:border-[#9333EA]/50 hover:text-[#F8FAFC]"
             >
-              <Settings className="h-3.5 w-3.5 text-[#10B981]" />
+              <Settings className="h-3.5 w-3.5 text-[#C084FC]" />
               <span>{lang === 'id' ? 'Setelan Core' : 'Core Settings'}</span>
             </button>
           )}
@@ -1901,13 +1901,13 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             type ReadinessBadge = 'Available' | 'Needs Configuration' | 'Disabled' | 'Unsupported';
             const badgeStyle = (badge: ReadinessBadge) => {
               if (badge === 'Available') {
-                return 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]';
+                return 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]';
               }
               if (badge === 'Needs Configuration') {
                 return 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]';
               }
               if (badge === 'Disabled') {
-                return 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]';
+                return 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]';
               }
               return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]';
             };
@@ -2038,10 +2038,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 key={card.title}
                 type="button"
                 onClick={() => onNavigate(card.target)}
-                className="flex flex-col justify-between gap-2 rounded-xl border border-[#1E293B] bg-[#070B12] p-4 text-left transition-colors hover:border-[#10B981]/55 hover:bg-[#131D2E]/80"
+                className="flex flex-col justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#030303] p-4 text-left transition-colors hover:border-[#9333EA]/55 hover:bg-[#13121A]/80"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-display text-xs font-bold text-[#F1F5F9]">
+                  <span className="font-display text-xs font-bold text-[#F8FAFC]">
                     {card.title}
                   </span>
                   <span
@@ -2052,7 +2052,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     {card.badge}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#94A3B8] leading-relaxed">{card.detail}</p>
+                <p className="text-[11px] text-[#A1A1AA] leading-relaxed">{card.detail}</p>
               </button>
             ));
           })()}
@@ -2062,17 +2062,17 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
       {/* Source Script Attribution Card */}
       <motion.section
         {...fadeUp(0.15)}
-        className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-            <Radio className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
+            <Radio className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
             <span>@ITSME.CUYA</span>
           </div>
-          <p className="font-mono text-sm font-semibold text-[#F1F5F9]">
+          <p className="font-mono text-sm font-semibold text-[#F8FAFC]">
             itsmecuya/CUYARA-Core
           </p>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[#A1A1AA]">
             {lang === 'id'
               ? 'Platform otomasi WhatsApp mandiri di Android dengan manajemen multi-bot, AI Gemini, media, dan pemantauan aktivitas.'
               : 'Self-contained Android WhatsApp automation platform with multi-bot management, Gemini AI, media tools, and live monitoring.'}
@@ -2085,7 +2085,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               onClick={onOpenBackgroundSetup}
               className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${
                 reliabilityStatus?.allRequiredReady
-                  ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399] hover:border-[#10B981]'
+                  ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC] hover:border-[#9333EA]'
                   : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#FBBF24] hover:bg-[#F59E0B]/25'
               }`}
             >
@@ -2101,7 +2101,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${
               releaseStatus?.hasUpdate
                 ? 'border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#FBBF24] hover:bg-[#F59E0B]/25'
-                : 'border-[#1E293B] bg-[#131D2E] text-[#F1F5F9] hover:border-[#10B981]/60'
+                : 'border-white/[0.08] bg-[#13121A] text-[#F8FAFC] hover:border-[#9333EA]/60'
             }`}
           >
             <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2114,16 +2114,16 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('architecture')}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3.5 py-1.5 text-xs font-medium text-[#F1F5F9] hover:border-[#06B6D4]/60"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#A855F7]/60"
           >
-            <Package className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+            <Package className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
             <span>{lang === 'id' ? 'Cek Dependencies & Bridge' : 'View Dependencies & Bridge'}</span>
           </button>
           <a
             href={AUTOREADSTORY_SOURCE_REPO}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#9333EA] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
           >
             <span>GitHub Repo</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

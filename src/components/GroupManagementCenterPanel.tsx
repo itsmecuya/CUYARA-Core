@@ -469,16 +469,16 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
 
   if (compactSummaryOnly) {
     return (
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-3">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-base font-bold text-[#F1F5F9] flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <h3 className="font-display text-base font-bold text-[#F8FAFC] flex items-center gap-2">
+              <Users className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
               {lang === 'id'
                 ? `Pusat Manajemen Grup & Otomasi (${CUYARA_FEATURE_REGISTRY.length} Fitur)`
                 : `Group Management & Automation Center (${CUYARA_FEATURE_REGISTRY.length} Features)`}
             </h3>
-            <p className="mt-0.5 text-xs text-[#94A3B8]">
+            <p className="mt-0.5 text-xs text-[#A1A1AA]">
               {snapshot
                 ? `${snapshot.groups.length} grup · ${snapshot.warnings.length} warn · ${dashboardMetrics.activeWorkflows} workflow aktif · ${dashboardMetrics.activeFeatures}/${CUYARA_FEATURE_REGISTRY.length} fitur aktif.`
                 : 'Dasbor grup, Smart Moderation, Visual Workflow Builder, Audit & Rollback, Multi-Akun & Keandalan.'}
@@ -488,7 +488,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             <button
               type="button"
               onClick={onOpenFullTab}
-              className="rounded-lg bg-[#10B981] px-3.5 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] cursor-pointer"
+              className="rounded-lg bg-[#9333EA] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] cursor-pointer"
             >
               {lang === 'id' ? 'Buka Tab Grup & Intelligence' : 'Open Groups & Intelligence'}
             </button>
@@ -499,17 +499,17 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
   }
 
   return (
-    <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 sm:p-6 space-y-5">
+    <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 sm:p-6 space-y-5">
       {/* Header + Scope Switcher */}
-      <div className="flex flex-col gap-4 border-b border-[#1E293B] pb-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="font-display text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
-            <Users className="h-5 w-5 text-[#10B981]" aria-hidden="true" />
+          <h2 className="font-display text-lg font-bold text-[#F8FAFC] flex items-center gap-2">
+            <Users className="h-5 w-5 text-[#C084FC]" aria-hidden="true" />
             {lang === 'id'
               ? 'Pusat Manajemen Grup & Otomasi Lengkap'
               : 'Group Management & Automation Center'}
           </h2>
-          <p className="mt-1 text-xs text-[#94A3B8]">
+          <p className="mt-1 text-xs text-[#A1A1AA]">
             {lang === 'id'
               ? 'Prioritas konfigurasi: Safe Defaults < Global < Akun Bot < Override Per-Grup < Pengaturan Per-Fitur. Sinkron langsung dengan perintah WhatsApp.'
               : 'Resolution hierarchy: Safe Defaults < Global < Bot Account < Per-Group Override < Per-Feature Settings.'}
@@ -525,7 +525,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
               setSelectedScope(next);
               if (snapshot) syncDraftFromSnapshot(snapshot, next);
             }}
-            className="min-h-[36px] rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs text-[#F1F5F9] max-w-[260px]"
+            className="min-h-[36px] rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-[#F8FAFC] max-w-[260px]"
           >
             <option value="ACCOUNT">Akun Bot ({snapshot?.botLabel || 'Aktif'})</option>
             <option value="GLOBAL">Global (Semua Akun)</option>
@@ -564,17 +564,17 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             type="button"
             disabled={loading || busy}
             onClick={() => void loadSnapshot()}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
             Muat Ulang
           </button>
-          <label className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[11px] text-[#94A3B8] cursor-pointer">
+          <label className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[11px] text-[#A1A1AA] cursor-pointer">
             <input
               type="checkbox"
               checked={autoRefresh}
               onChange={(e) => setAutoRefresh(e.target.checked)}
-              className="accent-[#10B981]"
+              className="accent-[#9333EA]"
             />
             Auto 30d
           </label>
@@ -582,12 +582,12 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
       </div>
 
       {/* Freshness & Data Source Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2 text-[11px]">
-        <div className="flex flex-wrap items-center gap-2 text-[#94A3B8]">
-          <Clock className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2 text-[11px]">
+        <div className="flex flex-wrap items-center gap-2 text-[#A1A1AA]">
+          <Clock className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
           <span>
             Terakhir diperbarui:{' '}
-            <span className="font-mono text-[#F1F5F9]">
+            <span className="font-mono text-[#F8FAFC]">
               {snapshot ? formatIndonesianDateTime(snapshot.updatedAtMs) : 'Memuat...'}
             </span>
           </span>
@@ -597,7 +597,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
               <span
                 className={
                   snapshot.dataFreshness.snapshotSource === 'LIVE_SOCKET_AND_LOCAL'
-                    ? 'text-[#34D399]'
+                    ? 'text-[#C084FC]'
                     : 'text-[#FBBF24]'
                 }
               >
@@ -613,7 +613,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             </span>
           )}
         </div>
-        <span className="text-[10px] text-[#94A3B8]">
+        <span className="text-[10px] text-[#A1A1AA]">
           Statistik dihitung murni dari event runtime nyata
         </span>
       </div>
@@ -633,28 +633,28 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
 
       {/* Selected Group Status Badges */}
       {selectedGroupEntry ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5 text-xs">
-          <span className="font-semibold text-[#F1F5F9]">{selectedGroupEntry.subject}</span>
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 text-xs">
+          <span className="font-semibold text-[#F8FAFC]">{selectedGroupEntry.subject}</span>
           <span
             className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
               selectedGroupEntry.botIsAdmin
-                ? 'border-[#34D399]/50 bg-[#34D399]/10 text-[#34D399]'
+                ? 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]'
                 : 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#FBBF24]'
             }`}
           >
             {selectedGroupEntry.botIsAdmin ? 'Bot Admin' : 'Bot Bukan Admin (Hapus/Kick/Promote Nonaktif)'}
           </span>
           {selectedGroupEntry.isAnnounceLocked !== null && (
-            <span className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-0.5 text-[10px] text-[#94A3B8]">
+            <span className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-0.5 text-[10px] text-[#A1A1AA]">
               {selectedGroupEntry.isAnnounceLocked ? '🔒 Terkunci (Admin saja)' : '🔓 Terbuka'}
             </span>
           )}
-          <span className="text-[#94A3B8] tabular-nums">
+          <span className="text-[#A1A1AA] tabular-nums">
             · {selectedGroupEntry.size} anggota · {selectedGroupEntry.warningsCount} warn aktif
           </span>
         </div>
       ) : (
-        <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5 text-xs text-[#94A3B8]">
+        <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 text-xs text-[#A1A1AA]">
           {snapshot && snapshot.groups.length === 0
             ? 'Belum ada grup WhatsApp terdeteksi (bot belum terhubung atau belum tergabung ke grup). Anda tetap dapat mengatur konfigurasi Global / Akun Bot, membangun Workflow Visual, dan meninjau kapabilitas.'
             : `Mengedit profil ${selectedScope === 'GLOBAL' ? 'Global Semua Akun' : `Akun Bot (${snapshot?.botLabel || 'default'})`}. Pilih grup di dropdown atas atau di kartu Dasbor Grup untuk override per-grup.`}
@@ -665,7 +665,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
         <div
           className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
             feedback.tone === 'ok'
-              ? 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
+              ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
               : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
           }`}
         >
@@ -702,8 +702,8 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
               onClick={() => setSubTab(item.id)}
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#10B981] text-[#052E16]'
-                  : 'border border-[#1E293B] bg-[#070B12] text-[#94A3B8] hover:text-white'
+                  ? 'bg-[#9333EA] text-[#F8FAFC]'
+                  : 'border border-white/[0.08] bg-[#030303] text-[#A1A1AA] hover:text-white'
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -718,41 +718,41 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
         <div className="space-y-4 text-xs">
           {/* KPI Summary Strip */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3.5 space-y-1">
-              <p className="text-[11px] text-[#94A3B8]">Grup &amp; Anggota Terdeteksi</p>
-              <p className="text-lg font-bold text-[#F1F5F9]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 space-y-1">
+              <p className="text-[11px] text-[#A1A1AA]">Grup &amp; Anggota Terdeteksi</p>
+              <p className="text-lg font-bold text-[#F8FAFC]">
                 {dashboardMetrics.totalGroups} grup
               </p>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 {snapshot?.dataFreshness?.groupsMetadataLive
                   ? `${dashboardMetrics.totalMembersObserved} total anggota teramati`
                   : 'Metadata anggota menunggu koneksi'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3.5 space-y-1">
-              <p className="text-[11px] text-[#94A3B8]">Status 34 Fitur Registry</p>
-              <p className="text-lg font-bold text-[#34D399]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 space-y-1">
+              <p className="text-[11px] text-[#A1A1AA]">Status 34 Fitur Registry</p>
+              <p className="text-lg font-bold text-[#C084FC]">
                 {dashboardMetrics.activeFeatures} / {CUYARA_FEATURE_REGISTRY.length} Aktif
               </p>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 {dashboardMetrics.activeWorkflows} workflow visual aktif
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3.5 space-y-1">
-              <p className="text-[11px] text-[#94A3B8]">Aktivitas &amp; Otomasi Grup</p>
-              <p className="text-lg font-bold text-[#F1F5F9]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 space-y-1">
+              <p className="text-[11px] text-[#A1A1AA]">Aktivitas &amp; Otomasi Grup</p>
+              <p className="text-lg font-bold text-[#F8FAFC]">
                 {dashboardMetrics.totalCommands + dashboardMetrics.totalJoins} event
               </p>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Cmd {dashboardMetrics.totalCommands} · Join {dashboardMetrics.totalJoins} · Reply {dashboardMetrics.activeAutoReplies} · React {dashboardMetrics.activeAutoReacts}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3.5 space-y-1">
-              <p className="text-[11px] text-[#94A3B8]">Moderasi &amp; Peringatan</p>
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 space-y-1">
+              <p className="text-[11px] text-[#A1A1AA]">Moderasi &amp; Peringatan</p>
               <p className="text-lg font-bold text-[#FBBF24]">
                 {snapshot?.warnings.length ?? 0} warn · {dashboardMetrics.totalMod} moderasi
               </p>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Policy: {draft.moderationIntelPolicy ?? 'WARN'}
                 {draft.moderationSimulationMode ? ' (SIMULASI)' : ''}
               </p>
@@ -760,18 +760,18 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
           </div>
 
           {/* Group Explorer + Search & Filter */}
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-[#F1F5F9]">Daftar Grup Terpantau</h3>
-                <p className="text-[11px] text-[#94A3B8]">
+                <h3 className="text-sm font-bold text-[#F8FAFC]">Daftar Grup Terpantau</h3>
+                <p className="text-[11px] text-[#A1A1AA]">
                   Klik kartu grup untuk melihat konfigurasi efektif dan mengelola aturan khusus grup tersebut.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <div className="relative">
                   <Search
-                    className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#94A3B8]"
+                    className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#A1A1AA]"
                     aria-hidden="true"
                   />
                   <input
@@ -779,13 +779,13 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     value={groupSearch}
                     onChange={(e) => setGroupSearch(e.target.value)}
                     placeholder="Cari nama atau JID grup..."
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] pl-8 pr-3 py-1 text-[#F1F5F9]"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] pl-8 pr-3 py-1 text-[#F8FAFC]"
                   />
                 </div>
                 <select
                   value={groupFilterMode}
                   onChange={(e) => setGroupFilterMode(e.target.value as GroupFilterMode)}
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[#F8FAFC]"
                 >
                   <option value="ALL">Semua Grup ({snapshot?.groups.length ?? 0})</option>
                   <option value="BOT_ADMIN">Bot Sebagai Admin</option>
@@ -796,9 +796,9 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             </div>
 
             {loading && !snapshot ? (
-              <p className="py-4 text-center text-[#94A3B8]">Memuat daftar grup dan statistik...</p>
+              <p className="py-4 text-center text-[#A1A1AA]">Memuat daftar grup dan statistik...</p>
             ) : filteredGroups.length === 0 ? (
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-4 text-center text-[#94A3B8]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-4 text-center text-[#A1A1AA]">
                 {snapshot?.groups.length
                   ? 'Tidak ada grup yang cocok dengan filter pencarian saat ini.'
                   : 'Belum ada grup WhatsApp terhubung pada sesi bot ini.'}
@@ -817,25 +817,25 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       }}
                       className={`rounded-lg border p-3 text-left transition-colors cursor-pointer ${
                         isSel
-                          ? 'border-[#10B981] bg-[#0E1523]'
-                          : 'border-[#1E293B] bg-[#0E1523]/70 hover:border-[#10B981]/50'
+                          ? 'border-[#9333EA] bg-[#0D0D12]'
+                          : 'border-white/[0.08] bg-[#0D0D12]/70 hover:border-[#9333EA]/50'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="font-semibold text-[#F1F5F9] truncate">{g.subject}</p>
+                        <p className="font-semibold text-[#F8FAFC] truncate">{g.subject}</p>
                         <span
                           className={`shrink-0 font-mono text-[10px] font-semibold ${
-                            g.botIsAdmin ? 'text-[#34D399]' : 'text-[#FBBF24]'
+                            g.botIsAdmin ? 'text-[#C084FC]' : 'text-[#FBBF24]'
                           }`}
                         >
                           {g.botIsAdmin ? 'ADMIN' : 'MEMBER'}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-[#94A3B8] tabular-nums">
+                      <p className="mt-1 text-[11px] text-[#A1A1AA] tabular-nums">
                         {g.size} anggota · Pesan: {g.stats.messagesTotal} · Mod: {g.stats.moderationTriggers} · Warn:{' '}
                         {g.warningsCount}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-[#94A3B8] tabular-nums">
+                      <p className="mt-0.5 text-[10px] text-[#A1A1AA] tabular-nums">
                         Command: {g.stats.commandsExecuted} · Join: +{g.stats.joinsCount} / -{g.stats.leavesCount}
                         {g.hasCustomOverride ? ' · ★ Override Aktif' : ''}
                       </p>
@@ -847,13 +847,13 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
           </div>
 
           {/* 34-Feature Status Quick Matrix right inside Advanced Dashboard */}
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-[#F1F5F9]">
+                <h3 className="text-sm font-bold text-[#F8FAFC]">
                   Status 34 Fitur Registry ({filteredRegistry.length})
                 </h3>
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   Menampilkan status aktif/nonaktif efektif &amp; prasyarat izin Bot Admin per fitur.
                 </p>
               </div>
@@ -863,12 +863,12 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={registrySearch}
                   onChange={(e) => setRegistrySearch(e.target.value)}
                   placeholder="Cari fitur atau #perintah..."
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[#F8FAFC]"
                 />
                 <select
                   value={featureStatusFilter}
                   onChange={(e) => setFeatureStatusFilter(e.target.value as FeatureStatusFilter)}
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[#F8FAFC]"
                 >
                   <option value="ALL">Semua Status ({CUYARA_FEATURE_REGISTRY.length})</option>
                   <option value="ACTIVE">Hanya Aktif</option>
@@ -888,13 +888,13 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 return (
                   <div
                     key={f.id}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#F1F5F9] truncate">
+                      <p className="font-semibold text-[#F8FAFC] truncate">
                         {lang === 'id' ? f.nameId : f.nameEn}
                       </p>
-                      <p className="font-mono text-[10px] text-[#94A3B8] truncate">
+                      <p className="font-mono text-[10px] text-[#A1A1AA] truncate">
                         {needsAdminNow ? 'Butuh Admin Grup' : f.runtimeCapability} · {f.commands[0] ? `#${f.commands[0]}` : f.id}
                       </p>
                     </div>
@@ -906,8 +906,8 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         enabled
                           ? needsAdminNow
                             ? 'border-[#FBBF24]/50 text-[#FBBF24]'
-                            : 'border-[#34D399]/50 bg-[#34D399]/10 text-[#34D399]'
-                          : 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]'
+                            : 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]'
+                          : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
                       }`}
                     >
                       {enabled ? (needsAdminNow ? 'IZIN' : 'ON') : 'OFF'}
@@ -924,11 +924,11 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
       {subTab === 'actions' && (
         <div className="space-y-5">
           {/* Quick Group Actions */}
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-4">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-[#F1F5F9]">Eksekusi Aksi Grup Langsung</h3>
-                <p className="text-[11px] text-[#94A3B8]">
+                <h3 className="text-sm font-bold text-[#F8FAFC]">Eksekusi Aksi Grup Langsung</h3>
+                <p className="text-[11px] text-[#A1A1AA]">
                   Target grup aktif: {selectedGroupEntry?.subject || (activeGroupJid || 'Belum ada grup dipilih')}
                 </p>
               </div>
@@ -941,20 +941,20 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
 
             <div className="grid gap-3 md:grid-cols-2">
               <div className="space-y-2">
-                <label className="block text-[11px] text-[#94A3B8]">Pesan Pengumuman / Catatan Tag</label>
+                <label className="block text-[11px] text-[#A1A1AA]">Pesan Pengumuman / Catatan Tag</label>
                 <input
                   type="text"
                   value={actionNote}
                   onChange={(e) => setActionNote(e.target.value)}
                   placeholder="Contoh: Rapat dimulai pukul 19.00 WIB"
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-xs text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-xs text-[#F8FAFC]"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     type="button"
                     disabled={busy || !activeGroupJid}
                     onClick={() => void runGroupAction({ action: 'TAGALL', groupJid: activeGroupJid, text: actionNote })}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 disabled:opacity-45 cursor-pointer"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-45 cursor-pointer"
                   >
                     TagAll
                   </button>
@@ -962,7 +962,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     type="button"
                     disabled={busy || !activeGroupJid}
                     onClick={() => void runGroupAction({ action: 'HIDETAG', groupJid: activeGroupJid, text: actionNote })}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 disabled:opacity-45 cursor-pointer"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-45 cursor-pointer"
                   >
                     HideTag
                   </button>
@@ -970,7 +970,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     type="button"
                     disabled={busy || !activeGroupJid}
                     onClick={() => void runGroupAction({ action: 'TAGADMIN', groupJid: activeGroupJid, text: actionNote })}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 disabled:opacity-45 cursor-pointer"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-45 cursor-pointer"
                   >
                     TagAdmin
                   </button>
@@ -978,7 +978,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     type="button"
                     disabled={busy || !activeGroupJid}
                     onClick={() => void runGroupAction({ action: 'GROUPINFO', groupJid: activeGroupJid })}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 disabled:opacity-45 cursor-pointer"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-45 cursor-pointer"
                   >
                     GroupInfo
                   </button>
@@ -986,7 +986,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     type="button"
                     disabled={busy || !activeGroupJid}
                     onClick={() => void runGroupAction({ action: 'UNLOCK', groupJid: activeGroupJid })}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#34D399]/45 bg-[#34D399]/10 px-2.5 py-1.5 text-xs font-semibold text-[#34D399] disabled:opacity-45 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/10 px-2.5 py-1.5 text-xs font-semibold text-[#C084FC] disabled:opacity-45 cursor-pointer"
                   >
                     <Unlock className="h-3 w-3" aria-hidden="true" />
                     Buka Grup
@@ -1026,29 +1026,29 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
               </div>
 
               {/* Poll Builder */}
-              <div className="space-y-2 rounded-lg border border-[#1E293B] bg-[#0E1523] p-3">
-                <p className="text-xs font-semibold text-[#F1F5F9]">Buat Native Poll WhatsApp (#poll)</p>
+              <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3">
+                <p className="text-xs font-semibold text-[#F8FAFC]">Buat Native Poll WhatsApp (#poll)</p>
                 <input
                   type="text"
                   value={pollQuestion}
                   onChange={(e) => setPollQuestion(e.target.value)}
                   placeholder="Pertanyaan polling..."
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
                 />
                 <textarea
                   rows={2}
                   value={pollOptionsText}
                   onChange={(e) => setPollOptionsText(e.target.value)}
                   placeholder="Opsi per baris (minimal 2, maks 12)"
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
                 />
                 <div className="flex items-center justify-between gap-2">
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#94A3B8]">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
                     <input
                       type="checkbox"
                       checked={pollMultiSelect}
                       onChange={(e) => setPollMultiSelect(e.target.checked)}
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                     Boleh pilih lebih dari 1 opsi
                   </label>
@@ -1064,7 +1064,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         multiSelect: pollMultiSelect,
                       })
                     }
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
                   >
                     <Send className="h-3 w-3" aria-hidden="true" />
                     Kirim Poll
@@ -1081,7 +1081,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={groupNameInput}
                   onChange={(e) => setGroupNameInput(e.target.value)}
                   placeholder="Nama grup baru (#setname)"
-                  className="min-w-0 flex-1 rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs text-[#F1F5F9]"
+                  className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
                 />
                 <button
                   type="button"
@@ -1089,7 +1089,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   onClick={() =>
                     void runGroupAction({ action: 'SETNAME', groupJid: activeGroupJid, text: groupNameInput })
                   }
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs font-semibold text-[#F1F5F9] disabled:opacity-45 cursor-pointer"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs font-semibold text-[#F8FAFC] disabled:opacity-45 cursor-pointer"
                 >
                   SetNama
                 </button>
@@ -1100,7 +1100,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={groupDescInput}
                   onChange={(e) => setGroupDescInput(e.target.value)}
                   placeholder="Deskripsi grup baru (#setdesc)"
-                  className="min-w-0 flex-1 rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs text-[#F1F5F9]"
+                  className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
                 />
                 <button
                   type="button"
@@ -1108,7 +1108,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   onClick={() =>
                     void runGroupAction({ action: 'SETDESC', groupJid: activeGroupJid, text: groupDescInput })
                   }
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs font-semibold text-[#F1F5F9] disabled:opacity-45 cursor-pointer"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs font-semibold text-[#F8FAFC] disabled:opacity-45 cursor-pointer"
                 >
                   SetDesc
                 </button>
@@ -1119,7 +1119,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={memberTargetInput}
                   onChange={(e) => setMemberTargetInput(e.target.value)}
                   placeholder="Nomor/JID target (628xxx)"
-                  className="min-w-0 flex-1 rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs text-[#F1F5F9]"
+                  className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
                 />
                 <button
                   type="button"
@@ -1131,7 +1131,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       targetJids: splitCsvInput(memberTargetInput),
                     })
                   }
-                  className="rounded-lg border border-[#34D399]/45 bg-[#34D399]/10 px-2 py-1.5 text-[11px] font-semibold text-[#34D399] disabled:opacity-45 cursor-pointer"
+                  className="rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/10 px-2 py-1.5 text-[11px] font-semibold text-[#C084FC] disabled:opacity-45 cursor-pointer"
                 >
                   Promote
                 </button>
@@ -1159,46 +1159,46 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             </div>
 
             {actionOutput && (
-              <pre className="whitespace-pre-wrap rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 font-mono text-[11px] text-[#F1F5F9]">
+              <pre className="whitespace-pre-wrap rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 font-mono text-[11px] text-[#F8FAFC]">
                 {actionOutput}
               </pre>
             )}
           </div>
 
           {/* Onboarding, Rules & AutoDelete Command */}
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-4">
-            <h3 className="text-sm font-bold text-[#F1F5F9]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-4">
+            <h3 className="text-sm font-bold text-[#F8FAFC]">
               Welcome, TagNewMember, Aturan Grup (#rules) &amp; Auto-Hapus Command
             </h3>
             <div className="grid gap-2.5 sm:grid-cols-2">
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-xs text-[#F1F5F9]">
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-xs text-[#F8FAFC]">
                 <span>Welcome Member Baru</span>
                 <input
                   type="checkbox"
                   checked={draft.welcomeEnabled}
                   onChange={(e) => setDraft((p) => ({ ...p, welcomeEnabled: e.target.checked }))}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-xs text-[#F1F5F9]">
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-xs text-[#F8FAFC]">
                 <span>TagNewMember + Aturan (#tagnewmember)</span>
                 <input
                   type="checkbox"
                   checked={draft.tagNewMemberEnabled}
                   onChange={(e) => setDraft((p) => ({ ...p, tagNewMemberEnabled: e.target.checked }))}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-xs text-[#F1F5F9]">
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-xs text-[#F8FAFC]">
                 <span>Goodbye Member Keluar</span>
                 <input
                   type="checkbox"
                   checked={draft.goodbyeEnabled}
                   onChange={(e) => setDraft((p) => ({ ...p, goodbyeEnabled: e.target.checked }))}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-xs text-[#F1F5F9]">
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-xs text-[#F8FAFC]">
                 <span>Auto-Hapus Command Sukses (#autodelcmd)</span>
                 <input
                   type="checkbox"
@@ -1206,40 +1206,40 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   onChange={(e) =>
                     setDraft((p) => ({ ...p, autoDeleteCommandDefault: e.target.checked }))
                   }
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
               </label>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2 text-xs">
               <div>
-                <label className="mb-1 block text-[#94A3B8]">Aturan Grup (#rules)</label>
+                <label className="mb-1 block text-[#A1A1AA]">Aturan Grup (#rules)</label>
                 <textarea
                   rows={3}
                   value={draft.rulesText}
                   onChange={(e) => setDraft((p) => ({ ...p, rulesText: e.target.value }))}
                   placeholder="1. Dilarang spam & kirim link tanpa izin..."
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[#F8FAFC]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[#94A3B8]">
+                <label className="mb-1 block text-[#A1A1AA]">
                   Template Welcome &amp; TagNewMember ({'{user}'}, {'{group}'}, {'{count}'}, {'{rules}'})
                 </label>
                 <textarea
                   rows={2}
                   value={draft.welcomeTemplate}
                   onChange={(e) => setDraft((p) => ({ ...p, welcomeTemplate: e.target.value }))}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[#F8FAFC]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[#94A3B8]">Template Goodbye</label>
+                <label className="mb-1 block text-[#A1A1AA]">Template Goodbye</label>
                 <input
                   type="text"
                   value={draft.goodbyeTemplate}
                   onChange={(e) => setDraft((p) => ({ ...p, goodbyeTemplate: e.target.value }))}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[#F8FAFC]"
                 />
               </div>
             </div>
@@ -1261,7 +1261,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   'Pengaturan Onboarding & Aturan Grup'
                 )
               }
-              className="rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+              className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
             >
               Simpan Pengaturan Grup
             </button>
@@ -1272,26 +1272,26 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
       {/* SUBTAB 2: MODERATION & WARNINGS */}
       {subTab === 'moderation' && (
         <div className="space-y-5">
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-4">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-[#F1F5F9]">
+              <h3 className="text-sm font-bold text-[#F8FAFC]">
                 Moderasi Grup Terpadu (AntiLink, AntiSpam, AntiToxic Aturan, AntiFloodMention &amp; AntiDelete)
               </h3>
-              <span className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-0.5 text-[10px] text-[#94A3B8]">
+              <span className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-0.5 text-[10px] text-[#A1A1AA]">
                 Filter kata berbasis aturan lokal + whitelist (tanpa klaim AI)
               </span>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2 text-xs">
               {/* AntiLink */}
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
-                <label className="flex items-center justify-between font-semibold text-[#F1F5F9]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
+                <label className="flex items-center justify-between font-semibold text-[#F8FAFC]">
                   <span>AntiLink (Whitelist Domain)</span>
                   <input
                     type="checkbox"
                     checked={draft.antiLinkEnabled}
                     onChange={(e) => setDraft((p) => ({ ...p, antiLinkEnabled: e.target.checked }))}
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                 </label>
                 <select
@@ -1302,7 +1302,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       antiLinkMode: e.target.value as GroupModerationActionMode,
                     }))
                   }
-                  className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 >
                   {ACTION_MODES.map((m) => (
                     <option key={m.value} value={m.value}>
@@ -1315,26 +1315,26 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={whitelistInput}
                   onChange={(e) => setWhitelistInput(e.target.value)}
                   placeholder="Whitelist domain (pisah koma): youtube.com, github.com"
-                  className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <input
                   type="text"
                   value={blockedDomainInput}
                   onChange={(e) => setBlockedDomainInput(e.target.value)}
                   placeholder="Domain wajib blokir: bit.ly, tinyurl.com"
-                  className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
               </div>
 
               {/* AntiSpam */}
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
-                <label className="flex items-center justify-between font-semibold text-[#F1F5F9]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
+                <label className="flex items-center justify-between font-semibold text-[#F8FAFC]">
                   <span>AntiSpam (Sliding Window + Flood Command)</span>
                   <input
                     type="checkbox"
                     checked={draft.antiSpamEnabled}
                     onChange={(e) => setDraft((p) => ({ ...p, antiSpamEnabled: e.target.checked }))}
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                 </label>
                 <select
@@ -1345,7 +1345,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       antiSpamMode: e.target.value as GroupModerationActionMode,
                     }))
                   }
-                  className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 >
                   {ACTION_MODES.map((m) => (
                     <option key={m.value} value={m.value}>
@@ -1354,7 +1354,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   ))}
                 </select>
                 <div className="grid grid-cols-3 gap-2">
-                  <label className="text-[11px] text-[#94A3B8]">
+                  <label className="text-[11px] text-[#A1A1AA]">
                     Maks Pesan
                     <input
                       type="number"
@@ -1364,10 +1364,10 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, antiSpamMaxMessages: Number(e.target.value) || 6 }))
                       }
-                      className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9]"
+                      className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC]"
                     />
                   </label>
-                  <label className="text-[11px] text-[#94A3B8]">
+                  <label className="text-[11px] text-[#A1A1AA]">
                     Window (dtk)
                     <input
                       type="number"
@@ -1377,10 +1377,10 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, antiSpamWindowSec: Number(e.target.value) || 10 }))
                       }
-                      className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9]"
+                      className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC]"
                     />
                   </label>
-                  <label className="text-[11px] text-[#94A3B8]">
+                  <label className="text-[11px] text-[#A1A1AA]">
                     Cooldown (dtk)
                     <input
                       type="number"
@@ -1390,21 +1390,21 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, antiSpamCooldownSec: Number(e.target.value) || 20 }))
                       }
-                      className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9]"
+                      className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC]"
                     />
                   </label>
                 </div>
               </div>
 
               {/* AntiToxic */}
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
-                <label className="flex items-center justify-between font-semibold text-[#F1F5F9]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
+                <label className="flex items-center justify-between font-semibold text-[#F8FAFC]">
                   <span>AntiToxic (Aturan Leksikal &amp; Whitelist)</span>
                   <input
                     type="checkbox"
                     checked={draft.antiToxicEnabled}
                     onChange={(e) => setDraft((p) => ({ ...p, antiToxicEnabled: e.target.checked }))}
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -1416,7 +1416,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         antiToxicMode: e.target.value as GroupModerationActionMode,
                       }))
                     }
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1.5 text-[#F1F5F9]"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[#F8FAFC]"
                   >
                     {ACTION_MODES.map((m) => (
                       <option key={m.value} value={m.value}>
@@ -1432,7 +1432,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         antiToxicSensitivity: e.target.value as AntiToxicSensitivity,
                       }))
                     }
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1.5 text-[#F1F5F9]"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[#F8FAFC]"
                   >
                     <option value="LOW">Sensitivitas: LOW (Kata Utuh)</option>
                     <option value="MEDIUM">Sensitivitas: MEDIUM</option>
@@ -1444,21 +1444,21 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={toxicWordsInput}
                   onChange={(e) => setToxicWordsInput(e.target.value)}
                   placeholder="Kata terlarang (pisah koma)"
-                  className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <input
                   type="text"
                   value={toxicWhitelistInput}
                   onChange={(e) => setToxicWhitelistInput(e.target.value)}
                   placeholder="Whitelist aman (mencegah false positive)"
-                  className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
               </div>
 
               {/* AntiFloodMention, Warnings & AntiDelete */}
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="flex items-center justify-between font-semibold text-[#F1F5F9]">
+                  <label className="flex items-center justify-between font-semibold text-[#F8FAFC]">
                     <span>AntiFloodMention</span>
                     <input
                       type="checkbox"
@@ -1466,10 +1466,10 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, antiFloodMentionEnabled: e.target.checked }))
                       }
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                   </label>
-                  <label className="flex items-center justify-between font-semibold text-[#F1F5F9]">
+                  <label className="flex items-center justify-between font-semibold text-[#F8FAFC]">
                     <span>AntiDelete Grup</span>
                     <input
                       type="checkbox"
@@ -1477,12 +1477,12 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, antiDeleteEnabledInGroup: e.target.checked }))
                       }
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                   </label>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  <label className="text-[11px] text-[#94A3B8]">
+                  <label className="text-[11px] text-[#A1A1AA]">
                     Maks Mention
                     <input
                       type="number"
@@ -1492,10 +1492,10 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, antiFloodMentionMax: Number(e.target.value) || 5 }))
                       }
-                      className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9]"
+                      className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC]"
                     />
                   </label>
-                  <label className="text-[11px] text-[#94A3B8]">
+                  <label className="text-[11px] text-[#A1A1AA]">
                     Maks Warn
                     <input
                       type="number"
@@ -1505,10 +1505,10 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, warningMaxCount: Number(e.target.value) || 3 }))
                       }
-                      className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9]"
+                      className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC]"
                     />
                   </label>
-                  <label className="text-[11px] text-[#94A3B8]">
+                  <label className="text-[11px] text-[#A1A1AA]">
                     TTL Warn (Jam)
                     <input
                       type="number"
@@ -1521,37 +1521,37 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                           warningExpiryHours: Math.max(0, Number(e.target.value) || 0),
                         }))
                       }
-                      className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9]"
+                      className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC]"
                     />
                   </label>
                 </div>
                 <div className="flex flex-wrap gap-3 pt-1">
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F1F5F9]">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={draft.warningEnabled}
                       onChange={(e) => setDraft((p) => ({ ...p, warningEnabled: e.target.checked }))}
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                     Aktifkan Sistem Warn
                   </label>
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F1F5F9]">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={draft.warningAutoKick}
                       onChange={(e) => setDraft((p) => ({ ...p, warningAutoKick: e.target.checked }))}
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                     Auto-Kick Maks Warn
                   </label>
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F1F5F9]">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={draft.exemptGroupAdmins}
                       onChange={(e) =>
                         setDraft((p) => ({ ...p, exemptGroupAdmins: e.target.checked }))
                       }
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                     Kecualikan Admin Grup
                   </label>
@@ -1591,7 +1591,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   'Pengaturan Moderasi & Peringatan'
                 )
               }
-              className="rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+              className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
             >
               Simpan Pengaturan Moderasi
             </button>
@@ -1599,9 +1599,9 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
 
           {/* Warnings + Audit + AntiDelete Logs */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="text-xs font-bold text-[#F1F5F9]">
+                <h4 className="text-xs font-bold text-[#F8FAFC]">
                   Peringatan Aktif ({snapshot?.warnings.length ?? 0})
                 </h4>
                 <button
@@ -1632,14 +1632,14 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={warnTargetInput}
                   onChange={(e) => setWarnTargetInput(e.target.value)}
                   placeholder="Nomor/JID pelanggar"
-                  className="min-w-0 flex-1 rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="min-w-0 flex-1 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <input
                   type="text"
                   value={warnReasonInput}
                   onChange={(e) => setWarnReasonInput(e.target.value)}
                   placeholder="Alasan warn"
-                  className="min-w-0 flex-1 rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="min-w-0 flex-1 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <button
                   type="button"
@@ -1666,7 +1666,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       }
                     })()
                   }
-                  className="rounded bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+                  className="rounded bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
                 >
                   + Warn
                 </button>
@@ -1677,13 +1677,13 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   snapshot.warnings.map((w) => (
                     <div
                       key={w.key}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-xs"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#F1F5F9]">
+                        <p className="font-semibold text-[#F8FAFC]">
                           {w.participantLabel} · <span className="text-[#FBBF24]">{w.count}x</span>
                         </p>
-                        <p className="truncate text-[11px] text-[#94A3B8]">{w.reason}</p>
+                        <p className="truncate text-[11px] text-[#A1A1AA]">{w.reason}</p>
                       </div>
                       <button
                         type="button"
@@ -1701,7 +1701,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                             },
                           })
                         }
-                        className="rounded p-1 text-[#94A3B8] hover:text-[#FB7185] cursor-pointer"
+                        className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185] cursor-pointer"
                         aria-label="Hapus peringatan"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1709,26 +1709,26 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-[#94A3B8]">Belum ada peringatan aktif.</p>
+                  <p className="text-xs text-[#A1A1AA]">Belum ada peringatan aktif.</p>
                 )}
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
-              <h4 className="text-xs font-bold text-[#F1F5F9]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
+              <h4 className="text-xs font-bold text-[#F8FAFC]">
                 Audit Moderasi &amp; Log Anti-Delete Grup (Khusus Pemilik)
               </h4>
               <div className="max-h-64 overflow-y-auto space-y-2 text-xs">
                 {snapshot?.antiDeleteLogs.slice(0, 6).map((ad) => (
                   <div
                     key={ad.id}
-                    className="rounded-lg border border-[#FBBF24]/30 bg-[#0E1523] p-2.5 space-y-0.5"
+                    className="rounded-lg border border-[#FBBF24]/30 bg-[#0D0D12] p-2.5 space-y-0.5"
                   >
                     <p className="font-semibold text-[#FBBF24]">
                       [ANTI-DELETE] {ad.senderName} ({ad.groupSubject})
                     </p>
-                    <p className="text-[11px] text-[#F1F5F9]">{ad.contentPreview}</p>
-                    <p className="text-[10px] text-[#94A3B8]">
+                    <p className="text-[11px] text-[#F8FAFC]">{ad.contentPreview}</p>
+                    <p className="text-[10px] text-[#A1A1AA]">
                       {formatIndonesianDateTime(ad.capturedAtMs)}
                     </p>
                   </div>
@@ -1736,18 +1736,18 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 {snapshot?.moderationAudit.slice(0, 10).map((ma) => (
                   <div
                     key={ma.id}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5 space-y-0.5"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5 space-y-0.5"
                   >
-                    <p className="font-semibold text-[#F1F5F9]">
+                    <p className="font-semibold text-[#F8FAFC]">
                       [{ma.actionTaken}] {ma.reason}
                     </p>
-                    <p className="text-[10px] text-[#94A3B8]">
+                    <p className="text-[10px] text-[#A1A1AA]">
                       {formatIndonesianDateTime(ma.timestampMs)} · BotAdmin={String(ma.botIsAdmin)}
                     </p>
                   </div>
                 ))}
                 {!snapshot?.moderationAudit.length && !snapshot?.antiDeleteLogs.length && (
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[#A1A1AA]">
                     Belum ada kejadian moderasi atau anti-delete grup yang tercatat.
                   </p>
                 )}
@@ -1756,14 +1756,14 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
           </div>
 
           {/* SMART MODERATION INTELLIGENCE (IMPROVEMENT B) */}
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-4 text-xs">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-4 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+                <h4 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                  <ShieldCheck className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                   Smart Moderation Intelligence (Rule-Based Risk Scoring 0–100)
                 </h4>
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   Deteksi berbasis aturan lokal (tanpa klaim AI/ML) dengan skor risiko LOW / MEDIUM / HIGH / CRITICAL, penjelasan setiap keputusan, dan Mode Simulasi.
                 </p>
               </div>
@@ -1775,9 +1775,9 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2.5">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2.5">
                 <label className="block space-y-1">
-                  <span className="text-[11px] text-[#94A3B8]">Kebijakan Aksi Otomatis</span>
+                  <span className="text-[11px] text-[#A1A1AA]">Kebijakan Aksi Otomatis</span>
                   <select
                     value={draft.moderationIntelPolicy ?? 'WARN'}
                     onChange={(e) =>
@@ -1786,7 +1786,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         moderationIntelPolicy: e.target.value as ModerationIntelPolicy,
                       }))
                     }
-                    className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                    className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                   >
                     <option value="OBSERVE_ONLY">OBSERVE_ONLY (Catat Skor &amp; Audit Saja)</option>
                     <option value="WARN">WARN (Catat Peringatan Sesuai Ambang)</option>
@@ -1795,7 +1795,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   </select>
                 </label>
 
-                <label className="flex items-center justify-between rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-[#F1F5F9]">
+                <label className="flex items-center justify-between rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-[#F8FAFC]">
                   <span>Aktifkan Mode Simulasi / Observasi</span>
                   <input
                     type="checkbox"
@@ -1803,12 +1803,12 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     onChange={(e) =>
                       setDraft((p) => ({ ...p, moderationSimulationMode: e.target.checked }))
                     }
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                 </label>
 
                 <label className="block space-y-1">
-                  <span className="text-[11px] text-[#94A3B8]">
+                  <span className="text-[11px] text-[#A1A1AA]">
                     Whitelist Anggota Aman (JID/Nomor, pisah koma)
                   </span>
                   <input
@@ -1816,12 +1816,12 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     value={memberWhitelistInput}
                     onChange={(e) => setMemberWhitelistInput(e.target.value)}
                     placeholder="Contoh: 6281234567890"
-                    className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                    className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                   />
                 </label>
 
                 <label className="block space-y-1">
-                  <span className="text-[11px] text-[#94A3B8]">
+                  <span className="text-[11px] text-[#A1A1AA]">
                     Jendela Anti-Duplikat Event (detik)
                   </span>
                   <input
@@ -1835,7 +1835,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         moderationDuplicateWindowSec: Math.max(1, Number(e.target.value) || 8),
                       }))
                     }
-                    className="w-28 rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1 text-[#F1F5F9] tabular-nums"
+                    className="w-28 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 text-[#F8FAFC] tabular-nums"
                   />
                 </label>
 
@@ -1857,15 +1857,15 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       'Kebijakan Smart Moderation'
                     )
                   }
-                  className="rounded-lg bg-[#10B981] px-3.5 py-1.5 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+                  className="rounded-lg bg-[#9333EA] px-3.5 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
                 >
                   Simpan Kebijakan Smart Moderation
                 </button>
               </div>
 
               {/* Dry-Run Tester */}
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2.5">
-                <p className="font-semibold text-[#F1F5F9]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2.5">
+                <p className="font-semibold text-[#F8FAFC]">
                   Uji Simulasi Risk Score (Dry-Run Tanpa Ubah Warn Nyata)
                 </p>
                 <textarea
@@ -1873,24 +1873,24 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={modDryText}
                   onChange={(e) => setModDryText(e.target.value)}
                   placeholder="Ketik pesan contoh untuk diuji..."
-                  className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F1F5F9]">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={modDryBotAdmin}
                       onChange={(e) => setModDryBotAdmin(e.target.checked)}
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                     Bot Admin
                   </label>
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F1F5F9]">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F8FAFC]">
                     <input
                       type="checkbox"
                       checked={modDrySenderAdmin}
                       onChange={(e) => setModDrySenderAdmin(e.target.checked)}
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                     Pengirim Admin
                   </label>
@@ -1918,7 +1918,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         }
                       })()
                     }
-                    className="inline-flex items-center gap-1 rounded border border-[#34D399]/50 bg-[#34D399]/10 px-3 py-1 font-semibold text-[#34D399] hover:bg-[#34D399]/20 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded border border-[#A855F7]/50 bg-[#A855F7]/10 px-3 py-1 font-semibold text-[#C084FC] hover:bg-[#A855F7]/20 cursor-pointer"
                   >
                     <Play className="h-3 w-3" aria-hidden="true" />
                     Uji Skor Risiko
@@ -1926,18 +1926,18 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 </div>
 
                 {modDryResult && (
-                  <div className="rounded border border-[#1E293B] bg-[#070B12] p-2.5 space-y-1 text-[11px] tabular-nums">
+                  <div className="rounded border border-white/[0.08] bg-[#030303] p-2.5 space-y-1 text-[11px] tabular-nums">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#F1F5F9]">
+                      <span className="font-semibold text-[#F8FAFC]">
                         Skor: {modDryResult.riskScore ?? 0}/100 ({modDryResult.riskLevel ?? 'LOW'})
                       </span>
                       <span className="font-mono text-[10px] text-[#FBBF24]">
                         Policy: {modDryResult.policy ?? 'WARN'}
                       </span>
                     </div>
-                    <p className="text-[#94A3B8]">{modDryResult.explanation}</p>
+                    <p className="text-[#A1A1AA]">{modDryResult.explanation}</p>
                     {modDryResult.signals && modDryResult.signals.length > 0 && (
-                      <p className="font-mono text-[10px] text-[#22D3EE]">
+                      <p className="font-mono text-[10px] text-[#C084FC]">
                         Sinyal: {modDryResult.signals.map((s) => `${s.rule}(+${s.weight})`).join(', ')}
                       </p>
                     )}
@@ -1952,9 +1952,9 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             </div>
 
             {/* Per-Member Violation Risk Profiles */}
-            <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
+            <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-semibold text-[#F1F5F9]">
+                <p className="font-semibold text-[#F8FAFC]">
                   Profil Risiko Anggota Tercatat ({snapshot?.memberRiskProfiles?.length ?? 0})
                 </p>
                 <button
@@ -1983,26 +1983,26 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   snapshot.memberRiskProfiles.slice(0, 20).map((prof) => (
                     <div
                       key={prof.key}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[11px] tabular-nums"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[11px] tabular-nums"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#F1F5F9]">
+                        <p className="font-semibold text-[#F8FAFC]">
                           {prof.participantLabel} ·{' '}
                           <span className="font-mono text-[#FBBF24]">
                             {prof.lastRiskLevel} (akhir {prof.lastRiskScore} / max {prof.maxRiskScore})
                           </span>
                         </p>
-                        <p className="truncate text-[10px] text-[#94A3B8]">
+                        <p className="truncate text-[10px] text-[#A1A1AA]">
                           Total pelanggaran: {prof.totalViolations} · Terakhir: {prof.lastReason || '-'}
                         </p>
                       </div>
-                      <span className="font-mono text-[10px] text-[#94A3B8]">
+                      <span className="font-mono text-[10px] text-[#A1A1AA]">
                         {formatIndonesianDateTime(prof.lastViolationAtMs)}
                       </span>
                     </div>
                   ))
                 ) : (
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#A1A1AA]">
                     Belum ada profil risiko anggota tercatat.
                   </p>
                 )}
@@ -2052,8 +2052,8 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
       {/* SUBTAB 3: SMART AUTOMATION (BATCH 3) */}
       {subTab === 'smart' && (
         <div className="space-y-5">
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
-            <h3 className="text-sm font-bold text-[#F1F5F9]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
+            <h3 className="text-sm font-bold text-[#F8FAFC]">
               Kontrol Otomasi &amp; Kehadiran (AutoReply Grup, AutoReact, AutoRead, AutoTyping, AutoRecording, AntiCall)
             </h3>
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 text-xs">
@@ -2068,17 +2068,17 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
               ).map(([featId, label, checked]) => (
                 <div
                   key={featId}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2.5"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2.5"
                 >
-                  <span className="text-[#F1F5F9] font-medium">{label}</span>
+                  <span className="text-[#F8FAFC] font-medium">{label}</span>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => void handleToggleFeature(featId, !checked)}
                     className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
                       checked
-                        ? 'border-[#34D399]/50 bg-[#34D399]/15 text-[#34D399]'
-                        : 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]'
+                        ? 'border-[#A855F7]/50 bg-[#A855F7]/15 text-[#C084FC]'
+                        : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
                     }`}
                   >
                     {checked ? 'ON' : 'OFF'}
@@ -2086,7 +2086,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 </div>
               ))}
             </div>
-            <p className="text-[11px] text-[#94A3B8]">
+            <p className="text-[11px] text-[#A1A1AA]">
               Catatan jujur: AutoTyping &amp; AutoRecording menggunakan timeout pengaman 4 detik agar indikator tidak macet. AutoRead tetap mematuhi pengaturan privasi Read Receipts WhatsApp Anda.
             </p>
           </div>
@@ -2094,15 +2094,15 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
           {/* Per-Group AutoReply & AutoReact Builders */}
           <div className="grid gap-4 lg:grid-cols-2">
             {/* AutoReply Grup */}
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3 text-xs">
-              <h4 className="font-bold text-[#F1F5F9]">Aturan AutoReply Per-Grup (#autoreply)</h4>
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3 text-xs">
+              <h4 className="font-bold text-[#F8FAFC]">Aturan AutoReply Per-Grup (#autoreply)</h4>
               <div className="space-y-2">
                 <input
                   type="text"
                   value={arName}
                   onChange={(e) => setArName(e.target.value)}
                   placeholder="Nama aturan (contoh: Info Jadwal)"
-                  className="w-full rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <div className="grid grid-cols-3 gap-2">
                   <input
@@ -2110,14 +2110,14 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     value={arKeywords}
                     onChange={(e) => setArKeywords(e.target.value)}
                     placeholder="Kata kunci (pisah koma)"
-                    className="col-span-2 rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                    className="col-span-2 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                   />
                   <select
                     value={arMatchMode}
                     onChange={(e) =>
                       setArMatchMode(e.target.value as 'contains' | 'exact' | 'startsWith')
                     }
-                    className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 text-[#F1F5F9]"
+                    className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 text-[#F8FAFC]"
                   >
                     <option value="contains">Contains</option>
                     <option value="exact">Exact</option>
@@ -2129,10 +2129,10 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={arReplyText}
                   onChange={(e) => setArReplyText(e.target.value)}
                   placeholder="Teks balasan otomatis di grup..."
-                  className="w-full rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <div className="flex items-center justify-between gap-2">
-                  <label className="text-[11px] text-[#94A3B8]">
+                  <label className="text-[11px] text-[#A1A1AA]">
                     Cooldown (dtk):
                     <input
                       type="number"
@@ -2140,7 +2140,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       max={86400}
                       value={arCooldown}
                       onChange={(e) => setArCooldown(Number(e.target.value) || 0)}
-                      className="ml-2 w-16 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-[#F1F5F9]"
+                      className="ml-2 w-16 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[#F8FAFC]"
                     />
                   </label>
                   <button
@@ -2172,7 +2172,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         }
                       })()
                     }
-                    className="inline-flex items-center gap-1 rounded bg-[#10B981] px-3 py-1.5 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded bg-[#9333EA] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     Tambah Rule
@@ -2185,13 +2185,13 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   snapshot.autoReplyRules.map((r) => (
                     <div
                       key={r.id}
-                      className="flex items-start justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5"
+                      className="flex items-start justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#F1F5F9]">
-                          {r.name} · <span className="text-[#94A3B8]">{r.keywords.join(', ')}</span>
+                        <p className="font-semibold text-[#F8FAFC]">
+                          {r.name} · <span className="text-[#A1A1AA]">{r.keywords.join(', ')}</span>
                         </p>
-                        <p className="truncate text-[11px] text-[#94A3B8]">{r.replyText}</p>
+                        <p className="truncate text-[11px] text-[#A1A1AA]">{r.replyText}</p>
                       </div>
                       <button
                         type="button"
@@ -2206,7 +2206,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                             },
                           })
                         }
-                        className="rounded p-1 text-[#94A3B8] hover:text-[#FB7185] cursor-pointer"
+                        className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185] cursor-pointer"
                         aria-label="Hapus aturan AutoReply"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2214,32 +2214,32 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     </div>
                   ))
                 ) : (
-                  <p className="text-[#94A3B8]">Belum ada aturan AutoReply per-grup.</p>
+                  <p className="text-[#A1A1AA]">Belum ada aturan AutoReply per-grup.</p>
                 )}
               </div>
             </div>
 
             {/* AutoReact Grup */}
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3 text-xs">
-              <h4 className="font-bold text-[#F1F5F9]">Aturan AutoReact Emoji Per-Grup (#autoreact)</h4>
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3 text-xs">
+              <h4 className="font-bold text-[#F8FAFC]">Aturan AutoReact Emoji Per-Grup (#autoreact)</h4>
               <div className="grid grid-cols-3 gap-2">
                 <input
                   type="text"
                   value={reactKeywords}
                   onChange={(e) => setReactKeywords(e.target.value)}
                   placeholder="Kata kunci (mantap, keren)"
-                  className="col-span-2 rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="col-span-2 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
                 <input
                   type="text"
                   value={reactEmoji}
                   onChange={(e) => setReactEmoji(e.target.value)}
                   placeholder="Emoji"
-                  className="rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-center text-[#F1F5F9]"
+                  className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-center text-[#F8FAFC]"
                 />
               </div>
               <div className="flex items-center justify-between gap-2">
-                <label className="text-[11px] text-[#94A3B8]">
+                <label className="text-[11px] text-[#A1A1AA]">
                   Cooldown (dtk):
                   <input
                     type="number"
@@ -2247,7 +2247,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     max={86400}
                     value={reactCooldown}
                     onChange={(e) => setReactCooldown(Number(e.target.value) || 0)}
-                    className="ml-2 w-16 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-[#F1F5F9]"
+                    className="ml-2 w-16 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[#F8FAFC]"
                   />
                 </label>
                 <button
@@ -2275,7 +2275,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       }
                     })()
                   }
-                  className="inline-flex items-center gap-1 rounded bg-[#10B981] px-3 py-1.5 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded bg-[#9333EA] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   Tambah React
@@ -2287,13 +2287,13 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   snapshot.autoReactRules.map((r) => (
                     <div
                       key={r.id}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#F1F5F9]">
+                        <p className="font-semibold text-[#F8FAFC]">
                           {r.emoji} · {r.keywords.join(', ')}
                         </p>
-                        <p className="text-[11px] text-[#94A3B8]">Terpicu {r.hitCount}x</p>
+                        <p className="text-[11px] text-[#A1A1AA]">Terpicu {r.hitCount}x</p>
                       </div>
                       <button
                         type="button"
@@ -2308,7 +2308,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                             },
                           })
                         }
-                        className="rounded p-1 text-[#94A3B8] hover:text-[#FB7185] cursor-pointer"
+                        className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185] cursor-pointer"
                         aria-label="Hapus aturan AutoReact"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2316,7 +2316,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     </div>
                   ))
                 ) : (
-                  <p className="text-[#94A3B8]">Belum ada aturan AutoReact per-grup.</p>
+                  <p className="text-[#A1A1AA]">Belum ada aturan AutoReact per-grup.</p>
                 )}
               </div>
             </div>
@@ -2329,51 +2329,51 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
         <div className="space-y-5">
           {/* Live Stats + Activity Timeline */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                  <BarChart3 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+                <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                  <BarChart3 className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                   Statistik Nyata Grup (#groupstats)
                 </h3>
-                <span className="text-[10px] text-[#94A3B8]">100% dari event runtime</span>
+                <span className="text-[10px] text-[#A1A1AA]">100% dari event runtime</span>
               </div>
               {selectedGroupEntry ? (
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5">
-                    <p className="text-[#94A3B8]">Total Pesan Teramati</p>
-                    <p className="text-base font-bold text-[#F1F5F9]">
+                  <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                    <p className="text-[#A1A1AA]">Total Pesan Teramati</p>
+                    <p className="text-base font-bold text-[#F8FAFC]">
                       {selectedGroupEntry.stats.messagesTotal}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5">
-                    <p className="text-[#94A3B8]">Command Dijalankan</p>
-                    <p className="text-base font-bold text-[#F1F5F9]">
+                  <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                    <p className="text-[#A1A1AA]">Command Dijalankan</p>
+                    <p className="text-base font-bold text-[#F8FAFC]">
                       {selectedGroupEntry.stats.commandsExecuted}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5">
-                    <p className="text-[#94A3B8]">Moderasi / Warn</p>
+                  <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                    <p className="text-[#A1A1AA]">Moderasi / Warn</p>
                     <p className="text-base font-bold text-[#FBBF24]">
                       {selectedGroupEntry.stats.moderationTriggers} / {selectedGroupEntry.stats.warningsIssued}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5">
-                    <p className="text-[#94A3B8]">Anggota Masuk / Keluar</p>
-                    <p className="text-base font-bold text-[#34D399]">
+                  <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                    <p className="text-[#A1A1AA]">Anggota Masuk / Keluar</p>
+                    <p className="text-base font-bold text-[#C084FC]">
                       +{selectedGroupEntry.stats.joinsCount} / -{selectedGroupEntry.stats.leavesCount}
                     </p>
                   </div>
                 </div>
               ) : (
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#A1A1AA]">
                   Pilih salah satu grup pada dropdown scope di atas untuk melihat statistik rinci grup tersebut.
                 </p>
               )}
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
-              <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                <Activity className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
+              <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                <Activity className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                 Ringkasan Aktivitas Grup (#groupactivity)
               </h3>
               <div className="max-h-44 overflow-y-auto space-y-1.5 text-xs">
@@ -2381,15 +2381,15 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   snapshot.activityTimeline.slice(0, 20).map((ev) => (
                     <div
                       key={ev.id}
-                      className="rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5"
+                      className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5"
                     >
-                      <span className="font-mono text-[10px] text-[#22D3EE]">[{ev.type}]</span>{' '}
-                      <span className="font-semibold text-[#F1F5F9]">{ev.actorLabel}:</span>{' '}
-                      <span className="text-[#94A3B8]">{ev.detail}</span>
+                      <span className="font-mono text-[10px] text-[#C084FC]">[{ev.type}]</span>{' '}
+                      <span className="font-semibold text-[#F8FAFC]">{ev.actorLabel}:</span>{' '}
+                      <span className="text-[#A1A1AA]">{ev.detail}</span>
                     </div>
                   ))
                 ) : (
-                  <p className="text-[#94A3B8]">Belum ada kejadian aktivitas grup tercatat.</p>
+                  <p className="text-[#A1A1AA]">Belum ada kejadian aktivitas grup tercatat.</p>
                 )}
               </div>
             </div>
@@ -2397,19 +2397,19 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
 
           {/* Protected Local ChatBackup & Config Backup */}
           <div className="grid gap-4 lg:grid-cols-2 text-xs">
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
-              <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                <Archive className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
+              <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                <Archive className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                 Local ChatBackup Grup (Terproteksi &amp; Dengan Persetujuan)
               </h3>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Batasan jujur WhatsApp/Baileys: hanya mengekspor metadata grup, statistik, dan pesan yang sempat terekam saat bot aktif (bukan riwayat sebelum bot menyala). Tersimpan lokal saja.
               </p>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={chatBackupFormat}
                   onChange={(e) => setChatBackupFormat(e.target.value as 'json' | 'txt')}
-                  className="rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                 >
                   <option value="json">Format JSON</option>
                   <option value="txt">Format TXT</option>
@@ -2419,15 +2419,15 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   value={chatBackupPassphrase}
                   onChange={(e) => setChatBackupPassphrase(e.target.value)}
                   placeholder="Password AES-256-GCM (opsional, min 8)"
-                  className="rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
               </div>
-              <label className="flex items-start gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5 text-[11px] text-[#F1F5F9]">
+              <label className="flex items-start gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5 text-[11px] text-[#F8FAFC]">
                 <input
                   type="checkbox"
                   checked={chatBackupConsent}
                   onChange={(e) => setChatBackupConsent(e.target.checked)}
-                  className="mt-0.5 accent-[#10B981]"
+                  className="mt-0.5 accent-[#9333EA]"
                 />
                 <span>
                   Saya memahami ekspor ini hanya mencakup pesan yang terekam selama bot aktif dan akan menyimpannya secara lokal dengan tanggung jawab privasi anggota grup.
@@ -2467,19 +2467,19 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     }
                   })()
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-3.5 py-2 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-3.5 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 Unduh Local ChatBackup
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
-              <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                <Shield className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
+              <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                <Shield className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                 Backup &amp; Restore Konfigurasi Suite Grup
               </h3>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Ekspor atau pulihkan pengaturan global, per-akun, per-grup, serta aturan AutoReply &amp; AutoReact (tanpa menyentuh kredensial/session auth WhatsApp).
               </p>
               <div className="flex flex-wrap gap-2">
@@ -2507,12 +2507,12 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       }
                     })()
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Ekspor Config JSON
                 </button>
-                <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer">
+                <label className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer">
                   <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                   Restore Config JSON
                   <input
@@ -2547,32 +2547,32 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
           </div>
 
           {/* 30-Feature Registry Matrix */}
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                  <Bot className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+                <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                  <Bot className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                   Referensi Terpusat Seluruh {CUYARA_FEATURE_REGISTRY.length} Fitur Grup &amp; Otomasi
                 </h3>
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   Menampilkan izin, kebutuhan Bot Admin, batasan jujur Baileys/WhatsApp, dan penyebab error umum.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
+                  <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#A1A1AA]" aria-hidden="true" />
                   <input
                     type="text"
                     value={registrySearch}
                     onChange={(e) => setRegistrySearch(e.target.value)}
                     placeholder="Cari fitur atau #perintah..."
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] pl-8 pr-3 py-1.5 text-xs text-[#F1F5F9]"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] pl-8 pr-3 py-1.5 text-xs text-[#F8FAFC]"
                   />
                 </div>
                 <select
                   value={registryCategory}
                   onChange={(e) => setRegistryCategory(e.target.value as 'ALL' | FeatureCategoryId)}
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
                 >
                   <option value="ALL">Semua Batch ({CUYARA_FEATURE_REGISTRY.length})</option>
                   <option value="GROUP_MANAGEMENT">Batch 1: Manajemen Grup</option>
@@ -2590,12 +2590,12 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 return (
                   <div
                     key={f.id}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-1.5"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#F1F5F9]">{lang === 'id' ? f.nameId : f.nameEn}</p>
-                        <p className="font-mono text-[10px] text-[#22D3EE]">
+                        <p className="font-semibold text-[#F8FAFC]">{lang === 'id' ? f.nameId : f.nameEn}</p>
+                        <p className="font-mono text-[10px] text-[#C084FC]">
                           {f.commands.map((c) => `#${c}`).join(' · ')} ({f.example})
                         </p>
                       </div>
@@ -2605,19 +2605,19 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         onClick={() => void handleToggleFeature(f.id, !enabled)}
                         className={`shrink-0 rounded border px-2 py-0.5 text-[10px] font-semibold cursor-pointer ${
                           enabled
-                            ? 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
-                            : 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]'
+                            ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                            : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
                         }`}
                       >
                         {enabled ? 'ON' : 'OFF'}
                       </button>
                     </div>
-                    <p className="text-[11px] text-[#94A3B8]">{lang === 'id' ? f.descriptionId : f.descriptionEn}</p>
+                    <p className="text-[11px] text-[#A1A1AA]">{lang === 'id' ? f.descriptionId : f.descriptionEn}</p>
                     <div className="flex flex-wrap gap-1.5 text-[10px]">
                       <span
                         className={`rounded border px-1.5 py-0.5 font-mono ${
                           f.runtimeCapability === 'SUPPORTED'
-                            ? 'border-[#34D399]/40 text-[#34D399]'
+                            ? 'border-[#A855F7]/40 text-[#C084FC]'
                             : f.runtimeCapability === 'CONDITIONAL'
                               ? 'border-[#FBBF24]/40 text-[#FBBF24]'
                               : 'border-[#FB7185]/40 text-[#FB7185]'
@@ -2625,7 +2625,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       >
                         {f.runtimeCapability}
                       </span>
-                      <span className="rounded border border-[#1E293B] px-1.5 py-0.5 text-[#94A3B8]">
+                      <span className="rounded border border-white/[0.08] px-1.5 py-0.5 text-[#A1A1AA]">
                         {f.permissionLabelId}
                       </span>
                       {f.requiresBotAdmin && (
@@ -2634,8 +2634,8 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-[#94A3B8]">
-                      <MessageSquare className="mr-1 inline h-3 w-3 text-[#10B981]" aria-hidden="true" />
+                    <p className="text-[10px] text-[#A1A1AA]">
+                      <MessageSquare className="mr-1 inline h-3 w-3 text-[#C084FC]" aria-hidden="true" />
                       {lang === 'id' ? f.capabilityNoteId : f.capabilityNoteEn}
                     </p>
                   </div>

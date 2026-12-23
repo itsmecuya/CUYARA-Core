@@ -442,11 +442,11 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
 
   if (isMock) {
     return (
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-6 space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#F1F5F9]">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-2">
+        <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
           Priority, Forwarding Router &amp; Alerts
         </h2>
-        <p className="text-sm text-[#94A3B8]">
+        <p className="text-sm text-[#A1A1AA]">
           {language === 'id'
             ? 'Mode Preview UI aktif (tanpa backend Node.js). Jalankan runtime Node.js lokal agar manajemen #prioritas, #tujuan (Destination Manager), #alert, dan #monitor terhubung ke data sebenarnya.'
             : 'UI Preview mode active (no Node.js backend). Start the local Node.js runtime to connect #prioritas, #tujuan Destination Manager, #alert, and #monitor.'}
@@ -458,11 +458,11 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header + Sub-nav */}
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 sm:p-6">
-        <div className="flex flex-col gap-4 border-b border-[#1E293B] pb-4 lg:flex-row lg:items-center lg:justify-between">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 sm:p-6">
+        <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display text-xl font-extrabold text-[#F1F5F9]">
+              <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
                 {language === 'id'
                   ? 'Prioritas, Destination Manager & Alert'
                   : 'Priority Contacts, Destination Manager & Alerts'}
@@ -471,24 +471,24 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                 type="button"
                 disabled={loading || mutating}
                 onClick={() => void loadAll()}
-                className="inline-flex items-center gap-1 rounded-md border border-[#1E293B] bg-[#070B12] px-2.5 py-1 text-[11px] font-medium text-[#94A3B8] hover:border-[#10B981]/60 hover:text-[#F1F5F9] disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#030303] px-2.5 py-1 text-[11px] font-medium text-[#A1A1AA] hover:border-[#9333EA]/60 hover:text-[#F8FAFC] disabled:opacity-50"
               >
                 <RotateCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} />
                 <span>{language === 'id' ? 'Muat Ulang' : 'Reload'}</span>
               </button>
             </div>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               {language === 'id'
                 ? 'Sinkron dua arah antara UI dan perintah WhatsApp (#prioritas, #tujuan, #alert, #monitor).'
                 : 'Two-way sync between Dashboard UI and WhatsApp owner commands (#prioritas, #tujuan, #alert, #monitor).'}
             </p>
           </div>
-          <div className="flex flex-wrap gap-1 rounded-lg border border-[#1E293B] bg-[#070B12] p-1 w-full lg:w-auto">
+          <div className="flex flex-wrap gap-1 rounded-lg border border-white/[0.08] bg-[#030303] p-1 w-full lg:w-auto">
             <button
               type="button"
               onClick={() => setTab('priority')}
               className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                tab === 'priority' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                tab === 'priority' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
               }`}
             >
               <Star className="h-3.5 w-3.5 shrink-0" />
@@ -498,7 +498,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
               type="button"
               onClick={() => setTab('forwarding')}
               className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                tab === 'forwarding' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                tab === 'forwarding' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
               }`}
             >
               <GitBranch className="h-3.5 w-3.5 shrink-0" />
@@ -508,7 +508,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
               type="button"
               onClick={() => setTab('private-chat')}
               className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                tab === 'private-chat' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                tab === 'private-chat' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
               }`}
             >
               <Forward className="h-3.5 w-3.5 shrink-0" />
@@ -518,7 +518,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
               type="button"
               onClick={() => setTab('alerts')}
               className={`inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                tab === 'alerts' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                tab === 'alerts' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
               }`}
             >
               <BellRing className="h-3.5 w-3.5 shrink-0" />
@@ -532,7 +532,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
             className={`mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
                 ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
-                : 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
+                : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
             }`}
           >
             <div className="flex items-center gap-2 min-w-0">
@@ -552,8 +552,8 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
         )}
 
         {loading && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5 text-xs text-[#94A3B8]">
-            <Loader2 className="h-4 w-4 animate-spin text-[#10B981]" />
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 text-xs text-[#A1A1AA]">
+            <Loader2 className="h-4 w-4 animate-spin text-[#C084FC]" />
             <span>
               {language === 'id'
                 ? 'Memuat konfigurasi Destination Manager, prioritas, dan alert...'
@@ -565,20 +565,20 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
 
       {tab === 'priority' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-4">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-4">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               Tambah Kontak Prioritas
             </h3>
             <form onSubmit={(e) => void handleSavePriority(e)} className="mt-4 space-y-3">
               <div>
-                <label className="block text-xs text-[#94A3B8]">Nomor WhatsApp (628xxx)</label>
+                <label className="block text-xs text-[#A1A1AA]">Nomor WhatsApp (628xxx)</label>
                 <input
                   type="text"
                   required
                   value={prioPhone}
                   onChange={(e) => setPrioPhone(e.target.value)}
                   placeholder="6281234567890"
-                  className="mt-1 w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-xs text-[#F1F5F9]"
+                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC]"
                 />
                 {contacts.length > 0 && (
                   <select
@@ -590,7 +590,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                         if (!prioAlias) setPrioAlias(picked.name);
                       }
                     }}
-                    className="mt-1.5 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[11px] text-[#94A3B8]"
+                    className="mt-1.5 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[11px] text-[#A1A1AA]"
                   >
                     <option value="">-- Pilih dari kontak tersinkron --</option>
                     {contacts.slice(0, 60).map((c) => (
@@ -603,17 +603,17 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs text-[#94A3B8]">Alias / Label</label>
+                <label className="block text-xs text-[#A1A1AA]">Alias / Label</label>
                 <input
                   type="text"
                   value={prioAlias}
                   onChange={(e) => setPrioAlias(e.target.value)}
                   placeholder="Contoh: Klien VIP / Atasan"
-                  className="mt-1 w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
                 />
               </div>
 
-              <div className="space-y-2 rounded-lg border border-[#1E293B] bg-[#070B12] p-3 text-xs">
+              <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-xs">
                 {[
                   { label: 'Teruskan Chat Personal', val: prioChat, set: setPrioChat },
                   { label: 'Teruskan Story / Status', val: prioStory, set: setPrioStory },
@@ -621,13 +621,13 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                   { label: 'Teruskan Anti-Edit', val: prioAntiEdit, set: setPrioAntiEdit },
                   { label: 'Hanya Media (Skip Teks)', val: prioMediaOnly, set: setPrioMediaOnly },
                 ].map((item) => (
-                  <label key={item.label} className="flex items-center justify-between text-[#F1F5F9]">
+                  <label key={item.label} className="flex items-center justify-between text-[#F8FAFC]">
                     <span>{item.label}</span>
                     <input
                       type="checkbox"
                       checked={item.val}
                       onChange={(e) => item.set(e.target.checked)}
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                   </label>
                 ))}
@@ -635,20 +635,20 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399]"
+                className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
               >
                 Simpan Kontak Prioritas
               </button>
             </form>
           </section>
 
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-8">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-8">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               Daftar Prioritas Aktif ({priorities.length})
             </h3>
-            <div className="mt-4 divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="mt-4 divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {priorities.length === 0 ? (
-                <p className="p-5 text-xs text-[#94A3B8]">
+                <p className="p-5 text-xs text-[#A1A1AA]">
                   Belum ada kontak prioritas. Gunakan form atau kirim perintah `#prioritas add 628xxx`.
                 </p>
               ) : (
@@ -656,10 +656,10 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                   <div key={entry.phoneNumber} className="p-3.5 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <span className="font-display text-sm font-bold text-[#F1F5F9]">
+                        <span className="font-display text-sm font-bold text-[#F8FAFC]">
                           {entry.alias || 'Kontak Prioritas'}
                         </span>
-                        <span className="ml-2 font-mono text-xs text-[#22D3EE]">
+                        <span className="ml-2 font-mono text-xs text-[#C084FC]">
                           {formatPhoneWithSensor(entry.phoneNumber, sensorNomor)}
                         </span>
                       </div>
@@ -696,8 +696,8 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                           onClick={() => void handleTogglePriorityFlag(entry, field)}
                           className={`rounded border px-2 py-0.5 font-mono ${
                             entry[field]
-                              ? 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
-                              : 'border-[#1E293B] bg-[#0E1523] text-[#94A3B8]'
+                              ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                              : 'border-white/[0.08] bg-[#0D0D12] text-[#A1A1AA]'
                           }`}
                         >
                           {label}: {entry[field] ? 'ON' : 'OFF'}
@@ -714,14 +714,14 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
 
       {tab === 'forwarding' && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] px-4 py-3 text-xs flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] px-4 py-3 text-xs flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <p className="font-semibold text-[#F1F5F9]">
+              <p className="font-semibold text-[#F8FAFC]">
                 {language === 'id'
                   ? 'Prioritas Resolusi Tujuan: CONTACT > PLUGIN > CATEGORY > DEFAULT (#tujuan)'
                   : 'Destination Resolution Order: CONTACT > PLUGIN > CATEGORY > DEFAULT (#tujuan)'}
               </p>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 {botInfo?.connectionState === 'CONNECTED'
                   ? `Bot aktif (${botInfo.botLabel || 'Bot Utama'}) terhubung — mode OWNER otomatis mengarah ke chat pribadi pemilik.`
                   : `Bot aktif (${botInfo?.botLabel || 'Bot Utama'}) saat ini ${botInfo?.connectionState ?? 'DISCONNECTED'} — mode OWNER akan resolved otomatis setelah WhatsApp terhubung.`}
@@ -730,7 +730,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
             <span
               className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${
                 botInfo?.connectionState === 'CONNECTED'
-                  ? 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
+                  ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
                   : 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#FBBF24]'
               }`}
             >
@@ -739,30 +739,30 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
           </div>
 
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Delivered</p>
-              <p className="font-mono text-sm font-bold text-[#34D399] tabular-nums">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] uppercase tracking-wider text-[#A1A1AA]">Delivered</p>
+              <p className="font-mono text-sm font-bold text-[#C084FC] tabular-nums">
                 {forwarding?.deliveredCount ?? 0}
               </p>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Failed</p>
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] uppercase tracking-wider text-[#A1A1AA]">Failed</p>
               <p className="font-mono text-sm font-bold text-[#FB7185] tabular-nums">
                 {forwarding?.failedCount ?? 0}
               </p>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Dedup Skipped</p>
-              <p className="font-mono text-sm font-bold text-[#22D3EE] tabular-nums">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] uppercase tracking-wider text-[#A1A1AA]">Dedup Skipped</p>
+              <p className="font-mono text-sm font-bold text-[#C084FC] tabular-nums">
                 {forwarding?.dedupSuppressedCount ?? 0}
               </p>
             </div>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-5 space-y-5">
+            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-5 space-y-5">
               <form onSubmit={(e) => void handleSaveDefaultForward(e)} className="space-y-3">
-                <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                   Tujuan Default (#tujuan)
                 </h3>
                     <select
@@ -772,7 +772,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                         setDefaultMode(nextMode);
                         if (nextMode === 'OWNER') setDefaultTargetJid('');
                       }}
-                      className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
                     >
                       <option value="OWNER">OWNER (Chat Pribadi Pemilik Bot)</option>
                       <option value="NUMBER">NUMBER (Nomor WhatsApp Tertentu)</option>
@@ -786,7 +786,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                           value={defaultTargetJid}
                           onChange={(e) => setDefaultTargetJid(e.target.value)}
                           placeholder={defaultMode === 'GROUP' ? 'group:120363xxxx atau 120363xxxx@g.us' : '6281234567890'}
-                          className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-xs text-[#F1F5F9]"
+                          className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC]"
                         />
                         {defaultMode === 'NUMBER' && contacts.length > 0 && (
                           <select
@@ -794,7 +794,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                             onChange={(e) => {
                               if (e.target.value) setDefaultTargetJid(e.target.value);
                             }}
-                            className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1.5 text-[11px] text-[#94A3B8]"
+                            className="w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[11px] text-[#A1A1AA]"
                           >
                             <option value="">-- Pilih cepat dari kontak tersinkron --</option>
                             {contacts.slice(0, 60).map((c) => (
@@ -810,7 +810,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                             onChange={(e) => {
                               if (e.target.value) setDefaultTargetJid(e.target.value);
                             }}
-                            className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1.5 text-[11px] text-[#94A3B8]"
+                            className="w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[11px] text-[#A1A1AA]"
                           >
                             <option value="">-- Pilih cepat dari grup WhatsApp terhubung --</option>
                             {joinedGroups.map((g) => (
@@ -822,10 +822,10 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                         )}
                       </div>
                     )}
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#A1A1AA]">
                   <span className="font-mono break-all">
                     Aktif:{' '}
-                    <strong className="text-[#34D399]">
+                    <strong className="text-[#C084FC]">
                       {forwarding?.defaultMode ?? defaultMode}
                       {forwarding?.defaultMode &&
                       forwarding.defaultMode !== 'OWNER' &&
@@ -838,7 +838,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                 <button
                   type="submit"
                   disabled={mutating}
-                  className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                  className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
                 >
                   Terapkan Tujuan Default
                 </button>
@@ -846,17 +846,17 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
 
               <form
                 onSubmit={(e) => void handleAddForwardRule(e)}
-                className="space-y-3 border-t border-[#1E293B] pt-4"
+                className="space-y-3 border-t border-white/[0.08] pt-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+                  <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                     {editingRuleId ? 'Edit Aturan Override' : 'Tambah Aturan Override Spesifik'}
                   </h3>
                   {editingRuleId && (
                     <button
                       type="button"
                       onClick={resetRuleForm}
-                      className="text-[11px] font-medium text-[#94A3B8] hover:text-[#F1F5F9]"
+                      className="text-[11px] font-medium text-[#A1A1AA] hover:text-[#F8FAFC]"
                     >
                       Batal Edit
                     </button>
@@ -876,7 +876,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                         setRuleKey('');
                       }
                     }}
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-xs text-[#F1F5F9]"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
                   >
                     <option value="PLUGIN">Scope: PLUGIN</option>
                     <option value="CONTACT">Scope: CONTACT</option>
@@ -886,7 +886,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                     <select
                       value={ruleKey}
                       onChange={(e) => setRuleKey(e.target.value)}
-                      className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 font-mono text-xs text-[#F1F5F9]"
+                      className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 font-mono text-xs text-[#F8FAFC]"
                     >
                       <option value="PRIORITY">PRIORITY (Chat/Status Prioritas)</option>
                       <option value="STORY">STORY (Story Prioritas)</option>
@@ -902,7 +902,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                       value={ruleKey}
                       onChange={(e) => setRuleKey(e.target.value)}
                       placeholder={ruleScope === 'CONTACT' ? '6281234567890' : 'anti-delete / anti-edit'}
-                      className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 font-mono text-xs text-[#F1F5F9]"
+                      className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 font-mono text-xs text-[#F8FAFC]"
                     />
                   )}
                 </div>
@@ -910,7 +910,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                   <select
                     value={ruleMode}
                     onChange={(e) => setRuleMode(e.target.value as ForwardTargetMode)}
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-xs text-[#F1F5F9]"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
                   >
                     <option value="OWNER">OWNER</option>
                     <option value="NUMBER">NUMBER</option>
@@ -922,7 +922,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                     disabled={ruleMode === 'OWNER'}
                     onChange={(e) => setRuleTargetJid(e.target.value)}
                     placeholder={ruleMode === 'OWNER' ? '(otomatis owner)' : ruleMode === 'GROUP' ? 'group:120363xxx atau xxx@g.us' : '628xxx'}
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 font-mono text-xs text-[#F1F5F9] disabled:opacity-50"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 font-mono text-xs text-[#F8FAFC] disabled:opacity-50"
                   />
                 </div>
                 {ruleMode === 'GROUP' && joinedGroups.length > 0 && (
@@ -931,7 +931,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                     onChange={(e) => {
                       if (e.target.value) setRuleTargetJid(e.target.value);
                     }}
-                    className="w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1.5 text-[11px] text-[#94A3B8]"
+                    className="w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[11px] text-[#A1A1AA]"
                   >
                     <option value="">-- Pilih grup target dari daftar grup aktif --</option>
                     {joinedGroups.map((g) => (
@@ -942,9 +942,9 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                   </select>
                 )}
 
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 space-y-2">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-[#94A3B8]">
+                    <span className="text-[11px] font-semibold text-[#A1A1AA]">
                       Tujuan Ekstra / Multi-Destination ({ruleExtraTargets.length}/6)
                     </span>
                   </div>
@@ -953,7 +953,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                       {ruleExtraTargets.map((et, idx) => (
                         <span
                           key={`${et.mode}-${et.targetJid}-${idx}`}
-                          className="inline-flex items-center gap-1 rounded border border-[#06B6D4]/40 bg-[#06B6D4]/10 px-2 py-0.5 font-mono text-[10px] text-[#22D3EE]"
+                          className="inline-flex items-center gap-1 rounded border border-[#A855F7]/40 bg-[#A855F7]/10 px-2 py-0.5 font-mono text-[10px] text-[#C084FC]"
                         >
                           <span>
                             {et.label ? `${et.label} · ` : ''}
@@ -964,7 +964,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                             onClick={() =>
                               setRuleExtraTargets((prev) => prev.filter((_, i) => i !== idx))
                             }
-                            className="text-[#FB7185] hover:text-[#F1F5F9]"
+                            className="text-[#FB7185] hover:text-[#F8FAFC]"
                             aria-label="Hapus tujuan ekstra"
                           >
                             ×
@@ -977,7 +977,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                     <select
                       value={extraTargetMode}
                       onChange={(e) => setExtraTargetMode(e.target.value as ForwardTargetMode)}
-                      className="col-span-4 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-[11px] text-[#F1F5F9]"
+                      className="col-span-4 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[11px] text-[#F8FAFC]"
                     >
                       <option value="NUMBER">NUMBER</option>
                       <option value="GROUP">GROUP</option>
@@ -989,13 +989,13 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                       disabled={extraTargetMode === 'OWNER'}
                       onChange={(e) => setExtraTargetJid(e.target.value)}
                       placeholder={extraTargetMode === 'OWNER' ? 'Owner' : '628xx / xxx@g.us'}
-                      className="col-span-5 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 font-mono text-[11px] text-[#F1F5F9] disabled:opacity-50"
+                      className="col-span-5 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 font-mono text-[11px] text-[#F8FAFC] disabled:opacity-50"
                     />
                     <button
                       type="button"
                       onClick={handleAddExtraTarget}
                       disabled={ruleExtraTargets.length >= 6}
-                      className="col-span-3 rounded border border-[#10B981]/45 bg-[#10B981]/10 px-2 py-1 text-[11px] font-semibold text-[#34D399] disabled:opacity-45"
+                      className="col-span-3 rounded border border-[#9333EA]/45 bg-[#9333EA]/10 px-2 py-1 text-[11px] font-semibold text-[#C084FC] disabled:opacity-45"
                     >
                       + Target
                     </button>
@@ -1005,31 +1005,31 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                 <button
                   type="submit"
                   disabled={mutating}
-                  className="w-full rounded-lg border border-[#10B981]/50 bg-[#10B981]/15 px-4 py-2 text-xs font-semibold text-[#F1F5F9] hover:bg-[#10B981]/25 disabled:opacity-50"
+                  className="w-full rounded-lg border border-[#9333EA]/50 bg-[#9333EA]/15 px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#9333EA]/25 disabled:opacity-50"
                 >
                   {editingRuleId ? 'Simpan Perubahan Aturan' : 'Tambah Aturan Routing'}
                 </button>
               </form>
             </section>
 
-            <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-7 space-y-5">
+            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-7 space-y-5">
               <div>
-                <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                   Aturan Override ({forwarding?.rules.length ?? 0})
                 </h3>
-                <div className="mt-2 divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+                <div className="mt-2 divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                   {(forwarding?.rules ?? []).length === 0 ? (
-                    <p className="p-4 text-xs text-[#94A3B8]">Belum ada aturan override; semua menggunakan tujuan default.</p>
+                    <p className="p-4 text-xs text-[#A1A1AA]">Belum ada aturan override; semua menggunakan tujuan default.</p>
                   ) : (
                     forwarding?.rules.map((r) => (
                       <div key={r.id} className="flex items-center justify-between gap-2 p-3 text-xs">
                         <div className="min-w-0 flex-1 break-words space-y-1">
                           <div>
-                            <span className="font-mono text-[#22D3EE]">
+                            <span className="font-mono text-[#C084FC]">
                               [{r.scope}:{r.key}]
                             </span>{' '}
-                            <span className="text-[#94A3B8]">-&gt;</span>{' '}
-                            <span className="font-mono text-[#F1F5F9] break-all">
+                            <span className="text-[#A1A1AA]">-&gt;</span>{' '}
+                            <span className="font-mono text-[#F8FAFC] break-all">
                               {r.mode} {r.targetJid}
                             </span>
                           </div>
@@ -1038,7 +1038,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                               {r.extraTargets.map((et, idx) => (
                                 <span
                                   key={`${r.id}-et-${idx}`}
-                                  className="rounded border border-[#06B6D4]/35 bg-[#06B6D4]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#22D3EE]"
+                                  className="rounded border border-[#A855F7]/35 bg-[#A855F7]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]"
                                 >
                                   +{et.mode} {et.targetJid || 'OWNER'}
                                 </span>
@@ -1053,8 +1053,8 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                             onClick={() => void handleToggleForwardRule(r)}
                             className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
                               r.enabled
-                                ? 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
-                                : 'border-[#1E293B] text-[#94A3B8]'
+                                ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                                : 'border-white/[0.08] text-[#A1A1AA]'
                             }`}
                           >
                             {r.enabled ? 'ON' : 'OFF'}
@@ -1064,7 +1064,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                             disabled={mutating}
                             onClick={() => handleEditForwardRule(r)}
                             aria-label={`Edit aturan ${r.scope}:${r.key}`}
-                            className="p-1 text-[#94A3B8] hover:text-[#22D3EE] disabled:opacity-50"
+                            className="p-1 text-[#A1A1AA] hover:text-[#C084FC] disabled:opacity-50"
                           >
                             <Pencil className="h-3.5 w-3.5" />
                           </button>
@@ -1091,12 +1091,12 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
               </div>
 
               <div>
-                <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+                <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                   Riwayat Routing Terbaru
                 </h3>
-                <div className="mt-2 max-h-60 overflow-y-auto divide-y divide-[#1E293B]/70 rounded-lg border border-[#1E293B]/70 bg-[#070B12] px-3 text-xs">
+                <div className="mt-2 max-h-60 overflow-y-auto divide-y divide-white/[0.056] rounded-lg border border-white/[0.056] bg-[#030303] px-3 text-xs">
                   {(forwarding?.history ?? []).length === 0 ? (
-                    <p className="py-4 text-xs text-[#94A3B8]">
+                    <p className="py-4 text-xs text-[#A1A1AA]">
                       {language === 'id'
                         ? 'Belum ada riwayat routing forwarding pada runtime ini.'
                         : 'No forwarding routing history recorded yet.'}
@@ -1105,11 +1105,11 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                   (forwarding?.history ?? []).slice(0, 20).map((h) => (
                     <div key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                       <div className="min-w-0">
-                        <span className="font-mono text-[10px] text-[#34D399]">{h.status}</span>{' '}
-                        <span className="font-mono text-[#F1F5F9]">{h.sourcePlugin}</span>{' '}
-                        <span className="text-[#94A3B8]">-&gt; {h.targetMode}</span>
+                        <span className="font-mono text-[10px] text-[#C084FC]">{h.status}</span>{' '}
+                        <span className="font-mono text-[#F8FAFC]">{h.sourcePlugin}</span>{' '}
+                        <span className="text-[#A1A1AA]">-&gt; {h.targetMode}</span>
                       </div>
-                      <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+                      <span className="font-mono text-[11px] text-[#A1A1AA] tabular-nums">
                         {formatIndonesianTimeOnly(h.timestampMs)}
                       </span>
                     </div>
@@ -1135,10 +1135,10 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
       {tab === 'alerts' && (
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Keyword Alerts */}
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#1E293B] pb-3">
-              <BellRing className="h-4 w-4 text-[#10B981]" />
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4">
+            <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
+              <BellRing className="h-4 w-4 text-[#C084FC]" />
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                 Keyword Alerts (#alert)
               </h3>
             </div>
@@ -1150,12 +1150,12 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                   value={alertKeyword}
                   onChange={(e) => setAlertKeyword(e.target.value)}
                   placeholder="Kata kunci (contoh: transfer, urgent)"
-                  className="sm:col-span-7 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                  className="sm:col-span-7 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
                 />
                 <select
                   value={alertScope}
                   onChange={(e) => setAlertScope(e.target.value as 'ALL' | 'PERSONAL' | 'GROUP')}
-                  className="sm:col-span-5 rounded-lg border border-[#1E293B] bg-[#070B12] px-2 py-2 text-xs text-[#F1F5F9]"
+                  className="sm:col-span-5 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-2 text-xs text-[#F8FAFC]"
                 >
                   <option value="ALL">ALL Chats</option>
                   <option value="PERSONAL">PERSONAL Only</option>
@@ -1163,34 +1163,34 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                 </select>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <label className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                <label className="flex items-center gap-2 text-xs text-[#A1A1AA]">
                   <input
                     type="checkbox"
                     checked={alertCaseSensitive}
                     onChange={(e) => setAlertCaseSensitive(e.target.checked)}
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                   <span>Case Sensitive</span>
                 </label>
                 <button
                   type="submit"
                   disabled={mutating}
-                  className="rounded-lg bg-[#10B981] px-4 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                  className="rounded-lg bg-[#9333EA] px-4 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
                 >
                   Tambah Alert
                 </button>
               </div>
             </form>
 
-            <div className="divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {alerts.length === 0 ? (
-                <p className="p-4 text-xs text-[#94A3B8]">Belum ada aturan keyword alert.</p>
+                <p className="p-4 text-xs text-[#A1A1AA]">Belum ada aturan keyword alert.</p>
               ) : (
                 alerts.map((al) => (
                   <div key={al.id} className="flex items-center justify-between gap-2 p-3 text-xs">
                     <div className="min-w-0 break-words">
-                      <span className="font-mono font-bold text-[#F1F5F9]">"{al.keyword}"</span>
-                      <span className="ml-2 font-mono text-[10px] text-[#94A3B8]">
+                      <span className="font-mono font-bold text-[#F8FAFC]">"{al.keyword}"</span>
+                      <span className="ml-2 font-mono text-[10px] text-[#A1A1AA]">
                         {al.targetScope} · {al.hitCount} hits
                       </span>
                     </div>
@@ -1216,10 +1216,10 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
           </section>
 
           {/* Contact Monitor */}
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#1E293B] pb-3">
-              <Eye className="h-4 w-4 text-[#10B981]" />
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4">
+            <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
+              <Eye className="h-4 w-4 text-[#C084FC]" />
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                 Contact Monitor (#monitor)
               </h3>
             </div>
@@ -1230,36 +1230,36 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                 value={monPhone}
                 onChange={(e) => setMonPhone(e.target.value)}
                 placeholder="6281234567890"
-                className="sm:col-span-5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-xs text-[#F1F5F9]"
+                className="sm:col-span-5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC]"
               />
               <input
                 type="text"
                 value={monLabel}
                 onChange={(e) => setMonLabel(e.target.value)}
                 placeholder="Label kontak"
-                className="sm:col-span-4 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                className="sm:col-span-4 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
               />
               <button
                 type="submit"
                 disabled={mutating}
-                className="sm:col-span-3 rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                className="sm:col-span-3 rounded-lg bg-[#9333EA] px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
               >
                 Monitor
               </button>
             </form>
 
-            <div className="divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {monitors.length === 0 ? (
-                <p className="p-4 text-xs text-[#94A3B8]">Belum ada kontak yang dimonitor presence-nya.</p>
+                <p className="p-4 text-xs text-[#A1A1AA]">Belum ada kontak yang dimonitor presence-nya.</p>
               ) : (
                 monitors.map((m) => (
                   <div key={m.phoneNumber} className="flex items-center justify-between gap-2 p-3 text-xs">
                     <div className="min-w-0 break-words">
-                      <span className="font-semibold text-[#F1F5F9]">{m.label}</span>{' '}
-                      <span className="font-mono text-[#22D3EE]">
+                      <span className="font-semibold text-[#F8FAFC]">{m.label}</span>{' '}
+                      <span className="font-mono text-[#C084FC]">
                         {formatPhoneWithSensor(m.phoneNumber, sensorNomor)}
                       </span>
-                      <p className="font-mono text-[11px] text-[#94A3B8]">
+                      <p className="font-mono text-[11px] text-[#A1A1AA]">
                         {m.lastStatusNote ?? 'Menunggu event presence.update'}
                       </p>
                     </div>

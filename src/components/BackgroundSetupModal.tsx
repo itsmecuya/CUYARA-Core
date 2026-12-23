@@ -52,7 +52,7 @@ function getCheckBadgeMeta(
   if (state === 'ACTIVE') {
     return {
       label: isId ? 'AKTIF' : 'ACTIVE',
-      className: 'border border-[#10B981]/40 bg-[#10B981]/15 text-[#34D399]',
+      className: 'border border-[#9333EA]/40 bg-[#9333EA]/15 text-[#C084FC]',
     };
   }
   if (state === 'INACTIVE') {
@@ -247,28 +247,28 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: prefersReducedMotion ? 0.05 : 0.24, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="my-2 sm:my-auto w-full max-w-2xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl border border-[#10B981]/45 bg-[#0B111C] shadow-[0_24px_90px_rgba(0,0,0,0.9),0_0_42px_rgba(16,185,129,0.16)]"
+            className="my-2 sm:my-auto w-full max-w-2xl max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl border border-[#9333EA]/45 bg-[#0B111C] shadow-[0_24px_90px_rgba(0,0,0,0.9),0_0_42px_rgba(147,51,234,0.16)]"
           >
             {/* Header */}
-            <div className="relative border-b border-[#1E293B] bg-[#0E1523] px-4 py-3.5 sm:px-6 sm:py-4">
+            <div className="relative border-b border-white/[0.08] bg-[#0D0D12] px-4 py-3.5 sm:px-6 sm:py-4">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#10B981]/80 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9333EA]/80 to-transparent"
               />
               <div className="flex items-start justify-between gap-3 sm:gap-4">
                 <div className="flex items-start gap-3 min-w-0">
                   <AppMark size={40} />
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded border border-[#10B981]/45 bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#34D399]">
+                      <span className="inline-flex items-center gap-1.5 rounded border border-[#9333EA]/45 bg-[#9333EA]/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C084FC]">
                         {isId ? 'OPTIMASI LATAR BELAKANG' : 'BACKGROUND OPTIMIZATION'}
                       </span>
                       {status.isNativeAndroid && (
-                        <span className="inline-flex items-center rounded border border-[#06B6D4]/40 bg-[#06B6D4]/12 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#22D3EE]">
+                        <span className="inline-flex items-center rounded border border-[#A855F7]/40 bg-[#A855F7]/12 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C084FC]">
                           {isId ? 'SETUP WAJIB ANDROID' : 'ANDROID MANDATORY'}
                         </span>
                       )}
-                      <span className="font-mono text-[11px] text-[#94A3B8]">
+                      <span className="font-mono text-[11px] text-[#A1A1AA]">
                         {status.isNativeAndroid
                           ? `${status.manufacturer}${status.model ? ` ${status.model}` : ''} · API ${status.androidSdk}`
                           : `Browser Preview Web Simulator · API ${status.androidSdk}`}
@@ -276,13 +276,13 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     </div>
                     <h2
                       id="cuyara-bg-setup-title"
-                      className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#F1F5F9]"
+                      className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#F8FAFC]"
                     >
                       {isId
                         ? 'Aktifkan Izin Latar Belakang Agar Bot Tidak Mati.'
                         : 'Enable Background Permissions to Keep Bot Alive.'}
                     </h2>
-                    <p className="text-xs leading-relaxed text-[#94A3B8]">
+                    <p className="text-xs leading-relaxed text-[#A1A1AA]">
                       {status.isNativeAndroid
                         ? isId
                           ? 'Android (terutama Xiaomi/MIUI/HyperOS, OPPO/ColorOS, & Vivo) sering menutup proses latar belakang. Lengkapi 3 izin wajib di bawah ini.'
@@ -299,14 +299,14 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     type="button"
                     onClick={onClosePreviewOrCompleted}
                     aria-label={isId ? 'Tutup dialog izin latar belakang' : 'Close background setup'}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1E293B] bg-[#070B12] text-[#94A3B8] hover:border-[#10B981] hover:text-[#F1F5F9]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#030303] text-[#A1A1AA] hover:border-[#9333EA] hover:text-[#F8FAFC]"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 ) : (
                   <span
                     title={isId ? 'Lengkapi 3 izin wajib terlebih dahulu' : 'Complete required steps first'}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1E293B] bg-[#070B12] text-[#FBBF24]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#030303] text-[#FBBF24]"
                   >
                     <Lock className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -316,20 +316,20 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
               {/* Progress Strip */}
               <div className="mt-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-                  <div className="flex flex-wrap items-center gap-2 text-[#94A3B8]">
-                    <span className="font-semibold text-[#F1F5F9]">
+                  <div className="flex flex-wrap items-center gap-2 text-[#A1A1AA]">
+                    <span className="font-semibold text-[#F8FAFC]">
                       {isId
                         ? `Izin Wajib: ${completedRequiredCount}/3`
                         : `Required: ${completedRequiredCount}/3`}
                     </span>
-                    <span className="text-[#475569]">·</span>
+                    <span className="text-[#71717A]">·</span>
                     <span>
                       {isId
                         ? `Total Pemeriksaan: ${completedAllCount}/4`
                         : `Total Checks: ${completedAllCount}/4`}
                     </span>
-                    <span className="text-[#475569]">·</span>
-                    <span className="text-[10px] text-[#94A3B8]">
+                    <span className="text-[#71717A]">·</span>
+                    <span className="text-[10px] text-[#A1A1AA]">
                       {isId
                         ? `${completedAllCount} Aktif · ${inactiveCount} Belum Aktif · ${unverifiableCount} Tidak Dapat Diverifikasi`
                         : `${completedAllCount} Active · ${inactiveCount} Inactive · ${unverifiableCount} Unverifiable`}
@@ -339,24 +339,24 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     <button
                       type="button"
                       onClick={handleManualRefresh}
-                      className="inline-flex items-center gap-1 rounded border border-[#1E293B] bg-[#070B12] px-2 py-0.5 text-[10px] font-semibold text-[#22D3EE] hover:border-[#06B6D4]"
+                      className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#030303] px-2 py-0.5 text-[10px] font-semibold text-[#C084FC] hover:border-[#A855F7]"
                     >
                       <RefreshCw className="h-3 w-3" aria-hidden="true" />
                       <span>{isId ? 'Periksa Ulang Status' : 'Refresh Status'}</span>
                     </button>
                     <span
                       className={
-                        status.allRequiredReady ? 'font-semibold text-[#34D399]' : 'text-[#FBBF24]'
+                        status.allRequiredReady ? 'font-semibold text-[#C084FC]' : 'text-[#FBBF24]'
                       }
                     >
                       {progressPercent}%
                     </span>
                   </div>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#070B12] border border-[#1E293B]">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#030303] border border-white/[0.08]">
                   <div
                     className={`h-full transition-all duration-300 ${
-                      status.allRequiredReady ? 'bg-[#10B981]' : 'bg-[#06B6D4]'
+                      status.allRequiredReady ? 'bg-[#9333EA]' : 'bg-[#A855F7]'
                     }`}
                     style={{ width: `${progressPercent}%` }}
                   />
@@ -368,11 +368,11 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
             <div className="max-h-[64vh] space-y-3 overflow-y-auto px-4 py-4 sm:px-6">
               {/* Browser Preview Web Simulator Bar */}
               {!status.isNativeAndroid && (
-                <div className="rounded-xl border border-[#06B6D4]/35 bg-[#070B12] p-3.5 space-y-2.5">
+                <div className="rounded-xl border border-[#A855F7]/35 bg-[#030303] p-3.5 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Smartphone className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#22D3EE]">
+                      <Smartphone className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#C084FC]">
                         {isId
                           ? 'Browser Preview Web Simulator · Mode Pengujian'
                           : 'Browser Preview Web Simulator · Test Mode'}
@@ -390,14 +390,14 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                             : 'Simulated checks returned to initial state.',
                         });
                       }}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[11px] font-medium text-[#94A3B8] hover:border-[#F59E0B]/50 hover:text-[#F1F5F9]"
+                      className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[11px] font-medium text-[#A1A1AA] hover:border-[#F59E0B]/50 hover:text-[#F8FAFC]"
                     >
                       <RotateCcw className="h-3 w-3" aria-hidden="true" />
                       <span>{isId ? 'Reset Simulator' : 'Reset Simulator'}</span>
                     </button>
                   </div>
 
-                  <p className="text-[11px] leading-relaxed text-[#94A3B8]">
+                  <p className="text-[11px] leading-relaxed text-[#A1A1AA]">
                     {isId
                       ? 'Tombol Pengaturan Android di bawah membutuhkan perangkat Android asli. Gunakan kontrol simulasi berikut bila ingin menguji tampilan progres 0/3 → 3/3 di Browser Preview:'
                       : 'Android Settings buttons below require a physical Android device. Use these simulator toggles to preview 0/3 → 3/3 UI progression:'}
@@ -405,7 +405,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
 
                   {/* OEM Profile Selector */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-mono uppercase text-[#64748B] mr-1">
+                    <span className="text-[10px] font-mono uppercase text-[#71717A] mr-1">
                       {isId ? 'Profil OEM:' : 'OEM Profile:'}
                     </span>
                     {PREVIEW_OEM_PROFILES.map((oem) => {
@@ -417,8 +417,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                           onClick={() => adapter.setPreviewManufacturer?.(oem.value)}
                           className={`rounded-md border px-2 py-1 font-mono text-[10px] font-semibold transition-colors ${
                             active
-                              ? 'border-[#10B981]/60 bg-[#10B981]/15 text-[#34D399]'
-                              : 'border-[#1E293B] bg-[#0E1523] text-[#94A3B8] hover:text-[#F1F5F9]'
+                              ? 'border-[#9333EA]/60 bg-[#9333EA]/15 text-[#C084FC]'
+                              : 'border-white/[0.08] bg-[#0D0D12] text-[#A1A1AA] hover:text-[#F8FAFC]'
                           }`}
                         >
                           {oem.label}
@@ -438,8 +438,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                       }
                       className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         status.notificationsEnabled
-                          ? 'border-[#10B981]/60 bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#1E293B] bg-[#0E1523] text-[#94A3B8] hover:border-[#06B6D4]/50 hover:text-[#F1F5F9]'
+                          ? 'border-[#9333EA]/60 bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-white/[0.08] bg-[#0D0D12] text-[#A1A1AA] hover:border-[#A855F7]/50 hover:text-[#F8FAFC]'
                       }`}
                     >
                       {status.notificationsEnabled
@@ -460,8 +460,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                       }
                       className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         status.batteryOptimizationIgnored
-                          ? 'border-[#10B981]/60 bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#1E293B] bg-[#0E1523] text-[#94A3B8] hover:border-[#06B6D4]/50 hover:text-[#F1F5F9]'
+                          ? 'border-[#9333EA]/60 bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-white/[0.08] bg-[#0D0D12] text-[#A1A1AA] hover:border-[#A855F7]/50 hover:text-[#F8FAFC]'
                       }`}
                     >
                       {status.batteryOptimizationIgnored
@@ -482,8 +482,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                       }
                       className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         status.autoRevokeWhitelisted
-                          ? 'border-[#10B981]/60 bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#1E293B] bg-[#0E1523] text-[#94A3B8] hover:border-[#06B6D4]/50 hover:text-[#F1F5F9]'
+                          ? 'border-[#9333EA]/60 bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-white/[0.08] bg-[#0D0D12] text-[#A1A1AA] hover:border-[#A855F7]/50 hover:text-[#F8FAFC]'
                       }`}
                     >
                       {status.autoRevokeWhitelisted
@@ -506,8 +506,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     actionNotice.tone === 'warning'
                       ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FDE68A]'
                       : actionNotice.tone === 'success'
-                      ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#A7F3D0]'
-                      : 'border-[#06B6D4]/45 bg-[#06B6D4]/10 text-[#BAE6FD]'
+                      ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#A7F3D0]'
+                      : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#BAE6FD]'
                   }`}
                 >
                   <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -522,8 +522,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
               <div
                 className={`rounded-xl border p-4 transition-colors ${
                   checkStates.autostart === 'ACTIVE'
-                    ? 'border-[#10B981]/45 bg-[#0E1523]'
-                    : 'border-[#1E293B] bg-[#0E1523]'
+                    ? 'border-[#9333EA]/45 bg-[#0D0D12]'
+                    : 'border-white/[0.08] bg-[#0D0D12]'
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -531,15 +531,15 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     <span
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                         checkStates.autostart === 'ACTIVE'
-                          ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#06B6D4]/40 bg-[#06B6D4]/15 text-[#22D3EE]'
+                          ? 'border-[#9333EA]/50 bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-[#A855F7]/40 bg-[#A855F7]/15 text-[#C084FC]'
                       }`}
                     >
                       <Power className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[#F1F5F9]">
+                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
                           {isId
                             ? '1. Jalankan Otomatis / Mulai Otomatis (Autostart)'
                             : '1. Enable Autostart / Background Launch'}
@@ -553,12 +553,12 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                           {autostartBadge.label}
                         </span>
                       </div>
-                      <p className="text-xs leading-relaxed text-[#94A3B8]">
+                      <p className="text-xs leading-relaxed text-[#A1A1AA]">
                         {isId
                           ? 'Arahkan ke pengaturan Autostart pabrikan (Xiaomi/OPPO/Vivo/Huawei/Samsung) lalu aktifkan untuk CUYARA Core agar proses latar belakang tidak diblokir.'
                           : 'Open OEM Autostart settings and allow CUYARA Core so the OS does not block background startup.'}
                       </p>
-                      <p className="text-[11px] text-[#64748B]">
+                      <p className="text-[11px] text-[#71717A]">
                         {isId
                           ? 'Android tidak menyediakan API universal untuk membaca status Autostart secara langsung; lakukan konfirmasi manual hanya setelah Anda mengaktifkannya di Settings.'
                           : 'Android cannot universally read OEM Autostart toggles; confirm manually only after enabling it in Settings.'}
@@ -580,12 +580,12 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                         status.recommendedAutoStartIntent
                       )
                     }
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#10B981]/50 bg-[#131D2E] px-3 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#34D399]"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#9333EA]/50 bg-[#13121A] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#A855F7]"
                   >
                     <span>
                       {isId ? 'Buka Pengaturan Mulai Otomatis' : 'Open Autostart Settings'}
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                   </button>
 
                   <button
@@ -613,8 +613,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     }}
                     className={`inline-flex min-h-[36px] items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                       checkStates.autostart === 'ACTIVE'
-                        ? 'border-[#10B981]/60 bg-[#10B981]/15 text-[#34D399]'
-                        : 'border-[#1E293B] bg-[#070B12] text-[#F1F5F9] hover:border-[#10B981]/50'
+                        ? 'border-[#9333EA]/60 bg-[#9333EA]/15 text-[#C084FC]'
+                        : 'border-white/[0.08] bg-[#030303] text-[#F8FAFC] hover:border-[#9333EA]/50'
                     }`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -635,8 +635,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
               <div
                 className={`rounded-xl border p-4 transition-colors ${
                   checkStates.notifications === 'ACTIVE'
-                    ? 'border-[#10B981]/45 bg-[#0E1523]'
-                    : 'border-[#1E293B] bg-[#0E1523]'
+                    ? 'border-[#9333EA]/45 bg-[#0D0D12]'
+                    : 'border-white/[0.08] bg-[#0D0D12]'
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -644,15 +644,15 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     <span
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                         checkStates.notifications === 'ACTIVE'
-                          ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#06B6D4]/40 bg-[#06B6D4]/15 text-[#22D3EE]'
+                          ? 'border-[#9333EA]/50 bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-[#A855F7]/40 bg-[#A855F7]/15 text-[#C084FC]'
                       }`}
                     >
                       <Bell className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[#F1F5F9]">
+                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
                           {isId ? '2. Izin Seluruh Notifikasi' : '2. Allow All Notifications'}
                         </h3>
                         <span className="rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#FB7185]">
@@ -664,12 +664,12 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                           {notificationsBadge.label}
                         </span>
                       </div>
-                      <p className="text-xs leading-relaxed text-[#94A3B8]">
+                      <p className="text-xs leading-relaxed text-[#A1A1AA]">
                         {isId
                           ? 'Wajib agar Foreground Service bot WhatsApp tetap terlihat oleh Android 13+ dan tidak dihentikan diam-diam.'
                           : 'Required so Android 13+ keeps the persistent bot Foreground Service alive.'}
                       </p>
-                      <p className="text-[11px] text-[#64748B]">
+                      <p className="text-[11px] text-[#71717A]">
                         {status.isNativeAndroid
                           ? isId
                             ? 'Terverifikasi langsung melalui API POST_NOTIFICATIONS & NotificationManager Android.'
@@ -699,14 +699,14 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     }
                     className={`inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold ${
                       checkStates.notifications === 'ACTIVE'
-                        ? 'border-[#10B981]/50 bg-[#10B981]/10 text-[#34D399]'
-                        : 'border-[#10B981]/60 bg-[#131D2E] text-[#F1F5F9] hover:border-[#34D399]'
+                        ? 'border-[#9333EA]/50 bg-[#9333EA]/10 text-[#C084FC]'
+                        : 'border-[#9333EA]/60 bg-[#13121A] text-[#F8FAFC] hover:border-[#A855F7]'
                     }`}
                   >
                     <span>
                       {isId ? 'Buka Pengaturan Notifikasi' : 'Open Notification Settings'}
                     </span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -715,8 +715,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
               <div
                 className={`rounded-xl border p-4 transition-colors ${
                   checkStates.batteryOptimization === 'ACTIVE'
-                    ? 'border-[#10B981]/45 bg-[#0E1523]'
-                    : 'border-[#1E293B] bg-[#0E1523]'
+                    ? 'border-[#9333EA]/45 bg-[#0D0D12]'
+                    : 'border-white/[0.08] bg-[#0D0D12]'
                 }`}
               >
                 <div className="flex flex-col gap-3">
@@ -724,15 +724,15 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     <span
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                         checkStates.batteryOptimization === 'ACTIVE'
-                          ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#06B6D4]/40 bg-[#06B6D4]/15 text-[#22D3EE]'
+                          ? 'border-[#9333EA]/50 bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-[#A855F7]/40 bg-[#A855F7]/15 text-[#C084FC]'
                       }`}
                     >
                       <BatteryCharging className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[#F1F5F9]">
+                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
                           {isId
                             ? '3. Matikan Penghematan Baterai (Tidak Dibatasi)'
                             : '3. Disable Battery Optimization (Unrestricted)'}
@@ -746,12 +746,12 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                           {batteryBadge.label}
                         </span>
                       </div>
-                      <p className="text-xs leading-relaxed text-[#94A3B8]">
+                      <p className="text-xs leading-relaxed text-[#A1A1AA]">
                         {isId
                           ? 'Matikan Penghemat Baterai / pilih "Tidak ada pembatasan" agar Doze Mode Android tidak memutus koneksi bot WhatsApp.'
                           : 'Disable Battery Saver / choose "No restrictions" so Android Doze mode does not drop the WhatsApp socket.'}
                       </p>
-                      <p className="text-[11px] text-[#64748B]">
+                      <p className="text-[11px] text-[#71717A]">
                         {status.isNativeAndroid
                           ? isId
                             ? 'Terverifikasi melalui PowerManager.isIgnoringBatteryOptimizations(). Membuka Settings tidak otomatis menandai aktif hingga sistem mengonfirmasi.'
@@ -778,14 +778,14 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                       }
                       className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold ${
                         checkStates.batteryOptimization === 'ACTIVE'
-                          ? 'border-[#10B981]/50 bg-[#10B981]/10 text-[#34D399]'
-                          : 'border-[#10B981]/60 bg-[#131D2E] text-[#F1F5F9] hover:border-[#34D399]'
+                          ? 'border-[#9333EA]/50 bg-[#9333EA]/10 text-[#C084FC]'
+                          : 'border-[#9333EA]/60 bg-[#13121A] text-[#F8FAFC] hover:border-[#A855F7]'
                       }`}
                     >
                       <span>
                         {isId ? 'Buka Optimasi Baterai Android' : 'Open Battery Optimization'}
                       </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                      <ExternalLink className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                     </button>
 
                     {status.hasOemAutostartScreen && (
@@ -801,10 +801,10 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                             status.recommendedBatteryIntent
                           )
                         }
-                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-1.5 text-xs font-medium text-[#F1F5F9] hover:border-[#10B981]/60"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/60"
                       >
                         <span>{getOemBatteryButtonLabel(status, isId)}</span>
-                        <ExternalLink className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
+                        <ExternalLink className="h-3.5 w-3.5 text-[#A1A1AA]" aria-hidden="true" />
                       </button>
                     )}
                   </div>
@@ -815,8 +815,8 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
               <div
                 className={`rounded-xl border p-4 transition-colors ${
                   checkStates.autoRevoke === 'ACTIVE'
-                    ? 'border-[#10B981]/45 bg-[#0E1523]'
-                    : 'border-[#1E293B] bg-[#0E1523]'
+                    ? 'border-[#9333EA]/45 bg-[#0D0D12]'
+                    : 'border-white/[0.08] bg-[#0D0D12]'
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -824,7 +824,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     <span
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                         checkStates.autoRevoke === 'ACTIVE'
-                          ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#34D399]'
+                          ? 'border-[#9333EA]/50 bg-[#9333EA]/15 text-[#C084FC]'
                           : 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FBBF24]'
                       }`}
                     >
@@ -836,7 +836,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     </span>
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[#F1F5F9]">
+                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
                           {isId
                             ? '4. Semua Izin Aplikasi & Nonaktifkan Auto-Revoke'
                             : '4. App Permissions & Disable Auto-Revoke'}
@@ -850,12 +850,12 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                           {autoRevokeBadge.label}
                         </span>
                       </div>
-                      <p className="text-xs leading-relaxed text-[#94A3B8]">
+                      <p className="text-xs leading-relaxed text-[#A1A1AA]">
                         {isId
                           ? 'Nonaktifkan "Jeda aktivitas aplikasi jika tidak digunakan" agar izin tidak dicabut otomatis oleh Android.'
                           : 'Disable "Pause app activity if unused" so Android does not automatically revoke permissions.'}
                       </p>
-                      <p className="text-[11px] text-[#64748B]">
+                      <p className="text-[11px] text-[#71717A]">
                         {status.isNativeAndroid
                           ? status.autoRevokeSupportedByApi
                             ? isId
@@ -883,18 +883,18 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                         'android.settings.APPLICATION_DETAILS_SETTINGS / ACTION_AUTO_REVOKE_PERMISSIONS'
                       )
                     }
-                    className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3.5 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60"
+                    className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60"
                   >
                     <span>{isId ? 'Buka Izin Aplikasi' : 'Open App Permissions'}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                   </button>
                 </div>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="flex flex-col-reverse gap-2.5 border-t border-[#1E293B] bg-[#0E1523] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <p className="text-[11px] text-[#94A3B8]">
+            <div className="flex flex-col-reverse gap-2.5 border-t border-white/[0.08] bg-[#0D0D12] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p className="text-[11px] text-[#A1A1AA]">
                 {status.allRequiredReady
                   ? isId
                     ? 'Semua 3 izin wajib sudah aktif. Item ke-4 bersifat DISARANKAN.'
@@ -909,7 +909,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                   <button
                     type="button"
                     onClick={onClosePreviewOrCompleted}
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-[#1E293B] bg-[#131D2E] px-4 py-1.5 text-xs font-medium text-[#F1F5F9] hover:border-[#10B981]/50"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/50"
                   >
                     {isId ? 'Tutup Preview' : 'Close Preview'}
                   </button>
@@ -924,7 +924,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                       onClosePreviewOrCompleted();
                     }
                   }}
-                  className="cuyara-btn-interactive inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg bg-[#10B981] px-4 py-1.5 text-xs font-semibold text-[#052E16] shadow-[0_0_24px_rgba(16,185,129,0.28)] hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="cuyara-btn-interactive inline-flex min-h-[38px] items-center justify-center gap-2 rounded-lg bg-[#9333EA] px-4 py-1.5 text-xs font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(147,51,234,0.28)] hover:bg-[#A855F7] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   <span>

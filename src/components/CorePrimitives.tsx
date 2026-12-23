@@ -19,8 +19,8 @@ export function CoreCard({
 }: CoreCardProps) {
   return (
     <Tag
-      className={`rounded-xl border border-[#1E293B] ${
-        elevated ? 'bg-[#131D2E]' : 'bg-[#0E1523]'
+      className={`rounded-2xl ${
+        elevated ? 'lg-surface-elevated' : 'lg-surface'
       } ${compact ? 'p-4' : 'p-5'} ${className}`}
     >
       {children}
@@ -44,11 +44,11 @@ export function CoreSectionHeader({
   return (
     <div className={`flex flex-wrap items-start justify-between gap-3 ${className}`}>
       <div className="min-w-0">
-        <h2 className="text-base font-semibold tracking-tight text-[#F1F5F9] sm:text-lg">
+        <h2 className="font-display text-base font-semibold tracking-tight text-[#F8FAFC] sm:text-lg [text-wrap:balance]">
           {title}
         </h2>
         {subtitle ? (
-          <p className="mt-1 text-xs leading-relaxed text-[#94A3B8] sm:text-sm">
+          <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
             {subtitle}
           </p>
         ) : null}
@@ -75,17 +75,17 @@ export function CoreStatTile({
 }: CoreStatTileProps) {
   const toneCls = CORE_TONE_CLASSES[tone];
   return (
-    <div className="rounded-lg border border-[#1E293B] bg-[#070B12]/70 px-3.5 py-3">
-      <p className="text-xs font-medium text-[#94A3B8]">{label}</p>
+    <div className="rounded-xl lg-surface-subtle px-3.5 py-3">
+      <p className="text-xs font-medium text-[#A1A1AA]">{label}</p>
       <p
         className={`mt-1 text-base font-semibold sm:text-lg ${
           mono ? 'font-mono tabular-nums' : 'font-display tabular-nums'
-        } ${tone === 'neutral' ? 'text-[#F1F5F9]' : toneCls.text}`}
+        } ${tone === 'neutral' ? 'text-[#F8FAFC]' : toneCls.text}`}
       >
         {value}
       </p>
       {detail ? (
-        <p className="mt-1 text-[11px] leading-snug text-[#64748B]">{detail}</p>
+        <p className="mt-1 text-[11px] leading-snug text-[#71717A]">{detail}</p>
       ) : null}
     </div>
   );
@@ -116,7 +116,7 @@ export function CoreStatusTag({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium whitespace-nowrap ${cls.surface} ${cls.border} ${cls.text}`}
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium whitespace-nowrap ${cls.surface} ${cls.border} ${cls.text}`}
     >
       {icon ?? defaultIcon}
       <span>{label}</span>
@@ -145,23 +145,23 @@ export function CoreActionButton({
 }: CoreActionButtonProps) {
   const variantClasses =
     variant === 'primary'
-      ? 'border-[#10B981]/50 bg-[#10B981] text-[#052E16] font-semibold hover:bg-[#34D399]'
+      ? 'border-[#A855F7]/50 bg-[#9333EA] text-[#F8FAFC] font-semibold hover:bg-[#A855F7]'
       : variant === 'telemetry'
-        ? 'border-[#06B6D4]/45 bg-[#06B6D4]/15 text-[#22D3EE] font-medium hover:bg-[#06B6D4]/25'
+        ? 'border-[#A855F7]/35 bg-[#A855F7]/12 text-[#C084FC] font-medium hover:bg-[#A855F7]/22'
         : variant === 'danger'
           ? 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#FB7185] font-medium hover:bg-[#F43F5E]/25'
           : variant === 'ghost'
-            ? 'border-transparent bg-transparent text-[#94A3B8] hover:bg-[#131D2E] hover:text-[#F1F5F9]'
-            : 'border-[#1E293B] bg-[#131D2E] text-[#F1F5F9] font-medium hover:border-[#334155] hover:bg-[#182438]';
+            ? 'border-transparent bg-transparent text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#F8FAFC]'
+            : 'border-white/[0.08] bg-[#13121A]/85 text-[#F8FAFC] font-medium hover:border-white/[0.16] hover:bg-[#191724]';
 
   const sizeClasses =
-    size === 'sm' ? 'px-3 py-1.5 text-xs gap-1.5' : 'px-4 py-2 text-xs sm:text-sm gap-2';
+    size === 'sm' ? 'min-h-[36px] px-3 py-1.5 text-xs gap-1.5' : 'min-h-[40px] px-4 py-2 text-xs sm:text-sm gap-2';
 
   return (
     <button
       type={type}
       disabled={disabled || loading}
-      className={`cuyara-btn-interactive inline-flex items-center justify-center rounded-lg border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]/60 disabled:opacity-50 ${variantClasses} ${sizeClasses} ${className}`}
+      className={`cuyara-btn-interactive inline-flex items-center justify-center rounded-xl border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]/65 disabled:opacity-45 ${variantClasses} ${sizeClasses} ${className}`}
       {...rest}
     >
       {loading ? <RefreshCw className="h-3.5 w-3.5 animate-spin shrink-0" /> : icon}
@@ -189,7 +189,7 @@ export function CoreErrorBanner({
   return (
     <div
       role="alert"
-      className={`flex flex-wrap items-start justify-between gap-3 rounded-xl border p-4 ${cls.surface} ${cls.border}`}
+      className={`flex flex-wrap items-start justify-between gap-3 rounded-2xl border p-4 ${cls.surface} ${cls.border}`}
     >
       <div className="flex items-start gap-3 min-w-0">
         {tone === 'warning' ? (
@@ -199,7 +199,7 @@ export function CoreErrorBanner({
         )}
         <div className="min-w-0">
           <p className={`text-xs font-semibold sm:text-sm ${cls.text}`}>{title}</p>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#CBD5E1] break-words">{message}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-[#E4E4E7] break-words">{message}</p>
         </div>
       </div>
       {actionLabel && onAction ? (
@@ -223,9 +223,9 @@ export interface CoreEmptyStateProps {
 
 export function CoreEmptyState({ title, description, action }: CoreEmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#1E293B] bg-[#070B12]/50 px-6 py-8 text-center">
-      <p className="text-sm font-semibold text-[#F1F5F9]">{title}</p>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#94A3B8]">{description}</p>
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.1] bg-[#08080C]/70 px-6 py-8 text-center">
+      <p className="text-sm font-semibold text-[#F8FAFC]">{title}</p>
+      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#A1A1AA]">{description}</p>
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );

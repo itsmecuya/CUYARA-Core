@@ -194,6 +194,7 @@ import {
   Settings,
   KeyRound,
   Globe,
+  Search,
 } from 'lucide-react';
 
 type NavSectionId =
@@ -476,6 +477,7 @@ export default function App() {
   const locationVerifyInFlightRef = useRef(false);
   const lastSyncedDeniedStateRef = useRef<string | null>(null);
   const lastSyncedBackendResultRef = useRef<OnDemandLocationResult | null>(null);
+  const [navSearchQuery, setNavSearchQuery] = useState('');
 
   // Enforce Session Security Rule: never store WhatsApp session/auth/QR in browser localStorage.
   useEffect(() => {
@@ -1966,7 +1968,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-[#F1F5F9] flex">
+    <div className="min-h-screen bg-[#030303] text-[#F8FAFC] flex">
       {!splashDismissed && (
         <SplashGate ready={appReady} onComplete={() => setSplashDismissed(true)} />
       )}
@@ -2059,26 +2061,54 @@ export default function App() {
       />
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-[#1E293B] lg:bg-[#0E1523]">
-        <div className="flex h-16 items-center justify-between border-b border-[#1E293B] px-5">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-white/[0.08] lg-nav-glass">
+        <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-5">
           <div className="flex items-center gap-2.5 min-w-0">
             <AppMark
               size={28}
               pulseActive={isRunning}
               pulseTone={info.connectionState === 'CONNECTED' && !info.isMock ? 'success' : 'warning'}
             />
-            <span className="truncate font-display text-base font-extrabold tracking-tight text-[#F1F5F9]">
-              CUYARA <span className="text-[#10B981]">Core</span>
+            <span className="truncate font-display text-base font-extrabold tracking-tight text-[#F8FAFC]">
+              CUYARA <span className="text-[#C084FC]">Core</span>
             </span>
           </div>
-          <span className="rounded border border-[#10B981]/35 bg-[#10B981]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#34D399]">
+          <span className="rounded-md border border-[#A855F7]/30 bg-[#9333EA]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#C084FC]">
             {corePrefs.experienceMode === 'BEGINNER' ? 'GUIDE' : 'TECH'}
           </span>
         </div>
 
+        {/* Searchable Navigation Filter */}
+        <div className="px-4 pt-3 pb-1">
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={navSearchQuery}
+              onChange={(e) => setNavSearchQuery(e.target.value)}
+              placeholder={lang === 'id' ? 'Cari menu…' : 'Search menu…'}
+              aria-label={lang === 'id' ? 'Cari menu navigasi' : 'Search navigation menu'}
+              className="w-full min-h-[36px] rounded-xl border border-white/[0.08] bg-[#030303]/70 pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#A855F7]/65 focus:outline-none focus:ring-2 focus:ring-[#9333EA]/20"
+            />
+          </div>
+        </div>
+
         <nav aria-label="Primary Navigation" className="flex-1 overflow-y-auto space-y-4 p-4">
           {(['CORE', 'PERSONAL', 'STUDIO', 'SYSTEM'] as const).map((groupKey) => {
-            const groupItems = NAV_ITEM_DEFINITIONS.filter((i) => i.group === groupKey);
+            const q = navSearchQuery.trim().toLowerCase();
+            const groupItems = NAV_ITEM_DEFINITIONS.filter((i) => {
+              if (i.group !== groupKey) return false;
+              if (!q) return true;
+              return (
+                getNavLabel(i.id).toLowerCase().includes(q) ||
+                i.id.toLowerCase().includes(q) ||
+                groupKey.toLowerCase().includes(q)
+              );
+            });
+            if (groupItems.length === 0) return null;
             const groupTitle =
               groupKey === 'CORE'
                 ? 'CUYARA Core'
@@ -2089,7 +2119,7 @@ export default function App() {
                 : 'System & Docs';
             return (
               <div key={groupKey} className="space-y-1">
-                <p className="px-3 pb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                <p className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[#71717A]">
                   {groupTitle}
                 </p>
                 {groupItems.map((item) => {
@@ -2101,14 +2131,14 @@ export default function App() {
                       key={item.id}
                       type="button"
                       onClick={() => navigateToSection(item.id)}
-                      className={`flex w-full min-h-[40px] items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+                      className={`flex w-full min-h-[40px] items-center gap-3 rounded-xl px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] ${
                         active
-                          ? 'bg-[#10B981]/14 text-[#F1F5F9] border border-[#10B981]/40 shadow-[0_0_16px_rgba(16,185,129,0.12)]'
-                          : 'text-[#94A3B8] hover:bg-[#131D2E] hover:text-[#F1F5F9] border border-transparent'
+                          ? 'bg-[#9333EA]/16 text-[#F8FAFC] border border-[#A855F7]/38 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                          : 'text-[#A1A1AA] hover:bg-white/[0.05] hover:text-[#F8FAFC] border border-transparent'
                       }`}
                     >
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${active ? 'text-[#34D399]' : 'text-[#94A3B8]'}`}
+                        className={`h-4 w-4 shrink-0 ${active ? 'text-[#C084FC]' : 'text-[#71717A]'}`}
                         aria-hidden="true"
                       />
                       <span className="truncate">{getNavLabel(item.id)}</span>
@@ -2128,12 +2158,12 @@ export default function App() {
           })}
         </nav>
 
-        <div className="border-t border-[#1E293B] p-4 space-y-2.5">
+        <div className="border-t border-white/[0.08] p-4 space-y-2.5">
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => handleOpenSystemControlTab('migration')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-2 py-1.5 text-[11px] font-medium text-[#22D3EE] hover:border-[#06B6D4]/50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[11px] font-medium text-[#C084FC] hover:border-[#A855F7]/50"
             >
               <KeyRound className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span className="truncate">{lang === 'id' ? 'Migrasi' : 'Migrate'}</span>
@@ -2141,20 +2171,20 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleOpenSystemControlTab('settings')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-2 py-1.5 text-[11px] font-medium text-[#34D399] hover:border-[#10B981]/50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[11px] font-medium text-[#C084FC] hover:border-[#9333EA]/50"
             >
               <Settings className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span className="truncate">{lang === 'id' ? 'Setelan' : 'Settings'}</span>
             </button>
           </div>
-          <div className="text-xs text-[#94A3B8] px-1 space-y-0.5">
-            <p className="font-mono font-medium text-[#F1F5F9] truncate">
+          <div className="text-xs text-[#A1A1AA] px-1 space-y-0.5">
+            <p className="font-mono font-medium text-[#F8FAFC] truncate">
               {installedAppInfo.packageName} · arm64-v8a
             </p>
-            <p className="font-mono text-[11px] text-[#94A3B8] truncate">
+            <p className="font-mono text-[11px] text-[#A1A1AA] truncate">
               v{installedAppInfo.versionName} (Build {installedAppInfo.versionCode})
             </p>
-            <p className="truncate text-[#64748B]">Ref: itsmecuya/CUYARA-Core</p>
+            <p className="truncate text-[#71717A]">Ref: itsmecuya/CUYARA-Core</p>
           </div>
         </div>
       </aside>
@@ -2163,12 +2193,12 @@ export default function App() {
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#020617]/80 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#030303]/80 backdrop-blur-xs"
             onClick={() => setMobileNavOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 flex-col border-r border-[#1E293B] bg-[#0E1523]">
-            <div className="flex h-16 items-center justify-between border-b border-[#1E293B] px-5">
+          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-white/[0.08] lg-modal-glass">
+            <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-5">
               <div className="flex items-center gap-2.5">
                 <AppMark
                   size={28}
@@ -2177,22 +2207,48 @@ export default function App() {
                     info.connectionState === 'CONNECTED' && !info.isMock ? 'success' : 'warning'
                   }
                 />
-                <span className="font-display text-base font-extrabold text-[#F1F5F9]">
-                  CUYARA <span className="text-[#10B981]">Core</span>
+                <span className="font-display text-base font-extrabold text-[#F8FAFC]">
+                  CUYARA <span className="text-[#C084FC]">Core</span>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#94A3B8] hover:text-[#F1F5F9]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#F8FAFC]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
+            <div className="px-4 pt-3 pb-1">
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={navSearchQuery}
+                  onChange={(e) => setNavSearchQuery(e.target.value)}
+                  placeholder={lang === 'id' ? 'Cari menu…' : 'Search menu…'}
+                  aria-label={lang === 'id' ? 'Cari menu navigasi' : 'Search navigation menu'}
+                  className="w-full min-h-[40px] rounded-xl border border-white/[0.08] bg-[#030303]/75 pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#A855F7]/65 focus:outline-none focus:ring-2 focus:ring-[#9333EA]/20"
+                />
+              </div>
+            </div>
             <nav aria-label="Mobile Navigation" className="flex-1 space-y-4 p-4 overflow-y-auto">
               {(['CORE', 'PERSONAL', 'STUDIO', 'SYSTEM'] as const).map((groupKey) => {
-                const groupItems = NAV_ITEM_DEFINITIONS.filter((i) => i.group === groupKey);
+                const q = navSearchQuery.trim().toLowerCase();
+                const groupItems = NAV_ITEM_DEFINITIONS.filter((i) => {
+                  if (i.group !== groupKey) return false;
+                  if (!q) return true;
+                  return (
+                    getNavLabel(i.id).toLowerCase().includes(q) ||
+                    i.id.toLowerCase().includes(q) ||
+                    groupKey.toLowerCase().includes(q)
+                  );
+                });
+                if (groupItems.length === 0) return null;
                 const groupTitle =
                   groupKey === 'CORE'
                     ? 'CUYARA Core'
@@ -2203,7 +2259,7 @@ export default function App() {
                     : 'System & Docs';
                 return (
                   <div key={groupKey} className="space-y-1">
-                    <p className="px-3 pb-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <p className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[#71717A]">
                       {groupTitle}
                     </p>
                     {groupItems.map((item) => {
@@ -2215,14 +2271,14 @@ export default function App() {
                           key={item.id}
                           type="button"
                           onClick={() => navigateToSection(item.id)}
-                          className={`flex w-full min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
+                          className={`flex w-full min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium ${
                             active
-                              ? 'bg-[#10B981]/14 text-[#F1F5F9] border border-[#10B981]/40'
-                              : 'text-[#94A3B8] hover:bg-[#131D2E] hover:text-[#F1F5F9]'
+                              ? 'bg-[#9333EA]/16 text-[#F8FAFC] border border-[#A855F7]/38'
+                              : 'text-[#A1A1AA] hover:bg-white/[0.05] hover:text-[#F8FAFC] border border-transparent'
                           }`}
                         >
                           <Icon
-                            className={`h-4 w-4 shrink-0 ${active ? 'text-[#34D399]' : 'text-[#94A3B8]'}`}
+                            className={`h-4 w-4 shrink-0 ${active ? 'text-[#C084FC]' : 'text-[#71717A]'}`}
                             aria-hidden="true"
                           />
                           <span className="truncate">{getNavLabel(item.id)}</span>
@@ -2241,14 +2297,14 @@ export default function App() {
                 );
               })}
             </nav>
-            <div className="border-t border-[#1E293B] p-4 grid grid-cols-2 gap-2">
+            <div className="border-t border-white/[0.08] p-4 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
                   handleOpenSystemControlTab('migration');
                   setMobileNavOpen(false);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-xs font-medium text-[#22D3EE]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs font-medium text-[#C084FC]"
               >
                 <KeyRound className="h-3.5 w-3.5 shrink-0" />
                 <span>{lang === 'id' ? 'Migrasi' : 'Migrate'}</span>
@@ -2259,7 +2315,7 @@ export default function App() {
                   handleOpenSystemControlTab('settings');
                   setMobileNavOpen(false);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-xs font-medium text-[#34D399]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs font-medium text-[#C084FC]"
               >
                 <Settings className="h-3.5 w-3.5 shrink-0" />
                 <span>{lang === 'id' ? 'Setelan' : 'Settings'}</span>
@@ -2271,17 +2327,17 @@ export default function App() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-[64px] items-center justify-between gap-2 sm:gap-4 border-b border-[#1E293B] bg-[#0E1523]/95 px-3 py-2 sm:px-8 sm:py-0 backdrop-blur-sm">
+        <header className="sticky top-0 z-30 flex min-h-[56px] sm:min-h-[64px] items-center justify-between gap-2 sm:gap-4 border-b border-white/[0.08] lg-nav-glass px-3 py-1.5 sm:px-8 sm:py-0">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1E293B] bg-[#131D2E] text-[#F1F5F9] lg:hidden active:scale-[0.96]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] text-[#F8FAFC] lg:hidden active:scale-[0.96]"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
-            <h1 className="truncate font-display text-base sm:text-lg font-bold tracking-tight text-[#F1F5F9]">
+            <h1 className="truncate font-display text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
               {currentNavLabel}
             </h1>
           </div>
@@ -2303,7 +2359,7 @@ export default function App() {
 
             {/* Experience Mode Switcher (Beginner Guided vs Advanced) */}
             <div
-              className="hidden sm:inline-flex items-center rounded-lg border border-[#1E293B] bg-[#070B12] p-0.5 text-[11px]"
+              className="hidden sm:inline-flex items-center rounded-lg border border-white/[0.08] bg-[#030303] p-0.5 text-[11px]"
               aria-label={lang === 'id' ? 'Mode Pengalaman Control Center' : 'Control Center Mode'}
             >
               <button
@@ -2311,8 +2367,8 @@ export default function App() {
                 onClick={() => handleUpdateCorePrefs({ experienceMode: 'BEGINNER' })}
                 className={`rounded-md px-2 py-1 font-medium transition-colors whitespace-nowrap ${
                   corePrefs.experienceMode === 'BEGINNER'
-                    ? 'bg-[#10B981] text-[#052E16] font-semibold'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-[#9333EA] text-[#F8FAFC] font-semibold'
+                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                 }`}
               >
                 {lang === 'id' ? 'Pemula' : 'Guided'}
@@ -2322,8 +2378,8 @@ export default function App() {
                 onClick={() => handleUpdateCorePrefs({ experienceMode: 'ADVANCED' })}
                 className={`rounded-md px-2 py-1 font-medium transition-colors whitespace-nowrap ${
                   corePrefs.experienceMode === 'ADVANCED'
-                    ? 'bg-[#06B6D4] text-[#042F2E] font-semibold'
-                    : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                    ? 'bg-[#A855F7] text-[#F8FAFC] font-semibold'
+                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                 }`}
               >
                 {lang === 'id' ? 'Teknis' : 'Advanced'}
@@ -2336,7 +2392,7 @@ export default function App() {
               onClick={() => handleOpenTechnicalDrawer()}
               aria-label={lang === 'id' ? 'Buka Technical Inspector Drawer' : 'Open Technical Inspector Drawer'}
               title={lang === 'id' ? 'Inspector Teknis Core' : 'Core Technical Inspector'}
-              className="inline-flex h-9 w-9 md:h-auto md:w-auto md:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#06B6D4]/40 bg-[#06B6D4]/12 md:px-2.5 md:py-1.5 text-xs font-medium text-[#22D3EE] hover:bg-[#06B6D4]/20 whitespace-nowrap"
+              className="inline-flex h-9 w-9 md:h-auto md:w-auto md:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#A855F7]/40 bg-[#A855F7]/12 md:px-2.5 md:py-1.5 text-xs font-medium text-[#C084FC] hover:bg-[#A855F7]/20 whitespace-nowrap"
             >
               <Activity className="h-4 w-4 md:h-3.5 md:w-3.5" aria-hidden="true" />
               <span className="hidden md:inline">{lang === 'id' ? 'Inspector' : 'Inspector'}</span>
@@ -2348,22 +2404,22 @@ export default function App() {
               onClick={() => handleOpenSystemControlTab('settings')}
               aria-label={lang === 'id' ? 'Pengaturan Control Center' : 'Control Center Settings'}
               title={lang === 'id' ? 'Pengaturan & Migrasi' : 'Settings & Migration'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#1E293B] bg-[#131D2E] text-[#94A3B8] hover:border-[#10B981]/50 hover:text-[#34D399]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] text-[#A1A1AA] hover:border-[#9333EA]/50 hover:text-[#C084FC]"
             >
               <Settings className="h-4 w-4" aria-hidden="true" />
             </button>
 
             {/* Global Language Toggle (id / en) */}
             <div
-              className="inline-flex items-center gap-0.5 sm:gap-1 rounded-lg border border-[#1E293B] bg-[#070B12] p-0.5 sm:p-1 text-[11px] sm:text-xs"
+              className="inline-flex items-center gap-0.5 sm:gap-1 rounded-lg border border-white/[0.08] bg-[#030303] p-0.5 sm:p-1 text-[11px] sm:text-xs"
               aria-label={copy.controls.languageLabel}
             >
-              <Languages className="hidden sm:block ml-1 h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+              <Languages className="hidden sm:block ml-1 h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
               <button
                 type="button"
                 onClick={() => void handleUpdateConfig({ language: 'id' })}
                 className={`rounded px-1.5 sm:px-2 py-1 sm:py-0.5 font-mono font-semibold ${
-                  lang === 'id' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                  lang === 'id' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                 }`}
               >
                 ID
@@ -2372,7 +2428,7 @@ export default function App() {
                 type="button"
                 onClick={() => void handleUpdateConfig({ language: 'en' })}
                 className={`rounded px-1.5 sm:px-2 py-1 sm:py-0.5 font-mono font-semibold ${
-                  lang === 'en' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                  lang === 'en' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                 }`}
               >
                 EN
@@ -2389,7 +2445,7 @@ export default function App() {
               title={copy.controls.backgroundGuard}
               className={`inline-flex h-9 w-9 sm:h-auto sm:w-auto sm:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border sm:px-2.5 sm:py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
                 reliabilityStatus.allRequiredReady
-                  ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399] hover:border-[#10B981]'
+                  ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC] hover:border-[#9333EA]'
                   : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#FBBF24] hover:bg-[#F59E0B]/25'
               }`}
             >
@@ -2424,16 +2480,16 @@ export default function App() {
               className={`cuyara-btn-interactive relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-all ${
                 releaseStatus?.hasUpdate
                   ? 'border-[#F59E0B]/75 bg-[#F59E0B]/15 text-[#FBBF24] hover:bg-[#F59E0B]/25'
-                  : 'border-[#1E293B] bg-[#131D2E] text-[#F1F5F9] hover:border-[#10B981]/60'
+                  : 'border-white/[0.08] bg-[#13121A] text-[#F8FAFC] hover:border-[#9333EA]/60'
               }`}
             >
               <BellRing
                 className={`h-4 w-4 ${
                   checkingUpdate
-                    ? 'animate-pulse text-[#22D3EE]'
+                    ? 'animate-pulse text-[#C084FC]'
                     : releaseStatus?.hasUpdate
                     ? 'text-[#FBBF24]'
-                    : 'text-[#10B981]'
+                    : 'text-[#C084FC]'
                 }`}
                 aria-hidden="true"
               />
@@ -2443,7 +2499,7 @@ export default function App() {
                   className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center"
                 >
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F59E0B] opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-[#0E1523] bg-[#F43F5E]" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-[#0D0D12] bg-[#F43F5E]" />
                 </span>
               )}
             </button>
@@ -2453,9 +2509,9 @@ export default function App() {
               onClick={() => setOnboardingOpen(true)}
               aria-label="Panduan Cepat Pengguna Baru"
               title="Panduan Cepat"
-              className="inline-flex h-9 w-9 md:h-auto md:w-auto md:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] md:px-2.5 md:py-1.5 text-xs font-medium text-[#F1F5F9] hover:border-[#10B981]/60 whitespace-nowrap"
+              className="inline-flex h-9 w-9 md:h-auto md:w-auto md:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] md:px-2.5 md:py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/60 whitespace-nowrap"
             >
-              <BookOpen className="h-4 w-4 md:h-3.5 md:w-3.5 text-[#10B981]" aria-hidden="true" />
+              <BookOpen className="h-4 w-4 md:h-3.5 md:w-3.5 text-[#C084FC]" aria-hidden="true" />
               <span className="hidden md:inline">{lang === 'id' ? 'Panduan' : 'Guide'}</span>
             </button>
 
@@ -2465,9 +2521,9 @@ export default function App() {
                 onClick={() => setAdminUsersOpen(true)}
                 aria-label="Kelola Akun Pengguna"
                 title="Kelola Akun Teman"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#10B981]/45 bg-[#10B981]/15 px-2.5 py-1.5 text-xs font-semibold text-[#34D399] hover:bg-[#10B981]/25 whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/15 px-2.5 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#9333EA]/25 whitespace-nowrap"
               >
-                <Users className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                <Users className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                 <span className="hidden sm:inline">{lang === 'id' ? 'Akun' : 'Users'}</span>
               </button>
             )}
@@ -2475,7 +2531,7 @@ export default function App() {
             {ownerSecurity?.isRemoteClient ? (
               <span
                 title={`Sesi Remote Internet (${ownerSecurity.remoteTransport || 'REMOTE_TUNNEL'})${ownerSecurity.remoteDeviceName ? ` · ${ownerSecurity.remoteDeviceName}` : ''}${ownerSecurity.remoteScope ? ` · ${ownerSecurity.remoteScope}` : ''}`}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#22D3EE] whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#C084FC] whitespace-nowrap"
               >
                 <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">
@@ -2488,7 +2544,7 @@ export default function App() {
             ) : ownerSecurity?.isLanClient ? (
               <span
                 title={`Sesi Local Web Dashboard (#DASBOR)${ownerSecurity.lanTokenLabel ? ` · ${ownerSecurity.lanTokenLabel}` : ''}`}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#34D399] whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#C084FC] whitespace-nowrap"
               >
                 <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">LAN #DASBOR</span>
@@ -2498,7 +2554,7 @@ export default function App() {
               ownerSecurity && (
                 <span
                   title="Sesi Host Lokal (127.0.0.1)"
-                  className="hidden md:inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[11px] font-mono font-semibold text-[#94A3B8] whitespace-nowrap"
+                  className="hidden md:inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[11px] font-mono font-semibold text-[#A1A1AA] whitespace-nowrap"
                 >
                   LOKAL
                 </span>
@@ -2514,7 +2570,7 @@ export default function App() {
                   onClick={() => void handleLockLocalOwner()}
                   aria-label="Kunci aplikasi CUYARA Core"
                   title="Kunci Aplikasi (PIN Owner Lokal)"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs font-medium text-[#94A3B8] hover:border-[#F59E0B]/60 hover:text-[#FBBF24] whitespace-nowrap"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs font-medium text-[#A1A1AA] hover:border-[#F59E0B]/60 hover:text-[#FBBF24] whitespace-nowrap"
                 >
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden lg:inline">{lang === 'id' ? 'Kunci' : 'Lock'}</span>
@@ -2527,7 +2583,7 @@ export default function App() {
                 onClick={() => void handleLogout()}
                 aria-label={`Keluar dari ${authUser.username}`}
                 title={`Masuk sebagai @${authUser.username} · Klik untuk Keluar`}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs font-medium text-[#94A3B8] hover:border-[#F43F5E]/60 hover:text-[#FB7185] whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs font-medium text-[#A1A1AA] hover:border-[#F43F5E]/60 hover:text-[#FB7185] whitespace-nowrap"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden lg:inline font-mono">@{authUser.username}</span>
@@ -2538,18 +2594,18 @@ export default function App() {
         </header>
 
         {/* Global Quick Bot Runtime Control Strip */}
-        <div className="border-b border-[#1E293B] bg-[#070B12]/95 px-4 py-4 sm:px-8 sm:py-3">
+        <div className="border-b border-white/[0.08] bg-[#030303]/95 px-4 py-4 sm:px-8 sm:py-3">
           <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-col gap-2 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2">
               {!info.isMock && botsSnapshot && botsSnapshot.bots.length > 0 && (
                 <>
-                  <label className="inline-flex w-full sm:w-auto items-center gap-2 text-[#94A3B8]">
-                    <Bot className="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0 text-[#10B981]" aria-hidden="true" />
+                  <label className="inline-flex w-full sm:w-auto items-center gap-2 text-[#A1A1AA]">
+                    <Bot className="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0 text-[#C084FC]" aria-hidden="true" />
                     <select
                       aria-label="Pilih Bot Aktif"
                       value={activeBotId}
                       onChange={(e) => void handleSelectActiveBot(e.target.value)}
-                      className="flex-1 sm:flex-none rounded-lg sm:rounded-md border border-[#1E293B] bg-[#0E1523] px-3 py-2 sm:px-2 sm:py-1 font-mono text-xs sm:text-[11px] font-semibold text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+                      className="flex-1 sm:flex-none rounded-lg sm:rounded-md border border-white/[0.08] bg-[#0D0D12] px-3 py-2 sm:px-2 sm:py-1 font-mono text-xs sm:text-[11px] font-semibold text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
                     >
                       {botsSnapshot.bots.map((b) => (
                         <option key={b.id} value={b.id}>
@@ -2558,19 +2614,19 @@ export default function App() {
                       ))}
                     </select>
                   </label>
-                  <span className="hidden sm:inline text-[#1E293B]">|</span>
+                  <span className="hidden sm:inline text-white/[0.14]">|</span>
                 </>
               )}
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-lg border border-[#1E293B]/70 bg-[#0E1523]/70 px-3 py-2 sm:contents sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
-                <span className="text-[#94A3B8]">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-lg border border-white/[0.056] bg-[#0D0D12]/70 px-3 py-2 sm:contents sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+                <span className="text-[#A1A1AA]">
                   {copy.dashboard.connectedNumberLabel}:{' '}
-                  <strong className="font-mono text-[#F1F5F9]">
+                  <strong className="font-mono text-[#F8FAFC]">
                     {info.connectedPhone
                       ? formatPhoneWithSensor(info.connectedPhone, config.sensorNomor)
                       : copy.dashboard.notConnected}
                   </strong>
                 </span>
-                <span className="hidden sm:inline text-[#1E293B]">|</span>
+                <span className="hidden sm:inline text-white/[0.14]">|</span>
                 {(() => {
                   const authDisplay = resolveAuthSessionDisplay({
                     info,
@@ -2578,7 +2634,7 @@ export default function App() {
                     language: lang,
                   });
                   return (
-                    <span className="text-[#94A3B8]">
+                    <span className="text-[#A1A1AA]">
                       {copy.dashboard.sessionStatusLabel}:{' '}
                       <strong className={authDisplay.toneClass}>{authDisplay.label}</strong>
                     </span>
@@ -2592,9 +2648,9 @@ export default function App() {
                 type="button"
                 disabled={isStartBotButtonDisabled(info, busy)}
                 onClick={() => void handleStart()}
-                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-[#10B981]/40 bg-[#10B981]/12 px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#34D399] hover:border-[#10B981] hover:bg-[#10B981]/20 disabled:opacity-45"
+                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-[#9333EA]/40 bg-[#9333EA]/12 px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#C084FC] hover:border-[#9333EA] hover:bg-[#9333EA]/20 disabled:opacity-45"
               >
-                <Play className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#34D399]" aria-hidden="true" />
+                <Play className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#C084FC]" aria-hidden="true" />
                 <span>{copy.controls.start}</span>
               </button>
 
@@ -2606,7 +2662,7 @@ export default function App() {
                     info.unifiedConnectionState !== 'SESSION_RESTORING')
                 }
                 onClick={requestStopWithConfirmation}
-                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#F1F5F9] hover:border-[#F43F5E]/60 disabled:opacity-45"
+                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#F8FAFC] hover:border-[#F43F5E]/60 disabled:opacity-45"
               >
                 <Square className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#FB7185]" aria-hidden="true" />
                 <span>{copy.controls.stop}</span>
@@ -2616,9 +2672,9 @@ export default function App() {
                 type="button"
                 disabled={busy}
                 onClick={() => void handleReconnect()}
-                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#F1F5F9] hover:border-[#06B6D4]/60 disabled:opacity-45"
+                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#F8FAFC] hover:border-[#A855F7]/60 disabled:opacity-45"
               >
-                <RotateCw className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#22D3EE]" aria-hidden="true" />
+                <RotateCw className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#C084FC]" aria-hidden="true" />
                 <span>{copy.controls.reconnect}</span>
               </button>
             </div>
@@ -2630,8 +2686,8 @@ export default function App() {
                 actionFeedback.tone === 'error'
                   ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
                   : actionFeedback.tone === 'success'
-                    ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
-                    : 'border-[#06B6D4]/45 bg-[#06B6D4]/10 text-[#22D3EE]'
+                    ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
+                    : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
               }`}
             >
               <span className="min-w-0 break-words">{actionFeedback.message}</span>
@@ -2666,7 +2722,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setUpdateModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#F59E0B]/60 bg-[#070B12]/70 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FBBF24] hover:bg-[#F59E0B]/20 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#F59E0B]/60 bg-[#030303]/70 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FBBF24] hover:bg-[#F59E0B]/20 whitespace-nowrap"
               >
                 <span>{lang === 'id' ? 'Download Update' : 'Download Update'}</span>
               </button>
@@ -2739,7 +2795,7 @@ export default function App() {
                       type="button"
                       disabled={retryingBackend}
                       onClick={() => void handleRetryBackendConnection()}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-current/45 bg-[#070B12]/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F1F5F9] hover:bg-[#131D2E] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-current/45 bg-[#030303]/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#13121A] disabled:opacity-50"
                     >
                       <RotateCw
                         className={`h-3 w-3 ${retryingBackend ? 'animate-spin' : ''}`}
@@ -2759,7 +2815,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleRestartLocalRuntime}
-                        className="rounded-md border border-current/45 bg-[#070B12]/70 px-2.5 py-1 font-mono text-[11px] font-semibold"
+                        className="rounded-md border border-current/45 bg-[#030303]/70 px-2.5 py-1 font-mono text-[11px] font-semibold"
                       >
                         Restart Runtime Lokal
                       </button>
@@ -2767,7 +2823,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleOpenSystemControlTab('recovery')}
-                        className="rounded-md border border-current/45 bg-[#070B12]/70 px-2.5 py-1 font-mono text-[11px] font-semibold"
+                        className="rounded-md border border-current/45 bg-[#030303]/70 px-2.5 py-1 font-mono text-[11px] font-semibold"
                       >
                         {lang === 'id' ? 'Pusat Pemulihan' : 'Recovery Center'}
                       </button>
@@ -2778,7 +2834,7 @@ export default function App() {
             );
           })()}
 
-        <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 pt-6 pb-24 sm:px-8 sm:pt-8 lg:pb-8">
           <ErrorBoundary
             resetKey={`${activeSection}:${activeBotId}:${navEpoch}`}
             title={
@@ -3187,6 +3243,53 @@ export default function App() {
             </Suspense>
           </ErrorBoundary>
         </main>
+
+        {/* Mobile One-Handed Bottom Navigation Dock */}
+        <nav
+          aria-label="Quick Mobile Navigation"
+          className="fixed bottom-0 inset-x-0 z-30 grid grid-cols-5 items-center border-t border-white/[0.08] lg-nav-glass pb-safe lg:hidden"
+        >
+          {(
+            [
+              { id: 'dashboard', label: lang === 'id' ? 'Home' : 'Home', icon: LayoutDashboard },
+              { id: 'bots', label: lang === 'id' ? 'Bots' : 'Bots', icon: Bot },
+              { id: 'pairing', label: lang === 'id' ? 'Pair' : 'Pair', icon: QrCode },
+              { id: 'logs', label: lang === 'id' ? 'Log' : 'Logs', icon: ScrollText },
+            ] as const
+          ).map((dockItem) => {
+            const DockIcon = dockItem.icon;
+            const active = activeSection === dockItem.id;
+            return (
+              <button
+                key={dockItem.id}
+                type="button"
+                onClick={() => navigateToSection(dockItem.id)}
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium transition-colors ${
+                  active ? 'text-[#C084FC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-10 items-center justify-center rounded-lg transition-colors ${
+                    active ? 'bg-[#9333EA]/20 border border-[#A855F7]/35' : 'border border-transparent'
+                  }`}
+                >
+                  <DockIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+                </span>
+                <span className="truncate">{dockItem.label}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(true)}
+            className="flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium text-[#A1A1AA] hover:text-[#F8FAFC]"
+          >
+            <span className="flex h-7 w-10 items-center justify-center rounded-lg border border-transparent">
+              <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
+            </span>
+            <span className="truncate">{lang === 'id' ? 'Menu' : 'Menu'}</span>
+          </button>
+        </nav>
       </div>
     </div>
   );

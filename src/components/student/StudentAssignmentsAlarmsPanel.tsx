@@ -53,11 +53,11 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {/* Native Android Exact Alarm Capabilities Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 text-xs">
         <div className="flex items-start gap-2.5">
-          <Bell className="h-4 w-4 text-[#10B981] mt-0.5 shrink-0" />
+          <Bell className="h-4 w-4 text-[#C084FC] mt-0.5 shrink-0" />
           <div className="space-y-0.5">
-            <p className="font-semibold text-[#F1F5F9]">
+            <p className="font-semibold text-[#F8FAFC]">
               {alarmCaps.isNativeAndroid
                 ? isId
                   ? 'Sinkronisasi Alarm Native Android (Boot-Safe)'
@@ -66,14 +66,14 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                   ? 'Pengingat Jadwal & Deadline (Web Preview / Browser Fallback)'
                   : 'Schedule & Deadline Reminders (Web Preview Fallback)'}
             </p>
-            <p className="text-[#94A3B8]">
+            <p className="text-[#A1A1AA]">
               {isId ? 'Alarm aktif terjadwal:' : 'Active scheduled alarms:'}{' '}
-              <strong className="text-[#3DD68C]">{snapshot.activeAlarms.length}</strong>
+              <strong className="text-[#C084FC]">{snapshot.activeAlarms.length}</strong>
               {alarmCaps.isNativeAndroid && (
                 <>
                   {' '}
                   · Exact Alarm:{' '}
-                  <strong className={alarmCaps.canScheduleExactAlarms ? 'text-[#3DD68C]' : 'text-[#FBBF24]'}>
+                  <strong className={alarmCaps.canScheduleExactAlarms ? 'text-[#C084FC]' : 'text-[#FBBF24]'}>
                     {alarmCaps.canScheduleExactAlarms ? 'ALLOWED' : 'INEXACT FALLBACK'}
                   </strong>
                 </>
@@ -87,7 +87,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
             type="button"
             disabled={busy}
             onClick={() => void onTestAlarmSync()}
-            className="rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-1.5 font-semibold text-[#F1F5F9] hover:border-[#10B981]/60"
+            className="rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60"
           >
             {isId ? 'Sinkronkan Alarm Sekarang' : 'Sync Alarms Now'}
           </button>
@@ -106,9 +106,9 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Form */}
-        <div className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 text-xs lg:col-span-5">
-          <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F1F5F9]">
-            <Plus className="h-4 w-4 text-[#10B981]" />
+        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 text-xs lg:col-span-5">
+          <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F8FAFC]">
+            <Plus className="h-4 w-4 text-[#C084FC]" />
             <span>{isId ? 'Tambah Tugas & Deadline' : 'Add Assignment & Deadline'}</span>
           </h3>
           <input
@@ -116,34 +116,34 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={isId ? 'Judul tugas / proyek' : 'Assignment title'}
-            className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
           />
           <input
             type="text"
             value={course}
             onChange={(e) => setCourse(e.target.value)}
             placeholder={isId ? 'Mata kuliah' : 'Course'}
-            className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
           />
           <div className="grid grid-cols-2 gap-2">
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-[#F1F5F9]"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-[#F8FAFC]"
             />
             <input
               type="time"
               value={dueTime}
               onChange={(e) => setDueTime(e.target.value)}
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-[#F1F5F9]"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-[#F8FAFC]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-[#F1F5F9]"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-[#F8FAFC]"
             >
               <option value="LOW">LOW</option>
               <option value="MEDIUM">MEDIUM</option>
@@ -153,7 +153,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
             <select
               value={reminderMin}
               onChange={(e) => setReminderMin(Number(e.target.value))}
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-[#F1F5F9]"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-[#F8FAFC]"
             >
               <option value={15}>Alarm -15 mnt</option>
               <option value={30}>Alarm -30 mnt</option>
@@ -162,12 +162,12 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
               <option value={1440}>Alarm -1 hari</option>
             </select>
           </div>
-          <label className="flex items-center gap-2 text-[#94A3B8] cursor-pointer">
+          <label className="flex items-center gap-2 text-[#A1A1AA] cursor-pointer">
             <input
               type="checkbox"
               checked={reminderEnabled}
               onChange={(e) => setReminderEnabled(e.target.checked)}
-              className="accent-[#10B981]"
+              className="accent-[#9333EA]"
             />
             <span>{isId ? 'Aktifkan Alarm / Notifikasi Pengingat' : 'Enable Reminder Alarm'}</span>
           </label>
@@ -176,14 +176,14 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
             value={attachRef}
             onChange={(e) => setAttachRef(e.target.value)}
             placeholder={isId ? 'Referensi / Link lampiran (opsional)' : 'Attachment ref / link (optional)'}
-            className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
           />
           <textarea
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder={isId ? 'Detail / instruksi tugas...' : 'Assignment notes...'}
-            className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
           />
           <button
             type="button"
@@ -205,16 +205,16 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
               setDescription('');
               setAttachRef('');
             }}
-            className="w-full rounded-lg bg-[#10B981] py-2.5 font-bold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+            className="w-full rounded-lg bg-[#9333EA] py-2.5 font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
           >
             {isId ? 'Simpan Tugas & Jadwalkan Alarm' : 'Save Assignment & Schedule Alarm'}
           </button>
         </div>
 
         {/* Assignment List */}
-        <div className="space-y-4 rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-7">
+        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F1F5F9]">
+            <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F8FAFC]">
               <Clock className="h-4 w-4 text-[#FBBF24]" />
               <span>{isId ? `Daftar Tugas (${filtered.length})` : `Assignments (${filtered.length})`}</span>
             </h3>
@@ -225,7 +225,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                   type="button"
                   onClick={() => setFilter(f)}
                   className={`rounded px-2 py-1 font-semibold ${
-                    filter === f ? 'bg-[#10B981] text-[#052E16]' : 'bg-[#070B12] text-[#94A3B8]'
+                    filter === f ? 'bg-[#9333EA] text-[#F8FAFC]' : 'bg-[#030303] text-[#A1A1AA]'
                   }`}
                 >
                   {f}
@@ -235,7 +235,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-[#1E293B] p-6 text-center text-xs text-[#94A3B8]">
+            <p className="rounded-lg border border-dashed border-white/[0.08] p-6 text-center text-xs text-[#A1A1AA]">
               {isId ? 'Tidak ada tugas dalam filter ini.' : 'No assignments match this filter.'}
             </p>
           ) : (
@@ -248,7 +248,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                     className={`rounded-xl border p-3.5 text-xs ${
                       isOverdue
                         ? 'border-[#FB7185]/45 bg-[#FB7185]/5'
-                        : 'border-[#1E293B] bg-[#070B12]'
+                        : 'border-white/[0.08] bg-[#030303]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -256,12 +256,12 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             className={`font-semibold ${
-                              a.status === 'DONE' ? 'line-through text-[#94A3B8]' : 'text-[#F1F5F9]'
+                              a.status === 'DONE' ? 'line-through text-[#A1A1AA]' : 'text-[#F8FAFC]'
                             }`}
                           >
                             {a.title}
                           </span>
-                          <span className="rounded border border-[#1E293B] bg-[#131D2E] px-1.5 py-0.5 font-mono text-[10px] text-[#10B981]">
+                          <span className="rounded border border-white/[0.08] bg-[#13121A] px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
                             {a.priority}
                           </span>
                           {isOverdue && (
@@ -270,16 +270,16 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                             </span>
                           )}
                         </div>
-                        <p className="text-[#94A3B8]">
+                        <p className="text-[#A1A1AA]">
                           {a.course || '-'} ·{' '}
                           {a.dueDateYmd ? `${a.dueDateYmd} ${a.dueTimeHhMm}` : 'Tanpa deadline'}
                           {a.reminderEnabled && a.dueDateYmd
                             ? ` · 🔔 -${a.reminderMinutesBefore}m`
                             : ''}
                         </p>
-                        {a.description && <p className="text-[#94A3B8]/85">{a.description}</p>}
+                        {a.description && <p className="text-[#A1A1AA]/85">{a.description}</p>}
                         {a.attachmentRefs.length > 0 && (
-                          <p className="font-mono text-[11px] text-[#3DD68C]">
+                          <p className="font-mono text-[11px] text-[#C084FC]">
                             Ref: {a.attachmentRefs.join(', ')}
                           </p>
                         )}
@@ -296,7 +296,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                               status: e.target.value as TaskStatus,
                             })
                           }
-                          className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-[11px] text-[#F1F5F9]"
+                          className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[11px] text-[#F8FAFC]"
                         >
                           <option value="TODO">TODO</option>
                           <option value="IN_PROGRESS">PROGRESS</option>
@@ -305,7 +305,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                         <button
                           type="button"
                           onClick={() => void onDeleteAssignment(a.id)}
-                          className="p-1.5 text-[#94A3B8] hover:text-[#FB7185]"
+                          className="p-1.5 text-[#A1A1AA] hover:text-[#FB7185]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

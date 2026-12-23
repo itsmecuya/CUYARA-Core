@@ -154,15 +154,15 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                 onClick={() => onUpdatePreferences({ experienceMode: opt.mode })}
                 className={`text-left rounded-xl border p-4 transition-colors ${
                   active
-                    ? 'border-[#10B981]/60 bg-[#10B981]/10'
-                    : 'border-[#1E293B] bg-[#070B12]/70 hover:border-[#334155]'
+                    ? 'border-[#9333EA]/60 bg-[#9333EA]/10'
+                    : 'border-white/[0.08] bg-[#030303]/70 hover:border-white/[0.14]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-[#F1F5F9]">{opt.title}</span>
+                  <span className="text-sm font-semibold text-[#F8FAFC]">{opt.title}</span>
                   {active ? <CoreStatusTag tone="emerald" label="Aktif" /> : null}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">{opt.desc}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">{opt.desc}</p>
               </button>
             );
           })}
@@ -224,20 +224,20 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
             return (
               <label
                 key={item.key}
-                className="flex items-start gap-3 rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-3.5 cursor-pointer hover:border-[#334155]"
+                className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#030303]/70 p-3.5 cursor-pointer hover:border-white/[0.14]"
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={(e) => onUpdatePreferences({ [item.key]: e.target.checked })}
-                  className="mt-1 accent-[#10B981]"
+                  className="mt-1 accent-[#9333EA]"
                 />
                 <span className="min-w-0 space-y-0.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F1F5F9]">
-                    <Icon className="h-3.5 w-3.5 text-[#06B6D4] shrink-0" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F8FAFC]">
+                    <Icon className="h-3.5 w-3.5 text-[#A855F7] shrink-0" />
                     <span>{item.label}</span>
                   </span>
-                  <span className="block text-[11px] leading-snug text-[#94A3B8]">{item.desc}</span>
+                  <span className="block text-[11px] leading-snug text-[#A1A1AA]">{item.desc}</span>
                 </span>
               </label>
             );
@@ -248,7 +248,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           <div>
             <label
               htmlFor="cuyara-pref-log-retention"
-              className="mb-1 block text-xs font-medium text-[#94A3B8]"
+              className="mb-1 block text-xs font-medium text-[#A1A1AA]"
             >
               {isId ? 'Batas Tampilan Log di UI' : 'UI Log Retention Limit'}
             </label>
@@ -260,7 +260,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   logRetentionLimit: Number(e.target.value) as 100 | 250 | 500,
                 })
               }
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
             >
               <option value={100}>100 entri terbaru (Ringan)</option>
               <option value={250}>250 entri terbaru (Standar)</option>
@@ -270,7 +270,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           <div>
             <label
               htmlFor="cuyara-pref-drawer-tab"
-              className="mb-1 block text-xs font-medium text-[#94A3B8]"
+              className="mb-1 block text-xs font-medium text-[#A1A1AA]"
             >
               {isId ? 'Tab Bawaan Technical Drawer' : 'Default Technical Drawer Tab'}
             </label>
@@ -282,7 +282,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   technicalDrawerDefaultTab: e.target.value as TechnicalDrawerTab,
                 })
               }
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
             >
               <option value="runtime">Node Runtime</option>
               <option value="whatsapp">WhatsApp Transport</option>
@@ -310,7 +310,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#94A3B8]">
+            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
               {isId ? 'Bahasa' : 'Language'}
             </label>
             <select
@@ -318,7 +318,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               onChange={(e) =>
                 void applyBackendPatch({ language: e.target.value as BotLanguage })
               }
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
             >
               <option value="id">Bahasa Indonesia</option>
               <option value="en">English</option>
@@ -326,7 +326,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#94A3B8]">
+            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
               {isId ? 'Mode Baterai & Thermal' : 'Battery & Thermal Mode'}
             </label>
             <select
@@ -334,7 +334,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               onChange={(e) =>
                 void applyBackendPatch({ batteryMode: e.target.value as BatteryMode })
               }
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
             >
               <option value="BATTERY_SAVER">Battery Saver (Hemat)</option>
               <option value="BALANCED">Balanced (Rekomendasi)</option>
@@ -343,7 +343,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#94A3B8]">
+            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
               {isId ? 'Mode Akses Perintah' : 'Command Access Mode'}
             </label>
             <select
@@ -351,7 +351,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               onChange={(e) =>
                 void applyBackendPatch({ accessMode: e.target.value as BotAccessMode })
               }
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
             >
               <option value="SELF">SELF (Owner Saja)</option>
               <option value="PUBLIC">PUBLIC (Semua Chat)</option>
@@ -359,7 +359,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#94A3B8]">
+            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
               {isId ? 'Pemicu Command' : 'Command Trigger'}
             </label>
             <select
@@ -369,7 +369,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   commandTriggerMode: e.target.value as CommandTriggerMode,
                 })
               }
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
             >
               <option value="PREFIX_OPTIONAL">
                 {isId ? 'Prefix Opsional (#menu / menu)' : 'Prefix Optional (#menu / menu)'}
@@ -405,9 +405,9 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
 
           <form onSubmit={(e) => void handleSaveReconnectTargets(e)} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-2.5 rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-4">
+              <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-[#030303]/70 p-4">
                 <label className="flex items-center justify-between gap-2 cursor-pointer">
-                  <span className="text-xs font-semibold text-[#F1F5F9]">
+                  <span className="text-xs font-semibold text-[#F8FAFC]">
                     {isId ? 'Aktifkan Notifikasi Owner' : 'Notify Owner'}
                   </span>
                   <input
@@ -418,13 +418,13 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                         reconnectNotifyOwnerEnabled: e.target.checked,
                       })
                     }
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                 </label>
                 <div>
                   <label
                     htmlFor="cuyara-reconnect-owner-number"
-                    className="mb-1 block text-[11px] font-medium text-[#94A3B8]"
+                    className="mb-1 block text-[11px] font-medium text-[#A1A1AA]"
                   >
                     {isId
                       ? 'Nomor WhatsApp Owner (kosong = nomor bot / tujuan penerusan)'
@@ -437,14 +437,14 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                     value={ownerNotifyNumberDraft}
                     onChange={(e) => setOwnerNotifyNumberDraft(e.target.value)}
                     placeholder="628xxxxxxxxxx"
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 font-mono text-xs text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-mono text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#9333EA] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="space-y-2.5 rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-4">
+              <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-[#030303]/70 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#F1F5F9]">
+                  <span className="text-xs font-semibold text-[#F8FAFC]">
                     {isId ? 'Nomor Owner Tambahan (Opsional)' : 'Additional Owner Numbers (Optional)'}
                   </span>
                   <CoreStatusTag
@@ -461,7 +461,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                 <div>
                   <label
                     htmlFor="cuyara-reconnect-additional-owners"
-                    className="mb-1 block text-[11px] font-medium text-[#94A3B8]"
+                    className="mb-1 block text-[11px] font-medium text-[#A1A1AA]"
                   >
                     {isId
                       ? 'Pisahkan dengan koma/spasi (maks. 10 nomor WhatsApp milik Anda)'
@@ -473,15 +473,15 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                     value={additionalOwnersDraft}
                     onChange={(e) => setAdditionalOwnersDraft(e.target.value)}
                     placeholder="62812xxxxxxxx, 62857xxxxxxxx"
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 font-mono text-xs text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#10B981] focus:outline-none"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-mono text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#9333EA] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12]/70 p-4 space-y-2.5">
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303]/70 p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#F1F5F9]">
+                <span className="text-xs font-semibold text-[#F8FAFC]">
                   {isId
                     ? 'Kebijakan Lokasi Wajib Perangkat (Aktif Default · On-Demand)'
                     : 'Mandatory Device Location Policy (Active Default · On-Demand)'}
@@ -491,14 +491,14 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   label={isId ? 'WAJIB AKTIF' : 'MANDATORY ON'}
                 />
               </div>
-              <p className="text-[11px] leading-relaxed text-[#94A3B8]">
+              <p className="text-[11px] leading-relaxed text-[#A1A1AA]">
                 {isId
                   ? 'Lokasi perangkat aktif secara wajib untuk notifikasi teknis developer saat aktivasi/rekoneksi (tanpa pelacakan latar belakang). Bila izin lokasi dicabut atau GPS mati, dashboard akan mengunci/menampilkan status jujur tanpa mengarang koordinat.'
                   : 'Device location is required by default for developer technical activation/reconnect notices (strictly on-demand, no background tracking). If location permission is missing/revoked or GPS is off, honest status is enforced without fabricating coordinates.'}
               </p>
 
-              <div className="border-t border-[#1E293B] pt-2.5 text-[11px] leading-relaxed text-[#94A3B8]">
-                <span className="font-semibold text-[#CBD5E1]">
+              <div className="border-t border-white/[0.08] pt-2.5 text-[11px] leading-relaxed text-[#A1A1AA]">
+                <span className="font-semibold text-[#E4E4E7]">
                   {isId
                     ? 'Transparansi Notifikasi Teknis Pengembang (SECURITY.md): '
                     : 'Developer Technical Notification Disclosure (SECURITY.md): '}
@@ -541,24 +541,24 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
       <CoreCard>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#F1F5F9]">
-              <FolderLock className="h-4 w-4 text-[#10B981] shrink-0" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+              <FolderLock className="h-4 w-4 text-[#C084FC] shrink-0" />
               <span>
                 {isId
                   ? 'Isolasi Penyimpanan & Identitas CUYARA Core'
                   : 'CUYARA Core Storage Isolation & Identity'}
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-[#94A3B8]">
-              Package <span className="font-mono text-[#F1F5F9]">com.cuyara.core</span> menyimpan seluruh konfigurasi, database, cache, dan sesi WhatsApp di direktori terisolasi (
-              <span className="font-mono text-[#22D3EE]">core_bot/ · core_data/ · core_downloads/</span>
+            <p className="text-xs leading-relaxed text-[#A1A1AA]">
+              Package <span className="font-mono text-[#F8FAFC]">com.cuyara.core</span> menyimpan seluruh konfigurasi, database, cache, dan sesi WhatsApp di direktori terisolasi (
+              <span className="font-mono text-[#C084FC]">core_bot/ · core_data/ · core_downloads/</span>
               ) sehingga aman berdampingan dengan CUYARA Lite tanpa konflik.
             </p>
           </div>
           <CoreStatusTag tone="emerald" label="Isolated Storage" />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-[#1E293B] pt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-white/[0.08] pt-4">
           <CoreActionButton
             variant="primary"
             onClick={onOpenMigrationTab}

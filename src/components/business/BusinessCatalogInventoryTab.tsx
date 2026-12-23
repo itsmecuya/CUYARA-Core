@@ -395,7 +395,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1E293B] bg-[#0E1523] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-3">
         <div className="flex flex-wrap gap-1.5">
           {(
             [
@@ -411,8 +411,8 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
               onClick={() => setSubTab(t.id)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
                 subTab === t.id
-                  ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                  : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                  ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                  : 'border-white/[0.08] bg-[#13121A] text-slate-300'
               }`}
             >
               {t.label}
@@ -423,9 +423,9 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
         <button
           type="button"
           onClick={handleExportProductsCsv}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-1.5 text-xs text-slate-200 hover:border-[#06B6D4]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 hover:border-[#A855F7]"
         >
-          <Download className="h-3.5 w-3.5 text-[#06B6D4]" /> Export CSV Produk
+          <Download className="h-3.5 w-3.5 text-[#A855F7]" /> Export CSV Produk
         </button>
       </div>
 
@@ -434,7 +434,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
           {/* Product Editor */}
           <form
             onSubmit={handleSaveProduct}
-            className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-5"
+            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-5"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-white">
@@ -458,26 +458,26 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nama produk *"
-                className="col-span-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="col-span-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="text"
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
                 placeholder="SKU (otomatis jika kosong)"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="text"
                 value={barcode}
                 onChange={(e) => setBarcode(e.target.value)}
                 placeholder="Barcode (opsional)"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               >
                 {storeCategories.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -493,7 +493,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
                 placeholder="Satuan (pcs/box/kg)"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <div>
                 <label className="mb-1 block text-[11px] text-slate-400">Harga Modal / HPP (Rp)</label>
@@ -502,7 +502,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   min={0}
                   value={costPrice}
                   onChange={(e) => setCostPrice(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
                 />
               </div>
               <div>
@@ -513,7 +513,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   required
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
                 />
               </div>
               <div>
@@ -523,7 +523,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   min={0}
                   value={wholesalePrice}
                   onChange={(e) => setWholesalePrice(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
                 />
               </div>
               <div>
@@ -533,7 +533,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   min={1}
                   value={wholesaleMinQty}
                   onChange={(e) => setWholesaleMinQty(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
                 />
               </div>
               <div>
@@ -542,7 +542,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   type="number"
                   value={stock}
                   onChange={(e) => setStock(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
                 />
               </div>
               <div>
@@ -552,13 +552,13 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   min={0}
                   value={lowStockThreshold}
                   onChange={(e) => setLowStockThreshold(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
                 />
               </div>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as StoreProductStatus)}
-                className="col-span-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="col-span-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               >
                 <option value="ACTIVE">ACTIVE (Tampil di Katalog & POS)</option>
                 <option value="DRAFT">DRAFT (Disembunyikan)</option>
@@ -569,12 +569,12 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Deskripsi produk..."
-                className="col-span-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="col-span-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
             </div>
 
             {/* Variants */}
-            <div className="space-y-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] p-2.5">
+            <div className="space-y-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] p-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-medium text-slate-300">
                   Varian Produk ({variants.length})
@@ -584,7 +584,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   onClick={() =>
                     setVariants((v) => [...v, { name: `Varian ${v.length + 1}`, priceDelta: 0 }])
                   }
-                  className="text-[11px] text-[#34D399] hover:underline"
+                  className="text-[11px] text-[#C084FC] hover:underline"
                 >
                   + Tambah Varian
                 </button>
@@ -600,7 +600,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                       )
                     }
                     placeholder="Nama varian"
-                    className="col-span-6 rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-xs text-white"
+                    className="col-span-6 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-xs text-white"
                   />
                   <input
                     type="number"
@@ -613,7 +613,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                       )
                     }
                     placeholder="+/- Rp"
-                    className="col-span-4 rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-xs text-white"
+                    className="col-span-4 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-xs text-white"
                   />
                   <button
                     type="button"
@@ -627,7 +627,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-1.5 text-xs text-slate-300 hover:border-[#10B981]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-300 hover:border-[#9333EA]">
                 <Upload className="h-3.5 w-3.5" />
                 {imageBase64 ? 'Gambar Dipilih' : 'Upload Foto'}
                 <input
@@ -647,7 +647,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
               <button
                 type="submit"
                 disabled={busy || !canWriteProduct}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] hover:bg-[#34D399] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] hover:bg-[#A855F7] disabled:opacity-40"
               >
                 <Plus className="h-3.5 w-3.5" />
                 {editingId ? 'Simpan Perubahan' : 'Simpan Produk'}
@@ -657,10 +657,10 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
 
           {/* Product List & CSV Import */}
           <div className="space-y-3 lg:col-span-7">
-            <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Package className="h-4 w-4 text-[#10B981]" />
+                  <Package className="h-4 w-4 text-[#C084FC]" />
                   Daftar Produk ({filteredProducts.length})
                 </h3>
                 <div className="relative">
@@ -670,13 +670,13 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Filter produk..."
-                    className="rounded-lg border border-[#1E293B] bg-[#070B12] py-1.5 pl-8 pr-3 text-xs text-white"
+                    className="rounded-lg border border-white/[0.08] bg-[#030303] py-1.5 pl-8 pr-3 text-xs text-white"
                   />
                 </div>
               </div>
 
               {filteredProducts.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-[#1E293B] p-6 text-center text-xs text-slate-400">
+                <div className="rounded-lg border border-dashed border-white/[0.08] p-6 text-center text-xs text-slate-400">
                   Belum ada produk di toko ini.
                 </div>
               ) : (
@@ -686,7 +686,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                     return (
                       <div
                         key={p.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1E293B] bg-[#131D2E] p-3 text-xs"
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#13121A] p-3 text-xs"
                       >
                         <div className="flex items-center gap-3">
                           {p.imageFileName && (
@@ -695,7 +695,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                                 `/api/bot/store/media/${encodeURIComponent(p.imageFileName)}`
                               )}
                               alt={p.name}
-                              className="h-11 w-11 rounded-lg border border-[#1E293B] object-cover"
+                              className="h-11 w-11 rounded-lg border border-white/[0.08] object-cover"
                             />
                           )}
                           <div>
@@ -721,7 +721,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                             <button
                               type="button"
                               onClick={() => loadProductToEdit(p)}
-                              className="rounded border border-[#1E293B] bg-[#070B12] p-1.5 text-slate-300 hover:text-white"
+                              className="rounded border border-white/[0.08] bg-[#030303] p-1.5 text-slate-300 hover:text-white"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                             </button>
@@ -742,7 +742,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
             </div>
 
             {canWriteProduct && (
-              <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
                 <h4 className="mb-1 text-xs font-semibold text-white">Impor Massal CSV Produk</h4>
                 <p className="mb-2 text-[11px] text-slate-400">
                   Format: sku,name,category,unit,costPrice,price,wholesalePrice,wholesaleMinQty,stock
@@ -752,14 +752,14 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   value={csvImportText}
                   onChange={(e) => setCsvImportText(e.target.value)}
                   placeholder="SKU-01,Kopi Arabika 250g,Minuman,pcs,35000,65000,52000,5,30"
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-2 font-mono text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2 font-mono text-xs text-white"
                 />
                 <div className="mt-2 flex justify-end">
                   <button
                     type="button"
                     disabled={busy || !csvImportText.trim()}
                     onClick={handleImportCsv}
-                    className="rounded-lg border border-[#06B6D4]/40 bg-[#06B6D4]/15 px-3 py-1.5 text-xs font-semibold text-[#06B6D4] disabled:opacity-40"
+                    className="rounded-lg border border-[#A855F7]/40 bg-[#A855F7]/15 px-3 py-1.5 text-xs font-semibold text-[#A855F7] disabled:opacity-40"
                   >
                     Jalankan Impor CSV
                   </button>
@@ -774,7 +774,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <form
             onSubmit={handleSaveCategory}
-            className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4"
+            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
           >
             <h3 className="text-sm font-semibold text-white">Tambah Kategori Baru</h3>
             <input
@@ -783,25 +783,25 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
               placeholder="Nama kategori *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
               value={catDesc}
               onChange={(e) => setCatDesc(e.target.value)}
               placeholder="Deskripsi singkat"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <button
               type="submit"
               disabled={busy || !canWriteProduct}
-              className="rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+              className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
             >
               Simpan Kategori
             </button>
           </form>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+          <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
             <h3 className="mb-3 text-sm font-semibold text-white">
               Kategori {activeStore?.name} ({storeCategories.length})
             </h3>
@@ -809,7 +809,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
               {storeCategories.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-white">{c.name}</div>
@@ -851,13 +851,13 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
             {/* Stock In / Out / Adjustment */}
             <form
               onSubmit={handleRecordMovement}
-              className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4"
+              className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
             >
               <h3 className="text-sm font-semibold text-white">Catat Mutasi Stok</h3>
               <select
                 value={movProductId}
                 onChange={(e) => setMovProductId(e.target.value)}
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               >
                 {storeProducts.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -871,7 +871,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   onChange={(e) =>
                     setMovType(e.target.value as 'STOCK_IN' | 'STOCK_OUT' | 'ADJUSTMENT')
                   }
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 >
                   <option value="STOCK_IN">STOCK_IN (Tambah Stok)</option>
                   <option value="STOCK_OUT">STOCK_OUT (Kurangi Stok)</option>
@@ -882,7 +882,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   value={movQty}
                   onChange={(e) => setMovQty(e.target.value)}
                   placeholder="Jumlah"
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 />
               </div>
               <input
@@ -891,12 +891,12 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 value={movReason}
                 onChange={(e) => setMovReason(e.target.value)}
                 placeholder="Alasan mutasi stok *"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <button
                 type="submit"
                 disabled={busy || !canWriteInv || storeProducts.length === 0}
-                className="rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+                className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
               >
                 Catat Mutasi Stok
               </button>
@@ -905,16 +905,16 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
             {/* Cross-store Stock Transfer */}
             <form
               onSubmit={handleTransferStock}
-              className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4"
+              className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
             >
               <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <ArrowLeftRight className="h-4 w-4 text-[#06B6D4]" />
+                <ArrowLeftRight className="h-4 w-4 text-[#A855F7]" />
                 Transfer Stok Antar Cabang
               </h3>
               <select
                 value={trfToStoreId}
                 onChange={(e) => setTrfToStoreId(e.target.value)}
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               >
                 <option value="">-- Pilih Toko Tujuan --</option>
                 {snapshot.stores
@@ -929,7 +929,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 <select
                   value={trfProductId}
                   onChange={(e) => setTrfProductId(e.target.value)}
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 >
                   {storeProducts.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -943,7 +943,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                   value={trfQty}
                   onChange={(e) => setTrfQty(e.target.value)}
                   placeholder="Qty"
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 />
               </div>
               <input
@@ -951,19 +951,19 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 value={trfReason}
                 onChange={(e) => setTrfReason(e.target.value)}
                 placeholder="Catatan transfer"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <button
                 type="submit"
                 disabled={busy || !canTransfer || snapshot.stores.length < 2}
-                className="rounded-lg bg-[#06B6D4] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+                className="rounded-lg bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
               >
                 Kirim Transfer Stok
               </button>
             </form>
           </div>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+          <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
             <h3 className="mb-3 text-sm font-semibold text-white">
               Riwayat Pergerakan Stok ({storeMovements.length})
             </h3>
@@ -971,7 +971,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
               {storeMovements.slice(0, 40).map((m) => (
                 <div
                   key={m.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
                 >
                   <div>
                     <span className="font-semibold text-white">{m.productName}</span>{' '}
@@ -1004,10 +1004,10 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <form
             onSubmit={handleSaveSupplier}
-            className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4"
+            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
           >
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Truck className="h-4 w-4 text-[#10B981]" />
+              <Truck className="h-4 w-4 text-[#C084FC]" />
               Tambah Supplier
             </h3>
             <input
@@ -1016,35 +1016,35 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
               value={supName}
               onChange={(e) => setSupName(e.target.value)}
               placeholder="Nama supplier *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
               value={supPhone}
               onChange={(e) => setSupPhone(e.target.value)}
               placeholder="No WhatsApp supplier"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
               value={supAddress}
               onChange={(e) => setSupAddress(e.target.value)}
               placeholder="Alamat / catatan"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <button
               type="submit"
               disabled={busy || !canWriteInv}
-              className="rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+              className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
             >
               Simpan Supplier
             </button>
 
-            <div className="space-y-1.5 border-t border-[#1E293B] pt-3">
+            <div className="space-y-1.5 border-t border-white/[0.08] pt-3">
               {storeSuppliers.map((s) => (
                 <div
                   key={s.id}
-                  className="flex justify-between rounded border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs"
+                  className="flex justify-between rounded border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs"
                 >
                   <span className="font-medium text-white">{s.name}</span>
                   <span className="text-slate-400">{s.phone}</span>
@@ -1055,13 +1055,13 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
 
           <form
             onSubmit={handleRecordPurchase}
-            className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4"
+            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
           >
             <h3 className="text-sm font-semibold text-white">Catat Pembelian Stok (Purchase In)</h3>
             <select
               value={purSupplierId}
               onChange={(e) => setPurSupplierId(e.target.value)}
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             >
               <option value="">Supplier Umum</option>
               {storeSuppliers.map((s) => (
@@ -1073,7 +1073,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
             <select
               value={purProductId}
               onChange={(e) => setPurProductId(e.target.value)}
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             >
               {storeProducts.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -1088,7 +1088,7 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 value={purQty}
                 onChange={(e) => setPurQty(e.target.value)}
                 placeholder="Qty beli"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="number"
@@ -1096,28 +1096,28 @@ export const BusinessCatalogInventoryTab: React.FC<BusinessCatalogInventoryTabPr
                 value={purUnitCost}
                 onChange={(e) => setPurUnitCost(e.target.value)}
                 placeholder="Harga beli/unit (HPP baru)"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
             </div>
             <button
               type="submit"
               disabled={busy || !canWriteInv || storeProducts.length === 0}
-              className="rounded-lg bg-[#06B6D4] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+              className="rounded-lg bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
             >
               Simpan Pembelian & Tambah Stok
             </button>
 
-            <div className="max-h-48 space-y-1.5 overflow-y-auto border-t border-[#1E293B] pt-3">
+            <div className="max-h-48 space-y-1.5 overflow-y-auto border-t border-white/[0.08] pt-3">
               {storePurchases.map((po) => (
                 <div
                   key={po.id}
-                  className="flex justify-between rounded border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs"
+                  className="flex justify-between rounded border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs"
                 >
                   <div>
                     <span className="font-semibold text-white">{po.purchaseCode}</span> ·{' '}
                     {po.supplierName}
                   </div>
-                  <span className="font-semibold text-[#34D399]">{formatRp(po.totalCost)}</span>
+                  <span className="font-semibold text-[#C084FC]">{formatRp(po.totalCost)}</span>
                 </div>
               ))}
             </div>

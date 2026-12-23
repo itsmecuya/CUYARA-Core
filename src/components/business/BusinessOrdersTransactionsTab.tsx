@@ -237,15 +237,15 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1E293B] bg-[#0E1523] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-3">
         <div className="flex gap-1.5">
           <button
             type="button"
             onClick={() => setSubTab('orders')}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               subTab === 'orders'
-                ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                : 'border-white/[0.08] bg-[#13121A] text-slate-300'
             }`}
           >
             Pesanan ({storeOrders.length})
@@ -255,8 +255,8 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
             onClick={() => setSubTab('transactions')}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               subTab === 'transactions'
-                ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                : 'border-white/[0.08] bg-[#13121A] text-slate-300'
             }`}
           >
             Pembayaran & Refund ({storeTransactions.length})
@@ -268,7 +268,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
             <select
               value={channelFilter}
               onChange={(e) => setChannelFilter(e.target.value as 'ALL' | BusinessOrderChannel)}
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs text-white"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
             >
               <option value="ALL">Semua Kanal</option>
               <option value="POS">POS</option>
@@ -281,7 +281,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'ALL' | BusinessOrderWorkflowStatus)
               }
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs text-white"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
             >
               <option value="ALL">Semua Status</option>
               <option value="PENDING">PENDING</option>
@@ -302,16 +302,16 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
           {/* Create Manual Order */}
           <form
             onSubmit={handleCreateOrder}
-            className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-4"
+            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-4"
           >
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Plus className="h-4 w-4 text-[#10B981]" />
+              <Plus className="h-4 w-4 text-[#C084FC]" />
               Buat Pesanan Online / WA / Grosir
             </h3>
             <select
               value={channel}
               onChange={(e) => setChannel(e.target.value as BusinessOrderChannel)}
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             >
               <option value="ONLINE">ONLINE</option>
               <option value="WHATSAPP">WHATSAPP</option>
@@ -323,7 +323,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
               value={custName}
               onChange={(e) => setCustName(e.target.value)}
               placeholder="Nama pelanggan *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
@@ -331,12 +331,12 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
               value={custPhone}
               onChange={(e) => setCustPhone(e.target.value)}
               placeholder="No WhatsApp (628...) *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <select
               value={itemSku}
               onChange={(e) => setItemSku(e.target.value)}
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             >
               {storeProducts.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -351,7 +351,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 value={itemQty}
                 onChange={(e) => setItemQty(e.target.value)}
                 placeholder="Qty"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="number"
@@ -359,7 +359,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 value={shippingCost}
                 onChange={(e) => setShippingCost(e.target.value)}
                 placeholder="Ongkir (Rp)"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
             </div>
             <input
@@ -367,32 +367,32 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
               value={promoCode}
               onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
               placeholder="Kode promo (opsional)"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
               value={orderNote}
               onChange={(e) => setOrderNote(e.target.value)}
               placeholder="Catatan pengiriman/order"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <button
               type="submit"
               disabled={busy || !canWriteOrder || storeProducts.length === 0}
-              className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+              className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
             >
               Buat Pesanan
             </button>
           </form>
 
           {/* Orders List */}
-          <div className="space-y-2 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-8">
+          <div className="space-y-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-8">
             <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-white">
-              <ClipboardList className="h-4 w-4 text-[#06B6D4]" />
+              <ClipboardList className="h-4 w-4 text-[#A855F7]" />
               Daftar Pesanan ({storeOrders.length})
             </h3>
             {storeOrders.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-[#1E293B] p-8 text-center text-xs text-slate-400">
+              <div className="rounded-lg border border-dashed border-white/[0.08] p-8 text-center text-xs text-slate-400">
                 Belum ada pesanan sesuai filter saat ini.
               </div>
             ) : (
@@ -403,7 +403,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                   return (
                     <div
                       key={ord.id}
-                      className="rounded-xl border border-[#1E293B] bg-[#131D2E] p-3 text-xs"
+                      className="rounded-xl border border-white/[0.08] bg-[#13121A] p-3 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -415,7 +415,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                           </div>
                           <div className="text-[11px] text-slate-400">
                             {ord.channel} · Total{' '}
-                            <span className="font-semibold text-[#34D399]">
+                            <span className="font-semibold text-[#C084FC]">
                               {formatRp(ord.totalAmount)}
                             </span>{' '}
                             · Terbayar {formatRp(ord.paidAmount)} · {formatDateTimeId(ord.createdAtMs)}
@@ -432,7 +432,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                           <button
                             type="button"
                             onClick={() => handleOpenReceipt(ord.orderCode)}
-                            className="rounded border border-[#1E293B] bg-[#070B12] p-1.5 text-slate-300 hover:text-white"
+                            className="rounded border border-white/[0.08] bg-[#030303] p-1.5 text-slate-300 hover:text-white"
                             title="Lihat Struk"
                           >
                             <FileText className="h-3.5 w-3.5" />
@@ -440,7 +440,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                           <button
                             type="button"
                             onClick={() => setExpandedOrderId(expanded ? null : ord.id)}
-                            className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[11px] text-cyan-300"
+                            className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[11px] text-cyan-300"
                           >
                             {expanded ? 'Tutup' : 'Kelola'}
                           </button>
@@ -448,7 +448,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                       </div>
 
                       {expanded && (
-                        <div className="mt-3 space-y-2 border-t border-[#1E293B] pt-2.5">
+                        <div className="mt-3 space-y-2 border-t border-white/[0.08] pt-2.5">
                           <div className="space-y-1">
                             {ord.items.map((it, idx) => (
                               <div key={idx} className="flex justify-between text-[11px] text-slate-300">
@@ -472,7 +472,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                                     type="button"
                                     disabled={busy}
                                     onClick={() => handleStatusTransition(ord, st)}
-                                    className="rounded border border-[#10B981]/40 bg-[#10B981]/10 px-2 py-1 text-[11px] text-[#34D399] hover:bg-[#10B981]/20"
+                                    className="rounded border border-[#9333EA]/40 bg-[#9333EA]/10 px-2 py-1 text-[11px] text-[#C084FC] hover:bg-[#9333EA]/20"
                                   >
                                     &rarr; {st}
                                   </button>
@@ -480,7 +480,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                             </div>
                           )}
 
-                          <div className="space-y-1 border-t border-[#1E293B] pt-2 text-[11px] text-slate-400">
+                          <div className="space-y-1 border-t border-white/[0.08] pt-2 text-[11px] text-slate-400">
                             {ord.history.slice(0, 4).map((h, i) => (
                               <div key={i}>
                                 • {formatDateTimeId(h.atMs)} [{h.actor}]: {h.note}
@@ -541,10 +541,10 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
             {/* Record Payment Form */}
             <form
               onSubmit={handleRecordPayment}
-              className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4"
+              className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
             >
               <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <CreditCard className="h-4 w-4 text-[#10B981]" />
+                <CreditCard className="h-4 w-4 text-[#C084FC]" />
                 Catat Pembayaran / Cicilan Order
               </h3>
               <input
@@ -553,13 +553,13 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 value={payOrderCode}
                 onChange={(e) => setPayOrderCode(e.target.value)}
                 placeholder="Kode Order (mis. ORD-...)"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={payMethod}
                   onChange={(e) => setPayMethod(e.target.value as BusinessPaymentMethod)}
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 >
                   <option value="QRIS">QRIS</option>
                   <option value="BANK_TRANSFER">BANK_TRANSFER</option>
@@ -573,7 +573,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                   value={payAmount}
                   onChange={(e) => setPayAmount(e.target.value)}
                   placeholder="Nominal bayar (Rp)"
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 />
               </div>
               <input
@@ -581,12 +581,12 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 value={payRef}
                 onChange={(e) => setPayRef(e.target.value)}
                 placeholder="No referensi / bukti transfer"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <button
                 type="submit"
                 disabled={busy || !canWriteOrder}
-                className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+                className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
               >
                 Simpan Pembayaran
               </button>
@@ -595,7 +595,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
             {/* Refund Form */}
             <form
               onSubmit={handleRefund}
-              className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4"
+              className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
             >
               <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
                 <RotateCcw className="h-4 w-4 text-orange-400" />
@@ -607,7 +607,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 value={refundOrderCode}
                 onChange={(e) => setRefundOrderCode(e.target.value)}
                 placeholder="Kode Order *"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="number"
@@ -615,7 +615,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 value={refundAmount}
                 onChange={(e) => setRefundAmount(e.target.value)}
                 placeholder="Nominal refund (kosongkan = penuh)"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="text"
@@ -623,7 +623,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 value={refundReason}
                 onChange={(e) => setRefundReason(e.target.value)}
                 placeholder="Alasan refund *"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <label className="flex items-center gap-2 text-xs text-slate-300">
                 <input
@@ -643,7 +643,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
             </form>
           </div>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-7">
+          <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-7">
             <h3 className="mb-3 text-sm font-semibold text-white">
               Ledger Transaksi Pembayaran & Refund ({storeTransactions.length})
             </h3>
@@ -651,7 +651,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
               {storeTransactions.map((tx) => (
                 <div
                   key={tx.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-white">
@@ -671,7 +671,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                   </div>
                   <div
                     className={`font-semibold ${
-                      tx.type === 'REFUND' ? 'text-orange-300' : 'text-[#34D399]'
+                      tx.type === 'REFUND' ? 'text-orange-300' : 'text-[#C084FC]'
                     }`}
                   >
                     {tx.type === 'REFUND' ? '-' : '+'}
@@ -686,10 +686,10 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
 
       {receiptPreview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-[#1E293B] bg-[#0E1523] p-5">
+          <div className="w-full max-w-lg rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <h4 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
+                <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
                 Struk &amp; Invoice Pesanan {receiptOrderCode || ''}
               </h4>
               <div className="flex items-center gap-1.5">
@@ -700,8 +700,8 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                       onClick={() => setReceiptModalMode('THERMAL')}
                       className={`rounded border px-2 py-0.5 text-[11px] ${
                         receiptModalMode === 'THERMAL'
-                          ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                          ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-white/[0.08] bg-[#13121A] text-slate-300'
                       }`}
                     >
                       Thermal
@@ -711,8 +711,8 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                       onClick={() => setReceiptModalMode('A4')}
                       className={`rounded border px-2 py-0.5 text-[11px] ${
                         receiptModalMode === 'A4'
-                          ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                          : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                          ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                          : 'border-white/[0.08] bg-[#13121A] text-slate-300'
                       }`}
                     >
                       Invoice A4
@@ -736,10 +736,10 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
               <iframe
                 title="Invoice Order A4"
                 srcDoc={receiptInvoice.a4Html}
-                className="h-80 w-full rounded-lg border border-[#1E293B] bg-white"
+                className="h-80 w-full rounded-lg border border-white/[0.08] bg-white"
               />
             ) : (
-              <pre className="max-h-80 overflow-auto rounded-lg border border-[#1E293B] bg-[#070B12] p-3 font-mono text-xs text-slate-200">
+              <pre className="max-h-80 overflow-auto rounded-lg border border-white/[0.08] bg-[#030303] p-3 font-mono text-xs text-slate-200">
                 {receiptInvoice?.receiptText || receiptPreview}
               </pre>
             )}
@@ -749,7 +749,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                 <select
                   value={selectedPrinterId}
                   onChange={(e) => setSelectedPrinterId(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
                 >
                   <option value="">Printer Default Toko</option>
                   {storePrinters.map((p) => (
@@ -797,7 +797,7 @@ export const BusinessOrdersTransactionsTab: React.FC<BusinessOrdersTransactionsT
                       setBusy(false);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#030303] disabled:opacity-40"
                 >
                   <Printer className="h-3.5 w-3.5" /> Cetak Ulang Thermal
                 </button>

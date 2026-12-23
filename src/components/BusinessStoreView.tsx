@@ -175,7 +175,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
 
   if (isMock) {
     return (
-      <div className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-6 text-slate-300">
+      <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 text-slate-300">
         <h2 className="text-lg font-semibold text-white">
           CUYARA Business Center (Backend Diperlukan)
         </h2>
@@ -193,10 +193,10 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Unified Header */}
-      <div className="rounded-2xl border border-[#1E293B] bg-[#0E1523] p-4">
+      <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#9333EA]/30 bg-[#9333EA]/10 text-[#C084FC]">
               <Store className="h-5 w-5" />
             </div>
             <div>
@@ -219,7 +219,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
                   handleSnapshotUpdated(snap);
                   setNoticeMsg('Toko aktif diperbarui.');
                 }}
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-medium text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-medium text-white"
               >
                 {snapshot.stores
                   .filter((s) => s.status === 'ACTIVE')
@@ -235,7 +235,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
             <select
               value={activeRole}
               onChange={(e) => void handleRoleChange(e.target.value as BusinessRole)}
-              className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-xs font-semibold text-[#34D399]"
+              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs font-semibold text-[#C084FC]"
               title="Peran RBAC"
             >
               {ALL_BUSINESS_ROLES.map((r) => (
@@ -249,7 +249,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
               type="button"
               onClick={() => void loadData(activeStore?.id)}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-1.5 text-xs text-slate-200 hover:border-[#10B981]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 hover:border-[#9333EA]"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${busy ? 'animate-spin' : ''}`} />
               Refresh
@@ -258,7 +258,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#1E293B] pt-3">
+        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3">
           {(
             [
               { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -284,8 +284,8 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
                 onClick={() => setActiveTab(t.id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                   active
-                    ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                    : 'border-[#1E293B] bg-[#131D2E] text-slate-300 hover:text-white'
+                    ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                    : 'border-white/[0.08] bg-[#13121A] text-slate-300 hover:text-white'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -469,7 +469,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
           )}
         </>
       ) : (
-        <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-8 text-center text-xs text-slate-400">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-8 text-center text-xs text-slate-400">
           Memuat CUYARA All-in-One Business Center...
         </div>
       )}

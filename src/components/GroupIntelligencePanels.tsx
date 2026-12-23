@@ -309,14 +309,14 @@ export const VisualWorkflowBuilderPanel: React.FC<{
   return (
     <div className="space-y-5 text-xs">
       {/* Starter Templates */}
-      <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+      <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-              <Workflow className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+              <Workflow className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
               Pembuat Otomasi Visual Tanpa Kode (5 Template Siap Pakai)
             </h3>
-            <p className="text-[11px] text-[#94A3B8]">
+            <p className="text-[11px] text-[#A1A1AA]">
               Semua aksi wajib terdaftar di Feature Registry &amp; mematuhi izin admin serta anti-loop cooldown.
             </p>
           </div>
@@ -324,7 +324,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
             <button
               type="button"
               onClick={() => setEditingId(undefined)}
-              className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[11px] font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer"
+              className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer"
             >
               + Buat Workflow Baru
             </button>
@@ -336,19 +336,19 @@ export const VisualWorkflowBuilderPanel: React.FC<{
             {templates.map((tpl) => (
               <div
                 key={tpl.templateId}
-                className="flex flex-col justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] p-3"
+                className="flex flex-col justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3"
               >
                 <div>
-                  <p className="font-semibold text-[#F1F5F9]">{tpl.name}</p>
-                  <p className="mt-1 text-[11px] text-[#94A3B8] leading-relaxed">{tpl.description}</p>
+                  <p className="font-semibold text-[#F8FAFC]">{tpl.name}</p>
+                  <p className="mt-1 text-[11px] text-[#A1A1AA] leading-relaxed">{tpl.description}</p>
                 </div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="font-mono text-[10px] text-[#22D3EE]">{tpl.trigger}</span>
+                  <span className="font-mono text-[10px] text-[#C084FC]">{tpl.trigger}</span>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => loadTemplate(tpl.templateId)}
-                    className="rounded border border-[#10B981]/50 bg-[#10B981]/15 px-2.5 py-1 text-[11px] font-semibold text-[#F1F5F9] hover:bg-[#10B981]/30 cursor-pointer"
+                    className="rounded border border-[#9333EA]/50 bg-[#9333EA]/15 px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#9333EA]/30 cursor-pointer"
                   >
                     Pakai Template
                   </button>
@@ -361,28 +361,28 @@ export const VisualWorkflowBuilderPanel: React.FC<{
 
       {/* Visual Step Builder + Dry-Run */}
       <div className="grid gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-4">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#94A3B8]">
+        <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-4">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
             {editingId ? 'Edit Workflow Visual' : 'Rangkai Aturan Visual Baru'}
           </h4>
 
           <div className="grid gap-2.5 sm:grid-cols-2">
             <label className="space-y-1">
-              <span className="text-[11px] text-[#94A3B8]">Nama Workflow</span>
+              <span className="text-[11px] text-[#A1A1AA]">Nama Workflow</span>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Contoh: Sambut Member Baru"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-1.5 text-[#F1F5F9]"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-[#F8FAFC]"
               />
             </label>
             <label className="space-y-1">
-              <span className="text-[11px] text-[#94A3B8]">Target Grup</span>
+              <span className="text-[11px] text-[#A1A1AA]">Target Grup</span>
               <select
                 value={groupJid}
                 onChange={(e) => setGroupJid(e.target.value)}
-                className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-1.5 text-[#F1F5F9]"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-[#F8FAFC]"
               >
                 <option value="ALL_GROUPS">Semua Grup yang Aktif</option>
                 {snapshot?.groups.map((g) => (
@@ -395,13 +395,13 @@ export const VisualWorkflowBuilderPanel: React.FC<{
           </div>
 
           {/* Step 1: Trigger */}
-          <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
-            <p className="font-semibold text-[#F1F5F9]">1. Pemicu Kejadian (Trigger)</p>
+          <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
+            <p className="font-semibold text-[#F8FAFC]">1. Pemicu Kejadian (Trigger)</p>
             <div className="grid gap-2 sm:grid-cols-2">
               <select
                 value={trigger}
                 onChange={(e) => setTrigger(e.target.value as GroupVisualTriggerType)}
-                className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
               >
                 {Object.entries(TRIGGER_LABELS).map(([k, label]) => (
                   <option key={k} value={k}>
@@ -415,10 +415,10 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   value={triggerValue}
                   onChange={(e) => setTriggerValue(e.target.value)}
                   placeholder="Kata kunci pemicu (pisah koma)"
-                  className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 text-[#F1F5F9]"
+                  className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[#F8FAFC]"
                 />
               ) : trigger === 'SCHEDULE_TICK' ? (
-                <label className="flex items-center gap-2 text-[11px] text-[#94A3B8]">
+                <label className="flex items-center gap-2 text-[11px] text-[#A1A1AA]">
                   Interval (menit):
                   <input
                     type="number"
@@ -426,11 +426,11 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                     max={10080}
                     value={scheduleMinutes}
                     onChange={(e) => setScheduleMinutes(Math.max(5, Number(e.target.value) || 60))}
-                    className="w-24 rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9] tabular-nums"
+                    className="w-24 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC] tabular-nums"
                   />
                 </label>
               ) : (
-                <span className="self-center text-[11px] text-[#94A3B8]">
+                <span className="self-center text-[11px] text-[#A1A1AA]">
                   Otomatis memantau event {trigger}
                 </span>
               )}
@@ -438,23 +438,23 @@ export const VisualWorkflowBuilderPanel: React.FC<{
           </div>
 
           {/* Step 2: Conditions */}
-          <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
+          <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <p className="font-semibold text-[#F1F5F9]">2. Kondisi Pengaman (Opsional, AND)</p>
+              <p className="font-semibold text-[#F8FAFC]">2. Kondisi Pengaman (Opsional, AND)</p>
               <button
                 type="button"
                 disabled={conditions.length >= 6}
                 onClick={() =>
                   setConditions((prev) => [...prev, { type: 'CONTAINS', value: '' }])
                 }
-                className="inline-flex items-center gap-1 rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[11px] text-[#F1F5F9] hover:border-[#10B981]/50 disabled:opacity-45 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[11px] text-[#F8FAFC] hover:border-[#9333EA]/50 disabled:opacity-45 cursor-pointer"
               >
                 <Plus className="h-3 w-3" aria-hidden="true" />
                 Kondisi
               </button>
             </div>
             {conditions.length === 0 ? (
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Tanpa kondisi tambahan — langsung cocok saat pemicu terjadi.
               </p>
             ) : (
@@ -472,7 +472,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                           )
                         )
                       }
-                      className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9]"
+                      className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC]"
                     >
                       {Object.entries(CONDITION_LABELS).map(([k, lbl]) => (
                         <option key={k} value={k}>
@@ -495,14 +495,14 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                             ? 'Contoh: 5'
                             : 'Nilai kondisi...'
                       }
-                      className="min-w-0 flex-1 rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1 text-[#F1F5F9]"
+                      className="min-w-0 flex-1 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 text-[#F8FAFC]"
                     />
                     <button
                       type="button"
                       onClick={() =>
                         setConditions((prev) => prev.filter((_, i) => i !== idx))
                       }
-                      className="rounded p-1 text-[#94A3B8] hover:text-[#FB7185] cursor-pointer"
+                      className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185] cursor-pointer"
                       aria-label="Hapus kondisi"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -514,9 +514,9 @@ export const VisualWorkflowBuilderPanel: React.FC<{
           </div>
 
           {/* Step 3: Actions */}
-          <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-2">
+          <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-2">
             <div className="flex items-center justify-between">
-              <p className="font-semibold text-[#F1F5F9]">3. Aksi Aman Terdaftar (Registry)</p>
+              <p className="font-semibold text-[#F8FAFC]">3. Aksi Aman Terdaftar (Registry)</p>
               <button
                 type="button"
                 disabled={actions.length >= 4}
@@ -531,7 +531,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                     },
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[11px] text-[#F1F5F9] hover:border-[#10B981]/50 disabled:opacity-45 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[11px] text-[#F8FAFC] hover:border-[#9333EA]/50 disabled:opacity-45 cursor-pointer"
               >
                 <Plus className="h-3 w-3" aria-hidden="true" />
                 Aksi
@@ -544,7 +544,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                 return (
                   <div
                     key={idx}
-                    className="rounded border border-[#1E293B] bg-[#070B12] p-2.5 space-y-2"
+                    className="rounded border border-white/[0.08] bg-[#030303] p-2.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <select
@@ -565,7 +565,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                             )
                           );
                         }}
-                        className="flex-1 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-[#F1F5F9]"
+                        className="flex-1 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[#F8FAFC]"
                       >
                         {ACTION_OPTIONS.map((opt) => (
                           <option key={opt.type} value={opt.type}>
@@ -573,14 +573,14 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                           </option>
                         ))}
                       </select>
-                      <span className="font-mono text-[10px] text-[#94A3B8]">
+                      <span className="font-mono text-[10px] text-[#A1A1AA]">
                         {meta?.registryFeatureId}
                       </span>
                       {actions.length > 1 && (
                         <button
                           type="button"
                           onClick={() => setActions((prev) => prev.filter((_, i) => i !== idx))}
-                          className="rounded p-1 text-[#94A3B8] hover:text-[#FB7185] cursor-pointer"
+                          className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185] cursor-pointer"
                           aria-label="Hapus aksi"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -602,7 +602,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                           )
                         }
                         placeholder="Template pesan (variabel aman: {user}, {group}, {count}, {afk_reason})"
-                        className="w-full rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[11px] text-[#F1F5F9]"
+                        className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[11px] text-[#F8FAFC]"
                       />
                     )}
                   </div>
@@ -612,9 +612,9 @@ export const VisualWorkflowBuilderPanel: React.FC<{
           </div>
 
           {/* Step 4: Cooldown, Priority & Save */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1E293B] bg-[#0E1523] p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="text-[11px] text-[#94A3B8]">
+              <label className="text-[11px] text-[#A1A1AA]">
                 Prioritas:
                 <input
                   type="number"
@@ -622,10 +622,10 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   max={100}
                   value={priority}
                   onChange={(e) => setPriority(Number(e.target.value) || 50)}
-                  className="ml-1.5 w-14 rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9] tabular-nums"
+                  className="ml-1.5 w-14 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC] tabular-nums"
                 />
               </label>
-              <label className="text-[11px] text-[#94A3B8]">
+              <label className="text-[11px] text-[#A1A1AA]">
                 Cooldown (dtk):
                 <input
                   type="number"
@@ -633,15 +633,15 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   max={86400}
                   value={cooldownSec}
                   onChange={(e) => setCooldownSec(Math.max(0, Number(e.target.value) || 0))}
-                  className="ml-1.5 w-16 rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-[#F1F5F9] tabular-nums"
+                  className="ml-1.5 w-16 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[#F8FAFC] tabular-nums"
                 />
               </label>
-              <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F1F5F9]">
+              <label className="inline-flex items-center gap-1.5 text-[11px] text-[#F8FAFC]">
                 <input
                   type="checkbox"
                   checked={enabled}
                   onChange={(e) => setEnabled(e.target.checked)}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
                 Aktif
               </label>
@@ -651,16 +651,16 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                 type="button"
                 disabled={busy}
                 onClick={() => void handleRunDryRun()}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer"
               >
-                <Play className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
+                <Play className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
                 Uji Dry-Run
               </button>
               <button
                 type="button"
                 disabled={busy || !name.trim()}
                 onClick={() => void handleSaveWorkflow()}
-                className="rounded-lg bg-[#10B981] px-3.5 py-1.5 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+                className="rounded-lg bg-[#9333EA] px-3.5 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
               >
                 {editingId ? 'Simpan Perubahan' : 'Simpan Workflow'}
               </button>
@@ -670,16 +670,16 @@ export const VisualWorkflowBuilderPanel: React.FC<{
 
         {/* Dry-Run Preview & Saved Workflows */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-2.5">
-            <h4 className="text-xs font-bold text-[#F1F5F9]">Simulasi Uji Workflow (Tanpa Efek Nyata)</h4>
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2.5">
+            <h4 className="text-xs font-bold text-[#F8FAFC]">Simulasi Uji Workflow (Tanpa Efek Nyata)</h4>
             <input
               type="text"
               value={drySampleText}
               onChange={(e) => setDrySampleText(e.target.value)}
               placeholder="Contoh teks pesan untuk pengujian..."
-              className="w-full rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+              className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
             />
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#94A3B8]">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#A1A1AA]">
               <label>
                 Anggota:
                 <input
@@ -687,37 +687,37 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   min={1}
                   value={dryMemberCount}
                   onChange={(e) => setDryMemberCount(Math.max(1, Number(e.target.value) || 1))}
-                  className="ml-1.5 w-16 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-0.5 text-[#F1F5F9] tabular-nums"
+                  className="ml-1.5 w-16 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-0.5 text-[#F8FAFC] tabular-nums"
                 />
               </label>
-              <label className="inline-flex items-center gap-1 text-[#F1F5F9]">
+              <label className="inline-flex items-center gap-1 text-[#F8FAFC]">
                 <input
                   type="checkbox"
                   checked={dryBotIsAdmin}
                   onChange={(e) => setDryBotIsAdmin(e.target.checked)}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
                 Bot Admin
               </label>
-              <label className="inline-flex items-center gap-1 text-[#F1F5F9]">
+              <label className="inline-flex items-center gap-1 text-[#F8FAFC]">
                 <input
                   type="checkbox"
                   checked={dryAfkActive}
                   onChange={(e) => setDryAfkActive(e.target.checked)}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
                 AFK Aktif
               </label>
             </div>
 
             {dryResult ? (
-              <div className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-3 space-y-1.5 text-[11px]">
-                <p className="font-semibold text-[#F1F5F9]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 space-y-1.5 text-[11px]">
+                <p className="font-semibold text-[#F8FAFC]">
                   Status Simulasi:{' '}
                   <span
                     className={
                       dryResult.matchedTrigger && dryResult.matchedConditions
-                        ? 'text-[#34D399]'
+                        ? 'text-[#C084FC]'
                         : 'text-[#FBBF24]'
                     }
                   >
@@ -727,7 +727,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   </span>
                 </p>
                 {dryResult.plannedActions.length > 0 && (
-                  <p className="text-[#34D399]">
+                  <p className="text-[#C084FC]">
                     Aksi siap jalan:{' '}
                     {dryResult.plannedActions
                       .map((a) => `${a.actionType} (${a.executable ? 'Siap' : a.reason})`)
@@ -741,14 +741,14 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                 )}
               </div>
             ) : (
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Klik "Uji Dry-Run" untuk memverifikasi kondisi, izin Bot Admin, dan aksi sebelum mengaktifkan workflow.
               </p>
             )}
           </div>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-2.5">
-            <h4 className="text-xs font-bold text-[#F1F5F9]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2.5">
+            <h4 className="text-xs font-bold text-[#F8FAFC]">
               Workflow Tersimpan ({workflows.length})
             </h4>
             <div className="max-h-60 overflow-y-auto space-y-2">
@@ -756,7 +756,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                 workflows.map((wf) => (
                   <div
                     key={wf.id}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5 space-y-1.5"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <button
@@ -764,10 +764,10 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                         onClick={() => loadWorkflowIntoEditor(wf)}
                         className="text-left min-w-0 cursor-pointer"
                       >
-                        <p className="font-semibold text-[#F1F5F9] truncate hover:text-[#10B981]">
+                        <p className="font-semibold text-[#F8FAFC] truncate hover:text-[#C084FC]">
                           {wf.name}
                         </p>
-                        <p className="font-mono text-[10px] text-[#94A3B8]">
+                        <p className="font-mono text-[10px] text-[#A1A1AA]">
                           {wf.trigger} · P{wf.priority} · CD {wf.cooldownSec}s · Jalan {wf.runCount}x
                         </p>
                       </button>
@@ -792,8 +792,8 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                         }
                         className={`shrink-0 rounded border px-2 py-0.5 text-[10px] font-semibold cursor-pointer ${
                           wf.enabled
-                            ? 'border-[#34D399]/50 bg-[#34D399]/10 text-[#34D399]'
-                            : 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]'
+                            ? 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]'
+                            : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
                         }`}
                       >
                         {wf.enabled ? 'ON' : 'OFF'}
@@ -816,7 +816,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                               })
                             )
                         }
-                        className="inline-flex items-center gap-1 rounded border border-[#1E293B] px-2 py-0.5 text-[10px] text-[#94A3B8] hover:text-[#F1F5F9] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded border border-white/[0.08] px-2 py-0.5 text-[10px] text-[#A1A1AA] hover:text-[#F8FAFC] cursor-pointer"
                       >
                         <Copy className="h-3 w-3" aria-hidden="true" />
                         Duplikasi
@@ -845,7 +845,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   </div>
                 ))
               ) : (
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   Belum ada workflow tersimpan. Pilih salah satu template di atas untuk memulai dalam 1 klik.
                 </p>
               )}
@@ -855,8 +855,8 @@ export const VisualWorkflowBuilderPanel: React.FC<{
       </div>
 
       {/* Workflow Execution History */}
-      <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-2.5">
-        <h4 className="text-xs font-bold text-[#F1F5F9]">
+      <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2.5">
+        <h4 className="text-xs font-bold text-[#F8FAFC]">
           Riwayat Eksekusi Workflow ({executions.length})
         </h4>
         <div className="max-h-48 overflow-y-auto space-y-1.5">
@@ -864,20 +864,20 @@ export const VisualWorkflowBuilderPanel: React.FC<{
             executions.slice(0, 25).map((ex) => (
               <div
                 key={ex.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-[11px]"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[11px]"
               >
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#F1F5F9]">
+                  <p className="font-semibold text-[#F8FAFC]">
                     {ex.dryRun ? '[DRY-RUN] ' : ''}
-                    {ex.workflowName} · <span className="font-mono text-[#22D3EE]">{ex.trigger}</span>
+                    {ex.workflowName} · <span className="font-mono text-[#C084FC]">{ex.trigger}</span>
                   </p>
-                  <p className="text-[#94A3B8] truncate">{ex.reason}</p>
+                  <p className="text-[#A1A1AA] truncate">{ex.reason}</p>
                 </div>
                 <div className="text-right shrink-0">
                   <span
                     className={`font-mono text-[10px] font-semibold ${
                       ex.status === 'SUCCESS'
-                        ? 'text-[#34D399]'
+                        ? 'text-[#C084FC]'
                         : ex.status === 'BLOCKED' || ex.status === 'PARTIAL'
                           ? 'text-[#FBBF24]'
                           : 'text-[#FB7185]'
@@ -885,14 +885,14 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   >
                     {ex.status}
                   </span>
-                  <p className="font-mono text-[10px] text-[#94A3B8]">
+                  <p className="font-mono text-[10px] text-[#A1A1AA]">
                     {formatIndonesianDateTime(ex.timestampMs)}
                   </p>
                 </div>
               </div>
             ))
           ) : (
-            <p className="text-[11px] text-[#94A3B8]">
+            <p className="text-[11px] text-[#A1A1AA]">
               Belum ada eksekusi workflow tercatat pada runtime ini.
             </p>
           )}
@@ -966,19 +966,19 @@ export const AuditRecoveryPanel: React.FC<{
     <div className="space-y-5 text-xs">
       {/* Rollback Diff Preview Card when active */}
       {rollbackPreview && (
-        <div className="rounded-xl border border-[#FBBF24]/55 bg-[#0E1523] p-4 space-y-3">
+        <div className="rounded-xl border border-[#FBBF24]/55 bg-[#0D0D12] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
+              <h4 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
                 <RotateCcw className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
                 Pratinjau Rollback ({rollbackPreview.reason})
               </h4>
-              <p className="text-[11px] text-[#94A3B8]">{rollbackPreview.honestWhatsAppNotice}</p>
+              <p className="text-[11px] text-[#A1A1AA]">{rollbackPreview.honestWhatsAppNotice}</p>
             </div>
             <button
               type="button"
               onClick={() => setRollbackPreview(null)}
-              className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1 text-[11px] text-[#94A3B8] hover:text-[#F1F5F9] cursor-pointer"
+              className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 text-[11px] text-[#A1A1AA] hover:text-[#F8FAFC] cursor-pointer"
             >
               Tutup Pratinjau
             </button>
@@ -986,18 +986,18 @@ export const AuditRecoveryPanel: React.FC<{
 
           <div className="max-h-52 overflow-y-auto space-y-1.5">
             {rollbackPreview.changes.length === 0 ? (
-              <p className="text-[11px] text-[#34D399]">
+              <p className="text-[11px] text-[#C084FC]">
                 Tidak ada perbedaan pengaturan dibandingkan versi saat ini.
               </p>
             ) : (
               rollbackPreview.changes.map((d, i) => (
                 <div
                   key={`${d.path}-${i}`}
-                  className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 font-mono text-[10px]"
+                  className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[10px]"
                 >
-                  <p className="font-semibold text-[#F1F5F9]">{d.path}</p>
+                  <p className="font-semibold text-[#F8FAFC]">{d.path}</p>
                   <p className="text-[#FB7185] truncate">- Sekarang: {JSON.stringify(d.currentValue)}</p>
-                  <p className="text-[#34D399] truncate">+ Akan menjadi: {JSON.stringify(d.targetValue)}</p>
+                  <p className="text-[#C084FC] truncate">+ Akan menjadi: {JSON.stringify(d.targetValue)}</p>
                 </div>
               ))
             )}
@@ -1019,7 +1019,7 @@ export const AuditRecoveryPanel: React.FC<{
                   },
                 })
               }
-              className="rounded-lg bg-[#FBBF24] px-3.5 py-1.5 font-semibold text-[#070B12] hover:bg-[#F59E0B] disabled:opacity-45 cursor-pointer"
+              className="rounded-lg bg-[#FBBF24] px-3.5 py-1.5 font-semibold text-[#030303] hover:bg-[#F59E0B] disabled:opacity-45 cursor-pointer"
             >
               Terapkan Rollback Versi Ini
             </button>
@@ -1029,14 +1029,14 @@ export const AuditRecoveryPanel: React.FC<{
 
       <div className="grid gap-4 lg:grid-cols-12">
         {/* Audit Log Viewer */}
-        <div className="lg:col-span-7 rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+        <div className="lg:col-span-7 rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                <History className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+              <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                <History className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                 Audit Log Konfigurasi &amp; Perubahan ({auditEntries.length})
               </h3>
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Semua nilai token/kredensial/rahasia disensor otomatis sebagai [REDACTED].
               </p>
             </div>
@@ -1044,7 +1044,7 @@ export const AuditRecoveryPanel: React.FC<{
               <select
                 value={sourceFilter}
                 onChange={(e) => setSourceFilter(e.target.value as 'ALL' | AuditActionSource)}
-                className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-[11px] text-[#F1F5F9]"
+                className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[11px] text-[#F8FAFC]"
               >
                 <option value="ALL">Semua Sumber</option>
                 <option value="DASHBOARD">DASHBOARD</option>
@@ -1056,7 +1056,7 @@ export const AuditRecoveryPanel: React.FC<{
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as 'ALL' | AuditExecutionStatus)}
-                className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-[11px] text-[#F1F5F9]"
+                className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[11px] text-[#F8FAFC]"
               >
                 <option value="ALL">Semua Status</option>
                 <option value="SUCCESS">SUCCESS</option>
@@ -1074,15 +1074,15 @@ export const AuditRecoveryPanel: React.FC<{
                 return (
                   <div
                     key={entry.id}
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5 space-y-1.5"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#F1F5F9]">
-                          <span className="font-mono text-[10px] text-[#22D3EE]">[{entry.source}]</span>{' '}
+                        <p className="font-semibold text-[#F8FAFC]">
+                          <span className="font-mono text-[10px] text-[#C084FC]">[{entry.source}]</span>{' '}
                           {entry.summary}
                         </p>
-                        <p className="text-[10px] text-[#94A3B8] font-mono">
+                        <p className="text-[10px] text-[#A1A1AA] font-mono">
                           Aktor: {entry.actor} · Scope: {entry.scope} · {formatIndonesianDateTime(entry.timestampMs)}
                         </p>
                       </div>
@@ -1090,7 +1090,7 @@ export const AuditRecoveryPanel: React.FC<{
                         <span
                           className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                             entry.status === 'SUCCESS'
-                              ? 'border-[#34D399]/45 text-[#34D399]'
+                              ? 'border-[#A855F7]/45 text-[#C084FC]'
                               : entry.status === 'BLOCKED' || entry.status === 'PARTIAL'
                                 ? 'border-[#FBBF24]/45 text-[#FBBF24]'
                                 : 'border-[#FB7185]/45 text-[#FB7185]'
@@ -1103,7 +1103,7 @@ export const AuditRecoveryPanel: React.FC<{
                           <button
                             type="button"
                             onClick={() => setExpandedAuditId(expanded ? null : entry.id)}
-                            className="block w-full text-[10px] text-[#10B981] hover:underline cursor-pointer"
+                            className="block w-full text-[10px] text-[#C084FC] hover:underline cursor-pointer"
                           >
                             {expanded ? 'Tutup Diff' : 'Lihat Diff'}
                           </button>
@@ -1114,16 +1114,16 @@ export const AuditRecoveryPanel: React.FC<{
                       <p className="text-[10px] font-mono text-[#FB7185]">Error: {entry.errorCode}</p>
                     )}
                     {expanded && (
-                      <div className="grid gap-2 sm:grid-cols-2 rounded border border-[#1E293B] bg-[#070B12] p-2 font-mono text-[10px]">
+                      <div className="grid gap-2 sm:grid-cols-2 rounded border border-white/[0.08] bg-[#030303] p-2 font-mono text-[10px]">
                         <div>
-                          <p className="text-[#94A3B8] mb-1">Sebelum:</p>
+                          <p className="text-[#A1A1AA] mb-1">Sebelum:</p>
                           <pre className="max-h-28 overflow-auto whitespace-pre-wrap text-[#FB7185]">
                             {JSON.stringify(entry.beforePreview ?? {}, null, 2)}
                           </pre>
                         </div>
                         <div>
-                          <p className="text-[#94A3B8] mb-1">Sesudah:</p>
-                          <pre className="max-h-28 overflow-auto whitespace-pre-wrap text-[#34D399]">
+                          <p className="text-[#A1A1AA] mb-1">Sesudah:</p>
+                          <pre className="max-h-28 overflow-auto whitespace-pre-wrap text-[#C084FC]">
                             {JSON.stringify(entry.afterPreview ?? {}, null, 2)}
                           </pre>
                         </div>
@@ -1133,7 +1133,7 @@ export const AuditRecoveryPanel: React.FC<{
                 );
               })
             ) : (
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Belum ada catatan audit konfigurasi yang cocok dengan filter ini.
               </p>
             )}
@@ -1141,13 +1141,13 @@ export const AuditRecoveryPanel: React.FC<{
         </div>
 
         {/* Snapshot Versions & Recovery */}
-        <div className="lg:col-span-5 rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+        <div className="lg:col-span-5 rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
           <div>
-            <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-              <Database className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+              <Database className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
               Snapshot Versi &amp; Rollback ({versions.length})
             </h3>
-            <p className="text-[11px] text-[#94A3B8]">
+            <p className="text-[11px] text-[#A1A1AA]">
               Snapshot otomatis tersimpan sebelum perubahan konfigurasi, import, atau workflow.
             </p>
           </div>
@@ -1157,13 +1157,13 @@ export const AuditRecoveryPanel: React.FC<{
               versions.map((v, idx) => (
                 <div
                   key={v.id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5"
                 >
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#F1F5F9]">
-                      <span className="font-mono text-[#10B981]">v{versions.length - idx}</span> · {v.reason}
+                    <p className="font-semibold text-[#F8FAFC]">
+                      <span className="font-mono text-[#C084FC]">v{versions.length - idx}</span> · {v.reason}
                     </p>
-                    <p className="font-mono text-[10px] text-[#94A3B8]">
+                    <p className="font-mono text-[10px] text-[#A1A1AA]">
                       {v.source} ({v.actor}) · {formatIndonesianDateTime(v.createdAtMs)}
                     </p>
                   </div>
@@ -1178,7 +1178,7 @@ export const AuditRecoveryPanel: React.FC<{
                 </div>
               ))
             ) : (
-              <p className="text-[11px] text-[#94A3B8]">
+              <p className="text-[11px] text-[#A1A1AA]">
                 Snapshot versi otomatis akan muncul setelah Anda menyimpan perubahan pengaturan grup atau workflow.
               </p>
             )}
@@ -1240,29 +1240,29 @@ export const MultiAccountManagerPanel: React.FC<{
   }, [overview, selectedBotId]);
 
   const statusBadgeStyle = (state: MultiAccountAutomationItem['normalizedState']) => {
-    if (state === 'CONNECTED') return 'border-[#34D399]/50 bg-[#34D399]/10 text-[#34D399]';
+    if (state === 'CONNECTED') return 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]';
     if (state === 'ERROR') return 'border-[#FB7185]/50 bg-[#FB7185]/10 text-[#FB7185]';
     if (state === 'PAIRING' || state === 'CONNECTING' || state === 'RECOVERING') {
       return 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#FBBF24]';
     }
-    return 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]';
+    return 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]';
   };
 
   return (
     <div className="space-y-4 text-xs">
-      <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-            <Layers className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+          <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+            <Layers className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
             Manajer Otomasi Multi-Akun Terisolasi
           </h3>
-          <p className="text-[11px] text-[#94A3B8]">
+          <p className="text-[11px] text-[#A1A1AA]">
             Setiap akun WhatsApp memiliki sesi, aturan moderasi, workflow, dan status grup terpisah. Tidak ada akun yang bercampur.
           </p>
         </div>
         <div className="flex items-center gap-2">
           {overview && (
-            <span className="font-mono text-[10px] text-[#94A3B8]">
+            <span className="font-mono text-[10px] text-[#A1A1AA]">
               Diperbarui: {formatIndonesianDateTime(overview.updatedAtMs)}
             </span>
           )}
@@ -1270,7 +1270,7 @@ export const MultiAccountManagerPanel: React.FC<{
             type="button"
             disabled={loading || busy}
             onClick={() => void loadOverview()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-1.5 font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
             Muat Ulang Akun
@@ -1285,7 +1285,7 @@ export const MultiAccountManagerPanel: React.FC<{
       )}
 
       {overview && overview.accounts.length === 0 ? (
-        <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-6 text-center text-[#94A3B8]">
+        <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-6 text-center text-[#A1A1AA]">
           Belum ada akun bot terdaftar pada tenant ini.
         </div>
       ) : (
@@ -1295,22 +1295,22 @@ export const MultiAccountManagerPanel: React.FC<{
               key={acc.botId}
               className={`rounded-xl border p-4 space-y-3 ${
                 acc.botId === selectedBotId
-                  ? 'border-[#10B981]/65 bg-[#0E1523]'
-                  : 'border-[#1E293B] bg-[#070B12]'
+                  ? 'border-[#9333EA]/65 bg-[#0D0D12]'
+                  : 'border-white/[0.08] bg-[#030303]'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-bold text-sm text-[#F1F5F9] truncate">
+                  <p className="font-bold text-sm text-[#F8FAFC] truncate">
                     {acc.label}{' '}
                     {acc.isDefault && (
-                      <span className="ml-1 font-mono text-[10px] text-[#10B981]">[DEFAULT]</span>
+                      <span className="ml-1 font-mono text-[10px] text-[#C084FC]">[DEFAULT]</span>
                     )}
                     {acc.isActive && (
-                      <span className="ml-1 font-mono text-[10px] text-[#34D399]">[AKTIF]</span>
+                      <span className="ml-1 font-mono text-[10px] text-[#C084FC]">[AKTIF]</span>
                     )}
                   </p>
-                  <p className="font-mono text-[10px] text-[#94A3B8]">
+                  <p className="font-mono text-[10px] text-[#A1A1AA]">
                     ID: {acc.botId} · {acc.phoneMasked}
                   </p>
                 </div>
@@ -1324,31 +1324,31 @@ export const MultiAccountManagerPanel: React.FC<{
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-[11px] tabular-nums">
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                  <p className="text-[#94A3B8]">Grup</p>
-                  <p className="font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                  <p className="text-[#A1A1AA]">Grup</p>
+                  <p className="font-bold text-[#F8FAFC]">
                     {acc.groupsCount !== null ? acc.groupsCount : 'Offline'}
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                  <p className="text-[#94A3B8]">Fitur / WF</p>
-                  <p className="font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                  <p className="text-[#A1A1AA]">Fitur / WF</p>
+                  <p className="font-bold text-[#F8FAFC]">
                     {acc.activeFeaturesCount}/{acc.totalRegistryFeatures} · {acc.activeWorkflowsCount} WF
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                  <p className="text-[#94A3B8]">Warn / Mod</p>
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                  <p className="text-[#A1A1AA]">Warn / Mod</p>
                   <p className="font-bold text-[#FBBF24]">
                     {acc.warningsCount} / {acc.moderationTriggersCount}
                   </p>
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#94A3B8]">
-                Scheduler: <span className="text-[#F1F5F9]">{acc.schedulerEnabled ? 'AKTIF' : 'NONAKTIF'}</span> ·{' '}
-                Enabled: <span className="text-[#F1F5F9]">{acc.enabled ? 'Ya' : 'Tidak'}</span>
+              <p className="text-[11px] text-[#A1A1AA]">
+                Scheduler: <span className="text-[#F8FAFC]">{acc.schedulerEnabled ? 'AKTIF' : 'NONAKTIF'}</span> ·{' '}
+                Enabled: <span className="text-[#F8FAFC]">{acc.enabled ? 'Ya' : 'Tidak'}</span>
               </p>
-              <p className="text-[10px] text-[#94A3B8]">{acc.isolationScopeNote}</p>
+              <p className="text-[10px] text-[#A1A1AA]">{acc.isolationScopeNote}</p>
 
               {acc.lastError && (
                 <p className="rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2.5 py-1.5 text-[10px] text-[#FB7185]">
@@ -1378,7 +1378,7 @@ export const MultiAccountManagerPanel: React.FC<{
                         }
                       })()
                     }
-                    className="rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[11px] font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer"
+                    className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer"
                   >
                     Jadikan Default
                   </button>
@@ -1420,7 +1420,7 @@ export const MultiAccountManagerPanel: React.FC<{
                   className={`rounded border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
                     acc.enabled
                       ? 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#FBBF24]'
-                      : 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
+                      : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
                   }`}
                 >
                   {acc.enabled ? 'Nonaktifkan Akun' : 'Aktifkan Akun'}
@@ -1428,7 +1428,7 @@ export const MultiAccountManagerPanel: React.FC<{
                 <button
                   type="button"
                   onClick={() => setSelectedBotId(acc.botId)}
-                  className="rounded border border-[#10B981]/45 bg-[#10B981]/10 px-2.5 py-1 text-[11px] font-semibold text-[#F1F5F9] hover:bg-[#10B981]/25 cursor-pointer"
+                  className="rounded border border-[#9333EA]/45 bg-[#9333EA]/10 px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#9333EA]/25 cursor-pointer"
                 >
                   Atur Kebijakan Akun Ini
                 </button>
@@ -1440,17 +1440,17 @@ export const MultiAccountManagerPanel: React.FC<{
 
       {/* Isolated Account Quick Config Panel */}
       {overview && overview.accounts.length > 0 && selectedBotId && (
-        <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
-          <h4 className="text-xs font-bold text-[#F1F5F9]">
-            Konfigurasi Terisolasi Khusus Akun: <span className="font-mono text-[#10B981]">{selectedBotId}</span>
+        <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
+          <h4 className="text-xs font-bold text-[#F8FAFC]">
+            Konfigurasi Terisolasi Khusus Akun: <span className="font-mono text-[#C084FC]">{selectedBotId}</span>
           </h4>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="space-y-1 text-[11px] text-[#94A3B8]">
+            <label className="space-y-1 text-[11px] text-[#A1A1AA]">
               Kebijakan Moderasi Cerdas
               <select
                 value={isoPolicy}
                 onChange={(e) => setIsoPolicy(e.target.value as ModerationIntelPolicy)}
-                className="w-full rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[#F1F5F9]"
+                className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[#F8FAFC]"
               >
                 <option value="OBSERVE_ONLY">OBSERVE_ONLY (Simulasi Aman)</option>
                 <option value="WARN">WARN (Catat Peringatan)</option>
@@ -1458,31 +1458,31 @@ export const MultiAccountManagerPanel: React.FC<{
                 <option value="ESCALATE">ESCALATE (Warn + Auto-Kick Ambang)</option>
               </select>
             </label>
-            <label className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-[#F1F5F9]">
+            <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[#F8FAFC]">
               <span>Mode Simulasi Moderasi</span>
               <input
                 type="checkbox"
                 checked={isoSimMode}
                 onChange={(e) => setIsoSimMode(e.target.checked)}
-                className="accent-[#10B981]"
+                className="accent-[#9333EA]"
               />
             </label>
-            <label className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-[#F1F5F9]">
+            <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[#F8FAFC]">
               <span>Sambutan Welcome</span>
               <input
                 type="checkbox"
                 checked={isoWelcome}
                 onChange={(e) => setIsoWelcome(e.target.checked)}
-                className="accent-[#10B981]"
+                className="accent-[#9333EA]"
               />
             </label>
-            <label className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-2 text-[#F1F5F9]">
+            <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[#F8FAFC]">
               <span>AntiLink Otomatis</span>
               <input
                 type="checkbox"
                 checked={isoAntiLink}
                 onChange={(e) => setIsoAntiLink(e.target.checked)}
-                className="accent-[#10B981]"
+                className="accent-[#9333EA]"
               />
             </label>
           </div>
@@ -1515,7 +1515,7 @@ export const MultiAccountManagerPanel: React.FC<{
                 }
               })()
             }
-            className="rounded-lg bg-[#10B981] px-3.5 py-2 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45 cursor-pointer"
+            className="rounded-lg bg-[#9333EA] px-3.5 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 cursor-pointer"
           >
             Simpan Kebijakan Terisolasi
           </button>
@@ -1580,13 +1580,13 @@ export const ReliabilityCapabilityPanel: React.FC<{
 
   return (
     <div className="space-y-4 text-xs">
-      <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+          <h3 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
             Pusat Keandalan Runtime &amp; Kapabilitas 34 Fitur
           </h3>
-          <p className="text-[11px] text-[#94A3B8]">
+          <p className="text-[11px] text-[#A1A1AA]">
             Evaluasi langsung terhadap socket Baileys aktif, izin admin grup, dan kesiapan penyimpanan lokal.
           </p>
         </div>
@@ -1594,7 +1594,7 @@ export const ReliabilityCapabilityPanel: React.FC<{
           type="button"
           disabled={loading || busy}
           onClick={() => void loadReport()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#0E1523] px-3 py-1.5 font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 cursor-pointer"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           Evaluasi Ulang
@@ -1611,77 +1611,77 @@ export const ReliabilityCapabilityPanel: React.FC<{
         <>
           {/* Runtime & Storage Telemetry */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-2.5">
-              <h4 className="font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                <Server className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2.5">
+              <h4 className="font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                <Server className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                 Kesehatan Runtime &amp; Antrean ({report.botLabel})
               </h4>
               <div className="grid grid-cols-2 gap-2 tabular-nums">
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Lifecycle / Koneksi</p>
-                  <p className="font-mono font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Lifecycle / Koneksi</p>
+                  <p className="font-mono font-bold text-[#F8FAFC]">
                     {report.runtime.lifecycleState} · {report.runtime.connectionState}
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Reconnect / Backoff</p>
-                  <p className="font-mono font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Reconnect / Backoff</p>
+                  <p className="font-mono font-bold text-[#F8FAFC]">
                     {report.runtime.reconnectAttempts}x · {report.runtime.backoffDelayMs} ms
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Memori Node / Versi</p>
-                  <p className="font-mono font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Memori Node / Versi</p>
+                  <p className="font-mono font-bold text-[#F8FAFC]">
                     {report.runtime.memoryRssMb} MB ({report.runtime.nodeVersion})
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Antrean Aktif</p>
-                  <p className="font-mono font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Antrean Aktif</p>
+                  <p className="font-mono font-bold text-[#F8FAFC]">
                     S:{report.runtime.queuePending.story} M:{report.runtime.queuePending.media} BG:
                     {report.runtime.queuePending.background} AI:{report.runtime.queuePending.ai}
                   </p>
                 </div>
               </div>
-              <p className="font-mono text-[10px] text-[#94A3B8]">
+              <p className="font-mono text-[10px] text-[#A1A1AA]">
                 Heartbeat terakhir: {formatIndonesianDateTime(report.runtime.lastHeartbeatAtMs)}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-2.5">
-              <h4 className="font-bold text-[#F1F5F9] flex items-center gap-1.5">
-                <Database className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2.5">
+              <h4 className="font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                <Database className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
                 Kesiapan Storage &amp; Sesi Lokal
               </h4>
               <div className="grid grid-cols-2 gap-2 tabular-nums">
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Direktori Sesi WA</p>
-                  <p className="font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Direktori Sesi WA</p>
+                  <p className="font-bold text-[#F8FAFC]">
                     {report.storage.sessionDirPresent
                       ? `Tersedia (${report.storage.sessionFilesCount} file)`
                       : 'Belum dibuat'}
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Snapshot Rollback</p>
-                  <p className="font-bold text-[#F1F5F9]">{report.storage.versionsCount} versi</p>
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Snapshot Rollback</p>
+                  <p className="font-bold text-[#F8FAFC]">{report.storage.versionsCount} versi</p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Audit &amp; Workflow Store</p>
-                  <p className="font-bold text-[#34D399]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Audit &amp; Workflow Store</p>
+                  <p className="font-bold text-[#C084FC]">
                     {report.storage.auditFileReady && report.storage.workflowsFileReady
                       ? 'Terinisialisasi'
                       : 'Siap Menulis'}
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2.5">
-                  <p className="text-[#94A3B8]">Scheduler Tahan Restart</p>
-                  <p className="font-bold text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2.5">
+                  <p className="text-[#A1A1AA]">Scheduler Tahan Restart</p>
+                  <p className="font-bold text-[#F8FAFC]">
                     {report.storage.schedulerStatePersisted ? 'Persisted' : 'Siaga'}
                   </p>
                 </div>
               </div>
-              <p className="font-mono text-[10px] text-[#94A3B8]">
+              <p className="font-mono text-[10px] text-[#A1A1AA]">
                 Evaluasi keandalan: {formatIndonesianDateTime(report.evaluatedAtMs)}
               </p>
             </div>
@@ -1689,7 +1689,7 @@ export const ReliabilityCapabilityPanel: React.FC<{
 
           {/* Diagnostics & Honest Disclaimers */}
           {report.diagnostics.length > 0 && (
-            <div className="rounded-xl border border-[#FBBF24]/45 bg-[#0E1523] p-4 space-y-2">
+            <div className="rounded-xl border border-[#FBBF24]/45 bg-[#0D0D12] p-4 space-y-2">
               <h4 className="font-bold text-[#FBBF24] flex items-center gap-1.5">
                 <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 Diagnostik &amp; Rekomendasi Nyata ({report.diagnostics.length})
@@ -1698,24 +1698,24 @@ export const ReliabilityCapabilityPanel: React.FC<{
                 {report.diagnostics.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 space-y-0.5"
+                    className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 space-y-0.5"
                   >
-                    <p className="font-semibold text-[#F1F5F9]">
+                    <p className="font-semibold text-[#F8FAFC]">
                       <span
                         className={`font-mono text-[10px] mr-1.5 ${
                           d.severity === 'ERROR'
                             ? 'text-[#FB7185]'
                             : d.severity === 'WARN'
                               ? 'text-[#FBBF24]'
-                              : 'text-[#34D399]'
+                              : 'text-[#C084FC]'
                         }`}
                       >
                         [{d.severity}]
                       </span>
                       {d.title}
                     </p>
-                    <p className="text-[11px] text-[#94A3B8]">{d.detail}</p>
-                    <p className="text-[11px] text-[#34D399]">Saran: {d.recommendation}</p>
+                    <p className="text-[11px] text-[#A1A1AA]">{d.detail}</p>
+                    <p className="text-[11px] text-[#C084FC]">Saran: {d.recommendation}</p>
                   </div>
                 ))}
               </div>
@@ -1723,13 +1723,13 @@ export const ReliabilityCapabilityPanel: React.FC<{
           )}
 
           {/* 34-Feature Capability Matrix */}
-          <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 className="font-bold text-[#F1F5F9]">
+                <h4 className="font-bold text-[#F8FAFC]">
                   Status Kapabilitas 34 Fitur Registry
                 </h4>
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   Total: {report.summaryCounts.totalFeatures} · Socket Didukung: {report.summaryCounts.socketSupported} · Aktif Konfigurasi:{' '}
                   {report.summaryCounts.configuredActive} · Siap Izin Admin Grup: {report.summaryCounts.permissionGrantedInAnyGroup}
                 </p>
@@ -1737,7 +1737,7 @@ export const ReliabilityCapabilityPanel: React.FC<{
               <div className="flex flex-wrap gap-2">
                 <div className="relative">
                   <Search
-                    className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#94A3B8]"
+                    className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[#A1A1AA]"
                     aria-hidden="true"
                   />
                   <input
@@ -1745,13 +1745,13 @@ export const ReliabilityCapabilityPanel: React.FC<{
                     value={capSearch}
                     onChange={(e) => setCapSearch(e.target.value)}
                     placeholder="Cari fitur..."
-                    className="rounded-lg border border-[#1E293B] bg-[#0E1523] pl-8 pr-3 py-1 text-[#F1F5F9]"
+                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] pl-8 pr-3 py-1 text-[#F8FAFC]"
                   />
                 </div>
                 <select
                   value={capLevelFilter}
                   onChange={(e) => setCapLevelFilter(e.target.value)}
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[#F8FAFC]"
                 >
                   <option value="ALL">Semua Level ({report.capabilities.length})</option>
                   <option value="ACTIVE">Konfigurasi: Aktif</option>
@@ -1768,27 +1768,27 @@ export const ReliabilityCapabilityPanel: React.FC<{
               {filteredCaps.map((cap) => (
                 <div
                   key={cap.featureId}
-                  className="rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5 space-y-1"
+                  className="rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5 space-y-1"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#F1F5F9] truncate">{cap.name}</p>
-                      <p className="font-mono text-[10px] text-[#94A3B8]">{cap.featureId}</p>
+                      <p className="font-semibold text-[#F8FAFC] truncate">{cap.name}</p>
+                      <p className="font-mono text-[10px] text-[#A1A1AA]">{cap.featureId}</p>
                     </div>
                     <span
                       className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                         cap.level === 'PERMISSION_GRANTED'
-                          ? 'border-[#34D399]/50 text-[#34D399]'
+                          ? 'border-[#A855F7]/50 text-[#C084FC]'
                           : cap.level === 'CONFIGURED'
                             ? 'border-[#FBBF24]/50 text-[#FBBF24]'
-                            : 'border-[#1E293B] text-[#94A3B8]'
+                            : 'border-white/[0.08] text-[#A1A1AA]'
                       }`}
                     >
                       {cap.level}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#94A3B8]">{cap.statusSummary}</p>
-                  <p className="font-mono text-[10px] text-[#22D3EE]">
+                  <p className="text-[11px] text-[#A1A1AA]">{cap.statusSummary}</p>
+                  <p className="font-mono text-[10px] text-[#C084FC]">
                     {cap.configuredEnabled ? 'Enabled' : 'Disabled'} · {cap.botAdminReadySummary}
                   </p>
                 </div>
@@ -1796,13 +1796,13 @@ export const ReliabilityCapabilityPanel: React.FC<{
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 space-y-1.5">
-            <h4 className="font-bold text-[#F1F5F9] flex items-center gap-1.5">
-              <Smartphone className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+          <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-1.5">
+            <h4 className="font-bold text-[#F8FAFC] flex items-center gap-1.5">
+              <Smartphone className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
               Batasan Jujur &amp; Perangkat Fisik Android
             </h4>
             {report.honestDisclaimers.map((line, i) => (
-              <p key={i} className="text-[11px] text-[#94A3B8]">
+              <p key={i} className="text-[11px] text-[#A1A1AA]">
                 · {line}
               </p>
             ))}

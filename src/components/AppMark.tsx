@@ -20,8 +20,8 @@ export const AppMark: React.FC<AppMarkProps> = ({
 
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#10B981]/50 bg-[#070B12] ${
-        glow ? 'shadow-[0_0_28px_rgba(16,185,129,0.28)]' : ''
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#A855F7]/40 bg-[#030303] ${
+        glow ? 'shadow-[0_0_24px_rgba(147,51,234,0.32),inset_0_1px_0_rgba(255,255,255,0.1)]' : 'shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
       } ${className}`}
       style={{ width: size, height: size }}
       aria-hidden="true"
@@ -34,9 +34,9 @@ export const AppMark: React.FC<AppMarkProps> = ({
       >
         <defs>
           <linearGradient id={gradId} x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#34D399" />
-            <stop offset="55%" stopColor="#10B981" />
-            <stop offset="100%" stopColor="#06B6D4" />
+            <stop offset="0%" stopColor="#C084FC" />
+            <stop offset="55%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#9333EA" />
           </linearGradient>
         </defs>
         {/* Segmented story ring */}
@@ -52,7 +52,7 @@ export const AppMark: React.FC<AppMarkProps> = ({
         {/* Eye / Read Story iris */}
         <path
           d="M11.5 20C13.8 15.8 16.7 14 20 14C23.3 14 26.2 15.8 28.5 20C26.2 24.2 23.3 26 20 26C16.7 26 13.8 24.2 11.5 20Z"
-          stroke="#F1F5F9"
+          stroke="#F8FAFC"
           strokeWidth="1.9"
           strokeLinejoin="round"
         />
@@ -60,7 +60,7 @@ export const AppMark: React.FC<AppMarkProps> = ({
           cx="20"
           cy="20"
           r="2.7"
-          fill={pulseActive ? '#22D3EE' : '#10B981'}
+          fill={pulseActive ? '#C084FC' : '#A855F7'}
           className={pulseActive ? 'cuyara-mark-pulse' : undefined}
         />
       </svg>
@@ -70,7 +70,7 @@ export const AppMark: React.FC<AppMarkProps> = ({
           active
           tone={pulseTone}
           size="sm"
-          className="absolute right-0.5 top-0.5 ring-2 ring-[#070B12] rounded-full"
+          className="absolute right-0.5 top-0.5 ring-2 ring-[#030303] rounded-full"
         />
       )}
     </span>

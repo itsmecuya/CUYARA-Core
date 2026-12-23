@@ -91,7 +91,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
   const [qrMode, setQrMode] = useState<'TEXT' | 'MEDIA'>('TEXT');
   const [qrText, setQrText] = useState('https://github.com/itsmecuya/CUYARA-Core');
   const [qrWidth, setQrWidth] = useState(512);
-  const [qrFg, setQrFg] = useState('#070B12');
+  const [qrFg, setQrFg] = useState('#030303');
   const [qrBg, setQrBg] = useState('#FFFFFF');
   const [qrFormat, setQrFormat] = useState<'png' | 'jpeg'>('png');
   const [qrMediaFile, setQrMediaFile] = useState<{
@@ -603,11 +603,11 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
 
   if (isMock) {
     return (
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-6">
-        <h2 className="font-display text-lg font-bold text-[#F1F5F9]">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6">
+        <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
           QR Maker, PDF Maker, Sticker Audio (MP4), Group Guard & AI
         </h2>
-        <p className="mt-2 text-sm text-[#94A3B8]">
+        <p className="mt-2 text-sm text-[#A1A1AA]">
           Generator QR/PDF nyata, Sticker Audio Maker MP4 (FFmpeg), dan Group Protection memerlukan backend Node.js aktif.
         </p>
       </section>
@@ -616,17 +616,17 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E293B] pb-4">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
           <div>
-            <h2 className="font-display text-xl font-extrabold text-[#F1F5F9]">
+            <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
               QR Maker, PDF Maker, Sticker Audio (MP4), Group & AI
             </h2>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               Gunakan `#qr`, `#qrmedia`, `#pdf`, `#sa`, `#antispam`, `#antilink`, `#welcome`, `#goodbye` langsung dari WhatsApp atau via panel ini.
             </p>
           </div>
-          <div className="inline-flex flex-wrap rounded-lg border border-[#1E293B] bg-[#070B12] p-1">
+          <div className="inline-flex flex-wrap rounded-lg border border-white/[0.08] bg-[#030303] p-1">
             {[
               { id: 'qr' as const, label: 'QR Maker', icon: QrCode },
               { id: 'pdf' as const, label: 'PDF Maker', icon: FilePlus2 },
@@ -641,7 +641,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   type="button"
                   onClick={() => setTab(item.id)}
                   className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold ${
-                    tab === item.id ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'
+                    tab === item.id ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -657,7 +657,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
                 ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
-                : 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
+                : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
             }`}
           >
             {errorMsg ? <XCircle className="h-4 w-4 shrink-0" /> : <CheckCircle2 className="h-4 w-4 shrink-0" />}
@@ -668,21 +668,21 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
 
       {tab === 'qr' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6">
-            <div className="flex items-center justify-between pb-3 border-b border-[#1E293B]">
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">Generator QR Code</h3>
-              <div className="inline-flex rounded border border-[#1E293B] bg-[#070B12] p-0.5 text-xs">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6">
+            <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">Generator QR Code</h3>
+              <div className="inline-flex rounded border border-white/[0.08] bg-[#030303] p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setQrMode('TEXT')}
-                  className={`rounded px-2.5 py-1 ${qrMode === 'TEXT' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'}`}
+                  className={`rounded px-2.5 py-1 ${qrMode === 'TEXT' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'}`}
                 >
                   Teks / URL / WA
                 </button>
                 <button
                   type="button"
                   onClick={() => setQrMode('MEDIA')}
-                  className={`rounded px-2.5 py-1 ${qrMode === 'MEDIA' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'}`}
+                  className={`rounded px-2.5 py-1 ${qrMode === 'MEDIA' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'}`}
                 >
                   Media -&gt; QR URL
                 </button>
@@ -697,13 +697,13 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   value={qrText}
                   onChange={(e) => setQrText(e.target.value)}
                   placeholder="Teks, URL, atau nomor https://wa.me/628xxx"
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-3 font-mono text-xs text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-3 font-mono text-xs text-[#F8FAFC]"
                 />
               ) : (
                 <div className="space-y-2">
-                  <label className="flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#1E293B] bg-[#070B12] p-3 text-xs text-[#94A3B8] hover:border-[#10B981]">
+                  <label className="flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-white/[0.08] bg-[#030303] p-3 text-xs text-[#A1A1AA] hover:border-[#9333EA]">
                     <span className="inline-flex items-center gap-2 min-w-0">
-                      <Upload className="h-4 w-4 shrink-0 text-[#10B981]" />
+                      <Upload className="h-4 w-4 shrink-0 text-[#C084FC]" />
                       <span className="truncate">
                         {qrMediaFile
                           ? `${qrMediaFile.fileName} (${qrMediaFile.sizeBytes ? `${(qrMediaFile.sizeBytes / 1024).toFixed(1)} KB` : 'siap'})`
@@ -735,19 +735,19 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       className="hidden"
                     />
                   </label>
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#A1A1AA]">
                     Tipe file diverifikasi melalui signature biner asli sebelum diunggah otomatis ke{' '}
-                    <span className="font-mono text-[#22D3EE]">
+                    <span className="font-mono text-[#C084FC]">
                       {hostingSettings?.uploadUrl || 'https://cdn.zass.in/upload'}
                     </span>
                     .
                   </p>
-                  <label className="flex items-center gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] cursor-pointer">
+                  <label className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={qrForceReupload}
                       onChange={(e) => setQrForceReupload(e.target.checked)}
-                      className="accent-[#10B981]"
+                      className="accent-[#9333EA]"
                     />
                     <span>Paksa unggah ulang ke hosting (abaikan cache dedup)</span>
                   </label>
@@ -756,40 +756,40 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div>
-                  <label className="block text-[11px] text-[#94A3B8]">Lebar (px)</label>
+                  <label className="block text-[11px] text-[#A1A1AA]">Lebar (px)</label>
                   <input
                     type="number"
                     min={160}
                     max={1024}
                     value={qrWidth}
                     onChange={(e) => setQrWidth(Number(e.target.value))}
-                    className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                    className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#94A3B8]">Warna QR</label>
+                  <label className="block text-[11px] text-[#A1A1AA]">Warna QR</label>
                   <input
                     type="color"
                     value={qrFg}
                     onChange={(e) => setQrFg(e.target.value)}
-                    className="mt-1 h-8 w-full rounded border border-[#1E293B] bg-[#070B12] p-0.5"
+                    className="mt-1 h-8 w-full rounded border border-white/[0.08] bg-[#030303] p-0.5"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#94A3B8]">Latar</label>
+                  <label className="block text-[11px] text-[#A1A1AA]">Latar</label>
                   <input
                     type="color"
                     value={qrBg}
                     onChange={(e) => setQrBg(e.target.value)}
-                    className="mt-1 h-8 w-full rounded border border-[#1E293B] bg-[#070B12] p-0.5"
+                    className="mt-1 h-8 w-full rounded border border-white/[0.08] bg-[#030303] p-0.5"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#94A3B8]">Format</label>
+                  <label className="block text-[11px] text-[#A1A1AA]">Format</label>
                   <select
                     value={qrFormat}
                     onChange={(e) => setQrFormat(e.target.value as 'png' | 'jpeg')}
-                    className="mt-1 w-full rounded border border-[#1E293B] bg-[#070B12] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                    className="mt-1 w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                   >
                     <option value="png">PNG</option>
                     <option value="jpeg">JPEG</option>
@@ -800,7 +800,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
               >
                 {busy
                   ? qrMode === 'MEDIA'
@@ -812,26 +812,26 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               </button>
             </form>
 
-            <div className="mt-4 border-t border-[#1E293B] pt-3">
+            <div className="mt-4 border-t border-white/[0.08] pt-3">
               <button
                 type="button"
                 onClick={() => setShowHostingConfig((v) => !v)}
-                className="flex w-full items-center justify-between text-xs font-semibold text-[#94A3B8] hover:text-[#F1F5F9]"
+                className="flex w-full items-center justify-between text-xs font-semibold text-[#A1A1AA] hover:text-[#F8FAFC]"
               >
                 <span className="inline-flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 text-[#22D3EE]" />
+                  <Globe className="h-3.5 w-3.5 text-[#C084FC]" />
                   <span>Konfigurasi Provider Image Hosting ({hostingProvider === 'zass-cdn' ? 'Zass CDN' : 'Custom'})</span>
                 </span>
-                <span className="font-mono text-[11px] text-[#22D3EE]">
+                <span className="font-mono text-[11px] text-[#C084FC]">
                   {showHostingConfig ? 'Tutup' : 'Atur'}
                 </span>
               </button>
 
               {showHostingConfig && (
-                <form onSubmit={(e) => void handleSaveHostingSettings(e)} className="mt-3 space-y-2.5 rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
+                <form onSubmit={(e) => void handleSaveHostingSettings(e)} className="mt-3 space-y-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
                   <div className="grid gap-2 sm:grid-cols-2">
                     <div>
-                      <label className="block text-[11px] text-[#94A3B8]">Provider</label>
+                      <label className="block text-[11px] text-[#A1A1AA]">Provider</label>
                       <select
                         value={hostingProvider}
                         onChange={(e) => {
@@ -842,46 +842,46 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                             setHostingFieldName('file');
                           }
                         }}
-                        className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 text-xs text-[#F1F5F9]"
+                        className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 text-xs text-[#F8FAFC]"
                       >
                         <option value="zass-cdn">Zass CDN (https://cdn.zass.in)</option>
                         <option value="custom">Custom HTTP Endpoint</option>
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#94A3B8]">Field Multipart</label>
+                      <label className="block text-[11px] text-[#A1A1AA]">Field Multipart</label>
                       <input
                         type="text"
                         value={hostingFieldName}
                         onChange={(e) => setHostingFieldName(e.target.value)}
-                        className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                        className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#94A3B8]">URL Endpoint Upload</label>
+                    <label className="block text-[11px] text-[#A1A1AA]">URL Endpoint Upload</label>
                     <input
                       type="url"
                       required
                       value={hostingUploadUrl}
                       onChange={(e) => setHostingUploadUrl(e.target.value)}
                       placeholder="https://cdn.zass.in/upload"
-                      className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                      className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                     />
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     <div>
-                      <label className="block text-[11px] text-[#94A3B8]">Header Auth (Opsional)</label>
+                      <label className="block text-[11px] text-[#A1A1AA]">Header Auth (Opsional)</label>
                       <input
                         type="text"
                         value={hostingAuthHeader}
                         onChange={(e) => setHostingAuthHeader(e.target.value)}
                         placeholder="Authorization"
-                        className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                        className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#94A3B8]">
+                      <label className="block text-[11px] text-[#A1A1AA]">
                         API Key / Token {hostingSettings?.hasApiKey ? `(${hostingSettings.maskedApiKey})` : '(Opsional)'}
                       </label>
                       <input
@@ -889,35 +889,35 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                         value={hostingApiKey}
                         onChange={(e) => setHostingApiKey(e.target.value)}
                         placeholder={hostingSettings?.hasApiKey ? 'Isi untuk ganti key' : 'Kosongkan jika publik'}
-                        className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                        className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                       />
                     </div>
                   </div>
                   <div className="grid gap-2 sm:grid-cols-3">
                     <div>
-                      <label className="block text-[11px] text-[#94A3B8]">Timeout (ms)</label>
+                      <label className="block text-[11px] text-[#A1A1AA]">Timeout (ms)</label>
                       <input
                         type="number"
                         min={2000}
                         max={60000}
                         value={hostingTimeoutMs}
                         onChange={(e) => setHostingTimeoutMs(Number(e.target.value))}
-                        className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                        className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#94A3B8]">Max Retry</label>
+                      <label className="block text-[11px] text-[#A1A1AA]">Max Retry</label>
                       <input
                         type="number"
                         min={0}
                         max={5}
                         value={hostingMaxRetries}
                         onChange={(e) => setHostingMaxRetries(Number(e.target.value))}
-                        className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                        className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#94A3B8]">TTL Cache Dedup (menit)</label>
+                      <label className="block text-[11px] text-[#A1A1AA]">TTL Cache Dedup (menit)</label>
                       <input
                         type="number"
                         min={0}
@@ -925,7 +925,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                         value={hostingDedupTtlMinutes}
                         onChange={(e) => setHostingDedupTtlMinutes(Number(e.target.value))}
                         title="0 menonaktifkan cache dedup; default 1440 menit (24 jam)"
-                        className="mt-1 w-full rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1.5 font-mono text-xs text-[#F1F5F9]"
+                        className="mt-1 w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1.5 font-mono text-xs text-[#F8FAFC]"
                       />
                     </div>
                   </div>
@@ -933,7 +933,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     <button
                       type="submit"
                       disabled={busy}
-                      className="rounded bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399]"
+                      className="rounded bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
                     >
                       Simpan Hosting
                     </button>
@@ -953,7 +953,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           setBusy(false);
                         }
                       }}
-                      className="rounded border border-[#1E293B] bg-[#0E1523] px-3 py-1.5 text-xs text-[#94A3B8] hover:border-[#22D3EE] hover:text-[#F1F5F9]"
+                      className="rounded border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-xs text-[#A1A1AA] hover:border-[#C084FC] hover:text-[#F8FAFC]"
                     >
                       Bersihkan Cache ({hostingSettings?.cacheEntriesCount ?? 0})
                     </button>
@@ -982,10 +982,10 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">Preview & Riwayat QR</h3>
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">Preview & Riwayat QR</h3>
             {latestQr && (
-              <div className="space-y-3 rounded-lg border border-[#1E293B] bg-[#070B12] p-4">
+              <div className="space-y-3 rounded-lg border border-white/[0.08] bg-[#030303] p-4">
                 <div className="flex flex-wrap items-start gap-4">
                   <img
                     src={buildAuthenticatedMediaUrl(latestQr.downloadUrl)}
@@ -994,27 +994,27 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   />
                   <div className="min-w-0 flex-1 space-y-1.5 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[#22D3EE]">{latestQr.kind}</span>
+                      <span className="font-mono text-[#C084FC]">{latestQr.kind}</span>
                       {latestQr.uploadStatus && latestQr.uploadStatus !== 'NOT_APPLICABLE' && (
-                        <span className="rounded bg-[#34D399]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#34D399]">
+                        <span className="rounded bg-[#A855F7]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
                           {latestQr.uploadStatus}
                         </span>
                       )}
                       {latestQr.qrGenerationStatus && (
-                        <span className="rounded bg-[#10B981]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#10B981]">
+                        <span className="rounded bg-[#9333EA]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
                           QR: {latestQr.qrGenerationStatus}
                         </span>
                       )}
                     </div>
                     {latestQr.originalFileName && (
-                      <p className="text-[#F1F5F9]">
-                        <span className="text-[#94A3B8]">File Asli:</span>{' '}
+                      <p className="text-[#F8FAFC]">
+                        <span className="text-[#A1A1AA]">File Asli:</span>{' '}
                         <span className="font-mono">{latestQr.originalFileName}</span>
                       </p>
                     )}
                     {latestQr.detectedFormat && (
-                      <p className="text-[#F1F5F9]">
-                        <span className="text-[#94A3B8]">Format:</span>{' '}
+                      <p className="text-[#F8FAFC]">
+                        <span className="text-[#A1A1AA]">Format:</span>{' '}
                         <span className="font-mono">
                           {latestQr.detectedFormat} ({latestQr.detectedMimeType || '-'}) ·{' '}
                           {latestQr.mediaSizeLabel || latestQr.sizeLabel}
@@ -1022,14 +1022,14 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       </p>
                     )}
                     {latestQr.hostingProvider && (
-                      <p className="text-[#F1F5F9]">
-                        <span className="text-[#94A3B8]">Hosting:</span>{' '}
-                        <span className="font-mono text-[#22D3EE]">{latestQr.hostingProvider}</span>
+                      <p className="text-[#F8FAFC]">
+                        <span className="text-[#A1A1AA]">Hosting:</span>{' '}
+                        <span className="font-mono text-[#C084FC]">{latestQr.hostingProvider}</span>
                       </p>
                     )}
                     {latestQr.hostedUrl ? (
-                      <p className="break-all text-[#34D399]">
-                        <span className="text-[#94A3B8]">URL:</span>{' '}
+                      <p className="break-all text-[#C084FC]">
+                        <span className="text-[#A1A1AA]">URL:</span>{' '}
                         <a
                           href={latestQr.hostedUrl}
                           target="_blank"
@@ -1041,13 +1041,13 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                         </a>
                       </p>
                     ) : (
-                      <p className="break-all text-[#F1F5F9]">{latestQr.contentPreview}</p>
+                      <p className="break-all text-[#F8FAFC]">{latestQr.contentPreview}</p>
                     )}
-                    <p className="font-mono text-[11px] text-[#94A3B8]">QR File: {latestQr.sizeLabel}</p>
+                    <p className="font-mono text-[11px] text-[#A1A1AA]">QR File: {latestQr.sizeLabel}</p>
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <a
                         href={buildAuthenticatedMediaUrl(latestQr.downloadUrl, { download: true })}
-                        className="inline-flex items-center gap-1.5 rounded bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399]"
+                        className="inline-flex items-center gap-1.5 rounded bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
                       >
                         <Download className="h-3.5 w-3.5" />
                         <span>Download QR</span>
@@ -1056,18 +1056,18 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => void handleCopyHostedUrl(latestQr.hostedUrl || latestQr.targetUrl || '')}
-                          className="inline-flex items-center gap-1.5 rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs text-[#F1F5F9] hover:border-[#22D3EE]"
+                          className="inline-flex items-center gap-1.5 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC] hover:border-[#C084FC]"
                         >
-                          <Copy className="h-3.5 w-3.5 text-[#22D3EE]" />
+                          <Copy className="h-3.5 w-3.5 text-[#C084FC]" />
                           <span>Salin URL</span>
                         </button>
                       )}
                       <button
                         type="button"
                         onClick={() => void handleShareQrResult(latestQr)}
-                        className="inline-flex items-center gap-1.5 rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-xs text-[#F1F5F9] hover:border-[#10B981]"
+                        className="inline-flex items-center gap-1.5 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC] hover:border-[#9333EA]"
                       >
-                        <Share2 className="h-3.5 w-3.5 text-[#10B981]" />
+                        <Share2 className="h-3.5 w-3.5 text-[#C084FC]" />
                         <span>Bagikan</span>
                       </button>
                     </div>
@@ -1076,19 +1076,19 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               </div>
             )}
 
-            <div className="max-h-48 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="max-h-48 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {qrRecords.map((r) => (
                 <div key={r.id} className="flex items-center justify-between gap-2 p-2.5 text-xs">
                   <button
                     type="button"
                     onClick={() => setLatestQr(r)}
-                    className="min-w-0 flex-1 text-left truncate text-[#F1F5F9] hover:text-[#22D3EE]"
+                    className="min-w-0 flex-1 text-left truncate text-[#F8FAFC] hover:text-[#C084FC]"
                   >
                     {r.originalFileName ? `${r.originalFileName} -> ${r.hostedUrl || r.contentPreview}` : r.contentPreview}
                   </button>
                   <a
                     href={buildAuthenticatedMediaUrl(r.downloadUrl, { download: true })}
-                    className="font-mono text-[11px] text-[#22D3EE]"
+                    className="font-mono text-[11px] text-[#C084FC]"
                   >
                     {r.sizeLabel}
                   </a>
@@ -1101,17 +1101,17 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
 
       {tab === 'pdf' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1E293B]">
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                 PDF Maker (Gambar &amp; Dokumen Word/Excel)
               </h3>
-              <div className="inline-flex rounded border border-[#1E293B] bg-[#070B12] p-0.5 text-xs">
+              <div className="inline-flex rounded border border-white/[0.08] bg-[#030303] p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setPdfSourceMode('IMAGES')}
                   className={`rounded px-2.5 py-1 ${
-                    pdfSourceMode === 'IMAGES' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'
+                    pdfSourceMode === 'IMAGES' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'
                   }`}
                 >
                   Multi-Gambar
@@ -1120,7 +1120,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   type="button"
                   onClick={() => setPdfSourceMode('DOCUMENT')}
                   className={`rounded px-2.5 py-1 ${
-                    pdfSourceMode === 'DOCUMENT' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'
+                    pdfSourceMode === 'DOCUMENT' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'
                   }`}
                 >
                   DOCX / XLSX / TXT
@@ -1128,7 +1128,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               </div>
             </div>
 
-            <p className="rounded-lg border border-[#34D399]/35 bg-[#34D399]/10 px-3 py-2 text-[11px] text-[#34D399]">
+            <p className="rounded-lg border border-[#A855F7]/35 bg-[#A855F7]/10 px-3 py-2 text-[11px] text-[#C084FC]">
               Mendukung PNG/JPEG/WebP hingga 30 halaman serta dokumen <strong>.docx</strong>, <strong>.xlsx/.xls</strong>, dan <strong>.txt/.csv/.md</strong> langsung di Node.js (otomatis memakai LibreOffice <code className="font-mono">soffice</code> jika terpasang). Perintah WA: <code className="font-mono">#pdf</code> / <code className="font-mono">#topdf</code>.
             </p>
 
@@ -1138,13 +1138,13 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                 value={pdfTitle}
                 onChange={(e) => setPdfTitle(e.target.value)}
                 placeholder="Nama Dokumen PDF"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
               />
               <div className="grid grid-cols-3 gap-2">
                 <select
                   value={pdfPageSize}
                   onChange={(e) => setPdfPageSize(e.target.value as 'A4' | 'LETTER')}
-                  className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-xs text-[#F1F5F9]"
+                  className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
                 >
                   <option value="A4">A4</option>
                   <option value="LETTER">Letter</option>
@@ -1152,7 +1152,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                 <select
                   value={pdfOrientation}
                   onChange={(e) => setPdfOrientation(e.target.value as 'PORTRAIT' | 'LANDSCAPE')}
-                  className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-xs text-[#F1F5F9]"
+                  className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
                 >
                   <option value="PORTRAIT">Portrait</option>
                   <option value="LANDSCAPE">Landscape</option>
@@ -1164,14 +1164,14 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   value={pdfMargin}
                   onChange={(e) => setPdfMargin(Number(e.target.value))}
                   placeholder="Margin pt"
-                  className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-2 font-mono text-xs text-[#F1F5F9]"
+                  className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-2 font-mono text-xs text-[#F8FAFC]"
                 />
               </div>
 
               {pdfSourceMode === 'IMAGES' ? (
                 <>
-                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#1E293B] bg-[#070B12] p-4 text-xs text-[#94A3B8] hover:border-[#10B981]">
-                    <Upload className="h-4 w-4 text-[#10B981]" />
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-white/[0.08] bg-[#030303] p-4 text-xs text-[#A1A1AA] hover:border-[#9333EA]">
+                    <Upload className="h-4 w-4 text-[#C084FC]" />
                     <span>Pilih 1 atau banyak gambar ({pdfImages.length} dipilih)</span>
                     <input
                       type="file"
@@ -1183,19 +1183,19 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   </label>
 
                   {pdfImages.length > 0 && (
-                    <div className="max-h-48 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+                    <div className="max-h-48 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                       {pdfImages.map((img, idx) => (
                         <div key={`${img.fileName}-${idx}`} className="flex items-center justify-between gap-2 p-2 text-xs">
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="font-mono text-[11px] text-[#94A3B8]">{idx + 1}.</span>
+                            <span className="font-mono text-[11px] text-[#A1A1AA]">{idx + 1}.</span>
                             <img src={img.previewUrl} alt="" className="h-8 w-8 rounded object-cover" />
-                            <span className="truncate text-[#F1F5F9]">{img.fileName}</span>
+                            <span className="truncate text-[#F8FAFC]">{img.fileName}</span>
                           </div>
                           <div className="flex items-center gap-1">
-                            <button type="button" onClick={() => movePdfImage(idx, -1)} className="p-1 text-[#94A3B8]">
+                            <button type="button" onClick={() => movePdfImage(idx, -1)} className="p-1 text-[#A1A1AA]">
                               <ArrowUp className="h-3.5 w-3.5" />
                             </button>
-                            <button type="button" onClick={() => movePdfImage(idx, 1)} className="p-1 text-[#94A3B8]">
+                            <button type="button" onClick={() => movePdfImage(idx, 1)} className="p-1 text-[#A1A1AA]">
                               <ArrowDown className="h-3.5 w-3.5" />
                             </button>
                             <button
@@ -1212,8 +1212,8 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   )}
                 </>
               ) : (
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-[#1E293B] bg-[#070B12] p-4 text-xs text-[#94A3B8] hover:border-[#10B981]">
-                  <Upload className="h-4 w-4 text-[#10B981]" />
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-white/[0.08] bg-[#030303] p-4 text-xs text-[#A1A1AA] hover:border-[#9333EA]">
+                  <Upload className="h-4 w-4 text-[#C084FC]" />
                   <span>
                     {pdfDocumentFile
                       ? `${pdfDocumentFile.fileName} (${(pdfDocumentFile.sizeBytes / 1024).toFixed(1)} KB)`
@@ -1264,33 +1264,33 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   busy ||
                   (pdfSourceMode === 'IMAGES' ? pdfImages.length === 0 : !pdfDocumentFile)
                 }
-                className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
               >
                 {pdfSourceMode === 'DOCUMENT' ? 'Konversi Dokumen -> PDF' : 'Buat Dokumen PDF'}
               </button>
             </form>
           </section>
 
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               File PDF Tersimpan ({pdfRecords.length})
             </h3>
-            <div className="mt-3 divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="mt-3 divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {pdfRecords.length === 0 ? (
-                <p className="p-4 text-xs text-[#94A3B8]">Belum ada file PDF dibuat.</p>
+                <p className="p-4 text-xs text-[#A1A1AA]">Belum ada file PDF dibuat.</p>
               ) : (
                 pdfRecords.map((pdf) => (
                   <div key={pdf.id} className="flex items-center justify-between gap-3 p-3 text-xs">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#F1F5F9] truncate">{pdf.fileName}</p>
-                      <p className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+                      <p className="font-semibold text-[#F8FAFC] truncate">{pdf.fileName}</p>
+                      <p className="font-mono text-[11px] text-[#A1A1AA] tabular-nums">
                         {pdf.pageCount} halaman · {pdf.pageSize} {pdf.orientation} · {pdf.sizeLabel}
                         {pdf.sourceFormat ? ` · ${pdf.sourceFormat}` : ''}
                       </p>
                     </div>
                     <a
                       href={buildAuthenticatedMediaUrl(pdf.downloadUrl, { download: true })}
-                      className="inline-flex items-center gap-1 rounded bg-[#10B981] px-2.5 py-1.5 text-[11px] font-semibold text-[#052E16] hover:bg-[#34D399]"
+                      className="inline-flex items-center gap-1 rounded bg-[#9333EA] px-2.5 py-1.5 text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Unduh</span>
@@ -1305,40 +1305,40 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
 
       {tab === 'sticker-audio' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-12 rounded-xl border border-[#34D399]/35 bg-[#34D399]/10 px-4 py-3 text-xs text-[#34D399]">
+          <div className="lg:col-span-12 rounded-xl border border-[#A855F7]/35 bg-[#A855F7]/10 px-4 py-3 text-xs text-[#C084FC]">
             <strong>Sticker Audio (#sa) Aktif:</strong>{' '}
             {language === 'id'
               ? 'Di WhatsApp: reply/kirim video bersuara, voice note, atau foto + URL audio dengan #sa untuk menghasilkan MP4 1:1 H.264+AAC. Tambahkan --webp untuk stiker WebP + voice note PTT terpisah, atau --audio / --mp3 untuk ekstrak suara saja.'
               : 'On WhatsApp: send or reply to a video, voice note, or image + audio URL with #sa to generate a 1:1 H.264+AAC MP4. Add --webp for WebP sticker + separate PTT voice note, or --audio / --mp3 to extract audio.'}
           </div>
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1E293B] pb-3">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <Volume2 className="h-4 w-4 text-[#10B981]" />
-                <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+                <Volume2 className="h-4 w-4 text-[#C084FC]" />
+                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                   Sticker Audio Maker -&gt; Video MP4 (1:1 H.264 + AAC)
                 </h3>
               </div>
-              <span className="rounded border border-[#34D399]/40 bg-[#34D399]/10 px-2 py-0.5 font-mono text-[10px] text-[#34D399]">
+              <span className="rounded border border-[#A855F7]/40 bg-[#A855F7]/10 px-2 py-0.5 font-mono text-[10px] text-[#C084FC]">
                 AKTIF · video/mp4
               </span>
             </div>
 
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               Gabungkan gambar, stiker WebP, atau video dengan audio/voice note/URL audio legal menjadi{' '}
               <strong>1 file MP4 ber-audio yang dapat diputar di WhatsApp</strong> (maks. 25 MB/file &amp; 60 detik).
             </p>
 
             <form onSubmit={(e) => void handleComposeStickerAudio(e)} className="space-y-3 text-xs">
               <div>
-                <label className="block text-[#94A3B8] mb-1">1. Media Visual (JPG, PNG, GIF, WebP, MP4, WebM)</label>
-                <label className="flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#1E293B] bg-[#070B12] p-3 text-[#94A3B8] hover:border-[#10B981]/60">
+                <label className="block text-[#A1A1AA] mb-1">1. Media Visual (JPG, PNG, GIF, WebP, MP4, WebM)</label>
+                <label className="flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-white/[0.08] bg-[#030303] p-3 text-[#A1A1AA] hover:border-[#9333EA]/60">
                   <span className="truncate">
                     {saVisual
                       ? `${saVisual.fileName} (${(saVisual.sizeBytes / 1024).toFixed(1)} KB)`
                       : 'Pilih gambar / stiker WebP / video…'}
                   </span>
-                  <Upload className="h-4 w-4 text-[#10B981] shrink-0" />
+                  <Upload className="h-4 w-4 text-[#C084FC] shrink-0" />
                   <input
                     type="file"
                     accept="image/*,image/webp,video/*"
@@ -1380,13 +1380,13 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-[#94A3B8] mb-1">2. Sumber & Mode Audio</label>
-                <div className="inline-flex flex-wrap rounded-lg border border-[#1E293B] bg-[#070B12] p-1 mb-2">
+                <label className="block text-[#A1A1AA] mb-1">2. Sumber & Mode Audio</label>
+                <div className="inline-flex flex-wrap rounded-lg border border-white/[0.08] bg-[#030303] p-1 mb-2">
                   <button
                     type="button"
                     onClick={() => setSaAudioSource('FILE')}
                     className={`rounded px-2.5 py-1 text-xs font-semibold ${
-                      saAudioSource === 'FILE' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'
+                      saAudioSource === 'FILE' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'
                     }`}
                   >
                     Upload Audio (Replace)
@@ -1395,7 +1395,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     type="button"
                     onClick={() => setSaAudioSource('URL')}
                     className={`rounded px-2.5 py-1 text-xs font-semibold ${
-                      saAudioSource === 'URL' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'
+                      saAudioSource === 'URL' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'
                     }`}
                   >
                     URL Audio Legal
@@ -1404,7 +1404,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     type="button"
                     onClick={() => setSaAudioSource('KEEP')}
                     className={`rounded px-2.5 py-1 text-xs font-semibold ${
-                      saAudioSource === 'KEEP' ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'
+                      saAudioSource === 'KEEP' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'
                     }`}
                   >
                     Pertahankan Audio Video Asli
@@ -1412,13 +1412,13 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                 </div>
 
                 {saAudioSource === 'FILE' && (
-                  <label className="flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-[#1E293B] bg-[#070B12] p-3 text-[#94A3B8] hover:border-[#10B981]/60">
+                  <label className="flex cursor-pointer items-center justify-between rounded-lg border border-dashed border-white/[0.08] bg-[#030303] p-3 text-[#A1A1AA] hover:border-[#9333EA]/60">
                     <span className="truncate">
                       {saAudioFile
                         ? `${saAudioFile.fileName} (${(saAudioFile.sizeBytes / 1024).toFixed(1)} KB)`
                         : 'Pilih MP3 / OGG / OPUS / WAV / M4A…'}
                     </span>
-                    <Upload className="h-4 w-4 text-[#10B981] shrink-0" />
+                    <Upload className="h-4 w-4 text-[#C084FC] shrink-0" />
                     <input
                       type="file"
                       accept="audio/*,.mp3,.ogg,.opus,.wav,.m4a,.aac"
@@ -1460,12 +1460,12 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     value={saAudioUrl}
                     onChange={(e) => setSaAudioUrl(e.target.value)}
                     placeholder="https://domain-legal.example/audio.mp3"
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-[#F1F5F9]"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
                   />
                 )}
 
                 {saAudioSource === 'KEEP' && (
-                  <p className="rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 text-[11px] text-[#94A3B8]">
+                  <p className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 text-[11px] text-[#A1A1AA]">
                     Audio asli dari video visual akan dipertahankan dan di-encode ulang menjadi AAC dalam kontainer MP4.
                   </p>
                 )}
@@ -1473,11 +1473,11 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
 
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 <div>
-                  <label className="block text-[#94A3B8] mb-1">Rasio Aspek</label>
+                  <label className="block text-[#A1A1AA] mb-1">Rasio Aspek</label>
                   <select
                     value={saAspectRatio}
                     onChange={(e) => setSaAspectRatio(e.target.value as StickerAudioAspectRatio)}
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-[#F1F5F9]"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-[#F8FAFC]"
                   >
                     <option value="1:1">1:1 (Square)</option>
                     <option value="9:16">9:16 (Vertikal)</option>
@@ -1486,11 +1486,11 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[#94A3B8] mb-1">Kualitas</label>
+                  <label className="block text-[#A1A1AA] mb-1">Kualitas</label>
                   <select
                     value={saQuality}
                     onChange={(e) => setSaQuality(e.target.value as StickerAudioQuality)}
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 text-[#F1F5F9]"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-[#F8FAFC]"
                   >
                     <option value="COMPACT">Compact (512p)</option>
                     <option value="STANDARD">Standard (720p)</option>
@@ -1498,14 +1498,14 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[#94A3B8] mb-1">Maks Durasi (1-60s)</label>
+                  <label className="block text-[#A1A1AA] mb-1">Maks Durasi (1-60s)</label>
                   <input
                     type="number"
                     min={1}
                     max={60}
                     value={saDurationSec}
                     onChange={(e) => setSaDurationSec(Number(e.target.value) || 15)}
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-2 font-mono text-[#F1F5F9]"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 font-mono text-[#F8FAFC]"
                   />
                 </div>
               </div>
@@ -1516,19 +1516,19 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   value={saTitle}
                   onChange={(e) => setSaTitle(e.target.value)}
                   placeholder="Judul / Caption video"
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
                 />
                 <input
                   type="text"
                   value={saSendTarget}
                   onChange={(e) => setSaSendTarget(e.target.value)}
                   placeholder="Opsional: kirim ke 628xxx / JID"
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
                 />
               </div>
 
               {saProgressNote && (
-                <div className="rounded-lg border border-[#10B981]/45 bg-[#10B981]/10 px-3 py-2 font-mono text-[11px] text-[#22D3EE]">
+                <div className="rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/10 px-3 py-2 font-mono text-[11px] text-[#C084FC]">
                   {saProgressNote}
                 </div>
               )}
@@ -1536,30 +1536,30 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               <button
                 type="submit"
                 disabled={busy || !saVisual}
-                className="w-full rounded-lg bg-[#10B981] px-4 py-2.5 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                className="w-full rounded-lg bg-[#9333EA] px-4 py-2.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
               >
                 Buat Video MP4 Sticker Audio
               </button>
             </form>
           </section>
 
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               Preview Video MP4 & Riwayat ({saRecords.length})
             </h3>
             {latestSa && (
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-4 space-y-3">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-4 space-y-3">
                 <video
                   key={latestSa.id}
                   controls
                   playsInline
                   src={buildAuthenticatedMediaUrl(latestSa.downloadUrl)}
-                  className="max-h-64 w-full rounded border border-[#1E293B] bg-black"
+                  className="max-h-64 w-full rounded border border-white/[0.08] bg-black"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="space-y-0.5">
-                    <p className="font-semibold text-[#F1F5F9]">{latestSa.title}</p>
-                    <p className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+                    <p className="font-semibold text-[#F8FAFC]">{latestSa.title}</p>
+                    <p className="font-mono text-[11px] text-[#A1A1AA] tabular-nums">
                       {latestSa.mimeType} · {latestSa.videoCodec}+{latestSa.audioCodec} · {latestSa.width}x
                       {latestSa.height} · {latestSa.durationSec}s · {latestSa.sizeLabel}
                     </p>
@@ -1569,14 +1569,14 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       type="button"
                       disabled={busy || !saSendTarget.trim()}
                       onClick={() => void handleSendStickerAudio(latestSa.id)}
-                      className="inline-flex items-center gap-1 rounded border border-[#34D399]/45 bg-[#34D399]/10 px-3 py-1.5 text-[11px] font-semibold text-[#34D399] disabled:opacity-45"
+                      className="inline-flex items-center gap-1 rounded border border-[#A855F7]/45 bg-[#A855F7]/10 px-3 py-1.5 text-[11px] font-semibold text-[#C084FC] disabled:opacity-45"
                     >
                       <Send className="h-3.5 w-3.5" />
                       <span>Kirim WA</span>
                     </button>
                     <a
                       href={buildAuthenticatedMediaUrl(latestSa.downloadUrl, { download: true })}
-                      className="inline-flex items-center gap-1 rounded bg-[#10B981] px-3 py-1.5 text-[11px] font-semibold text-[#052E16] hover:bg-[#34D399]"
+                      className="inline-flex items-center gap-1 rounded bg-[#9333EA] px-3 py-1.5 text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Unduh MP4</span>
@@ -1586,9 +1586,9 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               </div>
             )}
 
-            <div className="max-h-56 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="max-h-56 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {saRecords.length === 0 ? (
-                <p className="p-4 text-xs text-[#94A3B8]">Belum ada video MP4 Sticker Audio dibuat.</p>
+                <p className="p-4 text-xs text-[#A1A1AA]">Belum ada video MP4 Sticker Audio dibuat.</p>
               ) : (
                 saRecords.map((item) => (
                   <div
@@ -1600,14 +1600,14 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       onClick={() => setLatestSa(item)}
                       className="min-w-0 text-left flex-1"
                     >
-                      <p className="font-medium text-[#F1F5F9] truncate">{item.title}</p>
-                      <p className="font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                      <p className="font-medium text-[#F8FAFC] truncate">{item.title}</p>
+                      <p className="font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                         {item.durationSec}s · {item.aspectRatio} · {item.quality} · {item.sizeLabel}
                       </p>
                     </button>
                     <a
                       href={buildAuthenticatedMediaUrl(item.downloadUrl, { download: true })}
-                      className="shrink-0 font-mono text-[11px] text-[#22D3EE]"
+                      className="shrink-0 font-mono text-[11px] text-[#C084FC]"
                     >
                       MP4
                     </a>
@@ -1620,17 +1620,17 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
       )}
 
       {tab === 'group' && groupSettings && (
-        <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 sm:p-6 max-w-3xl space-y-5">
+        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 sm:p-6 max-w-3xl space-y-5">
           <div>
-            <h3 className="font-display text-base sm:text-lg font-bold text-[#F1F5F9]">
+            <h3 className="font-display text-base sm:text-lg font-bold text-[#F8FAFC]">
               Group Protection, Auto-Warn &amp; Jadwal Buka/Tutup Grup
             </h3>
-            <p className="mt-1 text-xs text-[#94A3B8]">
-              Mendukung perintah cepat Owner di grup: <code className="font-mono text-[#22D3EE]">#bukagrup</code>, <code className="font-mono text-[#22D3EE]">#tutupgrup</code>, <code className="font-mono text-[#22D3EE]">#resetwarn</code>, <code className="font-mono text-[#22D3EE]">#antispam</code>, <code className="font-mono text-[#22D3EE]">#antilink</code>.
+            <p className="mt-1 text-xs text-[#A1A1AA]">
+              Mendukung perintah cepat Owner di grup: <code className="font-mono text-[#C084FC]">#bukagrup</code>, <code className="font-mono text-[#C084FC]">#tutupgrup</code>, <code className="font-mono text-[#C084FC]">#resetwarn</code>, <code className="font-mono text-[#C084FC]">#antispam</code>, <code className="font-mono text-[#C084FC]">#antilink</code>.
             </p>
-            <div className="mt-3 rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 px-3.5 py-2.5 text-xs text-[#F1F5F9]">
+            <div className="mt-3 rounded-lg border border-[#9333EA]/35 bg-[#9333EA]/10 px-3.5 py-2.5 text-xs text-[#F8FAFC]">
               Ingin kelola 30 fitur lengkap (TagAll, HideTag, Poll, Pin, AntiToxic, Auto-Reply/React, Statistik Grup &amp; Local ChatBackup terenkripsi)? Buka{' '}
-              <span className="font-semibold text-[#22D3EE]">Fitur &amp; Kontrol → Tab Grup &amp; Moderasi</span>.
+              <span className="font-semibold text-[#C084FC]">Fitur &amp; Kontrol → Tab Grup &amp; Moderasi</span>.
             </div>
           </div>
           <form onSubmit={(e) => void handleSaveGroup(e)} className="space-y-4 text-xs">
@@ -1654,7 +1654,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5 text-[#F1F5F9]"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 text-[#F8FAFC]"
                 >
                   <span>{label}</span>
                   <input
@@ -1663,15 +1663,15 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     onChange={(e) =>
                       setGroupSettings((prev) => (prev ? { ...prev, [key]: e.target.checked } : prev))
                     }
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                 </label>
               ))}
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-                <span className="text-[#94A3B8]">Maks pesan / 10 dtk</span>
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+                <span className="text-[#A1A1AA]">Maks pesan / 10 dtk</span>
                 <input
                   type="number"
                   min={3}
@@ -1682,11 +1682,11 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       prev ? { ...prev, maxMessagesPer10s: Number(e.target.value) } : prev
                     )
                   }
-                  className="w-16 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-right font-mono text-[#F1F5F9]"
+                  className="w-16 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-right font-mono text-[#F8FAFC]"
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-                <span className="text-[#94A3B8]">Maks media / 30 dtk</span>
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+                <span className="text-[#A1A1AA]">Maks media / 30 dtk</span>
                 <input
                   type="number"
                   min={2}
@@ -1697,12 +1697,12 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       prev ? { ...prev, maxMediaPer30s: Number(e.target.value) || 4 } : prev
                     )
                   }
-                  className="w-16 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-right font-mono text-[#F1F5F9]"
+                  className="w-16 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-right font-mono text-[#F8FAFC]"
                 />
               </label>
               {groupSettings.quietModeEnabled && (
-                <div className="flex items-center justify-between gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-                  <span className="text-[#94A3B8] text-[11px]">Hening</span>
+                <div className="flex items-center justify-between gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+                  <span className="text-[#A1A1AA] text-[11px]">Hening</span>
                   <div className="flex items-center gap-1">
                     <input
                       type="time"
@@ -1712,7 +1712,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           prev ? { ...prev, quietStartTime: e.target.value } : prev
                         )
                       }
-                      className="rounded border border-[#1E293B] bg-[#0E1523] px-1.5 py-0.5 font-mono text-[11px] text-[#F1F5F9]"
+                      className="rounded border border-white/[0.08] bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[11px] text-[#F8FAFC]"
                     />
                     <span className="text-zinc-500">–</span>
                     <input
@@ -1723,13 +1723,13 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           prev ? { ...prev, quietEndTime: e.target.value } : prev
                         )
                       }
-                      className="rounded border border-[#1E293B] bg-[#0E1523] px-1.5 py-0.5 font-mono text-[11px] text-[#F1F5F9]"
+                      className="rounded border border-white/[0.08] bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[11px] text-[#F8FAFC]"
                     />
                   </div>
                 </div>
               )}
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-                <span className="text-[#94A3B8]">Maks karakter virtex</span>
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+                <span className="text-[#A1A1AA]">Maks karakter virtex</span>
                 <input
                   type="number"
                   min={500}
@@ -1741,11 +1741,11 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       prev ? { ...prev, maxMessageChars: Number(e.target.value) } : prev
                     )
                   }
-                  className="w-20 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-right font-mono text-[#F1F5F9]"
+                  className="w-20 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-right font-mono text-[#F8FAFC]"
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-                <span className="text-[#94A3B8]">Batas warn (auto-kick)</span>
+              <label className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+                <span className="text-[#A1A1AA]">Batas warn (auto-kick)</span>
                 <input
                   type="number"
                   min={1}
@@ -1756,13 +1756,13 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       prev ? { ...prev, maxWarnings: Number(e.target.value) } : prev
                     )
                   }
-                  className="w-16 rounded border border-[#1E293B] bg-[#0E1523] px-2 py-1 text-right font-mono text-[#F1F5F9]"
+                  className="w-16 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-right font-mono text-[#F8FAFC]"
                 />
               </label>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block space-y-1 text-[#94A3B8]">
+              <label className="block space-y-1 text-[#A1A1AA]">
                 <span>Daftar Kata Kasar (pisah koma)</span>
                 <textarea
                   rows={2}
@@ -1781,10 +1781,10 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     )
                   }
                   placeholder="contoh: spammer, penipu, judol"
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 text-[#F8FAFC]"
                 />
               </label>
-              <label className="block space-y-1 text-[#94A3B8]">
+              <label className="block space-y-1 text-[#A1A1AA]">
                 <span>Domain / Link Terlarang (pisah koma)</span>
                 <textarea
                   rows={2}
@@ -1803,18 +1803,18 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     )
                   }
                   placeholder="contoh: bit.ly, t.me, scam-site.com"
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 text-[#F8FAFC]"
                 />
               </label>
             </div>
 
             {groupSettings.groupScheduleEnabled && (
-              <div className="space-y-3 rounded-xl border border-[#10B981]/35 bg-[#070B12] p-3.5">
-                <p className="font-semibold text-[#22D3EE]">
+              <div className="space-y-3 rounded-xl border border-[#9333EA]/35 bg-[#030303] p-3.5">
+                <p className="font-semibold text-[#C084FC]">
                   Jadwal Buka / Tutup Grup Otomatis (Bot wajib admin grup)
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <label className="space-y-1 text-[#94A3B8]">
+                  <label className="space-y-1 text-[#A1A1AA]">
                     <span>Jam Buka Grup</span>
                     <input
                       type="time"
@@ -1824,10 +1824,10 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           prev ? { ...prev, groupOpenTime: e.target.value } : prev
                         )
                       }
-                      className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-2 font-mono text-[#F1F5F9]"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 font-mono text-[#F8FAFC]"
                     />
                   </label>
-                  <label className="space-y-1 text-[#94A3B8]">
+                  <label className="space-y-1 text-[#A1A1AA]">
                     <span>Jam Tutup Grup</span>
                     <input
                       type="time"
@@ -1837,10 +1837,10 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           prev ? { ...prev, groupCloseTime: e.target.value } : prev
                         )
                       }
-                      className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-2 font-mono text-[#F1F5F9]"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 font-mono text-[#F8FAFC]"
                     />
                   </label>
-                  <label className="col-span-2 sm:col-span-1 space-y-1 text-[#94A3B8]">
+                  <label className="col-span-2 sm:col-span-1 space-y-1 text-[#A1A1AA]">
                     <span>Zona Waktu</span>
                     <select
                       value={groupSettings.groupScheduleTimezoneOffset ?? 420}
@@ -1851,7 +1851,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                             : prev
                         )
                       }
-                      className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-2 text-[#F1F5F9]"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 text-[#F8FAFC]"
                     >
                       <option value={420}>WIB (UTC+7)</option>
                       <option value={480}>WITA (UTC+8)</option>
@@ -1859,7 +1859,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     </select>
                   </label>
                 </div>
-                <div className="space-y-1.5 text-[#94A3B8]">
+                <div className="space-y-1.5 text-[#A1A1AA]">
                   <span>ID / JID Grup Terjadwal (pisah koma / baris)</span>
                   {joinedGroups.length > 0 && (
                     <select
@@ -1876,7 +1876,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           return { ...prev, scheduledGroupJids: [...cur, chosen] };
                         });
                       }}
-                      className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 text-[11px] text-[#F1F5F9]"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-[11px] text-[#F8FAFC]"
                     >
                       <option value="">-- Tambah cepat dari grup WhatsApp terhubung --</option>
                       {joinedGroups.map((g) => (
@@ -1903,14 +1903,14 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       )
                     }
                     placeholder="group:120363042123456789 atau 120363042123456789@g.us"
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#0E1523] p-2.5 font-mono text-[#F1F5F9]"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] p-2.5 font-mono text-[#F8FAFC]"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-[#94A3B8]">Template Welcome ({'{user}'}, {'{group}'})</label>
+              <label className="block text-[#A1A1AA]">Template Welcome ({'{user}'}, {'{group}'})</label>
               <input
                 type="text"
                 value={groupSettings.welcomeTemplate}
@@ -1919,12 +1919,12 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     prev ? { ...prev, welcomeTemplate: e.target.value } : prev
                   )
                 }
-                className="mt-1 w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
               />
             </div>
 
             <div>
-              <label className="block text-[#94A3B8]">Template Goodbye ({'{user}'}, {'{group}'})</label>
+              <label className="block text-[#A1A1AA]">Template Goodbye ({'{user}'}, {'{group}'})</label>
               <input
                 type="text"
                 value={groupSettings.goodbyeTemplate}
@@ -1933,7 +1933,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     prev ? { ...prev, goodbyeTemplate: e.target.value } : prev
                   )
                 }
-                className="mt-1 w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
               />
             </div>
 
@@ -1941,7 +1941,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="min-h-[40px] rounded-lg bg-[#10B981] px-5 py-2 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                className="min-h-[40px] rounded-lg bg-[#9333EA] px-5 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
               >
                 Simpan Pengaturan Grup
               </button>
@@ -1958,7 +1958,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     );
                   }
                 }}
-                className="min-h-[40px] rounded-lg border border-[#1E293B] bg-[#070B12] px-4 py-2 font-medium text-[#94A3B8] hover:border-[#FBBF24]/60 hover:text-[#FBBF24]"
+                className="min-h-[40px] rounded-lg border border-white/[0.08] bg-[#030303] px-4 py-2 font-medium text-[#A1A1AA] hover:border-[#FBBF24]/60 hover:text-[#FBBF24]"
               >
                 Reset Semua Peringatan
               </button>
@@ -1970,11 +1970,11 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
       {tab === 'ai' && (
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Encrypted AI Provider Settings */}
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <KeyRound className="h-4 w-4 text-[#10B981]" />
-                <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+                <KeyRound className="h-4 w-4 text-[#C084FC]" />
+                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                   Pengaturan AI Global (Terenkripsi AES-256-GCM)
                 </h3>
               </div>
@@ -1987,7 +1987,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                 const badgeMap: Record<string, { label: string; cls: string }> = {
                   ready: {
                     label: 'Siap',
-                    cls: 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]',
+                    cls: 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]',
                   },
                   missing_key: {
                     label: 'API Key belum tersedia',
@@ -2007,7 +2007,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   },
                   disabled: {
                     label: 'Dinonaktifkan',
-                    cls: 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]',
+                    cls: 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]',
                   },
                 };
                 const badge = badgeMap[st] ?? badgeMap.missing_key;
@@ -2019,11 +2019,11 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               })()}
             </div>
 
-            <p className="text-[11px] leading-relaxed text-[#94A3B8]">
-              Satu <strong className="text-[#F1F5F9]">Gemini API Key</strong> yang disimpan di sini
-              berlaku global dan langsung dipakai oleh <code className="font-mono text-[#22D3EE]">#ai</code>,{' '}
-              <strong className="text-[#F1F5F9]">Smart Auto-Reply Gemini</strong>, dan{' '}
-              <strong className="text-[#F1F5F9]">AI Assistant</strong> tanpa perlu mengatur ulang per fitur atau menyetel environment variable manual.
+            <p className="text-[11px] leading-relaxed text-[#A1A1AA]">
+              Satu <strong className="text-[#F8FAFC]">Gemini API Key</strong> yang disimpan di sini
+              berlaku global dan langsung dipakai oleh <code className="font-mono text-[#C084FC]">#ai</code>,{' '}
+              <strong className="text-[#F8FAFC]">Smart Auto-Reply Gemini</strong>, dan{' '}
+              <strong className="text-[#F8FAFC]">AI Assistant</strong> tanpa perlu mengatur ulang per fitur atau menyetel environment variable manual.
             </p>
 
             {aiSettings?.lanRestricted && (
@@ -2032,7 +2032,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               </div>
             )}
 
-            <div className="flex flex-wrap gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] p-1 text-xs">
+            <div className="flex flex-wrap gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] p-1 text-xs">
               {(['gemini', 'openai', 'openrouter', 'custom'] as const).map((prov) => {
                 const isCfg = Boolean(aiSettings?.providers[prov]?.configured);
                 return (
@@ -2041,7 +2041,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     type="button"
                     onClick={() => handleSwitchAiProviderTab(prov)}
                     className={`rounded-md px-3 py-1.5 font-mono font-semibold ${
-                      aiProviderTab === prov ? 'bg-[#10B981] text-[#052E16]' : 'text-[#94A3B8]'
+                      aiProviderTab === prov ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA]'
                     }`}
                   >
                     {prov.toUpperCase()} {isCfg ? '✓' : ''}
@@ -2051,20 +2051,20 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
             </div>
 
             <form onSubmit={(e) => void handleSaveAiProvider(e)} className="space-y-3 text-xs">
-              <label className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]">
+              <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]">
                 <span>Aktifkan AI Provider ({aiProviderTab.toUpperCase()} sebagai provider utama)</span>
                 <input
                   type="checkbox"
                   checked={aiEnabled}
                   onChange={(e) => setAiEnabled(e.target.checked)}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
               </label>
 
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 space-y-1">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[#94A3B8]">Status Key Tersimpan:</span>
-                  <span className="font-mono font-semibold text-[#34D399]">
+                  <span className="text-[#A1A1AA]">Status Key Tersimpan:</span>
+                  <span className="font-mono font-semibold text-[#C084FC]">
                     {aiSettings?.lanRestricted
                       ? aiSettings.providers[aiProviderTab]?.configured
                         ? 'Tersimpan (tersembunyi di LAN)'
@@ -2076,9 +2076,9 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                           : 'Belum ada key dienkripsi'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
+                <div className="flex items-center justify-between gap-2 text-[11px] text-[#A1A1AA]">
                   <span>Sumber Konfigurasi:</span>
-                  <span className="font-mono text-[#F1F5F9]">
+                  <span className="font-mono text-[#F8FAFC]">
                     {(() => {
                       const src = aiSettings?.providers[aiProviderTab]?.source;
                       if (src === 'encrypted_store') {
@@ -2099,7 +2099,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-[#94A3B8] mb-1">
+                <label className="block text-[#A1A1AA] mb-1">
                   API Key Baru (opsional, disandikan sebelum disimpan & tidak pernah diekspos ke backup)
                 </label>
                 <input
@@ -2112,24 +2112,24 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       ? 'Hanya tersedia di perangkat host Owner'
                       : `Masukkan API Key ${aiProviderTab.toUpperCase()}...`
                   }
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-[#F1F5F9] disabled:opacity-50"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC] disabled:opacity-50"
                 />
               </div>
 
               <div>
-                <label className="block text-[#94A3B8] mb-1">Model</label>
+                <label className="block text-[#A1A1AA] mb-1">Model</label>
                 <input
                   type="text"
                   value={aiModelInput}
                   onChange={(e) => setAiModelInput(e.target.value)}
                   placeholder="gemini-4-hydrogen / gpt-4o-mini / ..."
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
                 />
               </div>
 
               {aiProviderTab === 'custom' && (
                 <div>
-                  <label className="block text-[#94A3B8] mb-1">
+                  <label className="block text-[#A1A1AA] mb-1">
                     Custom Base URL (OpenAI-compatible HTTPS)
                   </label>
                   <input
@@ -2137,18 +2137,18 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                     value={aiBaseUrlInput}
                     onChange={(e) => setAiBaseUrlInput(e.target.value)}
                     placeholder="https://api.example.com/v1"
-                    className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-[#F1F5F9]"
+                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-[#94A3B8] mb-1">System Prompt Default</label>
+                <label className="block text-[#A1A1AA] mb-1">System Prompt Default</label>
                 <textarea
                   rows={2}
                   value={aiSystemPrompt}
                   onChange={(e) => setAiSystemPrompt(e.target.value)}
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 text-[#F1F5F9]"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 text-[#F8FAFC]"
                 />
               </div>
 
@@ -2156,7 +2156,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                 <button
                   type="submit"
                   disabled={busy || (Boolean(aiSettings?.lanRestricted) && aiApiKeyInput.trim().length > 0)}
-                  className="flex-1 rounded-lg bg-[#10B981] px-4 py-2 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
                 >
                   Simpan & Aktifkan Provider
                 </button>
@@ -2164,7 +2164,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   type="button"
                   disabled={busy || Boolean(aiSettings?.lanRestricted)}
                   onClick={() => void handleTestAiProvider()}
-                  className="rounded-lg border border-[#34D399]/45 bg-[#34D399]/10 px-3 py-2 font-semibold text-[#34D399] disabled:opacity-40"
+                  className="rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/10 px-3 py-2 font-semibold text-[#C084FC] disabled:opacity-40"
                 >
                   Test Koneksi AI
                 </button>
@@ -2188,7 +2188,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 disabled:opacity-40 ${
                     confirmResetAi
                       ? 'border-amber-500 bg-amber-500/20 font-semibold text-amber-200'
-                      : 'border-[#1E293B] bg-[#131D2E] text-[#94A3B8]'
+                      : 'border-white/[0.08] bg-[#13121A] text-[#A1A1AA]'
                   }`}
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -2208,7 +2208,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                       setConfirmDeleteKey(false);
                       setConfirmResetAi(false);
                     }}
-                    className="ml-2 underline text-[#F1F5F9]"
+                    className="ml-2 underline text-[#F8FAFC]"
                   >
                     Batal
                   </button>
@@ -2220,7 +2220,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
               <div
                 className={`rounded-lg border px-3 py-2 text-xs ${
                   aiTestResult.ok
-                    ? 'border-[#34D399]/45 bg-[#34D399]/10 text-[#34D399]'
+                    ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
                     : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
                 }`}
               >
@@ -2234,21 +2234,21 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
           </section>
 
           {/* AI Assistant Playground */}
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#1E293B] pb-3">
-              <Sparkles className="h-4 w-4 text-[#10B981]" />
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
+            <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
+              <Sparkles className="h-4 w-4 text-[#C084FC]" />
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                 AI Assistant Playground (`#ai` / Auto-Reply Helper)
               </h3>
             </div>
-            <p className="text-xs text-[#94A3B8]">
-              Menggunakan provider AI aktif yang telah Anda konfigurasi (atau fallback server <code className="font-mono text-[#22D3EE]">GEMINI_API_KEY</code> bila tersedia). Semua fitur WA utama tetap berjalan normal tanpa AI.
+            <p className="text-xs text-[#A1A1AA]">
+              Menggunakan provider AI aktif yang telah Anda konfigurasi (atau fallback server <code className="font-mono text-[#C084FC]">GEMINI_API_KEY</code> bila tersedia). Semua fitur WA utama tetap berjalan normal tanpa AI.
             </p>
             <form onSubmit={(e) => void handleRunAi(e)} className="space-y-3 text-xs">
               <select
                 value={aiMode}
                 onChange={(e) => setAiMode(e.target.value as AiAssistMode)}
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
               >
                 <option value="DRAFT_REPLY">Draft Balasan Chat</option>
                 <option value="WHATSAPP_QA">Tanya Jawab WhatsApp (`#ai`)</option>
@@ -2265,26 +2265,26 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                 value={aiPrompt}
                 onChange={(e) => setAiPrompt(e.target.value)}
                 placeholder="Tulis konteks pesan, pertanyaan, atau kebutuhan otomasi..."
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-3 text-[#F1F5F9]"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-[#F8FAFC]"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-lg bg-[#10B981] px-4 py-2 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                className="rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
               >
                 Jalankan AI Assistant
               </button>
             </form>
 
             {aiResponse && (
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3.5 text-xs space-y-1.5">
-                <p className="font-mono text-[11px] text-[#94A3B8]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3.5 text-xs space-y-1.5">
+                <p className="font-mono text-[11px] text-[#A1A1AA]">
                   Status:{' '}
                   {aiResponse.configured
                     ? `Aktif (${aiResponse.provider ?? 'gemini'} · ${aiResponse.model})`
                     : 'Belum Dikonfigurasi / Nonaktif'}
                 </p>
-                <pre className="whitespace-pre-wrap font-sans text-[#F1F5F9] leading-relaxed">
+                <pre className="whitespace-pre-wrap font-sans text-[#F8FAFC] leading-relaxed">
                   {aiResponse.output}
                 </pre>
               </div>

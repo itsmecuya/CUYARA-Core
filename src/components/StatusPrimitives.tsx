@@ -22,9 +22,9 @@ export type PulseStatusTone = 'success' | 'warning' | 'cyan' | 'error' | 'muted'
 const TONE_DOT_CLASSES: Record<PulseStatusTone, { dot: string; ring: string }> = {
   success: { dot: 'bg-[#10B981]', ring: 'bg-[#10B981]/65' },
   warning: { dot: 'bg-[#F59E0B]', ring: 'bg-[#F59E0B]/65' },
-  cyan: { dot: 'bg-[#06B6D4]', ring: 'bg-[#22D3EE]/70' },
+  cyan: { dot: 'bg-[#A855F7]', ring: 'bg-[#C084FC]/70' },
   error: { dot: 'bg-[#F43F5E]', ring: 'bg-[#F43F5E]/60' },
-  muted: { dot: 'bg-[#64748B]/80', ring: 'bg-[#64748B]/40' },
+  muted: { dot: 'bg-[#71717A]/80', ring: 'bg-[#71717A]/40' },
 };
 
 export const PulseStatusDot: React.FC<{
@@ -92,7 +92,7 @@ export const AccountStateText: React.FC<StateBadgeProps> = ({ state, isConfirmed
     case 'CONNECTING':
     case 'RECONNECTING':
       return (
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#22D3EE]">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#C084FC]">
           <PulseStatusDot active tone="cyan" />
           <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
           <span>{state === 'RECONNECTING' ? 'Reconnecting' : 'Connecting'}</span>
@@ -109,7 +109,7 @@ export const AccountStateText: React.FC<StateBadgeProps> = ({ state, isConfirmed
     case 'STOPPED':
     default:
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA]">
           <PulseStatusDot tone="muted" />
           <Square className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Stopped</span>
@@ -148,7 +148,7 @@ export const BotConnectionStateBadge: React.FC<{
     state !== 'LOGGED_OUT'
   ) {
     return (
-      <span className="inline-flex items-center gap-2 text-xs font-medium text-[#22D3EE]">
+      <span className="inline-flex items-center gap-2 text-xs font-medium text-[#C084FC]">
         <PulseStatusDot active tone="cyan" />
         <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
         <span>
@@ -214,7 +214,7 @@ export const BotConnectionStateBadge: React.FC<{
     case 'CONNECTING':
     case 'RECONNECTING':
       return (
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#22D3EE]">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#C084FC]">
           <PulseStatusDot active tone="cyan" />
           <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
           <span>
@@ -274,7 +274,7 @@ export const BotConnectionStateBadge: React.FC<{
       );
       if (hasSavedSession && isPausedByOperator) {
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA]">
             <PulseStatusDot tone="muted" />
             <Square className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>
@@ -286,7 +286,7 @@ export const BotConnectionStateBadge: React.FC<{
         );
       }
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA]">
           <PulseStatusDot tone={hasSavedSession ? 'warning' : 'muted'} />
           <Square className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
@@ -327,7 +327,7 @@ export const ScannableQrSvg: React.FC<{
 
   if (!matrix) {
     return (
-      <div className="flex h-[216px] w-[216px] items-center justify-center rounded-xl border border-dashed border-[#1E293B] bg-[#070B12] p-4 text-center text-xs text-[#94A3B8]">
+      <div className="flex h-[216px] w-[216px] items-center justify-center rounded-xl border border-dashed border-white/[0.1] bg-[#08080C] p-4 text-center text-xs text-[#A1A1AA]">
         Invalid QR payload
       </div>
     );
@@ -347,7 +347,7 @@ export const ScannableQrSvg: React.FC<{
 
   return (
     <div
-      className={`relative inline-flex flex-col items-center gap-2 rounded-xl border border-[#1E293B] bg-[#FFFFFF] p-3 transition-opacity ${
+      className={`relative inline-flex flex-col items-center gap-2 rounded-xl border border-white/[0.12] bg-[#FFFFFF] p-3 transition-opacity ${
         expired ? 'opacity-45' : 'opacity-100'
       }`}
     >
@@ -367,7 +367,7 @@ export const ScannableQrSvg: React.FC<{
             y={cell.y}
             width={1}
             height={1}
-            fill="#070B12"
+            fill="#030303"
           />
         ))}
       </svg>

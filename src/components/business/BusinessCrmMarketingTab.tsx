@@ -193,7 +193,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#1E293B] bg-[#0E1523] p-3">
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-3">
         {(
           [
             { id: 'customers', label: `CRM Pelanggan (${storeCustomers.length})` },
@@ -207,8 +207,8 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
             onClick={() => setSubTab(t.id)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               subTab === t.id
-                ? 'border-[#10B981] bg-[#10B981]/15 text-[#34D399]'
-                : 'border-[#1E293B] bg-[#131D2E] text-slate-300'
+                ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
+                : 'border-white/[0.08] bg-[#13121A] text-slate-300'
             }`}
           >
             {t.label}
@@ -220,10 +220,10 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <form
             onSubmit={handleSaveCustomer}
-            className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-4"
+            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-4"
           >
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Users className="h-4 w-4 text-[#10B981]" />
+              <Users className="h-4 w-4 text-[#C084FC]" />
               Tambah / Perbarui Pelanggan
             </h3>
             <input
@@ -232,7 +232,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
               value={custName}
               onChange={(e) => setCustName(e.target.value)}
               placeholder="Nama pelanggan *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
@@ -240,20 +240,20 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
               value={custPhone}
               onChange={(e) => setCustPhone(e.target.value)}
               placeholder="No WhatsApp (628...) *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
               value={custAddress}
               onChange={(e) => setCustAddress(e.target.value)}
               placeholder="Alamat pelanggan"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <div className="grid grid-cols-2 gap-2">
               <select
                 value={custSegment}
                 onChange={(e) => setCustSegment(e.target.value as CustomerSegment)}
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               >
                 <option value="NEW">NEW</option>
                 <option value="REPEAT">REPEAT</option>
@@ -266,7 +266,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                 value={custTags}
                 onChange={(e) => setCustTags(e.target.value)}
                 placeholder="Tag (koma)"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
             </div>
             <label className="flex items-center gap-2 text-xs text-slate-300">
@@ -280,19 +280,19 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
             <button
               type="submit"
               disabled={busy || !canCustomerWrite}
-              className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+              className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
             >
               Simpan Pelanggan
             </button>
           </form>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-8">
+          <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-8">
             <h3 className="mb-3 text-sm font-semibold text-white">Direktori CRM Pelanggan</h3>
             <div className="max-h-[460px] space-y-2 overflow-y-auto">
               {storeCustomers.map((c) => (
                 <div
                   key={c.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] p-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-white">
@@ -335,9 +335,9 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
       {subTab === 'marketing' && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Promotions */}
-          <div className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+          <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Tag className="h-4 w-4 text-[#10B981]" />
+              <Tag className="h-4 w-4 text-[#C084FC]" />
               Kode Promo & Diskon
             </h3>
             <form onSubmit={handleSavePromo} className="grid grid-cols-2 gap-2">
@@ -347,7 +347,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                 placeholder="Kode (HEMAT10) *"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="text"
@@ -355,12 +355,12 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                 value={promoName}
                 onChange={(e) => setPromoName(e.target.value)}
                 placeholder="Nama promo *"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <select
                 value={promoType}
                 onChange={(e) => setPromoType(e.target.value as PromotionType)}
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               >
                 <option value="PERCENT">PERCENT (%)</option>
                 <option value="FIXED">FIXED (Rp)</option>
@@ -372,32 +372,32 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                 value={promoValue}
                 onChange={(e) => setPromoValue(e.target.value)}
                 placeholder="Nilai diskon"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <input
                 type="number"
                 value={promoMinPurchase}
                 onChange={(e) => setPromoMinPurchase(e.target.value)}
                 placeholder="Min belanja (Rp)"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <button
                 type="submit"
                 disabled={busy || !canMarketing}
-                className="rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+                className="rounded-lg bg-[#9333EA] px-3 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
               >
                 Simpan Promo
               </button>
             </form>
 
-            <div className="space-y-2 border-t border-[#1E293B] pt-3">
+            <div className="space-y-2 border-t border-white/[0.08] pt-3">
               {storePromos.map((pr) => (
                 <div
                   key={pr.id}
-                  className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
                 >
                   <div>
-                    <div className="font-semibold text-[#34D399]">
+                    <div className="font-semibold text-[#C084FC]">
                       {pr.code} · {pr.name}
                     </div>
                     <div className="text-[11px] text-slate-400">
@@ -434,9 +434,9 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
           </div>
 
           {/* WhatsApp Opt-In Campaigns */}
-          <div className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
+          <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Megaphone className="h-4 w-4 text-[#06B6D4]" />
+              <Megaphone className="h-4 w-4 text-[#A855F7]" />
               Campaign WhatsApp (Opt-In Terlindungi)
             </h3>
             <form onSubmit={handleCreateCampaign} className="space-y-2">
@@ -446,13 +446,13 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                 value={campTitle}
                 onChange={(e) => setCampTitle(e.target.value)}
                 placeholder="Judul campaign *"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={campSegment}
                   onChange={(e) => setCampSegment(e.target.value as CustomerSegment | 'ALL')}
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 >
                   <option value="ALL">Semua Opt-In</option>
                   <option value="VIP">VIP Opt-In</option>
@@ -464,7 +464,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                   value={campPromoCode}
                   onChange={(e) => setCampPromoCode(e.target.value.toUpperCase())}
                   placeholder="Kode promo opsional"
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
                 />
               </div>
               <textarea
@@ -472,22 +472,22 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                 required
                 value={campTemplate}
                 onChange={(e) => setCampTemplate(e.target.value)}
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 text-xs text-white"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 text-xs text-white"
               />
               <button
                 type="submit"
                 disabled={busy || !canMarketing}
-                className="w-full rounded-lg bg-[#06B6D4] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+                className="w-full rounded-lg bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
               >
                 Buat Draft Campaign (Hitung Penerima Opt-In)
               </button>
             </form>
 
-            <div className="space-y-2 border-t border-[#1E293B] pt-3">
+            <div className="space-y-2 border-t border-white/[0.08] pt-3">
               {storeCampaigns.map((c) => (
                 <div
                   key={c.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] p-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-white">
@@ -515,7 +515,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                           setBusy(false);
                         }
                       }}
-                      className="inline-flex items-center gap-1 rounded bg-[#10B981] px-2.5 py-1 text-[11px] font-semibold text-[#070B12] disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded bg-[#9333EA] px-2.5 py-1 text-[11px] font-semibold text-[#030303] disabled:opacity-40"
                     >
                       <Send className="h-3 w-3" /> Konfirmasi & Kirim WA
                     </button>
@@ -531,10 +531,10 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <form
             onSubmit={handleSaveReseller}
-            className="space-y-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-5"
+            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-5"
           >
             <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Award className="h-4 w-4 text-[#10B981]" />
+              <Award className="h-4 w-4 text-[#C084FC]" />
               Tambah Reseller / Mitra Grosir
             </h3>
             <input
@@ -543,14 +543,14 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
               value={resName}
               onChange={(e) => setResName(e.target.value)}
               placeholder="Nama kontak reseller *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
               value={resBizName}
               onChange={(e) => setResBizName(e.target.value)}
               placeholder="Nama toko/usaha reseller"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <input
               type="text"
@@ -558,13 +558,13 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
               value={resPhone}
               onChange={(e) => setResPhone(e.target.value)}
               placeholder="No WhatsApp (628...) *"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
             />
             <div className="grid grid-cols-2 gap-2">
               <select
                 value={resTier}
                 onChange={(e) => setResTier(e.target.value as ResellerTier)}
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               >
                 <option value="BRONZE">BRONZE</option>
                 <option value="SILVER">SILVER</option>
@@ -576,19 +576,19 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                 value={resCreditLimit}
                 onChange={(e) => setResCreditLimit(e.target.value)}
                 placeholder="Limit kredit"
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
               />
             </div>
             <button
               type="submit"
               disabled={busy || !canReseller}
-              className="w-full rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#070B12] disabled:opacity-40"
+              className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
             >
               Simpan Reseller
             </button>
 
             {/* Tier Rules */}
-            <div className="space-y-2 border-t border-[#1E293B] pt-3">
+            <div className="space-y-2 border-t border-white/[0.08] pt-3">
               <div className="text-xs font-semibold text-slate-300">Aturan Tier Grosir</div>
               {tiersDraft.map((t, i) => (
                 <div key={t.tier} className="grid grid-cols-3 gap-1.5 text-xs">
@@ -603,7 +603,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                         )
                       )
                     }
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-white"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-white"
                     title="Diskon %"
                   />
                   <input
@@ -616,7 +616,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                         )
                       )
                     }
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 text-white"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-white"
                     title="Min Qty"
                   />
                 </div>
@@ -629,7 +629,7 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
                     onSnapshotUpdated(res.snapshot);
                     onNotify('Tier harga grosir diperbarui.');
                   }}
-                  className="rounded border border-[#06B6D4]/40 bg-[#06B6D4]/10 px-3 py-1 text-xs text-[#06B6D4]"
+                  className="rounded border border-[#A855F7]/40 bg-[#A855F7]/10 px-3 py-1 text-xs text-[#A855F7]"
                 >
                   Simpan Tier Grosir
                 </button>
@@ -637,18 +637,18 @@ export const BusinessCrmMarketingTab: React.FC<BusinessCrmMarketingTabProps> = (
             </div>
           </form>
 
-          <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 lg:col-span-7">
+          <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-7">
             <h3 className="mb-3 text-sm font-semibold text-white">Daftar Reseller & Grosir</h3>
             <div className="space-y-2">
               {storeResellers.map((r) => (
                 <div
                   key={r.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] p-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3 text-xs"
                 >
                   <div>
                     <div className="font-semibold text-white">
                       {r.name} {r.businessName ? `(${r.businessName})` : ''}{' '}
-                      <span className="text-[#34D399]">[{r.tier}]</span>
+                      <span className="text-[#C084FC]">[{r.tier}]</span>
                     </div>
                     <div className="text-[11px] text-slate-400">
                       {formatPhoneWithSensor(r.phone, sensorNomor)} · Order: {r.totalOrders} · Total:{' '}

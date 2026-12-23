@@ -273,11 +273,11 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
 
   if (isMock) {
     return (
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-6">
-        <h2 className="font-display text-lg font-bold text-[#F1F5F9]">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6">
+        <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
           Multi-Bot WhatsApp Manager (Backend Node.js Diperlukan)
         </h2>
-        <p className="mt-2 text-sm text-[#94A3B8]">
+        <p className="mt-2 text-sm text-[#A1A1AA]">
           Pengelolaan banyak nomor bot dengan sesi Baileys 7.0.2 terisolasi, pairing terpisah, dan konfigurasi per bot berjalan pada backend Node.js. Nonaktifkan `?mock=1` dan jalankan server untuk mengelola multi-bot.
         </p>
       </section>
@@ -321,26 +321,26 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Add Bot */}
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E293B] pb-4">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <Bot className="h-5 w-5 text-[#10B981]" />
-              <h2 className="font-display text-xl font-extrabold text-[#F1F5F9]">
+              <Bot className="h-5 w-5 text-[#C084FC]" />
+              <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
                 {language === 'id'
                   ? 'WhatsApp Intelligence Center & Multi-Bot'
                   : 'WhatsApp Intelligence Center & Multi-Bot'}
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               {language === 'id'
                 ? 'Setiap nomor memiliki folder auth, socket Baileys, skor kesehatan, riwayat koneksi, dan isolasi recovery mandiri.'
                 : 'Each number runs in an isolated workspace with separate Baileys socket, health score, connection history, and recovery isolation.'}
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs">
-            <span className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 font-mono text-[#F1F5F9] tabular-nums">
-              Bot Aktif: <strong className="text-[#34D399]">{connectedCount}</strong> / {bots.length}
+            <span className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 font-mono text-[#F8FAFC] tabular-nums">
+              Bot Aktif: <strong className="text-[#C084FC]">{connectedCount}</strong> / {bots.length}
             </span>
             <button
               type="button"
@@ -348,9 +348,9 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                 void onRefreshMultiBots();
                 void loadIntelOverview();
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#131D2E] px-3 py-1.5 font-semibold text-[#F1F5F9] hover:border-[#06B6D4]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:border-[#A855F7]"
             >
-              <RefreshCw className="h-3.5 w-3.5 text-[#22D3EE]" />
+              <RefreshCw className="h-3.5 w-3.5 text-[#C084FC]" />
               <span>Refresh</span>
             </button>
           </div>
@@ -358,21 +358,21 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
 
         {/* Unified Multi-Account Health Strip */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5">
-            <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Connected Accounts</p>
-            <p className="mt-0.5 font-mono text-base font-bold text-[#34D399] tabular-nums">
+          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
+            <p className="text-[10px] uppercase tracking-wider text-[#A1A1AA]">Connected Accounts</p>
+            <p className="mt-0.5 font-mono text-base font-bold text-[#C084FC] tabular-nums">
               {connectedCount} / {bots.length}
             </p>
-            <p className="mt-0.5 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+            <p className="mt-0.5 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
               Recovery: {recoveringCount} · Error/Out: {errorCount} · Stop: {stoppedCount}
             </p>
           </div>
-          <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5">
-            <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Avg Health Score</p>
+          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
+            <p className="text-[10px] uppercase tracking-wider text-[#A1A1AA]">Avg Health Score</p>
             <p
               className={`mt-0.5 font-mono text-base font-bold tabular-nums ${
                 avgHealthScore >= 80
-                  ? 'text-[#34D399]'
+                  ? 'text-[#C084FC]'
                   : avgHealthScore >= 50
                   ? 'text-[#FBBF24]'
                   : 'text-[#FB7185]'
@@ -381,22 +381,22 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
               {avgHealthScore} / 100
             </p>
           </div>
-          <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5">
-            <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Crash-Loop Locked</p>
+          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
+            <p className="text-[10px] uppercase tracking-wider text-[#A1A1AA]">Crash-Loop Locked</p>
             <p
               className={`mt-0.5 font-mono text-base font-bold tabular-nums ${
-                crashLoopLockedCount > 0 ? 'text-[#FB7185]' : 'text-[#22D3EE]'
+                crashLoopLockedCount > 0 ? 'text-[#FB7185]' : 'text-[#C084FC]'
               }`}
             >
               {crashLoopLockedCount}
             </p>
           </div>
-          <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3.5 py-2.5">
-            <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Traffic &amp; Queues</p>
-            <p className="mt-0.5 font-mono text-base font-bold text-[#F1F5F9] tabular-nums">
+          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
+            <p className="text-[10px] uppercase tracking-wider text-[#A1A1AA]">Traffic &amp; Queues</p>
+            <p className="mt-0.5 font-mono text-base font-bold text-[#F8FAFC] tabular-nums">
               {totalMsgIn} / {totalMsgOut}
             </p>
-            <p className="mt-0.5 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+            <p className="mt-0.5 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
               Queue: {totalQueuedJobs} antre · {totalActiveJobs} aktif
               {totalBackloggedAccounts > 0 ? (
                 <span className="ml-1 text-[#FBBF24]">({totalBackloggedAccounts} backlog)</span>
@@ -407,7 +407,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
 
         <form onSubmit={(e) => void handleAddBot(e)} className="grid gap-3 md:grid-cols-12 items-end">
           <div className="md:col-span-5">
-            <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+            <label className="block text-xs font-medium text-[#A1A1AA] mb-1">
               {language === 'id' ? 'Nama / Label Nomor Bot Baru' : 'New Bot Label'}
             </label>
             <input
@@ -416,16 +416,16 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
               value={newLabel}
               onChange={(e) => setNewLabel(e.target.value)}
               placeholder="Contoh: Bot CS Toko / Bot Admin 2"
-              className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
             />
           </div>
           <div className="md:col-span-4">
-            <label className="flex items-center gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-xs text-[#F1F5F9]">
+            <label className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]">
               <input
                 type="checkbox"
                 checked={inheritGlobal}
                 onChange={(e) => setInheritGlobal(e.target.checked)}
-                className="accent-[#10B981]"
+                className="accent-[#9333EA]"
               />
               <span>Warisi Global Default Config</span>
             </label>
@@ -434,7 +434,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
             <button
               type="submit"
               disabled={busyId === '__add__'}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Tambah Nomor Bot</span>
@@ -447,7 +447,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
                 ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
-                : 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                : 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
             }`}
           >
             {errorMsg ? <XCircle className="h-4 w-4 shrink-0" /> : <CheckCircle2 className="h-4 w-4 shrink-0" />}
@@ -483,11 +483,11 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
               key={bot.id}
               className={`rounded-xl border p-5 space-y-4 transition-colors ${
                 isSelected
-                  ? 'border-[#10B981]/70 bg-[#0E1523] shadow-[0_0_24px_rgba(16,185,129,0.09)]'
-                  : 'border-[#1E293B] bg-[#0E1523]'
+                  ? 'border-[#9333EA]/70 bg-[#0D0D12] shadow-[0_0_24px_rgba(147,51,234,0.09)]'
+                  : 'border-white/[0.08] bg-[#0D0D12]'
               }`}
             >
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1E293B] pb-3">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-3">
                 <div className="min-w-0 flex-1 space-y-1">
                   {editingLabelId === bot.id ? (
                     <div className="flex items-center gap-2">
@@ -495,26 +495,26 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                         type="text"
                         value={editingLabelValue}
                         onChange={(e) => setEditingLabelValue(e.target.value)}
-                        className="rounded border border-[#10B981] bg-[#070B12] px-2 py-1 text-xs text-[#F1F5F9]"
+                        className="rounded border border-[#9333EA] bg-[#030303] px-2 py-1 text-xs text-[#F8FAFC]"
                       />
                       <button
                         type="button"
                         onClick={() => void handleRenameSubmit(bot.id)}
-                        className="rounded bg-[#10B981] px-2.5 py-1 text-[11px] font-semibold text-[#052E16] hover:bg-[#34D399]"
+                        className="rounded bg-[#9333EA] px-2.5 py-1 text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
                       >
                         Simpan
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingLabelId(null)}
-                        className="text-[11px] text-[#94A3B8] hover:text-[#F1F5F9]"
+                        className="text-[11px] text-[#A1A1AA] hover:text-[#F8FAFC]"
                       >
                         Batal
                       </button>
                     </div>
                   ) : (
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-base font-bold text-[#F1F5F9] truncate">
+                      <h3 className="font-display text-base font-bold text-[#F8FAFC] truncate">
                         {bot.label}
                       </h3>
                       <button
@@ -524,24 +524,24 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                           setEditingLabelValue(bot.label);
                         }}
                         aria-label={`Rename ${bot.label}`}
-                        className="text-[#94A3B8] hover:text-[#34D399]"
+                        className="text-[#A1A1AA] hover:text-[#C084FC]"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                       </button>
                       {bot.isDefault && (
-                        <span className="rounded border border-[#1E293B] bg-[#070B12] px-1.5 py-0.5 font-mono text-[10px] text-[#94A3B8]">
+                        <span className="rounded border border-white/[0.08] bg-[#030303] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
                           DEFAULT
                         </span>
                       )}
                       {isSelected && (
-                        <span className="rounded border border-[#10B981]/45 bg-[#10B981]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#34D399]">
+                        <span className="rounded border border-[#9333EA]/45 bg-[#9333EA]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#C084FC]">
                           ACTIVE CONSOLE
                         </span>
                       )}
                       <span
                         className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                           healthScore >= 80
-                            ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                            ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
                             : healthScore >= 50
                             ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
                             : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
@@ -554,10 +554,10 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                         <span
                           className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                             intelAcc.diagnosisStatus === 'HEALTHY'
-                              ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                              ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
                               : intelAcc.diagnosisStatus === 'RECOVERING' ||
                                   intelAcc.diagnosisStatus === 'HIGH_LOAD'
-                                ? 'border-[#22D3EE]/45 bg-[#06B6D4]/10 text-[#22D3EE]'
+                                ? 'border-[#C084FC]/45 bg-[#A855F7]/10 text-[#C084FC]'
                                 : intelAcc.diagnosisStatus === 'DEGRADED'
                                   ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
                                   : 'border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#FB7185]'
@@ -573,8 +573,8 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       )}
                     </div>
                   )}
-                  <p className="font-mono text-[11px] text-[#94A3B8]">
-                    ID: {bot.id} · Nomor: <span className="text-[#F1F5F9]">{phoneLabel}</span>
+                  <p className="font-mono text-[11px] text-[#A1A1AA]">
+                    ID: {bot.id} · Nomor: <span className="text-[#F8FAFC]">{phoneLabel}</span>
                     {bot.info.connectedName ? ` (${bot.info.connectedName})` : ''}
                   </p>
                 </div>
@@ -600,7 +600,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
                         (bot.config.accessMode ?? 'SELF') === 'SELF'
                           ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
-                          : 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                          : 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
                       }`}
                     >
                       Mode: {bot.config.accessMode ?? 'SELF'}
@@ -611,8 +611,8 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       onClick={() => void handleToggleEnabled(bot)}
                       className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
                         bot.enabled
-                          ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
-                          : 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]'
+                          ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
+                          : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
                       }`}
                     >
                       Master Switch: {bot.enabled ? 'ON' : 'OFF'}
@@ -629,37 +629,37 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                     language,
                   });
                   return (
-                    <div className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5">
-                      <p className="text-[#94A3B8]">Sesi Auth</p>
+                    <div className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5">
+                      <p className="text-[#A1A1AA]">Sesi Auth</p>
                       <p className={botAuthDisplay.toneClass}>{botAuthDisplay.label}</p>
                     </div>
                   );
                 })()}
-                <div className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5">
-                  <p className="text-[#94A3B8]">Auto Read Story</p>
-                  <p className="font-mono text-[#F1F5F9]">{bot.config.autoReadStatus ? 'ON' : 'OFF'}</p>
+                <div className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5">
+                  <p className="text-[#A1A1AA]">Auto Read Story</p>
+                  <p className="font-mono text-[#F8FAFC]">{bot.config.autoReadStatus ? 'ON' : 'OFF'}</p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5">
-                  <p className="text-[#94A3B8]">Anti-Delete / Edit</p>
-                  <p className="font-mono text-[#F1F5F9]">
+                <div className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5">
+                  <p className="text-[#A1A1AA]">Anti-Delete / Edit</p>
+                  <p className="font-mono text-[#F8FAFC]">
                     {bot.config.antiDeleteMessage !== false ? 'ON' : 'OFF'} /{' '}
                     {bot.config.antiEditMessage !== false ? 'ON' : 'OFF'}
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5">
-                  <p className="text-[#94A3B8]">Msg In / Out</p>
-                  <p className="font-mono text-[#F1F5F9] tabular-nums">
+                <div className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5">
+                  <p className="text-[#A1A1AA]">Msg In / Out</p>
+                  <p className="font-mono text-[#F8FAFC] tabular-nums">
                     {bot.info.stats.messagesIn ?? 0} / {bot.info.stats.messagesOut ?? 0}
                   </p>
                 </div>
               </div>
 
               {intelAcc?.queueStats && (
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[10px] font-mono">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[10px] font-mono">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[#94A3B8]">
+                    <span className="text-[#A1A1AA]">
                       Antrean:{' '}
-                      <strong className="text-[#22D3EE] tabular-nums">
+                      <strong className="text-[#C084FC] tabular-nums">
                         {intelAcc.queueStats.queued} queued / {intelAcc.queueStats.active} active
                       </strong>{' '}
                       · ok {intelAcc.queueStats.completed} · fail{' '}
@@ -667,7 +667,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                         Math.max(0, intelAcc.queueStats.failed - intelAcc.queueStats.timedOut)}{' '}
                       · to {intelAcc.queueStats.timedOut} · rty {intelAcc.queueStats.retried}
                     </span>
-                    <span className="text-[#94A3B8] tabular-nums">
+                    <span className="text-[#A1A1AA] tabular-nums">
                       exec {intelAcc.queueStats.avgExecMs}/{intelAcc.queueStats.p95ExecMs}ms · sock{' '}
                       {intelAcc.queueStats.activeSockets} · lst {intelAcc.queueStats.attachedListeners}
                       {intelAcc.queueStats.backlogged ? (
@@ -681,9 +681,9 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
               )}
 
               <div className="grid grid-cols-1 gap-2 text-[11px] sm:grid-cols-2">
-                <div className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5">
-                  <p className="text-[#94A3B8]">Last Connected</p>
-                  <p className="font-mono text-[#F1F5F9] tabular-nums">
+                <div className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5">
+                  <p className="text-[#A1A1AA]">Last Connected</p>
+                  <p className="font-mono text-[#F8FAFC] tabular-nums">
                     {(bot.info.lastSuccessfulConnectionAtMs ?? intelAcc?.lastConnectedAtMs)
                       ? formatIndonesianDateTime(
                           (bot.info.lastSuccessfulConnectionAtMs ?? intelAcc?.lastConnectedAtMs)!,
@@ -692,9 +692,9 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       : 'Belum pernah tersambung'}
                   </p>
                 </div>
-                <div className="rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5">
-                  <p className="text-[#94A3B8]">Last Disconnected</p>
-                  <p className="font-mono text-[#F1F5F9] tabular-nums">
+                <div className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5">
+                  <p className="text-[#A1A1AA]">Last Disconnected</p>
+                  <p className="font-mono text-[#F8FAFC] tabular-nums">
                     {(bot.info.lastDisconnectedAtMs ?? intelAcc?.lastDisconnectedAtMs)
                       ? formatIndonesianDateTime(
                           (bot.info.lastDisconnectedAtMs ?? intelAcc?.lastDisconnectedAtMs)!,
@@ -703,7 +703,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       : 'Belum ada putus koneksi'}
                   </p>
                   {bot.info.lastDisconnectReason && (
-                    <p className="mt-0.5 truncate font-mono text-[10px] text-[#94A3B8]" title={bot.info.lastDisconnectReason}>
+                    <p className="mt-0.5 truncate font-mono text-[10px] text-[#A1A1AA]" title={bot.info.lastDisconnectReason}>
                       {bot.info.lastDisconnectReason}
                     </p>
                   )}
@@ -714,10 +714,10 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                 bot.info.nextRetryAtMs ||
                 bot.info.lastRecoveredAtMs ||
                 (intelAcc?.recoveryStatus && intelAcc.recoveryStatus !== 'IDLE')) && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 font-mono text-[10px] text-[#94A3B8]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 font-mono text-[10px] text-[#A1A1AA]">
                   <span>
                     Recovery:{' '}
-                    <strong className="text-[#22D3EE]">
+                    <strong className="text-[#C084FC]">
                       {bot.info.reconnectRecoveryStatus ?? intelAcc?.recoveryStatus ?? 'IDLE'}
                     </strong>
                     {(bot.info.reconnectAttempts ?? intelAcc?.reconnectAttempts ?? 0) > 0
@@ -730,7 +730,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       Next Retry: {formatIndonesianTimeOnly(bot.info.nextRetryAtMs)}
                     </span>
                   ) : bot.info.lastRecoveredAtMs ? (
-                    <span className="text-[#34D399] tabular-nums">
+                    <span className="text-[#C084FC] tabular-nums">
                       Pulih: {formatIndonesianTimeOnly(bot.info.lastRecoveredAtMs)}
                     </span>
                   ) : null}
@@ -738,32 +738,32 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
               )}
 
               {/* Connection History Timeline Toggle */}
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[11px]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setExpandedHistoryBotId(historyExpanded ? null : bot.id)}
-                  className="flex w-full items-center justify-between text-left text-[#94A3B8] hover:text-[#F1F5F9]"
+                  className="flex w-full items-center justify-between text-left text-[#A1A1AA] hover:text-[#F8FAFC]"
                 >
                   <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <History className="h-3.5 w-3.5 text-[#22D3EE]" />
+                    <History className="h-3.5 w-3.5 text-[#C084FC]" />
                     <span>Riwayat Koneksi ({recentConns.length})</span>
                   </span>
-                  <span className="font-mono text-[10px] text-[#22D3EE]">
+                  <span className="font-mono text-[10px] text-[#C084FC]">
                     {historyExpanded ? 'Tutup' : 'Lihat Timeline'}
                   </span>
                 </button>
                 {historyExpanded && (
-                  <div className="mt-2 max-h-36 overflow-y-auto divide-y divide-[#1E293B]/70 border-t border-[#1E293B]/70 pt-1.5">
+                  <div className="mt-2 max-h-36 overflow-y-auto divide-y divide-white/[0.056] border-t border-white/[0.056] pt-1.5">
                     {recentConns.length === 0 ? (
-                      <p className="py-1 text-[#94A3B8]">Belum ada transisi koneksi tercatat.</p>
+                      <p className="py-1 text-[#A1A1AA]">Belum ada transisi koneksi tercatat.</p>
                     ) : (
                       recentConns.slice(0, 10).map((evt) => (
                         <div key={evt.id} className="flex items-center justify-between gap-2 py-1">
                           <div className="min-w-0 truncate">
-                            <span className="font-mono text-[10px] text-[#34D399]">{evt.state}</span>{' '}
-                            <span className="text-[#94A3B8]">{evt.reason}</span>
+                            <span className="font-mono text-[10px] text-[#C084FC]">{evt.state}</span>{' '}
+                            <span className="text-[#A1A1AA]">{evt.reason}</span>
                           </div>
-                          <span className="shrink-0 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                          <span className="shrink-0 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                             {formatIndonesianTimeOnly(evt.timestampMs)}
                           </span>
                         </div>
@@ -784,7 +784,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                   type="button"
                   disabled={isBusy || isSelected}
                   onClick={() => void onSelectActiveBot(bot.id)}
-                  className="rounded-lg border border-[#10B981]/45 bg-[#10B981]/15 px-3 py-1.5 text-xs font-semibold text-[#34D399] disabled:opacity-45"
+                  className="rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/15 px-3 py-1.5 text-xs font-semibold text-[#C084FC] disabled:opacity-45"
                 >
                   {isSelected ? 'Sedang Dikontrol' : 'Pilih Bot Ini'}
                 </button>
@@ -796,9 +796,9 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                     await onSelectActiveBot(bot.id);
                     onNavigatePairing();
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs text-[#F1F5F9] hover:border-[#10B981]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs text-[#F8FAFC] hover:border-[#9333EA]"
                 >
-                  <QrCode className="h-3.5 w-3.5 text-[#34D399]" />
+                  <QrCode className="h-3.5 w-3.5 text-[#C084FC]" />
                   <span>Pairing QR/Kode</span>
                 </button>
 
@@ -806,7 +806,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                   type="button"
                   disabled={isStartBotButtonDisabled(bot.info, isBusy || !bot.enabled)}
                   onClick={() => void handleBotLifecycle(bot, 'start')}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs text-[#34D399] disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs text-[#C084FC] disabled:opacity-40"
                 >
                   <Play className="h-3 w-3" />
                   <span>Start</span>
@@ -816,7 +816,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                   type="button"
                   disabled={isBusy || !isRunning}
                   onClick={() => void handleBotLifecycle(bot, 'stop')}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs text-[#FB7185] disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs text-[#FB7185] disabled:opacity-40"
                 >
                   <Square className="h-3 w-3" />
                   <span>Stop</span>
@@ -826,9 +826,9 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                   type="button"
                   disabled={isBusy || !bot.enabled}
                   onClick={() => void handleBotLifecycle(bot, 'reconnect')}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#1E293B] bg-[#131D2E] px-2.5 py-1.5 text-xs text-[#F1F5F9] disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs text-[#F8FAFC] disabled:opacity-40"
                 >
-                  <RotateCw className="h-3 w-3 text-[#22D3EE]" />
+                  <RotateCw className="h-3 w-3 text-[#C084FC]" />
                   <span>Reconnect</span>
                 </button>
 
@@ -872,15 +872,15 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
 
       {/* Global Default Config Editor (Admin Only) */}
       {userRole === 'ADMIN' && globalDraft && (
-        <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
+        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
             <div className="flex items-center gap-2">
-              <Globe className="h-4 w-4 text-[#22D3EE]" />
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+              <Globe className="h-4 w-4 text-[#C084FC]" />
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                 Konfigurasi Default Global (Template Bot Baru)
               </h3>
             </div>
-            <span className="font-mono text-[11px] text-[#94A3B8]">
+            <span className="font-mono text-[11px] text-[#A1A1AA]">
               Pengaturan per-bot tetap bisa override di tab Fitur & Perintah
             </span>
           </div>
@@ -902,7 +902,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
               ).map(([field, label]) => (
                 <label
                   key={field}
-                  className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]"
+                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
                 >
                   <span>{label}</span>
                   <input
@@ -911,11 +911,11 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                     onChange={(e) =>
                       setGlobalDraft((prev) => (prev ? { ...prev, [field]: e.target.checked } : prev))
                     }
-                    className="accent-[#10B981]"
+                    className="accent-[#9333EA]"
                   />
                 </label>
               ))}
-              <label className="flex items-center justify-between rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9]">
+              <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]">
                 <span>Mode Akses</span>
                 <select
                   value={globalDraft.accessMode ?? 'SELF'}
@@ -924,7 +924,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                       prev ? { ...prev, accessMode: e.target.value as 'SELF' | 'PUBLIC' } : prev
                     )
                   }
-                  className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-0.5 font-mono text-[11px] text-[#22D3EE]"
+                  className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-0.5 font-mono text-[11px] text-[#C084FC]"
                 >
                   <option value="SELF">SELF</option>
                   <option value="PUBLIC">PUBLIC</option>
@@ -938,7 +938,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
                   type="checkbox"
                   checked={applyGlobalToExisting}
                   onChange={(e) => setApplyGlobalToExisting(e.target.checked)}
-                  className="accent-[#10B981]"
+                  className="accent-[#9333EA]"
                 />
                 <span>Terapkan juga ke seluruh bot yang sudah terdaftar (overwrite setting fitur per-bot)</span>
               </label>
@@ -946,7 +946,7 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
               <button
                 type="submit"
                 disabled={busyId === '__global__'}
-                className="rounded-lg bg-[#10B981] px-4 py-2 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                className="rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
               >
                 Simpan Global Config
               </button>
@@ -957,29 +957,29 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
 
       {/* Confirmation Modals */}
       {confirmResetSessionBot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B12]/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-xl border border-[#F59E0B]/50 bg-[#0E1523] p-5 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md rounded-xl border border-[#F59E0B]/50 bg-[#0D0D12] p-5 space-y-4">
             <div className="flex items-center gap-2 text-[#FBBF24]">
               <ShieldAlert className="h-5 w-5" />
-              <h4 className="font-display text-base font-bold text-[#F1F5F9]">
+              <h4 className="font-display text-base font-bold text-[#F8FAFC]">
                 Logout & Hapus Sesi "{confirmResetSessionBot.label}"?
               </h4>
             </div>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               Hanya folder sesi auth untuk bot <strong>{confirmResetSessionBot.id}</strong> yang akan dihapus. Nomor bot lainnya tidak akan terpengaruh.
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmResetSessionBot(null)}
-                className="rounded-lg border border-[#1E293B] bg-[#131D2E] px-4 py-2 text-xs text-[#94A3B8] hover:text-[#F1F5F9]"
+                className="rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={() => void handleDeleteSessionConfirmed()}
-                className="rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[#070B12] hover:bg-[#FBBF24]"
+                className="rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[#030303] hover:bg-[#FBBF24]"
               >
                 Ya, Logout & Hapus Sesi
               </button>
@@ -989,29 +989,29 @@ export const MultiBotView: React.FC<MultiBotViewProps> = ({
       )}
 
       {confirmRemoveBot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B12]/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-xl border border-[#F43F5E]/50 bg-[#0E1523] p-5 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md rounded-xl border border-[#F43F5E]/50 bg-[#0D0D12] p-5 space-y-4">
             <div className="flex items-center gap-2 text-[#FB7185]">
               <Trash2 className="h-5 w-5" />
-              <h4 className="font-display text-base font-bold text-[#F1F5F9]">
+              <h4 className="font-display text-base font-bold text-[#F8FAFC]">
                 Hapus Permanen "{confirmRemoveBot.label}"?
               </h4>
             </div>
-            <p className="text-xs text-[#94A3B8]">
-              Tindakan ini menghentikan socket WhatsApp dan menghapus seluruh workspace & sesi auth di <code className="font-mono text-[#22D3EE]">{confirmRemoveBot.workspaceDir}</code>.
+            <p className="text-xs text-[#A1A1AA]">
+              Tindakan ini menghentikan socket WhatsApp dan menghapus seluruh workspace & sesi auth di <code className="font-mono text-[#C084FC]">{confirmRemoveBot.workspaceDir}</code>.
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmRemoveBot(null)}
-                className="rounded-lg border border-[#1E293B] bg-[#131D2E] px-4 py-2 text-xs text-[#94A3B8] hover:text-[#F1F5F9]"
+                className="rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={() => void handleRemoveBotConfirmed()}
-                className="rounded-lg bg-[#F43F5E] px-4 py-2 text-xs font-semibold text-[#F1F5F9] hover:bg-[#FB7185] hover:text-[#070B12]"
+                className="rounded-lg bg-[#F43F5E] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#FB7185] hover:text-[#030303]"
               >
                 Ya, Hapus Bot
               </button>

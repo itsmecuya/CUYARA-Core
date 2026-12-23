@@ -510,13 +510,13 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E293B] pb-4">
+      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
           <div className="min-w-0">
-            <h2 className="font-display text-xl font-extrabold text-[#F1F5F9]">
+            <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
               {isId ? 'Pusat Sistem & Kontrol CUYARA Core' : 'CUYARA Core System Control'}
             </h2>
-            <p className="mt-1 text-xs text-[#94A3B8]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               {isId
                 ? 'Monitor runtime Node.js, aktivitas nyata, pemulihan insiden, migrasi terenkripsi AES-256-GCM, preferensi aplikasi, keamanan LAN, dan webhook.'
                 : 'Node.js runtime monitor, observed activity, incident recovery, AES-256-GCM encrypted migration, app preferences, LAN security, and webhooks.'}
@@ -527,7 +527,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenTechnicalDrawer('runtime')}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/12 px-3 py-1.5 text-xs font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/22"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/12 px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#A855F7]/22"
               >
                 <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{isId ? 'Inspector Teknis' : 'Technical Drawer'}</span>
@@ -539,16 +539,16 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 disabled={loading}
                 onClick={() => void loadAll()}
                 aria-label="Refresh monitor"
-                className="rounded-lg border border-[#1E293B] bg-[#131D2E] p-2 text-[#94A3B8] hover:border-[#10B981]/50 hover:text-[#F1F5F9] disabled:opacity-50"
+                className="rounded-lg border border-white/[0.08] bg-[#13121A] p-2 text-[#A1A1AA] hover:border-[#9333EA]/50 hover:text-[#F8FAFC] disabled:opacity-50"
               >
-                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-[#10B981]' : ''}`} />
+                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-[#C084FC]' : ''}`} />
               </button>
             )}
           </div>
         </div>
 
         {/* Control Center Sub-navigation */}
-        <div className="mt-4 flex flex-wrap gap-1.5 rounded-xl border border-[#1E293B] bg-[#070B12] p-1.5">
+        <div className="mt-4 flex flex-wrap gap-1.5 rounded-xl border border-white/[0.08] bg-[#030303] p-1.5">
           {tabDefinitions.map((item) => {
             const Icon = item.icon;
             const active = currentTab === item.id;
@@ -559,8 +559,8 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 onClick={() => setCurrentTab(item.id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-[#10B981] text-[#052E16]'
-                    : 'text-[#94A3B8] hover:bg-[#131D2E] hover:text-[#F1F5F9]'
+                    ? 'bg-[#9333EA] text-[#F8FAFC]'
+                    : 'text-[#A1A1AA] hover:bg-[#13121A] hover:text-[#F8FAFC]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -575,7 +575,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
                 ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
-                : 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                : 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
             }`}
           >
             {errorMsg ? (
@@ -633,11 +633,11 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
       {/* TAB: ENCRYPTED CONFIGURATION MIGRATION */}
       {currentTab === 'migration' &&
         (isMock ? (
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-6 space-y-2">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-2">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               {isId ? 'Migrasi Konfigurasi Terenkripsi' : 'Encrypted Configuration Migration'}
             </h3>
-            <p className="text-xs leading-relaxed text-[#94A3B8]">
+            <p className="text-xs leading-relaxed text-[#A1A1AA]">
               {isId
                 ? 'Ekspor dan impor konfigurasi terenkripsi AES-256-GCM memerlukan backend Node.js aktif agar validasi skema, dekripsi, dan penulisan terisolasi berjalan aman.'
                 : 'AES-256-GCM encrypted export/import requires the active Node.js backend.'}
@@ -659,11 +659,11 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
           currentTab === 'analytics' ||
           currentTab === 'security' ||
           currentTab === 'webhooks') && (
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-6 space-y-2">
-            <h3 className="font-display text-lg font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-2">
+            <h3 className="font-display text-lg font-bold text-[#F8FAFC]">
               System Monitor, Analytics, Security &amp; Webhooks
             </h3>
-            <p className="text-sm text-[#94A3B8]">
+            <p className="text-sm text-[#A1A1AA]">
               {isId
                 ? 'Telemetri memori Node.js, audit keamanan, backup JSON, dan webhook SSRF-safe memerlukan backend Node.js aktif. Gunakan tab Aktivitas, Pemulihan, atau Setelan di atas untuk simulasi preview.'
                 : 'Node.js memory telemetry, security audit, backups, and SSRF-safe webhooks require an active backend.'}
@@ -673,9 +673,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
       {/* TAB: MONITOR */}
       {!isMock && currentTab === 'monitor' && !effectiveMonitor && (
-        <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+            <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
               {loading
                 ? isId
                   ? 'Memuat Telemetri Runtime Node.js...'
@@ -684,7 +684,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   ? 'Telemetri Runtime Belum Tersedia'
                   : 'Runtime Telemetry Unavailable'}
             </h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               {loading
                 ? isId
                   ? 'Mengambil snapshot memori, thermal, antrean worker, dan koneksi loopback.'
@@ -698,7 +698,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
             type="button"
             disabled={loading}
             onClick={() => void loadAll()}
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{loading ? (isId ? 'Memuat...' : 'Loading...') : isId ? 'Muat Ulang' : 'Retry'}</span>
@@ -708,67 +708,67 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
       {!isMock && currentTab === 'monitor' && effectiveMonitor && (
         <div className="space-y-6">
           <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
-              <p className="text-[11px] uppercase text-[#94A3B8]">Node RSS / Heap</p>
-              <p className="mt-1 font-mono text-lg font-bold text-[#F1F5F9] tabular-nums">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
+              <p className="text-[11px] uppercase text-[#A1A1AA]">Node RSS / Heap</p>
+              <p className="mt-1 font-mono text-lg font-bold text-[#F8FAFC] tabular-nums">
                 {effectiveMonitor.memoryRssMb} / {effectiveMonitor.heapUsedMb} MB
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
-              <p className="text-[11px] uppercase text-[#94A3B8]">OS Free / Total RAM</p>
-              <p className="mt-1 font-mono text-lg font-bold text-[#F1F5F9] tabular-nums">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
+              <p className="text-[11px] uppercase text-[#A1A1AA]">OS Free / Total RAM</p>
+              <p className="mt-1 font-mono text-lg font-bold text-[#F8FAFC] tabular-nums">
                 {effectiveMonitor.systemFreeMb} / {effectiveMonitor.systemTotalMb} MB
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
-              <p className="text-[11px] uppercase text-[#94A3B8]">Storage data/</p>
-              <p className="mt-1 font-mono text-lg font-bold text-[#34D399] tabular-nums">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
+              <p className="text-[11px] uppercase text-[#A1A1AA]">Storage data/</p>
+              <p className="mt-1 font-mono text-lg font-bold text-[#C084FC] tabular-nums">
                 {formatBytes(effectiveMonitor.storageUsedBytes)}
               </p>
             </div>
-            <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4">
-              <p className="text-[11px] uppercase text-[#94A3B8]">Connected Uptime</p>
-              <p className="mt-1 font-mono text-lg font-bold text-[#22D3EE] tabular-nums">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
+              <p className="text-[11px] uppercase text-[#A1A1AA]">Connected Uptime</p>
+              <p className="mt-1 font-mono text-lg font-bold text-[#C084FC] tabular-nums">
                 {Math.floor(effectiveMonitor.uptimeMs / 1000)}s
               </p>
             </div>
           </section>
 
           <section className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-3 text-xs">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#1E293B]">
-                <Activity className="h-4 w-4 text-[#10B981]" />
-                <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-3 text-xs">
+              <div className="flex items-center gap-2 pb-2 border-b border-white/[0.08]">
+                <Activity className="h-4 w-4 text-[#C084FC]" />
+                <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                   Runtime Environment &amp; Active Queues
                 </h3>
               </div>
               <div className="grid grid-cols-2 gap-2 font-mono">
-                <span className="text-[#94A3B8]">CUYARA Core:</span>
-                <span className="text-[#F1F5F9]">v{effectiveMonitor.cuyaraCoreVersion}</span>
-                <span className="text-[#94A3B8]">Baileys Locked:</span>
-                <span className="text-[#F1F5F9]">{effectiveMonitor.baileysVersion}</span>
-                <span className="text-[#94A3B8]">Node.js:</span>
-                <span className="text-[#F1F5F9]">
+                <span className="text-[#A1A1AA]">CUYARA Core:</span>
+                <span className="text-[#F8FAFC]">v{effectiveMonitor.cuyaraCoreVersion}</span>
+                <span className="text-[#A1A1AA]">Baileys Locked:</span>
+                <span className="text-[#F8FAFC]">{effectiveMonitor.baileysVersion}</span>
+                <span className="text-[#A1A1AA]">Node.js:</span>
+                <span className="text-[#F8FAFC]">
                   {effectiveMonitor.nodeVersion} ({effectiveMonitor.platform}/
                   {effectiveMonitor.arch})
                 </span>
-                <span className="text-[#94A3B8]">Active Scheduler:</span>
-                <span className="text-[#F1F5F9] tabular-nums">
+                <span className="text-[#A1A1AA]">Active Scheduler:</span>
+                <span className="text-[#F8FAFC] tabular-nums">
                   {effectiveMonitor.activeQueues.scheduler}
                 </span>
-                <span className="text-[#94A3B8]">Active Workflows:</span>
-                <span className="text-[#F1F5F9] tabular-nums">
+                <span className="text-[#A1A1AA]">Active Workflows:</span>
+                <span className="text-[#F8FAFC] tabular-nums">
                   {effectiveMonitor.activeQueues.workflows}
                 </span>
-                <span className="text-[#94A3B8]">Active Webhooks:</span>
-                <span className="text-[#F1F5F9] tabular-nums">
+                <span className="text-[#A1A1AA]">Active Webhooks:</span>
+                <span className="text-[#F8FAFC] tabular-nums">
                   {effectiveMonitor.activeQueues.webhooks}
                 </span>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-3 text-xs">
-              <h3 className="font-display text-sm font-bold text-[#F1F5F9] border-b border-[#1E293B] pb-2">
+            <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-3 text-xs">
+              <h3 className="font-display text-sm font-bold text-[#F8FAFC] border-b border-white/[0.08] pb-2">
                 Deteksi Dependensi &amp; Kapabilitas
               </h3>
               <div className="flex flex-wrap items-center gap-2">
@@ -777,8 +777,8 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     key={k}
                     className={`rounded border px-2.5 py-1 font-mono text-[11px] ${
                       ok
-                        ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
-                        : 'border-[#1E293B] bg-[#070B12] text-[#94A3B8]'
+                        ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
+                        : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
                     }`}
                   >
                     {k}: {ok ? 'READY' : 'UNSET'}
@@ -788,34 +788,34 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   <button
                     type="button"
                     onClick={onOpenAiSettings}
-                    className="rounded border border-[#06B6D4]/45 bg-[#06B6D4]/12 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/22"
+                    className="rounded border border-[#A855F7]/45 bg-[#A855F7]/12 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#C084FC] hover:bg-[#A855F7]/22"
                   >
                     Atur Gemini Global →
                   </button>
                 )}
               </div>
-              <p className="text-[#94A3B8]">
+              <p className="text-[#A1A1AA]">
                 {effectiveMonitor.runtimeCapabilities.docxConversionNote}
               </p>
-              <p className="text-[#94A3B8]">
+              <p className="text-[#A1A1AA]">
                 {effectiveMonitor.runtimeCapabilities.qrMediaUrlNote}
               </p>
-              <p className="text-[#94A3B8]">
+              <p className="text-[#A1A1AA]">
                 {effectiveMonitor.runtimeCapabilities.stickerAudioEngineNote}
               </p>
             </div>
           </section>
 
           {/* Power & Thermal Governor */}
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <BatteryCharging className="h-4 w-4 text-[#10B981]" />
+                <BatteryCharging className="h-4 w-4 text-[#C084FC]" />
                 <div>
-                  <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+                  <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                     Power &amp; Thermal Governor (Android Performance Mode)
                   </h3>
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#A1A1AA]">
                     Atur konkurensi worker &amp; interval scheduler agar hemat baterai dan mencegah
                     overheat saat bot berjalan 24/7.
                   </p>
@@ -830,14 +830,14 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         : effectiveMonitor.powerThermal.thermalState === 'HIGH'
                         ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#FBBF24]'
                         : effectiveMonitor.powerThermal.thermalState === 'MODERATE'
-                        ? 'border-[#06B6D4]/45 bg-[#06B6D4]/10 text-[#22D3EE]'
-                        : 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                        ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                        : 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
                     }`}
                   >
                     <Thermometer className="h-3 w-3" />
                     <span>Thermal: {effectiveMonitor.powerThermal.thermalState}</span>
                   </span>
-                  <span className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 font-mono text-[11px] text-[#94A3B8]">
+                  <span className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 font-mono text-[11px] text-[#A1A1AA]">
                     Android OS: {effectiveMonitor.powerThermal.androidThermalStatus}
                   </span>
                 </div>
@@ -875,25 +875,25 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       onClick={() => void handleSelectBatteryMode(item.mode)}
                       className={`rounded-xl border p-3 text-left transition-colors ${
                         activeMode
-                          ? 'border-[#10B981] bg-[#10B981]/12'
-                          : 'border-[#1E293B] bg-[#070B12] hover:border-[#334155]'
+                          ? 'border-[#9333EA] bg-[#9333EA]/12'
+                          : 'border-white/[0.08] bg-[#030303] hover:border-white/[0.14]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-xs font-bold text-[#F1F5F9]">
+                        <span className="font-display text-xs font-bold text-[#F8FAFC]">
                           {item.title}
                         </span>
                         <span
                           className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                             activeMode
-                              ? 'bg-[#10B981] text-[#052E16]'
-                              : 'bg-[#0E1523] text-[#94A3B8]'
+                              ? 'bg-[#9333EA] text-[#F8FAFC]'
+                              : 'bg-[#0D0D12] text-[#A1A1AA]'
                           }`}
                         >
                           {item.mode}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[11px] text-[#94A3B8] leading-relaxed">
+                      <p className="mt-1.5 text-[11px] text-[#A1A1AA] leading-relaxed">
                         {item.desc}
                       </p>
                     </button>
@@ -904,35 +904,35 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
             {effectiveMonitor.powerThermal && (
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 font-mono">
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Scheduler Interval</p>
-                  <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Scheduler Interval</p>
+                  <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                     {(effectiveMonitor.powerThermal.schedulerIntervalMs / 1000).toFixed(0)}s
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Thermal Throttling</p>
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Thermal Throttling</p>
                   <p
                     className={`mt-1 text-sm font-bold ${
                       effectiveMonitor.powerThermal.thermalThrottled
                         ? 'text-[#FBBF24]'
-                        : 'text-[#34D399]'
+                        : 'text-[#C084FC]'
                     }`}
                   >
                     {effectiveMonitor.powerThermal.thermalThrottled ? 'ACTIVE' : 'NORMAL'}
                   </p>
                   {effectiveMonitor.powerThermal.reason && (
                     <p
-                      className="mt-0.5 text-[10px] text-[#94A3B8] truncate"
+                      className="mt-0.5 text-[10px] text-[#A1A1AA] truncate"
                       title={effectiveMonitor.powerThermal.reason}
                     >
                       {effectiveMonitor.powerThermal.reason}
                     </p>
                   )}
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Suhu &amp; Baterai</p>
-                  <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Suhu &amp; Baterai</p>
+                  <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                     {effectiveMonitor.powerThermal.lastTemperatureC !== null
                       ? `${effectiveMonitor.powerThermal.lastTemperatureC}°C`
                       : '--'}{' '}
@@ -942,12 +942,12 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       : '--'}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Non-Essential Deferral</p>
-                  <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Non-Essential Deferral</p>
+                  <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                     {effectiveMonitor.powerThermal.nonEssentialPaused ? 'DEFERRED' : 'RUNNING'}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-[#94A3B8] tabular-nums">
+                  <p className="mt-0.5 text-[10px] text-[#A1A1AA] tabular-nums">
                     bg {effectiveMonitor.powerThermal.deferredBackgroundTasks} · media{' '}
                     {effectiveMonitor.powerThermal.deferredStoryDownloads}
                   </p>
@@ -957,12 +957,12 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
           </section>
 
           {effectiveMonitor.performance && (
-            <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-2">
-                <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+                <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                   Performa &amp; Latency Runtime
                 </h3>
-                <span className="font-mono text-[11px] text-[#94A3B8] tabular-nums">
+                <span className="font-mono text-[11px] text-[#A1A1AA] tabular-nums">
                   Rate-limited publik: {effectiveMonitor.performance.rateLimitedCommands}
                 </span>
               </div>
@@ -983,24 +983,24 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       className={`rounded-lg border p-3 font-mono ${
                         q.backlogged
                           ? 'border-[#F59E0B]/55 bg-[#F59E0B]/8'
-                          : 'border-[#1E293B] bg-[#070B12]'
+                          : 'border-white/[0.08] bg-[#030303]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <p className="text-[11px] text-[#94A3B8]">{label}</p>
+                        <p className="text-[11px] text-[#A1A1AA]">{label}</p>
                         {q.backlogged && (
                           <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-1 py-0.5 text-[9px] font-bold text-[#FBBF24]">
                             BACKLOG
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                      <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                         {q.active}/{q.concurrency} aktif · {q.pending} antre
                       </p>
-                      <p className="mt-0.5 text-[10px] text-[#94A3B8] tabular-nums">
+                      <p className="mt-0.5 text-[10px] text-[#A1A1AA] tabular-nums">
                         ok {q.completed} · fail {q.failed} · to {q.timedOut ?? 0} · rty {q.retried ?? 0}
                       </p>
-                      <p className="mt-0.5 text-[10px] text-[#22D3EE] tabular-nums">
+                      <p className="mt-0.5 text-[10px] text-[#C084FC] tabular-nums">
                         avg {q.avgExecMs ?? 0}ms · p95 {q.p95ExecMs ?? 0}ms
                         {(q.oldestPendingAgeMs ?? 0) > 0
                           ? ` · wait ${((q.oldestPendingAgeMs ?? 0) / 1000).toFixed(1)}s`
@@ -1011,9 +1011,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 })}
               </div>
 
-              <div className="overflow-x-auto rounded-lg border border-[#1E293B] bg-[#070B12]">
+              <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#030303]">
                 <table className="w-full text-left font-mono text-[11px] tabular-nums">
-                  <thead className="border-b border-[#1E293B] text-[#94A3B8]">
+                  <thead className="border-b border-white/[0.08] text-[#A1A1AA]">
                     <tr>
                       <th className="px-3 py-2">Kategori</th>
                       <th className="px-3 py-2 text-right">Hit</th>
@@ -1023,7 +1023,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       <th className="px-3 py-2 text-right">Last (ms)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1E293B]/60 text-[#F1F5F9]">
+                  <tbody className="divide-y divide-white/[0.048] text-[#F8FAFC]">
                     {(
                       [
                         'MESSAGE_INCOMING',
@@ -1039,7 +1039,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       if (!row) return null;
                       return (
                         <tr key={cat}>
-                          <td className="px-3 py-1.5 text-[#22D3EE]">{cat}</td>
+                          <td className="px-3 py-1.5 text-[#C084FC]">{cat}</td>
                           <td className="px-3 py-1.5 text-right">{row.count}</td>
                           <td className="px-3 py-1.5 text-right">{row.avgMs}</td>
                           <td className="px-3 py-1.5 text-right">{row.p95Ms}</td>
@@ -1054,41 +1054,41 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
               {info && (
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 font-mono pt-1">
-                  <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                    <p className="text-[10px] text-[#94A3B8]">Recovery Status</p>
+                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                    <p className="text-[10px] text-[#A1A1AA]">Recovery Status</p>
                     <p
                       className={`mt-1 text-sm font-bold ${
                         info.reconnectRecoveryStatus === 'EXHAUSTED'
                           ? 'text-[#FB7185]'
                           : info.reconnectRecoveryStatus === 'WAITING_NETWORK'
-                          ? 'text-[#22D3EE]'
+                          ? 'text-[#C084FC]'
                           : info.reconnectRecoveryStatus === 'RECONNECTING'
                           ? 'text-[#FBBF24]'
                           : info.reconnectRecoveryStatus === 'RECOVERED'
-                          ? 'text-[#34D399]'
-                          : 'text-[#F1F5F9]'
+                          ? 'text-[#C084FC]'
+                          : 'text-[#F8FAFC]'
                       }`}
                     >
                       {info.reconnectRecoveryStatus ?? 'IDLE'}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                    <p className="text-[10px] text-[#94A3B8]">Reconnect Attempts</p>
-                    <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                    <p className="text-[10px] text-[#A1A1AA]">Reconnect Attempts</p>
+                    <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                       #{info.reconnectAttempts ?? 0}
                       {info.networkState ? ` · ${info.networkState}` : ''}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                    <p className="text-[10px] text-[#94A3B8]">Slow Handler (&ge;1.5s)</p>
+                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                    <p className="text-[10px] text-[#A1A1AA]">Slow Handler (&ge;1.5s)</p>
                     <p className="mt-1 text-sm font-bold text-[#FBBF24] tabular-nums">
                       {info.latencySummary?.slowHandlersCount ?? 0}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                    <p className="text-[10px] text-[#94A3B8]">Last Disconnect / Reason</p>
+                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                    <p className="text-[10px] text-[#A1A1AA]">Last Disconnect / Reason</p>
                     <p
-                      className="mt-1 text-[11px] font-semibold text-[#F1F5F9] truncate"
+                      className="mt-1 text-[11px] font-semibold text-[#F8FAFC] truncate"
                       title={info.lastReconnectReason ?? undefined}
                     >
                       {info.lastReconnectReason ||
@@ -1104,17 +1104,17 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
           {/* CORE-INTELLIGENCE-01: Runtime Self-Healing & Per-Account Recovery Isolation */}
           {intelligence && (
-            <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3">
+            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+                    <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                       Runtime Intelligence &amp; Self-Healing
                     </h3>
                     <span
                       className={`rounded border px-2 py-0.5 font-mono text-[11px] font-bold ${
                         intelligence.healthGrade === 'OPTIMAL'
-                          ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                          ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
                           : intelligence.healthGrade === 'DEGRADED'
                             ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
                             : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
@@ -1126,10 +1126,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       <span
                         className={`rounded border px-2 py-0.5 font-mono text-[11px] font-bold ${
                           intelligence.diagnosis.status === 'HEALTHY'
-                            ? 'border-[#10B981]/45 bg-[#10B981]/12 text-[#34D399]'
+                            ? 'border-[#9333EA]/45 bg-[#9333EA]/12 text-[#C084FC]'
                             : intelligence.diagnosis.status === 'RECOVERING' ||
                                 intelligence.diagnosis.status === 'HIGH_LOAD'
-                              ? 'border-[#22D3EE]/45 bg-[#06B6D4]/12 text-[#22D3EE]'
+                              ? 'border-[#C084FC]/45 bg-[#A855F7]/12 text-[#C084FC]'
                               : intelligence.diagnosis.status === 'DEGRADED'
                                 ? 'border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#FBBF24]'
                                 : 'border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#FB7185]'
@@ -1144,7 +1144,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-[11px] text-[#94A3B8]">
+                  <p className="mt-1 text-[11px] text-[#A1A1AA]">
                     Monitor event-loop lag, tekanan memori, backoff eksponensial, isolasi crash per akun, diagnosis runtime kontekstual, dan laporan diagnostik tersanitasi.
                   </p>
                 </div>
@@ -1153,7 +1153,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={() => void handleIntelligenceRecover('AUTO')}
-                    className="rounded-lg bg-[#10B981] px-3 py-1.5 font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+                    className="rounded-lg bg-[#9333EA] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
                   >
                     Auto-Heal Runtime
                   </button>
@@ -1171,7 +1171,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={() => void handleDownloadDiagnostics()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/12 px-3 py-1.5 font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/22 disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/12 px-3 py-1.5 font-semibold text-[#C084FC] hover:bg-[#A855F7]/22 disabled:opacity-50"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Unduh Diagnostik JSON</span>
@@ -1180,27 +1180,27 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5 font-mono">
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Event Loop Lag</p>
-                  <p className="mt-1 text-sm font-bold text-[#22D3EE] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Event Loop Lag</p>
+                  <p className="mt-1 text-sm font-bold text-[#C084FC] tabular-nums">
                     {intelligence.resources.eventLoopLagMs} ms
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Heap &amp; RSS RAM</p>
-                  <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Heap &amp; RSS RAM</p>
+                  <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                     {intelligence.resources.heapUsedMb} / {intelligence.resources.memoryRssMb} MB
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">CPU &amp; Load (1m)</p>
-                  <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">CPU &amp; Load (1m)</p>
+                  <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                     {intelligence.resources.cpuPercent}% · {intelligence.resources.loadAvg1m.toFixed(2)}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">WhatsApp Accounts</p>
-                  <p className="mt-1 text-sm font-bold text-[#34D399] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">WhatsApp Accounts</p>
+                  <p className="mt-1 text-sm font-bold text-[#C084FC] tabular-nums">
                     {intelligence.subsystems.waConnectedAccounts}/{intelligence.subsystems.waTotalAccounts} online
                     {(intelligence.subsystems.waOfflineAccounts ?? 0) > 0 && (
                       <span className="ml-1.5 text-xs font-normal text-[#FBBF24]">
@@ -1209,8 +1209,8 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     )}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Backpressure</p>
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Backpressure</p>
                   <p
                     className={`mt-1 text-sm font-bold tabular-nums ${
                       intelligence.backpressure?.level === 'CRITICAL'
@@ -1218,14 +1218,14 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         : intelligence.backpressure?.level === 'HIGH' ||
                             intelligence.backpressure?.level === 'ELEVATED'
                           ? 'text-[#FBBF24]'
-                          : 'text-[#34D399]'
+                          : 'text-[#C084FC]'
                     }`}
                   >
                     {intelligence.backpressure?.level ?? 'NORMAL'}
                   </p>
                   {intelligence.backpressure && (
                     <p
-                      className="mt-0.5 text-[10px] text-[#94A3B8] truncate"
+                      className="mt-0.5 text-[10px] text-[#A1A1AA] truncate"
                       title={intelligence.backpressure.reason}
                     >
                       caps s:{intelligence.backpressure.concurrencyCaps.story} m:
@@ -1238,17 +1238,17 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               </div>
 
               {intelligence.diagnosis && (
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3.5 space-y-2">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3.5 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-display text-xs font-bold text-[#F1F5F9]">
+                      <span className="font-display text-xs font-bold text-[#F8FAFC]">
                         Operational Diagnosis:
                       </span>
-                      <span className="font-mono text-xs text-[#22D3EE]">
+                      <span className="font-mono text-xs text-[#C084FC]">
                         {intelligence.diagnosis.summary}
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                    <span className="font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                       API avg {intelligence.apiLatency.avgMs}ms · p95 {intelligence.apiLatency.p95Ms}ms
                       {intelligence.diagnosis.previousStatus
                         ? ` · Prev: ${intelligence.diagnosis.previousStatus}`
@@ -1263,7 +1263,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       {intelligence.diagnosis.reasons.map((reason, rIdx) => (
                         <span
                           key={rIdx}
-                          className="rounded border border-[#1E293B] bg-[#0E1523] px-2 py-0.5 text-[11px] text-[#CBD5E1]"
+                          className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-0.5 text-[11px] text-[#E4E4E7]"
                         >
                           {reason}
                         </span>
@@ -1274,12 +1274,12 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               )}
 
               {intelligence.queueSummary && (
-                <div className="space-y-3 rounded-lg border border-[#1E293B] bg-[#070B12] p-4 font-mono">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-2">
-                    <span className="font-display text-xs font-bold text-[#F1F5F9]">
+                <div className="space-y-3 rounded-lg border border-white/[0.08] bg-[#030303] p-4 font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+                    <span className="font-display text-xs font-bold text-[#F8FAFC]">
                       Queue &amp; Worker Intelligence (Backend Live)
                     </span>
-                    <span className="text-[10px] text-[#94A3B8] tabular-nums">
+                    <span className="text-[10px] text-[#A1A1AA] tabular-nums">
                       Sockets {intelligence.queueSummary.activeSockets} · Listeners{' '}
                       {intelligence.queueSummary.attachedListeners} · Success{' '}
                       {intelligence.queueSummary.successRatePercent}% · Non-TO Fail{' '}
@@ -1290,44 +1290,44 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-6">
-                    <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                      <p className="text-[10px] text-[#94A3B8]">Queued / Active</p>
-                      <p className="mt-0.5 text-xs font-bold text-[#22D3EE] tabular-nums">
+                    <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                      <p className="text-[10px] text-[#A1A1AA]">Queued / Active</p>
+                      <p className="mt-0.5 text-xs font-bold text-[#C084FC] tabular-nums">
                         {intelligence.queueSummary.queuedTotal} / {intelligence.queueSummary.activeTotal}
                       </p>
                     </div>
-                    <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                      <p className="text-[10px] text-[#94A3B8]">Completed / Failed</p>
-                      <p className="mt-0.5 text-xs font-bold text-[#34D399] tabular-nums">
+                    <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                      <p className="text-[10px] text-[#A1A1AA]">Completed / Failed</p>
+                      <p className="mt-0.5 text-xs font-bold text-[#C084FC] tabular-nums">
                         {intelligence.queueSummary.completedTotal} /{' '}
                         <span className="text-[#FB7185]">
                           {intelligence.queueSummary.failedTotal}
                         </span>
                       </p>
                     </div>
-                    <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                      <p className="text-[10px] text-[#94A3B8]">Timeout / Retry</p>
+                    <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                      <p className="text-[10px] text-[#A1A1AA]">Timeout / Retry</p>
                       <p className="mt-0.5 text-xs font-bold text-[#FBBF24] tabular-nums">
                         {intelligence.queueSummary.timedOutTotal} / {intelligence.queueSummary.retriedTotal}
                       </p>
                     </div>
-                    <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                      <p className="text-[10px] text-[#94A3B8]">Dedup / Cancel</p>
-                      <p className="mt-0.5 text-xs font-bold text-[#F1F5F9] tabular-nums">
+                    <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                      <p className="text-[10px] text-[#A1A1AA]">Dedup / Cancel</p>
+                      <p className="mt-0.5 text-xs font-bold text-[#F8FAFC] tabular-nums">
                         {intelligence.queueSummary.deduplicatedTotal} /{' '}
                         {intelligence.queueSummary.cancelledTotal}
                       </p>
                     </div>
-                    <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                      <p className="text-[10px] text-[#94A3B8]">Wait / Oldest Age</p>
-                      <p className="mt-0.5 text-xs font-bold text-[#F1F5F9] tabular-nums">
+                    <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                      <p className="text-[10px] text-[#A1A1AA]">Wait / Oldest Age</p>
+                      <p className="mt-0.5 text-xs font-bold text-[#F8FAFC] tabular-nums">
                         {intelligence.queueSummary.avgWaitMs}ms /{' '}
                         {(intelligence.queueSummary.oldestPendingAgeMs / 1000).toFixed(1)}s
                       </p>
                     </div>
-                    <div className="rounded border border-[#1E293B] bg-[#0E1523] p-2">
-                      <p className="text-[10px] text-[#94A3B8]">Exec Avg / P95</p>
-                      <p className="mt-0.5 text-xs font-bold text-[#F1F5F9] tabular-nums">
+                    <div className="rounded border border-white/[0.08] bg-[#0D0D12] p-2">
+                      <p className="text-[10px] text-[#A1A1AA]">Exec Avg / P95</p>
+                      <p className="mt-0.5 text-xs font-bold text-[#F8FAFC] tabular-nums">
                         {intelligence.queueSummary.avgExecMs} / {intelligence.queueSummary.p95ExecMs} ms
                       </p>
                     </div>
@@ -1339,7 +1339,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         Indikator Bottleneck &amp; Rekomendasi Antrean
                       </p>
                       {intelligence.queueSummary.bottlenecks.map((b) => (
-                        <div key={b.id} className="text-[#F1F5F9]">
+                        <div key={b.id} className="text-[#F8FAFC]">
                           <span
                             className={`mr-1.5 font-bold ${
                               b.severity === 'CRITICAL' ? 'text-[#FB7185]' : 'text-[#FBBF24]'
@@ -1348,16 +1348,16 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                             [{b.severity}]
                           </span>
                           <span>{b.indicator}</span>
-                          <span className="text-[#94A3B8]"> — {b.recommendationId}</span>
+                          <span className="text-[#A1A1AA]"> — {b.recommendationId}</span>
                         </div>
                       ))}
                     </div>
                   )}
 
                   {intelligence.queueSummary.perAccount.length > 0 && (
-                    <div className="overflow-x-auto rounded border border-[#1E293B] bg-[#0E1523]">
+                    <div className="overflow-x-auto rounded border border-white/[0.08] bg-[#0D0D12]">
                       <table className="w-full text-left text-[11px] tabular-nums">
-                        <thead className="border-b border-[#1E293B] text-[#94A3B8]">
+                        <thead className="border-b border-white/[0.08] text-[#A1A1AA]">
                           <tr>
                             <th className="px-2.5 py-1.5">Akun Bot</th>
                             <th className="px-2.5 py-1.5 text-right">Queue</th>
@@ -1368,11 +1368,11 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                             <th className="px-2.5 py-1.5 text-right">Sock/List</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#1E293B]/60 text-[#F1F5F9]">
+                        <tbody className="divide-y divide-white/[0.048] text-[#F8FAFC]">
                           {intelligence.queueSummary.perAccount.map((acc) => (
                             <tr key={acc.botId}>
                               <td className="px-2.5 py-1.5">
-                                <span className="text-[#22D3EE]">{acc.botLabel || acc.botId}</span>
+                                <span className="text-[#C084FC]">{acc.botLabel || acc.botId}</span>
                                 {acc.backlogged && (
                                   <span className="ml-1.5 rounded border border-[#F59E0B]/45 px-1 text-[9px] text-[#FBBF24]">
                                     BACKLOG
@@ -1405,22 +1405,22 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               {/* Per-Account Isolation Grid */}
               {intelligence.accountIsolation && Object.keys(intelligence.accountIsolation).length > 0 && (
                 <div className="space-y-2">
-                  <p className="font-semibold text-[#F1F5F9]">Isolasi Pemulihan Per-Akun</p>
+                  <p className="font-semibold text-[#F8FAFC]">Isolasi Pemulihan Per-Akun</p>
                   <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                     {Object.values(intelligence.accountIsolation).map((acc) => (
                       <div
                         key={acc.botId}
-                        className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3 space-y-2"
+                        className="rounded-lg border border-white/[0.08] bg-[#030303] p-3 space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono font-bold text-[#F1F5F9]">{acc.botId}</span>
+                          <span className="font-mono font-bold text-[#F8FAFC]">{acc.botId}</span>
                           <span
                             className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${
                               acc.locked
                                 ? 'border-[#F43F5E]/50 text-[#FB7185]'
                                 : acc.attemptsInWindow > 0
                                   ? 'border-[#F59E0B]/50 text-[#FBBF24]'
-                                  : 'border-[#10B981]/45 text-[#34D399]'
+                                  : 'border-[#9333EA]/45 text-[#C084FC]'
                             }`}
                           >
                             {acc.locked
@@ -1429,7 +1429,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                           </span>
                         </div>
                         {acc.lastError && (
-                          <p className="text-[11px] text-[#94A3B8] truncate" title={acc.lastError}>
+                          <p className="text-[11px] text-[#A1A1AA] truncate" title={acc.lastError}>
                             {acc.lastError}
                           </p>
                         )}
@@ -1438,7 +1438,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                             type="button"
                             disabled={busy}
                             onClick={() => void handleIntelligenceRecover('RECONNECT_WA', acc.botId)}
-                            className="rounded border border-[#10B981]/45 bg-[#10B981]/10 px-2 py-1 text-[11px] text-[#34D399] hover:bg-[#10B981]/20"
+                            className="rounded border border-[#9333EA]/45 bg-[#9333EA]/10 px-2 py-1 text-[11px] text-[#C084FC] hover:bg-[#9333EA]/20"
                           >
                             Reconnect Akun
                           </button>
@@ -1461,10 +1461,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
               {(intelligence.deductions.length > 0 || intelligence.recommendations.length > 0) && (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3 space-y-1">
-                    <p className="font-semibold text-[#F1F5F9]">Faktor Penalti Kesehatan</p>
+                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3 space-y-1">
+                    <p className="font-semibold text-[#F8FAFC]">Faktor Penalti Kesehatan</p>
                     {intelligence.deductions.length === 0 ? (
-                      <p className="text-[#34D399]">Tidak ada penalti kesehatan saat ini.</p>
+                      <p className="text-[#C084FC]">Tidak ada penalti kesehatan saat ini.</p>
                     ) : (
                       intelligence.deductions.map((d, idx) => (
                         <p key={idx} className="text-[11px] text-[#FBBF24]">
@@ -1473,10 +1473,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       ))
                     )}
                   </div>
-                  <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3 space-y-1">
-                    <p className="font-semibold text-[#F1F5F9]">Rekomendasi Otomatis</p>
+                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3 space-y-1">
+                    <p className="font-semibold text-[#F8FAFC]">Rekomendasi Otomatis</p>
                     {intelligence.recommendations.slice(0, 4).map((rec, idx) => (
-                      <p key={rec.id || idx} className="text-[11px] text-[#94A3B8]">
+                      <p key={rec.id || idx} className="text-[11px] text-[#A1A1AA]">
                         • {rec.titleId}: {rec.detailId}
                       </p>
                     ))}
@@ -1486,21 +1486,21 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
               {intelligence.incidents.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="font-semibold text-[#F1F5F9]">Riwayat Insiden &amp; Pemulihan Terbaru</p>
-                  <div className="max-h-40 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+                  <p className="font-semibold text-[#F8FAFC]">Riwayat Insiden &amp; Pemulihan Terbaru</p>
+                  <div className="max-h-40 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                     {intelligence.incidents.slice(0, 10).map((item) => (
                       <div key={item.id} className="flex items-center justify-between gap-2 px-3 py-2 text-[11px]">
                         <div className="min-w-0">
                           <span
                             className={`font-mono font-semibold ${
-                              item.outcome === 'SUCCESS' ? 'text-[#34D399]' : 'text-[#FB7185]'
+                              item.outcome === 'SUCCESS' ? 'text-[#C084FC]' : 'text-[#FB7185]'
                             }`}
                           >
                             [{item.actionTaken ?? item.subsystem}]
                           </span>{' '}
-                          <span className="text-[#F1F5F9]">{item.message}</span>
+                          <span className="text-[#F8FAFC]">{item.message}</span>
                         </div>
-                        <span className="font-mono text-[10px] text-[#94A3B8] shrink-0 tabular-nums">
+                        <span className="font-mono text-[10px] text-[#A1A1AA] shrink-0 tabular-nums">
                           {formatIndonesianTimeOnly(item.timestampMs)}
                         </span>
                       </div>
@@ -1512,12 +1512,12 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
           )}
 
           {/* Incident Overview & End-to-End Job Trace Explorer */}
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <GitCommitHorizontal className="h-4 w-4 text-[#22D3EE]" />
-                  <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+                  <GitCommitHorizontal className="h-4 w-4 text-[#C084FC]" />
+                  <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                     Incident Overview &amp; End-to-End Job Traces
                   </h3>
                   {incidentOverview && (
@@ -1525,14 +1525,14 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${
                         incidentOverview.recentFailedCount > 0
                           ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#FB7185]'
-                          : 'border-[#10B981]/45 bg-[#10B981]/12 text-[#34D399]'
+                          : 'border-[#9333EA]/45 bg-[#9333EA]/12 text-[#C084FC]'
                       }`}
                     >
                       {incidentOverview.recentFailedCount} failed / {incidentOverview.totalTrackedTraces} tracked
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-[11px] text-[#94A3B8]">
+                <p className="mt-1 text-[11px] text-[#A1A1AA]">
                   Pelacakan traceId, jobId, retry history, klasifikasi error berbasis bukti, dan timeline eksekusi terisolasi per akun.
                 </p>
               </div>
@@ -1541,7 +1541,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   aria-label="Filter status job trace"
                   value={traceStatusFilter}
                   onChange={(e) => setTraceStatusFilter(e.target.value as JobTraceFinalStatus | 'ALL')}
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 font-mono text-[11px] text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[11px] text-[#F8FAFC]"
                 >
                   <option value="ALL">ALL STATUS</option>
                   <option value="FAILED">FAILED</option>
@@ -1556,7 +1556,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   onChange={(e) =>
                     setTraceErrorCategoryFilter(e.target.value as CoreErrorCategory | 'ALL')
                   }
-                  className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 font-mono text-[11px] text-[#F1F5F9]"
+                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[11px] text-[#F8FAFC]"
                 >
                   <option value="ALL">ALL ERROR CLASSES</option>
                   <option value="NETWORK_ERROR">NETWORK_ERROR</option>
@@ -1576,33 +1576,33 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
             {incidentOverview && (
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5 font-mono">
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Tracked / Active</p>
-                  <p className="mt-1 text-sm font-bold text-[#F1F5F9] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Tracked / Active</p>
+                  <p className="mt-1 text-sm font-bold text-[#F8FAFC] tabular-nums">
                     {incidentOverview.totalTrackedTraces} / {incidentOverview.activeCount}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Total Failures</p>
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Total Failures</p>
                   <p className="mt-1 text-sm font-bold text-[#FB7185] tabular-nums">
                     {incidentOverview.recentFailedCount}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Transient Retryable</p>
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Transient Retryable</p>
                   <p className="mt-1 text-sm font-bold text-[#FBBF24] tabular-nums">
                     {incidentOverview.retryableFailedCount}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Permanent Error</p>
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Permanent Error</p>
                   <p className="mt-1 text-sm font-bold text-[#F43F5E] tabular-nums">
                     {incidentOverview.permanentFailedCount}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3">
-                  <p className="text-[10px] text-[#94A3B8]">Owner Action Req</p>
-                  <p className="mt-1 text-sm font-bold text-[#22D3EE] tabular-nums">
+                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                  <p className="text-[10px] text-[#A1A1AA]">Owner Action Req</p>
+                  <p className="mt-1 text-sm font-bold text-[#C084FC] tabular-nums">
                     {incidentOverview.ownerActionRequiredCount}
                   </p>
                 </div>
@@ -1624,7 +1624,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     }
                     className={`rounded border px-2 py-0.5 font-mono text-[10px] transition-colors ${
                       traceErrorCategoryFilter === cat
-                        ? 'border-[#22D3EE] bg-[#06B6D4]/20 text-[#22D3EE]'
+                        ? 'border-[#C084FC] bg-[#A855F7]/20 text-[#C084FC]'
                         : 'border-[#F43F5E]/35 bg-[#F43F5E]/10 text-[#FB7185] hover:border-[#F43F5E]'
                     }`}
                   >
@@ -1641,13 +1641,13 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               </div>
             )}
 
-            <div className="max-h-72 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="max-h-72 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {loading && !traceSnapshot ? (
-                <p className="p-4 font-mono text-[11px] text-[#94A3B8]">
+                <p className="p-4 font-mono text-[11px] text-[#A1A1AA]">
                   Memuat job trace dan klasifikasi insiden...
                 </p>
               ) : !traceSnapshot || traceSnapshot.traces.length === 0 ? (
-                <p className="p-4 text-[11px] text-[#94A3B8]">
+                <p className="p-4 text-[11px] text-[#A1A1AA]">
                   Belum ada job trace yang cocok dengan filter aktif.
                 </p>
               ) : (
@@ -1656,26 +1656,26 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     key={tr.traceId}
                     type="button"
                     onClick={() => void handleOpenTraceDetail(tr)}
-                    className="w-full px-3.5 py-2.5 text-left transition-colors hover:bg-[#131D2E]/80"
+                    className="w-full px-3.5 py-2.5 text-left transition-colors hover:bg-[#13121A]/80"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                         <span
                           className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${
                             tr.finalStatus === 'COMPLETED'
-                              ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+                              ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
                               : tr.finalStatus === 'FAILED'
                                 ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
                                 : tr.finalStatus === 'CANCELLED'
-                                  ? 'border-[#64748B]/45 bg-[#64748B]/10 text-[#CBD5E1]'
+                                  ? 'border-[#71717A]/45 bg-[#71717A]/10 text-[#E4E4E7]'
                                   : 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
                           }`}
                         >
                           {tr.finalStatus}
                         </span>
-                        <span className="font-semibold text-[#F1F5F9]">{tr.jobType}</span>
-                        <span className="text-[#22D3EE]">{tr.botId}</span>
-                        <span className="text-[#94A3B8]">{tr.traceId}</span>
+                        <span className="font-semibold text-[#F8FAFC]">{tr.jobType}</span>
+                        <span className="text-[#C084FC]">{tr.botId}</span>
+                        <span className="text-[#A1A1AA]">{tr.traceId}</span>
                         {tr.retryCount > 0 && (
                           <span className="rounded border border-[#F59E0B]/45 px-1 text-[10px] text-[#FBBF24]">
                             retry x{tr.retryCount}
@@ -1687,13 +1687,13 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                           </span>
                         )}
                       </div>
-                      <span className="font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                      <span className="font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                         {tr.durationMs !== null ? `${tr.durationMs}ms · ` : ''}
                         {formatIndonesianTimeOnly(tr.startedAtMs)}
                       </span>
                     </div>
-                    <p className="mt-1 truncate text-[11px] text-[#94A3B8]">
-                      Stage: <span className="font-mono text-[#CBD5E1]">{tr.stage}</span>
+                    <p className="mt-1 truncate text-[11px] text-[#A1A1AA]">
+                      Stage: <span className="font-mono text-[#E4E4E7]">{tr.stage}</span>
                       {tr.errorClassification?.sanitizedMessage
                         ? ` — ${tr.errorClassification.sanitizedMessage}`
                         : tr.timeline[tr.timeline.length - 1]?.message
@@ -1708,13 +1708,13 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
           {/* Unified Telemetry Event Bus Stream */}
           {telemetrySnap && (
-            <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-3 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
+            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
                 <div>
-                  <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+                  <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
                     Unified Telemetry Event Bus ({telemetrySnap.totalRecorded} recorded)
                   </h3>
-                  <p className="text-[11px] text-[#94A3B8]">
+                  <p className="text-[11px] text-[#A1A1AA]">
                     Aliran telemetri terpusat dari WhatsApp, Runtime, Workflow, Plugin, LAN Remote, AI Assistant, dan Keamanan.
                   </p>
                 </div>
@@ -1722,7 +1722,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   <select
                     value={telemetrySourceFilter}
                     onChange={(e) => setTelemetrySourceFilter(e.target.value as TelemetryEventSource | 'ALL')}
-                    className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 font-mono text-[11px] text-[#F1F5F9]"
+                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[11px] text-[#F8FAFC]"
                   >
                     <option value="ALL">ALL SOURCES</option>
                     <option value="RUNTIME">RUNTIME</option>
@@ -1740,7 +1740,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   <select
                     value={telemetrySeverityFilter}
                     onChange={(e) => setTelemetrySeverityFilter(e.target.value as TelemetryEventSeverity | 'ALL')}
-                    className="rounded-lg border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 font-mono text-[11px] text-[#F1F5F9]"
+                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[11px] text-[#F8FAFC]"
                   >
                     <option value="ALL">ALL LEVELS</option>
                     <option value="INFO">INFO</option>
@@ -1750,9 +1750,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   </select>
                 </div>
               </div>
-              <div className="max-h-64 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+              <div className="max-h-64 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                 {telemetrySnap.events.length === 0 ? (
-                  <p className="p-4 text-[#94A3B8]">Belum ada telemetry event pada filter ini.</p>
+                  <p className="p-4 text-[#A1A1AA]">Belum ada telemetry event pada filter ini.</p>
                 ) : (
                   telemetrySnap.events.map((ev: CoreTelemetryEvent) => (
                     <div key={ev.id} className="flex items-start justify-between gap-3 px-3 py-2 text-[11px]">
@@ -1764,17 +1764,17 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                                 ? 'border-[#F43F5E]/45 text-[#FB7185]'
                                 : ev.severity === 'WARN'
                                   ? 'border-[#F59E0B]/45 text-[#FBBF24]'
-                                  : 'border-[#06B6D4]/45 text-[#22D3EE]'
+                                  : 'border-[#A855F7]/45 text-[#C084FC]'
                             }`}
                           >
                             {ev.source}:{ev.severity}
                           </span>
-                          <span className="text-[#34D399]">{ev.eventType}</span>
-                          {ev.botId && <span className="text-[#94A3B8]">bot={ev.botId}</span>}
+                          <span className="text-[#C084FC]">{ev.eventType}</span>
+                          {ev.botId && <span className="text-[#A1A1AA]">bot={ev.botId}</span>}
                         </div>
-                        <p className="text-[#F1F5F9] break-words">{ev.message}</p>
+                        <p className="text-[#F8FAFC] break-words">{ev.message}</p>
                       </div>
-                      <span className="font-mono text-[10px] text-[#94A3B8] shrink-0 tabular-nums">
+                      <span className="font-mono text-[10px] text-[#A1A1AA] shrink-0 tabular-nums">
                         {formatIndonesianTimeOnly(ev.timestampMs)}
                       </span>
                     </div>
@@ -1788,9 +1788,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
       {/* TAB: ANALYTICS */}
       {!isMock && currentTab === 'analytics' && !effectiveAnalytics && (
-        <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="font-display text-sm font-bold text-[#F1F5F9]">
+            <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
               {loading
                 ? isId
                   ? 'Memuat Analitik Aktivitas Aktual...'
@@ -1799,7 +1799,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   ? 'Snapshot Analitik Belum Tersedia'
                   : 'Analytics Snapshot Unavailable'}
             </h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               {loading
                 ? isId
                   ? 'Mengambil metrik pesan, story, moderasi, QR/PDF, dan webhook langsung dari runtime.'
@@ -1813,7 +1813,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
             type="button"
             disabled={loading}
             onClick={() => void loadAll()}
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-50"
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{loading ? (isId ? 'Memuat...' : 'Loading...') : isId ? 'Muat Ulang' : 'Retry'}</span>
@@ -1821,8 +1821,8 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
         </section>
       )}
       {!isMock && currentTab === 'analytics' && effectiveAnalytics && (
-        <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5">
-          <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
+          <h3 className="font-display text-base font-bold text-[#F8FAFC]">
             Analitik Aktivitas Bot (Data Aktual Server)
           </h3>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
@@ -1848,10 +1848,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
             ].map(([label, val]) => (
               <div
                 key={String(label)}
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] p-3"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] p-3"
               >
-                <p className="text-[11px] text-[#94A3B8]">{label}</p>
-                <p className="mt-1 font-mono text-lg font-bold text-[#F1F5F9] tabular-nums">
+                <p className="text-[11px] text-[#A1A1AA]">{label}</p>
+                <p className="mt-1 font-mono text-lg font-bold text-[#F8FAFC] tabular-nums">
                   {val}
                 </p>
               </div>
@@ -1868,16 +1868,16 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
             onLocked={onOwnerLocked}
           />
           <div className="grid gap-6 lg:grid-cols-12">
-            <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
-                <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                   Backup &amp; Restore Konfigurasi JSON
                 </h3>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setCurrentTab('migration')}
-                    className="rounded-lg border border-[#06B6D4]/45 bg-[#06B6D4]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#22D3EE] hover:bg-[#06B6D4]/22"
+                    className="rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#C084FC] hover:bg-[#A855F7]/22"
                   >
                     Migrasi Terenkripsi →
                   </button>
@@ -1885,21 +1885,21 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={() => void handleCreateBackup()}
-                    className="rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#052E16] hover:bg-[#34D399]"
+                    className="rounded-lg bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
                   >
                     + Buat Backup JSON
                   </button>
                 </div>
               </div>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#A1A1AA]">
                 Backup mengekspor konfigurasi, prioritas, routing, workflow, alert, dan template —{' '}
-                <strong className="text-[#F1F5F9]">tanpa menyertakan</strong> folder kredensial{' '}
-                <code className="font-mono text-[#22D3EE]">auth_info_baileys</code> atau secret API.
+                <strong className="text-[#F8FAFC]">tanpa menyertakan</strong> folder kredensial{' '}
+                <code className="font-mono text-[#C084FC]">auth_info_baileys</code> atau secret API.
               </p>
 
-              <div className="max-h-44 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+              <div className="max-h-44 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                 {backups.length === 0 ? (
-                  <p className="p-4 text-xs text-[#94A3B8]">Belum ada file backup.</p>
+                  <p className="p-4 text-xs text-[#A1A1AA]">Belum ada file backup.</p>
                 ) : (
                   backups.map((b) => (
                     <div
@@ -1907,8 +1907,8 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       className="flex items-center justify-between gap-2 p-2.5 text-xs"
                     >
                       <div className="min-w-0">
-                        <p className="font-mono text-[#F1F5F9] truncate">{b.fileName}</p>
-                        <p className="text-[11px] text-[#94A3B8]">
+                        <p className="font-mono text-[#F8FAFC] truncate">{b.fileName}</p>
+                        <p className="text-[11px] text-[#A1A1AA]">
                           {b.sizeLabel} · {formatIndonesianDateTime(b.createdAtMs)}
                         </p>
                       </div>
@@ -1917,7 +1917,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                           `/api/bot/backups/${encodeURIComponent(b.id)}/download`,
                           { download: true }
                         )}
-                        className="inline-flex items-center gap-1 rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[11px] font-medium text-[#22D3EE] hover:border-[#06B6D4]/60"
+                        className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[11px] font-medium text-[#C084FC] hover:border-[#A855F7]/60"
                       >
                         <Download className="h-3 w-3" />
                         <span>JSON</span>
@@ -1927,12 +1927,12 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 )}
               </div>
 
-              <div className="space-y-2 border-t border-[#1E293B] pt-3">
+              <div className="space-y-2 border-t border-white/[0.08] pt-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#F1F5F9]">
+                  <span className="text-xs font-semibold text-[#F8FAFC]">
                     Restore dari Backup JSON
                   </span>
-                  <label className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#22D3EE] hover:text-[#10B981]">
+                  <label className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#C084FC] hover:text-[#C084FC]">
                     <Upload className="h-3.5 w-3.5" />
                     <span>Pilih File .json</span>
                     <input
@@ -1952,43 +1952,43 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   value={restoreJson}
                   onChange={(e) => setRestoreJson(e.target.value)}
                   placeholder="Tempel JSON hasil backup atau unggah file .json..."
-                  className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5 font-mono text-[11px] text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 font-mono text-[11px] text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={busy || !restoreJson.trim()}
                   onClick={handleRestoreBackup}
-                  className="w-full rounded-lg border border-[#10B981]/45 bg-[#10B981]/12 px-4 py-2 text-xs font-semibold text-[#34D399] hover:bg-[#10B981]/20 disabled:opacity-45"
+                  className="w-full rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/12 px-4 py-2 text-xs font-semibold text-[#C084FC] hover:bg-[#9333EA]/20 disabled:opacity-45"
                 >
                   Jalankan Restore Konfigurasi
                 </button>
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-6 space-y-3">
-              <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-3">
+              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
                 Security Audit Log ({securityLogs.length})
               </h3>
-              <div className="max-h-96 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+              <div className="max-h-96 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                 {securityLogs.length === 0 ? (
-                  <p className="p-4 text-xs text-[#94A3B8]">Belum ada event keamanan tercatat.</p>
+                  <p className="p-4 text-xs text-[#A1A1AA]">Belum ada event keamanan tercatat.</p>
                 ) : (
                   securityLogs.map((s) => (
                     <div key={s.id} className="p-3 text-xs space-y-1">
                       <div className="flex items-center justify-between">
                         <span
                           className={`font-mono text-[11px] font-semibold ${
-                            s.allowed ? 'text-[#34D399]' : 'text-[#FB7185]'
+                            s.allowed ? 'text-[#C084FC]' : 'text-[#FB7185]'
                           }`}
                         >
                           {s.allowed ? 'ALLOWED' : 'BLOCKED'} · {s.action}
                         </span>
-                        <span className="font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                        <span className="font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                           {formatIndonesianTimeOnly(s.timestampMs)}
                         </span>
                       </div>
-                      <p className="text-[#94A3B8]">
-                        <span className="font-mono text-[#F1F5F9]">{s.actor}</span> — {s.detail}
+                      <p className="text-[#A1A1AA]">
+                        <span className="font-mono text-[#F8FAFC]">{s.actor}</span> — {s.detail}
                       </p>
                     </div>
                   ))
@@ -2008,11 +2008,11 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
       {/* TAB: WEBHOOKS */}
       {!isMock && currentTab === 'webhooks' && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-5 space-y-3">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-5 space-y-3">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               Tambah Webhook Keluar (SSRF-Protected)
             </h3>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               URL loopback (`127.0.0.1`, `localhost`), IP privat (`10.x`, `192.168.x`), dan
               metadata cloud (`169.254.x`) otomatis diblokir.
             </p>
@@ -2023,7 +2023,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 value={whName}
                 onChange={(e) => setWhName(e.target.value)}
                 placeholder="Nama Endpoint"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
               />
               <input
                 type="url"
@@ -2031,38 +2031,38 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 value={whUrl}
                 onChange={(e) => setWhUrl(e.target.value)}
                 placeholder="https://example.com/webhook"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
               />
               <input
                 type="text"
                 value={whSecret}
                 onChange={(e) => setWhSecret(e.target.value)}
                 placeholder="X-Cuyara-Secret (opsional)"
-                className="w-full rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2 font-mono text-[#F1F5F9] focus:border-[#10B981] focus:outline-none"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-lg bg-[#10B981] px-4 py-2 font-semibold text-[#052E16] hover:bg-[#34D399]"
+                className="w-full rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
               >
                 Simpan Webhook
               </button>
             </form>
           </section>
 
-          <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 lg:col-span-7 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-7 space-y-4">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               Endpoints ({webhooks.endpoints.length})
             </h3>
-            <div className="divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+            <div className="divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
               {webhooks.endpoints.length === 0 ? (
-                <p className="p-4 text-xs text-[#94A3B8]">Belum ada webhook aktif.</p>
+                <p className="p-4 text-xs text-[#A1A1AA]">Belum ada webhook aktif.</p>
               ) : (
                 webhooks.endpoints.map((ep) => (
                   <div key={ep.id} className="flex items-center justify-between gap-2 p-3 text-xs">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#F1F5F9]">{ep.name}</p>
-                      <p className="font-mono text-[11px] text-[#94A3B8] truncate">{ep.url}</p>
+                      <p className="font-semibold text-[#F8FAFC]">{ep.name}</p>
+                      <p className="font-mono text-[11px] text-[#A1A1AA] truncate">{ep.url}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <button
@@ -2072,7 +2072,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                             .testWebhook(ep.id)
                             .then((logsRes) => setWebhooks((prev) => ({ ...prev, logs: logsRes })))
                         }
-                        className="rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1 text-[11px] text-[#F1F5F9] hover:border-[#06B6D4]/60"
+                        className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 text-[11px] text-[#F8FAFC] hover:border-[#A855F7]/60"
                       >
                         Test Ping
                       </button>
@@ -2090,17 +2090,17 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               )}
             </div>
 
-            <h4 className="font-display text-sm font-bold text-[#F1F5F9]">Delivery Logs</h4>
-            <div className="max-h-44 overflow-y-auto divide-y divide-[#1E293B]/70 text-xs">
+            <h4 className="font-display text-sm font-bold text-[#F8FAFC]">Delivery Logs</h4>
+            <div className="max-h-44 overflow-y-auto divide-y divide-white/[0.056] text-xs">
               {webhooks.logs.map((l) => (
                 <div key={l.id} className="flex items-center justify-between gap-2 py-2">
-                  <span className="truncate text-[#94A3B8]">
-                    <span className={l.ok ? 'text-[#34D399]' : 'text-[#FB7185]'}>
+                  <span className="truncate text-[#A1A1AA]">
+                    <span className={l.ok ? 'text-[#C084FC]' : 'text-[#FB7185]'}>
                       [{l.statusCode ?? 'ERR'}]
                     </span>{' '}
                     {l.webhookName} · {l.event} · {l.detail}
                   </span>
-                  <span className="font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                  <span className="font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                     {formatIndonesianTimeOnly(l.timestampMs)}
                   </span>
                 </div>
@@ -2143,34 +2143,34 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
           aria-modal="true"
           aria-label="Job Trace Detail"
         >
-          <div className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4 text-xs shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-[#1E293B] pb-3">
+          <div className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4 text-xs shadow-2xl">
+            <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-3">
               <div className="space-y-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={`rounded border px-2 py-0.5 font-mono text-[11px] font-bold ${
                       selectedTraceDetail.finalStatus === 'COMPLETED'
-                        ? 'border-[#10B981]/45 bg-[#10B981]/12 text-[#34D399]'
+                        ? 'border-[#9333EA]/45 bg-[#9333EA]/12 text-[#C084FC]'
                         : selectedTraceDetail.finalStatus === 'FAILED'
                           ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#FB7185]'
                           : selectedTraceDetail.finalStatus === 'CANCELLED'
-                            ? 'border-[#64748B]/45 bg-[#64748B]/12 text-[#CBD5E1]'
+                            ? 'border-[#71717A]/45 bg-[#71717A]/12 text-[#E4E4E7]'
                             : 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#FBBF24]'
                     }`}
                   >
                     {selectedTraceDetail.finalStatus}
                   </span>
-                  <h4 className="font-display text-base font-bold text-[#F1F5F9]">
+                  <h4 className="font-display text-base font-bold text-[#F8FAFC]">
                     {selectedTraceDetail.jobType}
                   </h4>
                   {traceDetailLoading && (
-                    <span className="font-mono text-[10px] text-[#22D3EE]">Syncing...</span>
+                    <span className="font-mono text-[10px] text-[#C084FC]">Syncing...</span>
                   )}
                 </div>
-                <p className="font-mono text-[11px] text-[#94A3B8] break-all">
-                  traceId: <span className="text-[#F1F5F9]">{selectedTraceDetail.traceId}</span> ·
-                  jobId: <span className="text-[#F1F5F9]">{selectedTraceDetail.jobId}</span> · bot:{' '}
-                  <span className="text-[#22D3EE]">{selectedTraceDetail.botId}</span>
+                <p className="font-mono text-[11px] text-[#A1A1AA] break-all">
+                  traceId: <span className="text-[#F8FAFC]">{selectedTraceDetail.traceId}</span> ·
+                  jobId: <span className="text-[#F8FAFC]">{selectedTraceDetail.jobId}</span> · bot:{' '}
+                  <span className="text-[#C084FC]">{selectedTraceDetail.botId}</span>
                   {selectedTraceDetail.jobKey ? ` · key: ${selectedTraceDetail.jobKey}` : ''}
                 </p>
               </div>
@@ -2178,38 +2178,38 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 type="button"
                 aria-label="Tutup detail trace"
                 onClick={() => setSelectedTraceDetail(null)}
-                className="rounded-lg border border-[#1E293B] bg-[#070B12] p-1.5 text-[#94A3B8] hover:text-[#F1F5F9]"
+                className="rounded-lg border border-white/[0.08] bg-[#030303] p-1.5 text-[#A1A1AA] hover:text-[#F8FAFC]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 font-mono">
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5">
-                <p className="text-[10px] text-[#94A3B8]">Mulai</p>
-                <p className="mt-0.5 text-[11px] text-[#F1F5F9] tabular-nums">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
+                <p className="text-[10px] text-[#A1A1AA]">Mulai</p>
+                <p className="mt-0.5 text-[11px] text-[#F8FAFC] tabular-nums">
                   {formatIndonesianDateTime(selectedTraceDetail.startedAtMs, {
                     includeSeconds: true,
                   })}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5">
-                <p className="text-[10px] text-[#94A3B8]">Durasi Total</p>
-                <p className="mt-0.5 text-[11px] text-[#22D3EE] tabular-nums">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
+                <p className="text-[10px] text-[#A1A1AA]">Durasi Total</p>
+                <p className="mt-0.5 text-[11px] text-[#C084FC] tabular-nums">
                   {selectedTraceDetail.durationMs !== null
                     ? `${selectedTraceDetail.durationMs} ms`
                     : 'Running'}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5">
-                <p className="text-[10px] text-[#94A3B8]">Retry / Stage</p>
-                <p className="mt-0.5 text-[11px] text-[#F1F5F9] truncate">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
+                <p className="text-[10px] text-[#A1A1AA]">Retry / Stage</p>
+                <p className="mt-0.5 text-[11px] text-[#F8FAFC] truncate">
                   x{selectedTraceDetail.retryCount} · {selectedTraceDetail.stage}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#1E293B] bg-[#070B12] p-2.5">
-                <p className="text-[10px] text-[#94A3B8]">Failure Source</p>
-                <p className="mt-0.5 text-[11px] text-[#F1F5F9] truncate">
+              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
+                <p className="text-[10px] text-[#A1A1AA]">Failure Source</p>
+                <p className="mt-0.5 text-[11px] text-[#F8FAFC] truncate">
                   {selectedTraceDetail.failureSource || '-'}
                 </p>
               </div>
@@ -2222,14 +2222,14 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     {selectedTraceDetail.errorClassification.category} (
                     {selectedTraceDetail.errorClassification.disposition})
                   </span>
-                  <span className="font-mono text-[10px] text-[#94A3B8]">
+                  <span className="font-mono text-[10px] text-[#A1A1AA]">
                     {selectedTraceDetail.errorClassification.originalErrorName}
                     {selectedTraceDetail.errorClassification.errorCode
                       ? ` · code=${selectedTraceDetail.errorClassification.errorCode}`
                       : ''}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#F1F5F9] break-words">
+                <p className="text-[11px] text-[#F8FAFC] break-words">
                   {selectedTraceDetail.errorClassification.sanitizedMessage}
                 </p>
                 {selectedTraceDetail.errorClassification.evidence.length > 0 && (
@@ -2237,7 +2237,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     {selectedTraceDetail.errorClassification.evidence.map((ev, idx) => (
                       <span
                         key={idx}
-                        className="rounded border border-[#1E293B] bg-[#070B12] px-1.5 py-0.5 font-mono text-[10px] text-[#CBD5E1]"
+                        className="rounded border border-white/[0.08] bg-[#030303] px-1.5 py-0.5 font-mono text-[10px] text-[#E4E4E7]"
                       >
                         {ev}
                       </span>
@@ -2253,15 +2253,15 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 {Object.entries(selectedTraceDetail.stageDurationsMs).map(([st, ms]) => (
                   <span
                     key={st}
-                    className="rounded border border-[#1E293B] bg-[#070B12] px-2 py-1 font-mono text-[10px] text-[#94A3B8] tabular-nums"
+                    className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 font-mono text-[10px] text-[#A1A1AA] tabular-nums"
                   >
-                    {st}: <strong className="text-[#F1F5F9]">{ms}ms</strong>
+                    {st}: <strong className="text-[#F8FAFC]">{ms}ms</strong>
                   </span>
                 ))}
                 {selectedTraceDetail.tempWorkspaces.map((ws) => (
                   <span
                     key={ws}
-                    className="rounded border border-[#06B6D4]/40 bg-[#06B6D4]/10 px-2 py-1 font-mono text-[10px] text-[#22D3EE]"
+                    className="rounded border border-[#A855F7]/40 bg-[#A855F7]/10 px-2 py-1 font-mono text-[10px] text-[#C084FC]"
                   >
                     tmp: {ws}
                   </span>
@@ -2271,19 +2271,19 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
             {selectedTraceDetail.retryHistory.length > 0 && (
               <div className="space-y-1.5">
-                <p className="font-semibold text-[#F1F5F9]">Retry Attempts</p>
-                <div className="divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+                <p className="font-semibold text-[#F8FAFC]">Retry Attempts</p>
+                <div className="divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                   {selectedTraceDetail.retryHistory.map((r) => (
                     <div key={r.attemptId} className="px-3 py-2 font-mono text-[11px] space-y-0.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[#FBBF24]">
                           {r.attemptId} · {r.errorCategory} · backoff {r.delayMs}ms
                         </span>
-                        <span className="text-[10px] text-[#94A3B8]">
+                        <span className="text-[10px] text-[#A1A1AA]">
                           {formatIndonesianTimeOnly(r.failedAtMs)}
                         </span>
                       </div>
-                      <p className="text-[#94A3B8] break-words">{r.sanitizedMessage}</p>
+                      <p className="text-[#A1A1AA] break-words">{r.sanitizedMessage}</p>
                     </div>
                   ))}
                 </div>
@@ -2292,12 +2292,12 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#22D3EE]" />
-                <p className="font-semibold text-[#F1F5F9]">
+                <Clock className="h-3.5 w-3.5 text-[#C084FC]" />
+                <p className="font-semibold text-[#F8FAFC]">
                   Incident &amp; Execution Timeline ({selectedTraceDetail.timeline.length})
                 </p>
               </div>
-              <div className="max-h-60 overflow-y-auto divide-y divide-[#1E293B] rounded-lg border border-[#1E293B] bg-[#070B12]">
+              <div className="max-h-60 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
                 {selectedTraceDetail.timeline.map((ev, idx) => (
                   <div
                     key={`${ev.eventType}-${ev.timestampMs}-${idx}`}
@@ -2305,9 +2305,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex flex-wrap items-center gap-1.5 font-mono">
-                        <span className="font-bold text-[#34D399]">{ev.eventType}</span>
-                        <span className="text-[#22D3EE]">{ev.stage}</span>
-                        {ev.attemptId && <span className="text-[#94A3B8]">{ev.attemptId}</span>}
+                        <span className="font-bold text-[#C084FC]">{ev.eventType}</span>
+                        <span className="text-[#C084FC]">{ev.stage}</span>
+                        {ev.attemptId && <span className="text-[#A1A1AA]">{ev.attemptId}</span>}
                         {typeof ev.durationMs === 'number' && (
                           <span className="text-[#FBBF24] tabular-nums">{ev.durationMs}ms</span>
                         )}
@@ -2315,9 +2315,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                           <span className="text-[#FB7185]">{ev.errorCategory}</span>
                         )}
                       </div>
-                      <p className="text-[#CBD5E1] break-words">{ev.message}</p>
+                      <p className="text-[#E4E4E7] break-words">{ev.message}</p>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] text-[#94A3B8] tabular-nums">
+                    <span className="shrink-0 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
                       {formatIndonesianTimeOnly(ev.timestampMs)}
                     </span>
                   </div>

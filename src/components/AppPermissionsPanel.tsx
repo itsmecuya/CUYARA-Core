@@ -227,15 +227,15 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-emerald-400" />
-            <h3 className="font-display text-base font-bold text-[#F1F5F9]">
+            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
               {isId ? 'Pusat Izin Aplikasi Android' : 'Android App Permissions Center'}
             </h3>
           </div>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[#A1A1AA]">
             {snapshot.isNativeAndroid
               ? isId
                 ? `Terhubung langsung ke native Android SDK ${snapshot.androidSdk}. Status otomatis disinkronkan saat kembali ke aplikasi.`
@@ -249,7 +249,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
           <button
             type="button"
             onClick={refresh}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#334155] bg-[#162033] px-3 py-2 text-xs font-semibold text-[#E2E8F0] transition hover:border-emerald-500/40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#162033] px-3 py-2 text-xs font-semibold text-[#E2E8F0] transition hover:border-emerald-500/40"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             {isId ? 'Segarkan' : 'Refresh'}
@@ -274,17 +274,17 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
           return (
             <div
               key={item.key}
-              className="flex flex-col justify-between gap-4 rounded-xl border border-[#1E293B] bg-[#0E1523] p-5"
+              className="flex flex-col justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1E293B] bg-[#0B111E] text-emerald-400">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#0B111E] text-emerald-400">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-[#F1F5F9]">{item.title}</h4>
-                      <span className="text-[11px] font-medium text-[#64748B]">
+                      <h4 className="text-sm font-semibold text-[#F8FAFC]">{item.title}</h4>
+                      <span className="text-[11px] font-medium text-[#71717A]">
                         {item.status.required
                           ? isId
                             ? 'Wajib untuk stabilitas 24/7'
@@ -301,7 +301,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
                     {badge.label}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#94A3B8]">{item.purpose}</p>
+                <p className="text-xs leading-relaxed text-[#A1A1AA]">{item.purpose}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -339,7 +339,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
                       <button
                         type="button"
                         onClick={() => bridge.openAppPermissionsSettings()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#334155] bg-[#162033] px-3 py-1.5 text-xs font-semibold text-[#CBD5E1] transition hover:border-emerald-500/40"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#162033] px-3 py-1.5 text-xs font-semibold text-[#E4E4E7] transition hover:border-emerald-500/40"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         {isId ? 'Pengaturan' : 'Settings'}
@@ -354,18 +354,18 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
       </div>
 
       {/* Mandatory On-Demand GPS Diagnostic */}
-      <div className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1E293B] pb-3">
+      <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <LocateFixed className="h-4 w-4 text-cyan-400" />
-              <h4 className="text-sm font-semibold text-[#F1F5F9]">
+              <h4 className="text-sm font-semibold text-[#F8FAFC]">
                 {isId
                   ? 'GPS Perangkat On-Demand & Kebijakan Lokasi Wajib'
                   : 'On-Demand Device GPS & Mandatory Location Policy'}
               </h4>
             </div>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#A1A1AA]">
               {isId
                 ? 'Lokasi wajib aktif secara default namun hanya diambil on-demand saat verifikasi/koneksi, tanpa polling latar belakang dan tanpa fallback IP.'
                 : 'Location policy is mandatory by default and queried on-demand during verification/connect only, with no background polling or IP fallback.'}
@@ -394,7 +394,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5 text-xs text-[#94A3B8]">
+          <div className="space-y-0.5 text-xs text-[#A1A1AA]">
             <div>
               {isId ? 'Status konteks saat ini: ' : 'Current context status: '}
               <span className="font-mono text-[#E2E8F0]">
@@ -411,7 +411,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
             {deviceContext?.locationCoordinates ? (
               <div>
                 {isId ? 'Koordinat tersimpan: ' : 'Saved coordinates: '}
-                <span className="font-mono text-[#22D3EE]">{deviceContext.locationCoordinates}</span>
+                <span className="font-mono text-[#C084FC]">{deviceContext.locationCoordinates}</span>
               </div>
             ) : null}
           </div>
@@ -420,7 +420,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
               <button
                 type="button"
                 onClick={() => openDeviceLocationSettings()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#334155] bg-[#162033] px-3 py-2 text-xs font-semibold text-[#CBD5E1] transition hover:border-cyan-500/40"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#162033] px-3 py-2 text-xs font-semibold text-[#E4E4E7] transition hover:border-cyan-500/40"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>{isId ? 'Setelan GPS' : 'GPS Settings'}</span>
@@ -455,24 +455,24 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
                   {isId ? 'Lokasi Perangkat Segar Terverifikasi' : 'Fresh Device Location Verified'}
                 </span>
               </p>
-              <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 text-[#CBD5E1]">
+              <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 text-[#E4E4E7]">
                 <p>
                   {isId ? 'Wilayah/Alamat: ' : 'Region/Address: '}
-                  <span className="font-semibold text-[#F1F5F9]">
+                  <span className="font-semibold text-[#F8FAFC]">
                     {locationResult.cityRegionLabel ||
                       (isId ? 'Geocoding gagal (nama wilayah/alamat tidak tersedia)' : 'Geocoding failed (address unavailable)')}
                   </span>
                 </p>
                 <p>
                   {isId ? 'Koordinat GPS: ' : 'GPS Coordinates: '}
-                  <span className="font-mono text-[#22D3EE]">
+                  <span className="font-mono text-[#C084FC]">
                     {formatLocationCoordinates(locationResult.latitude, locationResult.longitude) ||
                       (isId ? 'Tidak valid' : 'Invalid')}
                   </span>
                 </p>
                 <p>
                   {isId ? 'Presisi & Provider: ' : 'Precision & Provider: '}
-                  <span className="font-mono text-[#22D3EE]">
+                  <span className="font-mono text-[#C084FC]">
                     {locationResult.precisionLevel} ({locationResult.provider})
                   </span>
                 </p>
@@ -494,7 +494,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
                   {isId ? 'Lokasi Gagal Diambil' : 'Location Capture Failed'} ({locationResult.errorCode})
                 </span>
               </p>
-              <p className="text-[#CBD5E1]">{locationResult.errorMessage}</p>
+              <p className="text-[#E4E4E7]">{locationResult.errorMessage}</p>
               {snapshot.isNativeAndroid && locationResult.errorCode === 'PERMANENTLY_DENIED' ? (
                 <button
                   type="button"

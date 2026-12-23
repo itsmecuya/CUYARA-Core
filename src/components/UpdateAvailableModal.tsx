@@ -166,7 +166,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: prefersReducedMotion ? 0.05 : 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative my-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-[#F59E0B]/45 bg-[#0E1523] p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.88),0_0_36px_rgba(245,158,11,0.16)] space-y-5"
+            className="relative my-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-[#F59E0B]/45 bg-[#0D0D12] p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.88),0_0_36px_rgba(245,158,11,0.16)] space-y-5"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-3">
@@ -179,7 +179,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                   </span>
                   <h2
                     id="cuyara-update-modal-title"
-                    className="mt-1 font-display text-lg font-bold text-[#F1F5F9] truncate"
+                    className="mt-1 font-display text-lg font-bold text-[#F8FAFC] truncate"
                   >
                     CUYARA Core
                   </h2>
@@ -191,36 +191,36 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                 disabled={isDownloading}
                 onClick={onClose}
                 aria-label={isId ? 'Tutup dialog pembaruan' : 'Close update dialog'}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1E293B] bg-[#131D2E] text-[#94A3B8] hover:text-[#F1F5F9] disabled:opacity-40"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] text-[#A1A1AA] hover:text-[#F8FAFC] disabled:opacity-40"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             {/* Version Comparison */}
-            <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#1E293B] bg-[#070B12] p-3.5 text-xs">
+            <div className="grid grid-cols-2 gap-3 rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 text-xs">
               <div>
-                <p className="text-[11px] text-[#94A3B8]">
+                <p className="text-[11px] text-[#A1A1AA]">
                   {isId ? 'Versi Terpasang' : 'Installed Version'}
                 </p>
-                <p className="mt-0.5 font-mono text-sm font-bold text-[#F1F5F9]">
+                <p className="mt-0.5 font-mono text-sm font-bold text-[#F8FAFC]">
                   v{installedInfo.versionName}
                 </p>
-                <p className="font-mono text-[11px] text-[#94A3B8]">
+                <p className="font-mono text-[11px] text-[#A1A1AA]">
                   Build {installedInfo.versionCode}
                   {isPreReleaseVersion(installedInfo.versionName)
                     ? ` · ${getReleaseChannelLabel(installedInfo.versionName)}`
                     : ''}
                 </p>
               </div>
-              <div className="border-l border-[#1E293B] pl-3">
+              <div className="border-l border-white/[0.08] pl-3">
                 <p className="text-[11px] text-[#FBBF24]">
                   {isId ? 'Versi Terbaru' : 'Latest Version'}
                 </p>
-                <p className="mt-0.5 font-mono text-sm font-bold text-[#34D399]">
+                <p className="mt-0.5 font-mono text-sm font-bold text-[#C084FC]">
                   {releaseStatus.latestVersion ?? '-'}
                 </p>
-                <p className="font-mono text-[11px] text-[#94A3B8]">
+                <p className="font-mono text-[11px] text-[#A1A1AA]">
                   {releaseStatus.latestVersionCode
                     ? `Build ${releaseStatus.latestVersionCode}`
                     : isId
@@ -233,16 +233,16 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
             {/* Changelog */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <h3 className="font-semibold text-[#F1F5F9]">
+                <h3 className="font-semibold text-[#F8FAFC]">
                   {isId ? 'Catatan Pembaruan (Changelog)' : 'Release Notes'}
                 </h3>
                 {apk && (
-                  <span className="font-mono text-[11px] text-[#94A3B8]">
+                  <span className="font-mono text-[11px] text-[#A1A1AA]">
                     {apk.name} {apk.sizeBytes > 0 ? `(${formatBytesMb(apk.sizeBytes)})` : ''}
                   </span>
                 )}
               </div>
-              <div className="max-h-40 overflow-y-auto rounded-xl border border-[#1E293B] bg-[#070B12] p-3 text-xs leading-relaxed text-[#CBD5E1] space-y-1">
+              <div className="max-h-40 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#030303] p-3 text-xs leading-relaxed text-[#E4E4E7] space-y-1">
                 {changelogLines.length > 0 ? (
                   changelogLines.map((line, idx) => (
                     <p key={idx} className="break-words">
@@ -250,14 +250,14 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                     </p>
                   ))
                 ) : (
-                  <p className="text-[#94A3B8]">
+                  <p className="text-[#A1A1AA]">
                     {isId
                       ? 'Peningkatan stabilitas koneksi WhatsApp, perbaikan bug, dan keamanan aplikasi tanpa menghapus data atau sesi yang sudah tertaut.'
                       : 'Stability improvements, bug fixes, and security updates without erasing your existing WhatsApp session.'}
                   </p>
                 )}
               </div>
-              <p className="flex items-center gap-1.5 text-[11px] text-[#34D399]">
+              <p className="flex items-center gap-1.5 text-[11px] text-[#C084FC]">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   {isId
@@ -269,11 +269,11 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
 
             {/* Download / Verification / Permission Progress */}
             {progress && progress.state !== 'IDLE' && (
-              <div className="rounded-xl border border-[#1E293B] bg-[#070B12] p-3.5 space-y-2.5 text-xs">
+              <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 space-y-2.5 text-xs">
                 {isDownloading && (
                   <>
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#F1F5F9]">
+                      <span className="font-semibold text-[#F8FAFC]">
                         {progress.state === 'VERIFYING'
                           ? isId
                             ? 'Memverifikasi integritas & sertifikat APK…'
@@ -286,9 +286,9 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                         {progress.progressPercent >= 0 ? `${progress.progressPercent}%` : '…'}
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#131D2E]">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#13121A]">
                       <div
-                        className="h-full bg-[#10B981] transition-all duration-150"
+                        className="h-full bg-[#9333EA] transition-all duration-150"
                         style={{
                           width: `${
                             progress.progressPercent >= 0
@@ -299,7 +299,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                       />
                     </div>
                     {progress.bytesDownloaded > 0 && (
-                      <p className="font-mono text-[11px] text-[#94A3B8]">
+                      <p className="font-mono text-[11px] text-[#A1A1AA]">
                         {formatBytesMb(progress.bytesDownloaded)}
                         {progress.totalBytes > 0 ? ` / ${formatBytesMb(progress.totalBytes)}` : ''}
                       </p>
@@ -308,7 +308,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                 )}
 
                 {isReady && (
-                  <div className="flex items-start gap-2.5 text-[#34D399]">
+                  <div className="flex items-start gap-2.5 text-[#C084FC]">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <div>
                       <p className="font-semibold">
@@ -321,7 +321,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                           : 'APK verified successfully (Package ID, VersionCode & Signing key match).'}
                       </p>
                       {progress.apkVersionCode > 0 && (
-                        <p className="mt-0.5 font-mono text-[11px] text-[#94A3B8]">
+                        <p className="mt-0.5 font-mono text-[11px] text-[#A1A1AA]">
                           Build {progress.apkVersionCode}
                           {progress.apkVersionName ? ` (v${progress.apkVersionName})` : ''}
                         </p>
@@ -353,7 +353,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                       <button
                         type="button"
                         onClick={handleInstallApk}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-1.5 font-semibold text-[#052E16] hover:bg-[#34D399]"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#9333EA] px-3 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
                       >
                         <span>{isId ? 'Pasang APK Sekarang' : 'Install APK Now'}</span>
                       </button>
@@ -384,7 +384,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                 <button
                   type="button"
                   onClick={onRemindLater}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#1E293B] bg-[#131D2E] px-4 py-2 text-xs font-semibold text-[#94A3B8] hover:border-[#10B981]/40 hover:text-[#F1F5F9]"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs font-semibold text-[#A1A1AA] hover:border-[#9333EA]/40 hover:text-[#F8FAFC]"
                 >
                   {isId ? 'Nanti' : 'Later'}
                 </button>
@@ -395,7 +395,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                   <button
                     type="button"
                     onClick={handleInstallApk}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-2 text-xs font-bold text-[#052E16] hover:bg-[#34D399]"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-5 py-2 text-xs font-bold text-[#F8FAFC] hover:bg-[#A855F7]"
                   >
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     <span>{isId ? 'Pasang Pembaruan' : 'Install Update'}</span>
@@ -405,7 +405,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                     type="button"
                     disabled={isDownloading}
                     onClick={handleStartDownload}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-2 text-xs font-bold text-[#052E16] shadow-[0_0_24px_rgba(16,185,129,0.28)] hover:bg-[#34D399] disabled:opacity-55"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-5 py-2 text-xs font-bold text-[#F8FAFC] shadow-[0_0_24px_rgba(147,51,234,0.28)] hover:bg-[#A855F7] disabled:opacity-55"
                   >
                     {hasError ? (
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -428,7 +428,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                   href={safeExternalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#10B981] px-5 py-2 text-xs font-bold text-[#052E16] shadow-[0_0_24px_rgba(16,185,129,0.28)] hover:bg-[#34D399]"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-5 py-2 text-xs font-bold text-[#F8FAFC] shadow-[0_0_24px_rgba(147,51,234,0.28)] hover:bg-[#A855F7]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Update</span>

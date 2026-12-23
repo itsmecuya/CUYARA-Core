@@ -69,23 +69,23 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     const card = (
       <div
         role="alert"
-        className="w-full max-w-lg rounded-xl border border-[#1E293B] bg-[#0E1523] p-6 text-left shadow-lg"
+        className="w-full max-w-lg rounded-2xl lg-modal-glass p-6 text-left"
       >
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#FB7185]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#FB7185]">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1 space-y-1.5">
-            <h2 className="font-display text-base font-semibold text-[#F1F5F9]">{title}</h2>
-            <p className="text-xs leading-relaxed text-[#94A3B8]">{description}</p>
+            <h2 className="font-display text-base font-semibold text-[#F8FAFC]">{title}</h2>
+            <p className="text-xs leading-relaxed text-[#A1A1AA]">{description}</p>
             {this.state.errorMessage && (
-              <p className="mt-2 truncate rounded-md border border-[#1E293B] bg-[#070B12] px-2.5 py-1.5 font-mono text-[11px] text-[#94A3B8]">
+              <p className="mt-2 truncate rounded-lg border border-white/[0.08] bg-[#08080C] px-2.5 py-1.5 font-mono text-[11px] text-[#A1A1AA]">
                 {this.state.errorMessage}
               </p>
             )}
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap justify-end gap-2">
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
           {this.props.onBackToDashboard && (
             <button
               type="button"
@@ -93,7 +93,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
                 this.setState({ hasError: false, errorMessage: '' });
                 this.props.onBackToDashboard?.();
               }}
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#1E293B] bg-[#131D2E] px-4 py-2 text-xs font-semibold text-[#F1F5F9] transition-colors hover:border-[#10B981]/50"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#A855F7]/50"
             >
               <span>{this.props.backToDashboardLabel ?? 'Kembali ke Dashboard'}</span>
             </button>
@@ -101,7 +101,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <button
             type="button"
             onClick={this.handleRetry}
-            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#052E16] transition-colors hover:bg-[#34D399]"
+            className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#A855F7]/50 bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:bg-[#A855F7]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{retryLabel}</span>
@@ -112,7 +112,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
     if (this.props.fullScreen) {
       return (
-        <div className="flex min-h-screen w-full items-center justify-center bg-[#070B12] p-6 text-[#F1F5F9]">
+        <div className="flex min-h-screen w-full items-center justify-center bg-[#030303] p-6 text-[#F8FAFC]">
           {card}
         </div>
       );

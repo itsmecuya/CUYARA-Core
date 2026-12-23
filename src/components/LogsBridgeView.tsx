@@ -95,33 +95,33 @@ function formatTerminalTime(timestampMs: number): string {
 function getSeverityTextColor(severity: BotLogSeverity): string {
   switch (severity) {
     case 'SUCCESS':
-      return 'text-[#34D399]';
+      return 'text-[#C084FC]';
     case 'WARN':
       return 'text-[#FBBF24]';
     case 'ERROR':
       return 'text-[#FB7185]';
     case 'INFO':
     default:
-      return 'text-[#22D3EE]';
+      return 'text-[#C084FC]';
   }
 }
 
 function getSeverityFilterClass(sev: 'ALL' | BotLogSeverity, active: boolean): string {
   if (!active) {
-    return 'text-[#94A3B8] hover:text-[#F1F5F9]';
+    return 'text-[#A1A1AA] hover:text-[#F8FAFC]';
   }
   switch (sev) {
     case 'INFO':
-      return 'bg-[#06B6D4]/20 text-[#22D3EE] border border-[#06B6D4]/50';
+      return 'bg-[#A855F7]/20 text-[#C084FC] border border-[#A855F7]/50';
     case 'SUCCESS':
-      return 'bg-[#10B981]/20 text-[#34D399] border border-[#10B981]/50';
+      return 'bg-[#9333EA]/20 text-[#C084FC] border border-[#9333EA]/50';
     case 'WARN':
       return 'bg-[#F59E0B]/20 text-[#FBBF24] border border-[#F59E0B]/50';
     case 'ERROR':
       return 'bg-[#F43F5E]/20 text-[#FB7185] border border-[#F43F5E]/50';
     case 'ALL':
     default:
-      return 'bg-[#10B981] text-[#052E16]';
+      return 'bg-[#9333EA] text-[#F8FAFC]';
   }
 }
 
@@ -150,6 +150,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
   const [commandBusy, setCommandBusy] = useState(false);
   const [commandResult, setCommandResult] = useState<CommandExecutionResult | null>(null);
   const [commandError, setCommandError] = useState<string | null>(null);
+  const [showAllLogs, setShowAllLogs] = useState(false);
 
   const terminalRef = useRef<HTMLDivElement | null>(null);
 
@@ -247,17 +248,17 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
 
   const connectionTone =
     info.connectionState === 'CONNECTED'
-      ? 'text-[#34D399] border-[#10B981]/40 bg-[#10B981]/10'
+      ? 'text-[#C084FC] border-[#9333EA]/40 bg-[#9333EA]/10'
       : info.connectionState === 'ERROR' || info.connectionState === 'LOGGED_OUT'
       ? 'text-[#FB7185] border-[#F43F5E]/40 bg-[#F43F5E]/10'
       : info.connectionState === 'NETWORK_OFFLINE'
-      ? 'text-[#22D3EE] border-[#06B6D4]/40 bg-[#06B6D4]/10'
+      ? 'text-[#C084FC] border-[#A855F7]/40 bg-[#A855F7]/10'
       : info.connectionState === 'RECONNECTING' ||
         info.connectionState === 'CONNECTING' ||
         info.connectionState === 'QR_REQUIRED' ||
         info.connectionState === 'PAIRING_CODE_REQUIRED'
       ? 'text-[#FBBF24] border-[#F59E0B]/40 bg-[#F59E0B]/10'
-      : 'text-[#94A3B8] border-[#1E293B] bg-[#070B12]';
+      : 'text-[#A1A1AA] border-white/[0.08] bg-[#030303]';
 
   const handleProbeAndRecover = async () => {
     if (!onRetryBackend || probingBackend) return;
@@ -292,7 +293,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
 
   const reliabilityBadgeTone =
     reliabilitySnap?.lifecycleState === 'READY'
-      ? 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]'
+      ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
       : reliabilitySnap?.lifecycleState === 'STARTING' ||
           reliabilitySnap?.lifecycleState === 'RESTARTING'
         ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
@@ -302,11 +303,11 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
     <div className="space-y-4">
       {/* Safe Backend Connection Diagnostics Card (no secrets logged) */}
       {!info.isMock && reliabilitySnap && (
-        <section className="rounded-xl border border-[#1E293B] bg-[#0E1523] p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-2.5">
+        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
             <div className="flex items-center gap-2">
-              <Activity className="h-4 w-4 text-[#06B6D4]" aria-hidden="true" />
-              <h2 className="font-display text-sm font-semibold text-[#F1F5F9]">
+              <Activity className="h-4 w-4 text-[#A855F7]" aria-hidden="true" />
+              <h2 className="font-display text-sm font-semibold text-[#F8FAFC]">
                 {lang === 'id' ? 'Diagnostik Koneksi Backend' : 'Backend Connection Diagnostics'}
               </h2>
               <span
@@ -320,10 +321,10 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 type="button"
                 disabled={probingBackend}
                 onClick={() => void handleProbeAndRecover()}
-                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1 font-mono text-[11px] font-semibold text-[#F1F5F9] hover:border-[#10B981]/60 disabled:opacity-50"
+                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1 font-mono text-[11px] font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-50"
               >
                 <RefreshCw
-                  className={`h-3 w-3 text-[#10B981] ${probingBackend ? 'animate-spin' : ''}`}
+                  className={`h-3 w-3 text-[#C084FC] ${probingBackend ? 'animate-spin' : ''}`}
                   aria-hidden="true"
                 />
                 <span>
@@ -340,32 +341,32 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono text-[11px]">
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] text-[#94A3B8]">Readiness</p>
-              <p className="font-semibold text-[#F1F5F9]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] text-[#A1A1AA]">Readiness</p>
+              <p className="font-semibold text-[#F8FAFC]">
                 {reliabilitySnap.ready ? 'READY' : 'WAITING'} ·{' '}
                 {wsConnected ? 'WS LIVE' : 'WS IDLE'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] text-[#94A3B8]">Startup Duration</p>
-              <p className="font-semibold text-[#F1F5F9]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] text-[#A1A1AA]">Startup Duration</p>
+              <p className="font-semibold text-[#F8FAFC]">
                 {typeof reliabilitySnap.startupDurationMs === 'number'
                   ? `${reliabilitySnap.startupDurationMs} ms`
                   : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] text-[#94A3B8]">Health Latency</p>
-              <p className="font-semibold text-[#F1F5F9]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] text-[#A1A1AA]">Health Latency</p>
+              <p className="font-semibold text-[#F8FAFC]">
                 {typeof reliabilitySnap.lastHealthLatencyMs === 'number'
                   ? `${reliabilitySnap.lastHealthLatencyMs} ms`
                   : '-'}
               </p>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] text-[#94A3B8]">Restarts / Recovery</p>
-              <p className="font-semibold text-[#F1F5F9]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] text-[#A1A1AA]">Restarts / Recovery</p>
+              <p className="font-semibold text-[#F8FAFC]">
                 {reliabilitySnap.restartCount}x
                 {reliabilitySnap.lastRecoveredAtMs
                   ? ` · ${formatTerminalTime(reliabilitySnap.lastRecoveredAtMs)}`
@@ -375,40 +376,40 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 font-mono text-[11px]">
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] text-[#94A3B8]">WA Reconnect Recovery</p>
-              <p className="font-semibold text-[#F1F5F9]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] text-[#A1A1AA]">WA Reconnect Recovery</p>
+              <p className="font-semibold text-[#F8FAFC]">
                 {info.reconnectRecoveryStatus ?? 'IDLE'} · #{info.reconnectAttempts ?? 0}
                 {info.networkState ? ` (${info.networkState})` : ''}
               </p>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] text-[#94A3B8]">Handler Latency</p>
-              <p className="font-semibold text-[#F1F5F9]">
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] text-[#A1A1AA]">Handler Latency</p>
+              <p className="font-semibold text-[#F8FAFC]">
                 avg {info.latencySummary?.avgLatencyMs ?? 0}ms · slow{' '}
                 {info.latencySummary?.slowHandlersCount ?? 0}
               </p>
             </div>
-            <div className="rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-2">
-              <p className="text-[10px] text-[#94A3B8]">Last Reconnect Reason</p>
-              <p className="font-semibold text-[#F1F5F9] truncate" title={info.lastReconnectReason ?? undefined}>
+            <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2">
+              <p className="text-[10px] text-[#A1A1AA]">Last Reconnect Reason</p>
+              <p className="font-semibold text-[#F8FAFC] truncate" title={info.lastReconnectReason ?? undefined}>
                 {info.lastReconnectReason || '-'}
               </p>
             </div>
           </div>
 
           {reliabilitySnap.lastError && (
-            <div className="rounded-lg border border-[#F43F5E]/35 bg-[#070B12] px-3 py-2 font-mono text-[11px] space-y-1">
+            <div className="rounded-lg border border-[#F43F5E]/35 bg-[#030303] px-3 py-2 font-mono text-[11px] space-y-1">
               <div className="flex flex-wrap items-center gap-2 text-[#FB7185]">
                 <span className="font-semibold">[{reliabilitySnap.lastError.domain}]</span>
                 <span>{reliabilitySnap.lastError.category}</span>
                 {reliabilitySnap.lastError.httpStatus !== null && (
                   <span>HTTP {reliabilitySnap.lastError.httpStatus}</span>
                 )}
-                <span className="text-[#94A3B8]">{reliabilitySnap.lastError.localTime}</span>
-                <span className="text-[#94A3B8]">id:{reliabilitySnap.lastError.correlationId}</span>
+                <span className="text-[#A1A1AA]">{reliabilitySnap.lastError.localTime}</span>
+                <span className="text-[#A1A1AA]">id:{reliabilitySnap.lastError.correlationId}</span>
               </div>
-              <p className="text-[#F1F5F9] break-words">
+              <p className="text-[#F8FAFC] break-words">
                 {reliabilitySnap.lastError.endpoint}: {reliabilitySnap.lastError.message}
               </p>
             </div>
@@ -417,17 +418,17 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
       )}
       {/* Explicit Mock Adapter Simulator (Preview-Only Testing Tool) */}
       {info.isMock && mockController && (
-        <section className="rounded-xl border border-[#F59E0B]/40 bg-[#0E1523] p-4 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1E293B] pb-3">
+        <section className="rounded-xl border border-[#F59E0B]/40 bg-[#0D0D12] p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-3">
             <div className="flex items-start gap-2.5">
               <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
               <div>
-                <h2 className="font-display text-sm sm:text-base font-semibold text-[#F1F5F9]">
+                <h2 className="font-display text-sm sm:text-base font-semibold text-[#F8FAFC]">
                   {lang === 'id'
                     ? 'Simulator Event Mock Adapter (Khusus Preview UI)'
                     : 'Mock Adapter Event Simulator (UI Preview Only)'}
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#A1A1AA]">
                   {lang === 'id'
                     ? 'Uji alur UI tanpa koneksi WhatsApp nyata. Setiap event tetap ditandai [MOCK] dan mematuhi toggle fitur Anda.'
                     : 'Test UI workflows without a live WhatsApp socket. All triggered events stay clearly labeled [MOCK] and obey your active feature flags.'}
@@ -443,7 +444,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 mockController.simulateMockHandshake();
                 void onRefreshState();
               }}
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-semibold text-[#34D399] hover:border-[#10B981]/60"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:border-[#9333EA]/60"
             >
               <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Simulasi Handshake</span>
@@ -455,7 +456,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 mockController.simulateMockIncomingStory();
                 void onRefreshState();
               }}
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-semibold text-[#22D3EE] hover:border-[#06B6D4]/60"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:border-[#A855F7]/60"
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Simulasi Story Masuk</span>
@@ -467,7 +468,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 mockController.simulateMockIncomingCall();
                 void onRefreshState();
               }}
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-semibold text-[#FBBF24] hover:border-[#F59E0B]/60"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-semibold text-[#FBBF24] hover:border-[#F59E0B]/60"
             >
               <PhoneOff className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Simulasi Panggilan</span>
@@ -479,7 +480,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 mockController.simulateMockGroupStoryTag();
                 void onRefreshState();
               }}
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-semibold text-[#FB7185] hover:border-[#F43F5E]/60"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-semibold text-[#FB7185] hover:border-[#F43F5E]/60"
             >
               <UserX className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Simulasi Tag Story Grup</span>
@@ -491,9 +492,9 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 mockController.simulateMockViewOnce();
                 void onRefreshState();
               }}
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#070B12] px-3 py-1.5 text-xs font-semibold text-[#F1F5F9] hover:border-[#10B981]/60"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60"
             >
-              <ScanEye className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+              <ScanEye className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
               <span>Simulasi View Once</span>
             </button>
           </div>
@@ -501,19 +502,19 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
       )}
 
       {/* Obsidian Monospace Terminal Container */}
-      <section className="overflow-hidden rounded-xl border border-[#1E293B] bg-[#05080F] shadow-2xl">
+      <section className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#05080F] shadow-2xl">
         {/* Terminal Top Window Header */}
-        <div className="flex flex-col gap-3 border-b border-[#1E293B] bg-[#0E1523] px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 border-b border-white/[0.08] bg-[#0D0D12] px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-2.5 min-w-0">
             <div className="flex items-center gap-2">
-              <Terminal className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
-              <h2 className="font-mono text-sm font-semibold text-[#F1F5F9] tracking-tight">
+              <Terminal className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+              <h2 className="font-mono text-sm font-semibold text-[#F8FAFC] tracking-tight">
                 cuyara@{activeBotId}:~# tail -f runtime.log
               </h2>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded border border-[#1E293B] bg-[#070B12] px-2 py-0.5 font-mono text-[11px] text-[#F1F5F9]">
-              <Bot className="h-3 w-3 text-[#22D3EE]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded border border-white/[0.08] bg-[#030303] px-2 py-0.5 font-mono text-[11px] text-[#F8FAFC]">
+              <Bot className="h-3 w-3 text-[#C084FC]" aria-hidden="true" />
               <span className="truncate max-w-[180px] sm:max-w-[260px]">{activeBotName}</span>
             </span>
 
@@ -524,8 +525,8 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
             </span>
 
             {isLiveStreaming ? (
-              <span className="inline-flex items-center gap-1.5 rounded border border-[#10B981]/45 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#34D399]">
-                <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 rounded border border-[#9333EA]/45 bg-[#9333EA]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#C084FC]">
+                <span className="h-2 w-2 rounded-full bg-[#9333EA] animate-pulse" />
                 <span>LIVE</span>
               </span>
             ) : info.isMock ? (
@@ -548,7 +549,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
               onClick={handleToggleAutoScroll}
               className={`inline-flex min-h-[32px] items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                 autoScroll && !userScrolledUp
-                  ? 'border-[#10B981]/50 bg-[#10B981]/10 text-[#34D399]'
+                  ? 'border-[#9333EA]/50 bg-[#9333EA]/10 text-[#C084FC]'
                   : 'border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#FBBF24]'
               }`}
               title={
@@ -574,9 +575,9 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
               type="button"
               onClick={handleExportLogs}
               disabled={chronologicalLogs.length === 0}
-              className="inline-flex min-h-[32px] items-center gap-1.5 rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1 font-mono text-[11px] font-medium text-[#F1F5F9] hover:border-[#06B6D4]/60 disabled:opacity-45"
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 font-mono text-[11px] font-medium text-[#F8FAFC] hover:border-[#A855F7]/60 disabled:opacity-45"
             >
-              <Download className="h-3 w-3 text-[#22D3EE]" aria-hidden="true" />
+              <Download className="h-3 w-3 text-[#C084FC]" aria-hidden="true" />
               <span>Export .txt</span>
             </button>
 
@@ -584,7 +585,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
               type="button"
               onClick={onClearLogs}
               disabled={logs.length === 0}
-              className="inline-flex min-h-[32px] items-center gap-1.5 rounded border border-[#1E293B] bg-[#070B12] px-2.5 py-1 font-mono text-[11px] font-medium text-[#FB7185] hover:border-[#F43F5E]/60 disabled:opacity-45"
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 font-mono text-[11px] font-medium text-[#FB7185] hover:border-[#F43F5E]/60 disabled:opacity-45"
             >
               <Trash2 className="h-3 w-3" aria-hidden="true" />
               <span>{lang === 'id' ? 'Clear' : 'Clear'}</span>
@@ -593,9 +594,9 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
         </div>
 
         {/* Terminal Filter Toolbar */}
-        <div className="flex flex-col gap-2.5 border-b border-[#1E293B] bg-[#070B12] px-4 py-2.5 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-2.5 border-b border-white/[0.08] bg-[#030303] px-4 py-2.5 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex flex-wrap rounded border border-[#1E293B] bg-[#030509] p-0.5 font-mono text-[11px]">
+            <div className="inline-flex flex-wrap rounded border border-white/[0.08] bg-[#08080C] p-0.5 font-mono text-[11px]">
               {SEVERITY_FILTERS.map((sev) => (
                 <button
                   key={sev}
@@ -615,7 +616,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
               aria-label="Filter by log category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'ALL' | BotLogCategory)}
-              className="min-h-[30px] rounded border border-[#1E293B] bg-[#030509] px-2.5 py-1 font-mono text-[11px] text-[#F1F5F9] focus:border-[#06B6D4] focus:outline-none"
+              className="min-h-[30px] rounded border border-white/[0.08] bg-[#08080C] px-2.5 py-1 font-mono text-[11px] text-[#F8FAFC] focus:border-[#A855F7] focus:outline-none"
             >
               {LOG_CATEGORY_FILTERS.map((cat) => (
                 <option key={cat} value={cat}>
@@ -632,7 +633,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
           <div className="flex items-center gap-2">
             <div className="relative flex-1 md:w-56">
               <Search
-                className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[#64748B]"
+                className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[#71717A]"
                 aria-hidden="true"
               />
               <input
@@ -641,25 +642,25 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={lang === 'id' ? 'grep log runtime...' : 'grep runtime logs...'}
                 aria-label={lang === 'id' ? 'Cari log' : 'Search logs'}
-                className="w-full rounded border border-[#1E293B] bg-[#030509] py-1 pl-7 pr-2.5 font-mono text-[11px] text-[#F1F5F9] placeholder-[#64748B] focus:border-[#06B6D4] focus:outline-none"
+                className="w-full rounded border border-white/[0.08] bg-[#08080C] py-1 pl-7 pr-2.5 font-mono text-[11px] text-[#F8FAFC] placeholder-[#71717A] focus:border-[#A855F7] focus:outline-none"
               />
             </div>
 
-            <span className="shrink-0 font-mono text-[11px] text-[#94A3B8] tabular-nums">
+            <span className="shrink-0 font-mono text-[11px] text-[#A1A1AA] tabular-nums">
               {chronologicalLogs.length}/{logs.length} (cap {retentionLimit})
             </span>
           </div>
         </div>
 
         {/* Deep Obsidian Monospace Terminal Output */}
-        <div className="relative bg-[#030509]">
+        <div className="relative bg-[#08080C]">
           <div
             ref={terminalRef}
             onScroll={handleTerminalScroll}
-            className="h-[58vh] min-h-[340px] max-h-[680px] overflow-y-auto px-3 py-3 sm:px-4 font-mono text-[12px] leading-[1.6] text-[#CBD5E1] selection:bg-[#06B6D4]/30"
+            className="h-[58vh] min-h-[340px] max-h-[680px] overflow-y-auto px-3 py-3 sm:px-4 font-mono text-[12px] leading-[1.6] text-[#E4E4E7] selection:bg-[#A855F7]/30"
           >
             {chronologicalLogs.length === 0 ? (
-              <div className="py-10 text-center font-mono text-xs text-[#64748B]">
+              <div className="py-10 text-center font-mono text-xs text-[#71717A]">
                 {logs.length === 0
                   ? lang === 'id'
                     ? '[--:--:--] [SYSTEM] [INFO] Menunggu output runtime bot...'
@@ -670,29 +671,45 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
               </div>
             ) : (
               <div className="space-y-0.5">
-                {chronologicalLogs.map((entry) => {
+                {!showAllLogs && chronologicalLogs.length > 120 && (
+                  <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-[11px] text-[#A1A1AA]">
+                    <span>
+                      {lang === 'id'
+                        ? `Menampilkan 120 baris terbaru dari ${chronologicalLogs.length} log (optimasi WebView).`
+                        : `Showing latest 120 of ${chronologicalLogs.length} logs (WebView performance mode).`}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowAllLogs(true)}
+                      className="shrink-0 font-semibold text-[#C084FC] hover:text-[#D8B4FE]"
+                    >
+                      {lang === 'id' ? 'Tampilkan Semua' : 'Show All'}
+                    </button>
+                  </div>
+                )}
+                {(showAllLogs ? chronologicalLogs : chronologicalLogs.slice(-120)).map((entry) => {
                   const sevColor = getSeverityTextColor(entry.severity);
                   return (
                     <div
                       key={entry.id}
-                      className="flex items-start gap-x-1.5 rounded px-1 py-0.5 hover:bg-[#0E1523] break-words"
+                      className="flex items-start gap-x-1.5 rounded px-1 py-0.5 hover:bg-[#0D0D12] break-words"
                     >
-                      <span className="shrink-0 text-[#64748B] tabular-nums">
+                      <span className="shrink-0 text-[#71717A] tabular-nums">
                         [{formatTerminalTime(entry.timestampMs)}]
                       </span>
-                      <span className="shrink-0 text-[#94A3B8]">[{entry.category}]</span>
+                      <span className="shrink-0 text-[#A1A1AA]">[{entry.category}]</span>
                       <span className={`shrink-0 font-semibold ${sevColor}`}>
                         [{entry.severity}]
                       </span>
-                      <span className="min-w-0 flex-1 text-[#F1F5F9] whitespace-pre-wrap break-words">
+                      <span className="min-w-0 flex-1 text-[#F8FAFC] whitespace-pre-wrap break-words">
                         {entry.message}
                       </span>
                     </div>
                   );
                 })}
-                <div className="pt-1 font-mono text-[11px] text-[#64748B] select-none">
-                  <span className="text-[#10B981]">$</span>{' '}
-                  <span className={isLiveStreaming ? 'animate-pulse text-[#94A3B8]' : ''}>
+                <div className="pt-1 font-mono text-[11px] text-[#71717A] select-none">
+                  <span className="text-[#C084FC]">$</span>{' '}
+                  <span className={isLiveStreaming ? 'animate-pulse text-[#A1A1AA]' : ''}>
                     {isLiveStreaming ? '█' : '_'}
                   </span>
                 </div>
@@ -705,7 +722,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
             <button
               type="button"
               onClick={handleJumpToLatest}
-              className="absolute bottom-3 right-4 inline-flex items-center gap-1.5 rounded-md border border-[#06B6D4]/60 bg-[#070B12]/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#22D3EE] shadow-lg backdrop-blur hover:bg-[#131D2E]"
+              className="absolute bottom-3 right-4 inline-flex items-center gap-1.5 rounded-md border border-[#A855F7]/60 bg-[#030303]/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#C084FC] shadow-lg backdrop-blur hover:bg-[#13121A]"
             >
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{lang === 'id' ? 'Ke Baris Terbaru' : 'Jump to Latest'}</span>
@@ -715,7 +732,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
 
         {/* Interactive Command Execution Prompt */}
         {onExecuteCommand && (
-          <div className="border-t border-[#1E293B] bg-[#070B12] px-4 py-3 space-y-2.5">
+          <div className="border-t border-white/[0.08] bg-[#030303] px-4 py-3 space-y-2.5">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -723,8 +740,8 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
               }}
               className="flex flex-col gap-2 sm:flex-row sm:items-center"
             >
-              <div className="flex flex-1 items-center gap-2 rounded-lg border border-[#1E293B] bg-[#030509] px-3 py-1.5 font-mono text-xs focus-within:border-[#10B981]">
-                <span className="shrink-0 font-semibold text-[#10B981]">
+              <div className="flex flex-1 items-center gap-2 rounded-lg border border-white/[0.08] bg-[#08080C] px-3 py-1.5 font-mono text-xs focus-within:border-[#9333EA]">
+                <span className="shrink-0 font-semibold text-[#C084FC]">
                   cuyara@{activeBotId}:~#
                 </span>
                 <input
@@ -733,7 +750,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                   onChange={(e) => setCommandInput(e.target.value)}
                   placeholder={lang === 'id' ? 'Ketik perintah (mis. #menu, #status, #ping)...' : 'Enter bot command (e.g. #menu, #status, #ping)...'}
                   aria-label={lang === 'id' ? 'Konsol eksekusi perintah bot' : 'Bot command console'}
-                  className="w-full bg-transparent text-[#F1F5F9] placeholder-[#64748B] focus:outline-none"
+                  className="w-full bg-transparent text-[#F8FAFC] placeholder-[#71717A] focus:outline-none"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -746,7 +763,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                       setCommandInput(preset);
                       void runTerminalCommand(preset);
                     }}
-                    className="rounded border border-[#1E293B] bg-[#0E1523] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#22D3EE] hover:border-[#06B6D4]/60 disabled:opacity-45"
+                    className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#C084FC] hover:border-[#A855F7]/60 disabled:opacity-45"
                   >
                     {preset}
                   </button>
@@ -754,7 +771,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                 <button
                   type="submit"
                   disabled={commandBusy || !commandInput.trim()}
-                  className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#052E16] hover:bg-[#34D399] disabled:opacity-45"
+                  className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg bg-[#9333EA] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
                 >
                   <Send className="h-3 w-3" aria-hidden="true" />
                   <span>{commandBusy ? (lang === 'id' ? 'Jalan...' : 'Running...') : 'Run'}</span>
@@ -770,11 +787,11 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
             )}
 
             {commandResult && (
-              <div className="rounded-lg border border-[#1E293B] bg-[#030509] p-3 font-mono text-[11px] space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[#94A3B8]">
+              <div className="rounded-lg border border-white/[0.08] bg-[#08080C] p-3 font-mono text-[11px] space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[#A1A1AA]">
                   <span
                     className={`inline-flex items-center gap-1.5 font-semibold ${
-                      commandResult.ok ? 'text-[#34D399]' : 'text-[#FB7185]'
+                      commandResult.ok ? 'text-[#C084FC]' : 'text-[#FB7185]'
                     }`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -783,7 +800,7 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
                   <span>{commandResult.ok ? 'OK' : 'REJECTED'}</span>
                 </div>
                 {commandResult.output && (
-                  <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words text-[#CBD5E1]">
+                  <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap break-words text-[#E4E4E7]">
                     {commandResult.output}
                   </pre>
                 )}
@@ -793,9 +810,9 @@ export const LogsBridgeView: React.FC<LogsBridgeViewProps> = ({
         )}
 
         {/* Terminal Footer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1E293B] bg-[#070B12] px-4 py-2 font-mono text-[11px] text-[#94A3B8]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-[#030303] px-4 py-2 font-mono text-[11px] text-[#A1A1AA]">
           <div className="flex items-center gap-1.5">
-            <Lock className="h-3 w-3 text-[#10B981]" aria-hidden="true" />
+            <Lock className="h-3 w-3 text-[#C084FC]" aria-hidden="true" />
             <span>
               {lang === 'id'
                 ? 'Output disanitasi otomatis (auth credentials, key, token, dan digit sensitif disensor).'
