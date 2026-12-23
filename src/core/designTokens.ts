@@ -161,6 +161,17 @@ export const MATERIAL_YOU_SEEDS: readonly MaterialYouSeedDefinition[] = [
   },
 ] as const;
 
+export interface ThemeSemanticPalette {
+  success: string;
+  successText: string;
+  warning: string;
+  warningText: string;
+  error: string;
+  errorText: string;
+  info: string;
+  infoText: string;
+}
+
 export const LIQUID_GLASS_MATERIAL_YOU_TOKENS = {
   themeName: 'Liquid Glass × Material You',
   themeId: 'liquid-glass-material-you',
@@ -168,6 +179,11 @@ export const LIQUID_GLASS_MATERIAL_YOU_TOKENS = {
   productName: 'CUYARA Core',
   packageId: 'com.cuyara.core',
   seeds: MATERIAL_YOU_SEEDS,
+  /**
+   * Legacy dark-mode semantic reference retained for backwards compatibility.
+   * Prefer `semanticByTheme[themeMode]` or CSS custom properties (`--lg-*-text`)
+   * so foreground text satisfies WCAG AA (>= 4.5:1) in both Light and Dark modes.
+   */
   semantic: {
     success: '#10B981',
     successText: '#34D399',
@@ -176,6 +192,28 @@ export const LIQUID_GLASS_MATERIAL_YOU_TOKENS = {
     error: '#F43F5E',
     errorText: '#FB7185',
   },
+  semanticByTheme: {
+    light: {
+      success: '#059669',
+      successText: '#065F46',
+      warning: '#D97706',
+      warningText: '#92400E',
+      error: '#E11D48',
+      errorText: '#9F1239',
+      info: '#5B3FD9',
+      infoText: '#6D28D9',
+    },
+    dark: {
+      success: '#10B981',
+      successText: '#34D399',
+      warning: '#F59E0B',
+      warningText: '#FBBF24',
+      error: '#F43F5E',
+      errorText: '#FDA4AF',
+      info: '#A855F7',
+      infoText: '#D8B4FE',
+    },
+  } satisfies Record<'light' | 'dark', ThemeSemanticPalette>,
   shape: {
     small: '12px',
     medium: '16px',
@@ -184,6 +222,10 @@ export const LIQUID_GLASS_MATERIAL_YOU_TOKENS = {
     full: '9999px',
   },
 } as const;
+
+export function getSemanticColors(themeMode: 'light' | 'dark'): ThemeSemanticPalette {
+  return LIQUID_GLASS_MATERIAL_YOU_TOKENS.semanticByTheme[themeMode];
+}
 
 /**
  * Legacy token export retained strictly for backwards compatibility with baseline tests.
@@ -267,9 +309,9 @@ export const CORE_TONE_CLASSES: Record<
   },
   emerald: {
     surface: 'bg-[#10B981]/10',
-    border: 'border-[#10B981]/30',
-    text: 'text-[#34D399]',
-    icon: 'text-[#10B981]',
+    border: 'border-[#10B981]/35',
+    text: 'text-[var(--lg-success-text)]',
+    icon: 'text-[var(--lg-success-text)]',
   },
   cyan: {
     surface: 'bg-[var(--md-secondary-container)]',
@@ -279,14 +321,14 @@ export const CORE_TONE_CLASSES: Record<
   },
   warning: {
     surface: 'bg-[#F59E0B]/10',
-    border: 'border-[#F59E0B]/30',
-    text: 'text-[#FBBF24]',
-    icon: 'text-[#F59E0B]',
+    border: 'border-[#F59E0B]/35',
+    text: 'text-[var(--lg-warning-text)]',
+    icon: 'text-[var(--lg-warning-text)]',
   },
   error: {
     surface: 'bg-[#F43F5E]/10',
-    border: 'border-[#F43F5E]/30',
-    text: 'text-[#FB7185]',
-    icon: 'text-[#F43F5E]',
+    border: 'border-[#F43F5E]/35',
+    text: 'text-[var(--lg-error-text)]',
+    icon: 'text-[var(--lg-error-text)]',
   },
 };

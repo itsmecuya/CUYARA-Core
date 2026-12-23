@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./PairingSessionView-8qtT0vpv.js","./rolldown-runtime-8HltpAfk.js","./vendor-motion-mJTYOpsk.js","./qr-code-C7CT17JT.js","./createLucideIcon-Oxq3VLg2.js","./square-CJ0bCxnL.js","./trash-2-C48vnnli.js","./triangle-alert-tLbPBaj-.js","./hard-drive-CK0LIoGr.js","./x-D50sVOrZ.js","./clock-D67shP_E.js","./loader-circle-DdAH44Tx.js","./BotFeaturesView-BiSbV08m.js","./groupIdentity-Dbce-jhf.js","./save-DHvXHLz_.js","./scan-eye-BgUGm5X-.js","./circle-check-B3AJVTNL.js","./message-square-BvUQYQCs.js","./wallet-D6jGiBX4.js","./plus-C0fnGjlw.js","./database-BOVeN92d.js","./history-D8kItT7e.js","./layers-ArHDLAeI.js","./archive-B7-c8q6B.js","./chart-column-jgL3yQdJ.js","./shield-B-Hv5zUu.js","./upload-vm91JJlE.js","./user-x-DCmJP_HF.js","./ListsFilterView-Bh9wAvxX.js","./star-DzFoGrTI.js","./PostStoryView-Cb9QZt3v.js","./image-ozqALbc_.js","./video-D7gE_fZ9.js","./mic-D21iiafq.js","./ContactsMediaView-FPXufyp3.js","./apiBase-BYb2wMRv.js","./calendar-CYWihsfl.js","./file-text-BOaMTNd3.js","./image-off-DNZ0MNES.js","./music-Cx6rmwuQ.js","./LogsBridgeView-ChcjMNKP.js","./flask-conical-Cj-Dijvy.js","./pause-BYhK33e5.js","./arrow-down-DzbRPQKH.js","./DependenciesDocsView-CmI45kEQ.js","./MarkdownRenderer-B7XCTM7-.js","./githubReadme-U_0vn4Np.js","./GitHubPage-CxoGUcZC.js","./wifi-off-DKqUA086.js","./AboutView-DhH1ADrk.js","./code-xml-Dkuxh3jG.js","./PluginEcosystemView-BWImDF69.js","./circle-x-QqrGgKa_.js","./AutomationStudioView-C0-60q3G.js","./ControlRoutingView-D9qqrQoQ.js","./PrivateChatForwarderPanel-CgCMNTkb.js","./pencil-ykgFqvfE.js","./SchedulerBroadcastView-C3tLkMff.js","./QrPdfAiToolsView-BVI2r3pw.js","./share-2-MZtnKLQF.js","./SystemControlView-DTQ4TZgw.js","./bluetooth-BHAeL3O_.js","./MultiBotView-BDYIauiX.js","./pen-line-DYIbFTDy.js","./BusinessStoreView-CZcbrxlL.js","./megaphone--JuqPvz7.js","./PaymentSettingsView-9R895jn8.js","./PersonalReminderTodoView-BErqa5yq.js","./PersonalVaultView-h-lKIADG.js","./StudentWorkspaceView-BIQQBl9C.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./PairingSessionView-DeOcXuh0.js","./rolldown-runtime-8HltpAfk.js","./vendor-motion-mJTYOpsk.js","./qr-code-C7CT17JT.js","./createLucideIcon-Oxq3VLg2.js","./square-CJ0bCxnL.js","./trash-2-C48vnnli.js","./triangle-alert-tLbPBaj-.js","./hard-drive-CK0LIoGr.js","./x-D50sVOrZ.js","./clock-D67shP_E.js","./loader-circle-DdAH44Tx.js","./BotFeaturesView-Dnt6Sn1f.js","./groupIdentity-Dbce-jhf.js","./save-DHvXHLz_.js","./scan-eye-BgUGm5X-.js","./circle-check-B3AJVTNL.js","./message-square-BvUQYQCs.js","./wallet-D6jGiBX4.js","./plus-C0fnGjlw.js","./database-BOVeN92d.js","./history-D8kItT7e.js","./layers-ArHDLAeI.js","./archive-B7-c8q6B.js","./chart-column-jgL3yQdJ.js","./shield-B-Hv5zUu.js","./upload-vm91JJlE.js","./user-x-DCmJP_HF.js","./ListsFilterView-C75ovZLM.js","./star-DzFoGrTI.js","./PostStoryView-Ckl9WPKA.js","./image-ozqALbc_.js","./video-D7gE_fZ9.js","./mic-D21iiafq.js","./ContactsMediaView-BNc6Hs4d.js","./apiBase-BYb2wMRv.js","./calendar-CYWihsfl.js","./file-text-BOaMTNd3.js","./image-off-DNZ0MNES.js","./music-Cx6rmwuQ.js","./LogsBridgeView-Ck3nb8Qb.js","./flask-conical-Cj-Dijvy.js","./pause-BYhK33e5.js","./arrow-down-DzbRPQKH.js","./DependenciesDocsView-C_8CEYjZ.js","./MarkdownRenderer-hcuhcfXm.js","./githubReadme-U_0vn4Np.js","./GitHubPage-DdktqpOK.js","./wifi-off-DKqUA086.js","./AboutView-BiSd-L-z.js","./code-xml-Dkuxh3jG.js","./PluginEcosystemView-5WXW06cs.js","./circle-x-QqrGgKa_.js","./AutomationStudioView-CgzFATx-.js","./ControlRoutingView-CUZ9-n0R.js","./PrivateChatForwarderPanel-C44LIbr3.js","./pencil-ykgFqvfE.js","./SchedulerBroadcastView-Dvh_JIQg.js","./QrPdfAiToolsView-BGvVxCUd.js","./share-2-MZtnKLQF.js","./SystemControlView-CKEfAO9i.js","./bluetooth-BHAeL3O_.js","./MultiBotView-DrO8fjrL.js","./pen-line-DYIbFTDy.js","./BusinessStoreView-DsqYX3V1.js","./megaphone--JuqPvz7.js","./PaymentSettingsView-CERpV9Of.js","./PersonalReminderTodoView-B1_JupQ9.js","./PersonalVaultView-DTzVect_.js","./StudentWorkspaceView-Sz8_Rggt.js"])))=>i.map(i=>d[i]);
 import { a as __toESM, t as __commonJSMin } from "./rolldown-runtime-8HltpAfk.js";
 import { t as require_client } from "./vendor-react-7Zen7-g2.js";
 import { a as require_react, i as require_jsx_runtime, n as useReducedMotion, r as AnimatePresence, t as motion } from "./vendor-motion-mJTYOpsk.js";
@@ -1862,9 +1862,9 @@ var CORE_TONE_CLASSES = {
 	},
 	emerald: {
 		surface: "bg-[#10B981]/10",
-		border: "border-[#10B981]/30",
-		text: "text-[#34D399]",
-		icon: "text-[#10B981]"
+		border: "border-[#10B981]/35",
+		text: "text-[var(--lg-success-text)]",
+		icon: "text-[var(--lg-success-text)]"
 	},
 	cyan: {
 		surface: "bg-[var(--md-secondary-container)]",
@@ -1874,15 +1874,15 @@ var CORE_TONE_CLASSES = {
 	},
 	warning: {
 		surface: "bg-[#F59E0B]/10",
-		border: "border-[#F59E0B]/30",
-		text: "text-[#FBBF24]",
-		icon: "text-[#F59E0B]"
+		border: "border-[#F59E0B]/35",
+		text: "text-[var(--lg-warning-text)]",
+		icon: "text-[var(--lg-warning-text)]"
 	},
 	error: {
 		surface: "bg-[#F43F5E]/10",
-		border: "border-[#F43F5E]/30",
-		text: "text-[#FB7185]",
-		icon: "text-[#F43F5E]"
+		border: "border-[#F43F5E]/35",
+		text: "text-[var(--lg-error-text)]",
+		icon: "text-[var(--lg-error-text)]"
 	}
 };
 // src/components/LiquidGlass.tsx
@@ -6409,31 +6409,31 @@ function resolveAuthSessionDisplay(options) {
 		state: "INVALID",
 		hasSavedSession: false,
 		label: language === "id" ? "Sesi keluar / perlu pairing ulang" : "Session logged out (re-pair required)",
-		toneClass: "font-medium text-[#FB7185]"
+		toneClass: "font-medium text-[var(--lg-error-text)]"
 	};
 	if (explicitStatus === "AUTH_SESSION_RESTORING" || info?.unifiedConnectionState === "SESSION_RESTORING") return {
 		state: "RESTORING",
 		hasSavedSession: true,
 		label: language === "id" ? "Tersimpan · Memulihkan sesi…" : "Saved · Restoring session…",
-		toneClass: "font-medium text-[#C084FC]"
+		toneClass: "font-medium text-[var(--lg-info-text)]"
 	};
 	if (hasSaved || explicitStatus === "AUTH_SESSION_VALID" || explicitStatus === "AUTH_SESSION_PRESENT") return {
 		state: explicitStatus === "AUTH_SESSION_PRESENT" ? "PRESENT" : "VALID",
 		hasSavedSession: true,
 		label: explicitStatus === "AUTH_SESSION_PRESENT" ? language === "id" ? "Tersimpan (verifikasi sesi)" : "Saved (verifying session)" : copy.dashboard.sessionPresent,
-		toneClass: "font-medium text-[#34D399]"
+		toneClass: "font-medium text-[var(--lg-success-text)]"
 	};
 	if (!hydrated && !info?.isMock) return {
 		state: "CHECKING",
 		hasSavedSession: false,
 		label: language === "id" ? "Memeriksa status sesi…" : "Checking auth session…",
-		toneClass: "font-medium text-[#A1A1AA]"
+		toneClass: "font-medium text-[var(--md-on-surface-variant)]"
 	};
 	return {
 		state: "MISSING",
 		hasSavedSession: false,
 		label: copy.dashboard.sessionMissing,
-		toneClass: "text-[#FBBF24]"
+		toneClass: "text-[var(--lg-warning-text)]"
 	};
 }
 function shouldDisplayBackendStatusBanner(params) {
@@ -6467,6 +6467,11 @@ function isStartBotButtonDisabled(info, busy = false) {
 	return Boolean(busy || info?.connectionState === "CONNECTED");
 }
 // src/core/corePreferences.ts
+/**
+* Persistent UI preferences for CUYARA Core Control Center.
+* Stored strictly in localStorage as non-sensitive presentation & safety flags.
+* Never stores WhatsApp sessions, pairing keys, passphrases, or API tokens.
+*/
 var VALID_MATERIAL_YOU_SEEDS = /* @__PURE__ */ new Set([
 	"lavender",
 	"ocean",
@@ -6549,6 +6554,28 @@ function resetCorePreferences(storage) {
 		if (store) store.setItem(CORE_PREFERENCES_STORAGE_KEY, JSON.stringify(next));
 	} catch {}
 	return next;
+}
+function applyThemePreferencesToDocument(prefs, doc) {
+	const target = doc ?? (typeof document !== "undefined" ? document : null);
+	if (!target) return null;
+	const safePrefs = sanitizeCorePreferences(prefs);
+	const seedId = safePrefs.materialYouSeed;
+	const isDark = safePrefs.themeMode === "dark";
+	const seedMeta = MATERIAL_YOU_SEEDS.find((s) => s.id === seedId) ?? MATERIAL_YOU_SEEDS[0];
+	const themeColor = isDark ? seedMeta.surfaceDim : seedMeta.surfaceDimLight;
+	target.documentElement.classList.toggle("dark", isDark);
+	target.documentElement.classList.toggle("light", !isDark);
+	target.documentElement.style.colorScheme = isDark ? "dark" : "light";
+	target.documentElement.dataset.m3Seed = seedId;
+	target.documentElement.style.setProperty("--lg-blur-scale", (safePrefs.glassBlurIntensity / 100).toFixed(2));
+	target.documentElement.style.setProperty("--md-ambient-scale", (safePrefs.ambientLightingIntensity / 100).toFixed(2));
+	const themeMeta = target.querySelector("meta[name=\"theme-color\"]");
+	if (themeMeta) themeMeta.setAttribute("content", themeColor);
+	return {
+		isDark,
+		seedId,
+		themeColor
+	};
 }
 // node_modules/qrcode/lib/can-promise.js
 var require_can_promise = /* @__PURE__ */ __commonJSMin(((exports, module) => {
@@ -8979,7 +9006,7 @@ var BotConnectionStateBadge = ({ state, isMock, language = "id", sessionExists, 
 		]
 	});
 	if (unifiedConnectionState === "RECOVERY_FAILED" && state !== "CONNECTED") return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-		className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185]",
+		className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185]",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx(PulseStatusDot, { tone: "error" }),
 			/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, {
@@ -8993,7 +9020,7 @@ var BotConnectionStateBadge = ({ state, isMock, language = "id", sessionExists, 
 		case "CONNECTED": {
 			const isBotRunning = !runtimeState || runtimeState === "RUNNING";
 			return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-				className: "inline-flex items-center gap-2 text-xs font-medium text-[#047857] dark:text-[#34D399]",
+				className: "inline-flex items-center gap-2 text-xs font-medium text-[#065F46] dark:text-[#34D399]",
 				children: [
 					/* @__PURE__ */ import_jsx_runtime.jsx(PulseStatusDot, {
 						active: true,
@@ -9008,7 +9035,7 @@ var BotConnectionStateBadge = ({ state, isMock, language = "id", sessionExists, 
 			});
 		}
 		case "QR_REQUIRED": return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]",
+			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx(PulseStatusDot, {
 					active: true,
@@ -9022,7 +9049,7 @@ var BotConnectionStateBadge = ({ state, isMock, language = "id", sessionExists, 
 			]
 		});
 		case "PAIRING_CODE_REQUIRED": return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]",
+			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx(PulseStatusDot, {
 					active: true,
@@ -9051,7 +9078,7 @@ var BotConnectionStateBadge = ({ state, isMock, language = "id", sessionExists, 
 			]
 		});
 		case "NETWORK_OFFLINE": return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "inline-flex items-center gap-2 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]",
+			className: "inline-flex items-center gap-2 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx(PulseStatusDot, {
 					active: true,
@@ -9065,14 +9092,14 @@ var BotConnectionStateBadge = ({ state, isMock, language = "id", sessionExists, 
 			]
 		});
 		case "LOGGED_OUT": return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]",
+			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]",
 			children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 				className: "h-3.5 w-3.5 shrink-0",
 				"aria-hidden": "true"
 			}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: language === "id" ? "Belum terhubung (Sesi keluar)" : "Not connected (Logged out)" })]
 		});
 		case "ERROR": return /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185]",
+			className: "inline-flex items-center gap-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185]",
 			children: [
 				/* @__PURE__ */ import_jsx_runtime.jsx(PulseStatusDot, { tone: "error" }),
 				/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, {
@@ -9233,6 +9260,7 @@ var AppMark = ({ size = 32, glow = false, pulseActive = false, pulseTone = "warn
 function MaterialYouPalettePicker({ value, language, onChange }) {
 	const [open, setOpen] = import_react.useState(false);
 	const rootRef = import_react.useRef(null);
+	const triggerRef = import_react.useRef(null);
 	const panelId = import_react.useId();
 	const isId = language === "id";
 	const activeSeed = MATERIAL_YOU_SEEDS.find((seed) => seed.id === value) ?? MATERIAL_YOU_SEEDS[0];
@@ -9242,12 +9270,17 @@ function MaterialYouPalettePicker({ value, language, onChange }) {
 			if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false);
 		};
 		const handleKeyDown = (event) => {
-			if (event.key === "Escape") setOpen(false);
+			if (event.key === "Escape") {
+				event.stopPropagation();
+				setOpen(false);
+				triggerRef.current?.focus();
+			}
 		};
-		window.addEventListener("mousedown", handlePointerDown);
+		const pointerEventName = typeof window !== "undefined" && "PointerEvent" in window ? "pointerdown" : "mousedown";
+		window.addEventListener(pointerEventName, handlePointerDown);
 		window.addEventListener("keydown", handleKeyDown);
 		return () => {
-			window.removeEventListener("mousedown", handlePointerDown);
+			window.removeEventListener(pointerEventName, handlePointerDown);
 			window.removeEventListener("keydown", handleKeyDown);
 		};
 	}, [open]);
@@ -9255,6 +9288,7 @@ function MaterialYouPalettePicker({ value, language, onChange }) {
 		ref: rootRef,
 		className: "relative shrink-0",
 		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+			ref: triggerRef,
 			type: "button",
 			onClick: () => setOpen((prev) => !prev),
 			"aria-label": isId ? "Pilih palet warna Material You" : "Choose Material You palette",
@@ -9295,6 +9329,7 @@ function MaterialYouPalettePicker({ value, language, onChange }) {
 						onClick: () => {
 							onChange(seed.id);
 							setOpen(false);
+							triggerRef.current?.focus();
 						},
 						className: `flex w-full items-center gap-3 rounded-full px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${active ? "m3-active-pill font-semibold" : "text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)] border border-transparent"}`,
 						children: [
@@ -9371,7 +9406,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 						type: "button",
 						onClick: onClose,
 						"aria-label": isId ? "Tutup kontrol cepat" : "Close quick controls",
-						className: "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]",
+						className: "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75",
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(X, {
 							className: "h-4 w-4",
 							"aria-hidden": "true"
@@ -9389,7 +9424,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 							type: "button",
 							"aria-pressed": themeMode === "light",
 							onClick: () => onChangeThemeMode("light"),
-							className: `inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors ${themeMode === "light" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm" : "text-[var(--md-on-surface-variant)]"}`,
+							className: `inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${themeMode === "light" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm" : "text-[var(--md-on-surface-variant)]"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sun, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -9398,7 +9433,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 							type: "button",
 							"aria-pressed": themeMode === "dark",
 							onClick: () => onChangeThemeMode("dark"),
-							className: `inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors ${themeMode === "dark" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm" : "text-[var(--md-on-surface-variant)]"}`,
+							className: `inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${themeMode === "dark" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm" : "text-[var(--md-on-surface-variant)]"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Moon, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -9419,7 +9454,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 								type: "button",
 								"aria-pressed": active,
 								onClick: () => onChangeSeed(seed.id),
-								className: `inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs transition-colors ${active ? "m3-active-pill font-semibold" : "border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/80 text-[var(--md-on-surface-variant)]"}`,
+								className: `inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${active ? "m3-active-pill font-semibold" : "border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/80 text-[var(--md-on-surface-variant)]"}`,
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "relative flex h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 dark:ring-white/25",
@@ -9456,13 +9491,15 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 							className: "grid grid-cols-2 gap-1 rounded-full bg-black/[0.06] dark:bg-black/25 p-0.5 text-xs",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
+								"aria-pressed": experienceMode === "BEGINNER",
 								onClick: () => onChangeMode("BEGINNER"),
-								className: `min-h-[34px] rounded-full font-semibold transition-colors ${experienceMode === "BEGINNER" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
+								className: `min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${experienceMode === "BEGINNER" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
 								children: isId ? "Pemula" : "Guided"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
+								"aria-pressed": experienceMode === "ADVANCED",
 								onClick: () => onChangeMode("ADVANCED"),
-								className: `min-h-[34px] rounded-full font-semibold transition-colors ${experienceMode === "ADVANCED" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
+								className: `min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${experienceMode === "ADVANCED" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
 								children: isId ? "Teknis" : "Tech"
 							})]
 						})]
@@ -9478,13 +9515,15 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 							className: "grid grid-cols-2 gap-1 rounded-full bg-black/[0.06] dark:bg-black/25 p-0.5 text-xs",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
+								"aria-pressed": language === "id",
 								onClick: () => onChangeLanguage("id"),
-								className: `min-h-[34px] rounded-full font-semibold transition-colors ${language === "id" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
+								className: `min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${language === "id" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
 								children: "ID"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
+								"aria-pressed": language === "en",
 								onClick: () => onChangeLanguage("en"),
-								className: `min-h-[34px] rounded-full font-semibold transition-colors ${language === "en" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
+								className: `min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${language === "en" ? "bg-[var(--md-primary)] text-[var(--md-on-primary)]" : "text-[var(--md-on-surface-variant)]"}`,
 								children: "EN"
 							})]
 						})]
@@ -9540,7 +9579,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 							onClick: () => runAndClose(onOpenBackgroundGuard),
 							className: "flex min-h-[54px] items-center gap-3 rounded-[20px] bg-[var(--md-surface-container-low)]/85 px-3.5 py-3 text-left transition-colors hover:bg-[var(--md-surface-container-high)]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: `flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${backgroundGuardReady ? "bg-[#10B981]/15 text-[#047857] dark:text-[#34D399]" : "bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]"}`,
+								className: `flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${backgroundGuardReady ? "bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]" : "bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]"}`,
 								children: /* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
 									className: "h-4 w-4",
 									"aria-hidden": "true"
@@ -9551,7 +9590,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 									className: "block truncate text-xs font-semibold text-[var(--md-on-surface)]",
 									children: backgroundGuardLabel
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: `block truncate text-[11px] font-medium ${backgroundGuardReady ? "text-[#047857] dark:text-[#34D399]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+									className: `block truncate text-[11px] font-medium ${backgroundGuardReady ? "text-[#065F46] dark:text-[#34D399]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 									children: backgroundGuardReady ? isId ? "Siap" : "Ready" : isId ? "Perlu dicek" : "Needs setup"
 								})]
 							})]
@@ -9559,9 +9598,9 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => runAndClose(onCheckUpdate),
-							className: "flex min-h-[54px] items-center gap-3 rounded-[20px] bg-[var(--md-surface-container-low)]/85 px-3.5 py-3 text-left transition-colors hover:bg-[var(--md-surface-container-high)]",
+							className: "flex min-h-[54px] items-center gap-3 rounded-[20px] bg-[var(--md-surface-container-low)]/85 px-3.5 py-3 text-left transition-colors hover:bg-[var(--md-surface-container-high)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: `relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${hasUpdate ? "bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]" : "bg-[var(--md-secondary-container)] text-[var(--md-primary)]"}`,
+								className: `relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${hasUpdate ? "bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]" : "bg-[var(--md-secondary-container)] text-[var(--md-primary)]"}`,
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, {
 									className: `h-4 w-4 ${checkingUpdate ? "animate-pulse" : ""}`,
 									"aria-hidden": "true"
@@ -9575,7 +9614,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 									className: "block truncate text-xs font-semibold text-[var(--md-on-surface)]",
 									children: isId ? "Cek Update" : "Updates"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: `block truncate text-[11px] ${hasUpdate ? "text-[#B45309] dark:text-[#FBBF24] font-medium" : "text-[var(--md-on-surface-muted)]"}`,
+									className: `block truncate text-[11px] ${hasUpdate ? "text-[#92400E] dark:text-[#FBBF24] font-medium" : "text-[var(--md-on-surface-muted)]"}`,
 									children: hasUpdate && latestVersion ? `v${latestVersion}` : isId ? "Versi rilis" : "Check release"
 								})]
 							})]
@@ -9646,7 +9685,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 						canLockOwner && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => runAndClose(onLockOwner),
-							className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F59E0B]/15 px-3.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24]",
+							className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F59E0B]/15 px-3.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -9655,7 +9694,7 @@ function MobileQuickActionsSheet({ open, onClose, language, experienceMode, them
 						authUsername && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => runAndClose(onLogout),
-							className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F43F5E]/15 px-3.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185]",
+							className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F43F5E]/15 px-3.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -10361,7 +10400,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 						const isTransitional = lcState === "STARTING" || lcState === "RESTARTING";
 						const diag = reliabilitySnap?.lastError;
 						return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: `rounded-xl border p-4 text-xs space-y-2.5 ${lcState === "ERROR" || lcState === "UNAVAILABLE" ? "border-[#FB7185]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[#FBBF24]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]"}`,
+							className: `rounded-xl border p-4 text-xs space-y-2.5 ${lcState === "ERROR" || lcState === "UNAVAILABLE" ? "border-[#FB7185]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[#FBBF24]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]"}`,
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center justify-between gap-2",
@@ -10417,7 +10456,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-4 space-y-1.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-2",
+									className: "font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Wifi, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Token Local Web Dashboard Diperlukan / Kedaluwarsa" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -10445,7 +10484,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 								})]
 							}),
 							errorMsg && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]",
+								className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]",
 								children: errorMsg
 							}),
 							lanGateMode === "token" ? /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
@@ -10538,7 +10577,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 								})]
 							}),
 							errorMsg && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]",
+								className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]",
 								children: errorMsg
 							}),
 							infoMsg && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -10670,7 +10709,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 							keystoreFailed && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "rounded-xl border border-[#F43F5E]/55 bg-[#F43F5E]/12 p-3.5 text-xs space-y-1.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-2",
+									className: "font-semibold text-[#9F1239] dark:text-[#FB7185] flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Android Keystore Tidak Tersedia / Gagal", ownerSecurity?.keystoreErrorCode && ownerSecurity.keystoreErrorCode !== "NONE" ? ` (${ownerSecurity.keystoreErrorCode})` : ""] })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -10680,7 +10719,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 							keystoreLocalFileWarning && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-2",
+									className: "font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Mode Kunci File Lokal (Non-Keystore)" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -10719,7 +10758,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 							ownerSecurity?.unlocked && authStatus?.authEnforced && !authStatus?.user && hasExistingAccount && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+									className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 									children: "PIN Owner Terverifikasi — Sesi Akun Diperlukan"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 									className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -10734,7 +10773,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 							lockFileUnreadable && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "rounded-xl border border-[#F43F5E]/45 bg-[#F43F5E]/10 p-3.5 text-xs space-y-1.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-2",
+									className: "font-semibold text-[#9F1239] dark:text-[#FB7185] flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "File PIN Terenkripsi Tidak Dapat Dibuka (Data Tetap Disimpan)" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 									className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -10771,7 +10810,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 								]
 							}),
 							errorMsg && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]",
+								className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]",
 								children: errorMsg
 							}),
 							infoMsg && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -10784,7 +10823,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 									className: "rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-4 space-y-2.5",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+											className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 											children: "Belum Ada Akun atau PIN Owner"
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -11147,7 +11186,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[var(--md-on-surface-variant)] leading-relaxed space-y-1",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+										className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 										children: "Reset Kata Sandi Offline / Lokal (Tanpa Email Server)"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 										"CUYARA Core berjalan mandiri 100% lokal di HP Anda tanpa server email eksternal. Reset kata sandi hanya dapat dilakukan dari HP host (",
@@ -11190,7 +11229,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 								}) : !hasLocalPin ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "rounded-xl border border-[#F43F5E]/35 bg-[#F43F5E]/10 p-4 space-y-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "font-semibold text-[#BE123C] dark:text-[#FB7185]",
+										className: "font-semibold text-[#9F1239] dark:text-[#FB7185]",
 										children: "Metode Pemulihan Lokal Belum Aktif"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -11362,7 +11401,7 @@ var AuthGate = ({ authStatus, ownerSecurity, lanTokenError, remoteTokenError, ch
 										className: "rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[var(--md-on-surface-variant)] leading-relaxed space-y-1.5",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+												className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 												children: "Cara Pemulihan Resmi (Offline / Host)"
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
@@ -11678,7 +11717,7 @@ var AdminUsersModal = ({ open, onClose }) => {
 					children: msg
 				}),
 				err && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]",
+					className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]",
 					children: err
 				}),
 				policy && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -11696,7 +11735,7 @@ var AdminUsersModal = ({ open, onClose }) => {
 						type: "button",
 						disabled: busy,
 						onClick: () => void handleToggleSelfReg(),
-						className: `rounded-lg border px-3 py-1.5 font-semibold ${policy.allowSelfRegistration ? "border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]"}`,
+						className: `rounded-lg border px-3 py-1.5 font-semibold ${policy.allowSelfRegistration ? "border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]"}`,
 						children: policy.allowSelfRegistration ? "Tutup Pendaftaran Mandiri" : "Izinkan Daftar Mandiri"
 					})]
 				}),
@@ -11783,7 +11822,7 @@ var AdminUsersModal = ({ open, onClose }) => {
 											children: u.role
 										}),
 										u.disabled && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "rounded border border-[#F43F5E]/45 bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+											className: "rounded border border-[#F43F5E]/45 bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 											children: "NONAKTIF"
 										})
 									]
@@ -11813,7 +11852,7 @@ var AdminUsersModal = ({ open, onClose }) => {
 										type: "button",
 										disabled: busy,
 										onClick: () => void handleToggleDisabled(u),
-										className: `inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium ${u.disabled ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+										className: `inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium ${u.disabled ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 										children: u.disabled ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Aktifkan" })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Ban, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Nonaktifkan" })] })
 									}),
 									u.id === "admin" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
@@ -11873,7 +11912,7 @@ var ConfirmActionModal = ({ open, title, description, confirmLabel = "Ya, Hapus"
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-start gap-3",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: `mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${isPrimary ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+						className: `mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${isPrimary ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 						children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 							className: "h-4 w-4",
 							"aria-hidden": "true"
@@ -12046,7 +12085,7 @@ var OnboardingGuideModal = ({ open, language, onClose, onJumpToSection }) => {
 					})
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: "flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-black/[0.07] dark:border-white/[0.08] bg-[var(--md-surface-container-low)]/85 px-4 py-3 sm:px-6 text-xs text-[#B45309] dark:text-[#FBBF24]",
+					className: "flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-black/[0.07] dark:border-white/[0.08] bg-[var(--md-surface-container-low)]/85 px-4 py-3 sm:px-6 text-xs text-[#92400E] dark:text-[#FBBF24]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start sm:items-center gap-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 shrink-0 mt-0.5 sm:mt-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -12114,7 +12153,7 @@ var OwnerReauthModal = ({ open, reason, onClose, onVerified }) => {
 					children: reason || "Pengaturan sensitif (hapus sesi/bot, API key AI, pembayaran, plugin custom, backup, PIN Owner, atau kontrol #DASBOR LAN) memerlukan verifikasi ulang PIN Owner."
 				}),
 				errorMsg && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]",
+					className: "rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]",
 					children: errorMsg
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsxs("form", {
@@ -12207,7 +12246,7 @@ function CoreActionButton({ variant = "secondary", size = "md", loading = false,
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 		type,
 		disabled: disabled || loading,
-		className: `cuyara-btn-interactive inline-flex items-center justify-center rounded-full border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/70 disabled:opacity-45 ${variant === "primary" ? "border-transparent bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold hover:brightness-105" : variant === "telemetry" ? "border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] font-medium hover:brightness-110" : variant === "danger" ? "border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185] font-medium hover:bg-[#F43F5E]/25" : variant === "ghost" ? "border-transparent bg-transparent text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)]" : "border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/85 text-[var(--md-on-surface)] font-medium hover:border-[var(--md-outline)] hover:bg-[var(--md-surface-container-highest)]"} ${size === "sm" ? "min-h-[36px] px-3.5 py-1.5 text-xs gap-1.5" : "min-h-[40px] px-5 py-2 text-xs sm:text-sm gap-2"} ${className}`,
+		className: `cuyara-btn-interactive inline-flex items-center justify-center rounded-full border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/70 disabled:opacity-45 ${variant === "primary" ? "border-transparent bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold hover:brightness-105" : variant === "telemetry" ? "border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] font-medium hover:brightness-110" : variant === "danger" ? "border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185] font-medium hover:bg-[#F43F5E]/25" : variant === "ghost" ? "border-transparent bg-transparent text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)]" : "border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/85 text-[var(--md-on-surface)] font-medium hover:border-[var(--md-outline)] hover:bg-[var(--md-surface-container-highest)]"} ${size === "sm" ? "min-h-[36px] px-3.5 py-1.5 text-xs gap-1.5" : "min-h-[40px] px-5 py-2 text-xs sm:text-sm gap-2"} ${className}`,
 		...rest,
 		children: [loading ? /* @__PURE__ */ import_jsx_runtime.jsx(RefreshCw, { className: "h-3.5 w-3.5 animate-spin shrink-0" }) : icon, /* @__PURE__ */ import_jsx_runtime.jsx("span", { children })]
 	});
@@ -12614,12 +12653,12 @@ var TechnicalDrawer = ({ open, initialTab = "runtime", language = "id", experien
 													]
 												}),
 												plugin.lastError ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-													className: "mt-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+													className: "mt-1 text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 													children: plugin.lastError
 												}) : null
 											]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: `font-mono text-[11px] shrink-0 ${plugin.lastError ? "text-[#BE123C] dark:text-[#FB7185]" : plugin.enabled ? "text-[var(--md-primary)]" : "text-[var(--md-on-surface-muted)]"}`,
+											className: `font-mono text-[11px] shrink-0 ${plugin.lastError ? "text-[#9F1239] dark:text-[#FB7185]" : plugin.enabled ? "text-[var(--md-primary)]" : "text-[var(--md-on-surface-muted)]"}`,
 											children: plugin.lastError ? "ERROR" : plugin.enabled ? "ENABLED" : "DISABLED"
 										})]
 									}, plugin.id))
@@ -12709,7 +12748,7 @@ var TechnicalDrawer = ({ open, initialTab = "runtime", language = "id", experien
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex items-center justify-between gap-2 font-mono text-[11px]",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: d.lifecycleState === "READY" ? "text-[#34D399]" : "text-[#FB7185]",
+													className: d.lifecycleState === "READY" ? "text-[#065F46] dark:text-[#34D399]" : "text-[#9F1239] dark:text-[#FB7185]",
 													children: [
 														d.domain,
 														" ",
@@ -13667,10 +13706,10 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 					className: `flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs ${info.connectionState === "NETWORK_OFFLINE" || info.connectionState === "RECONNECTING" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10" : "border-[#F59E0B]/45 bg-[#F59E0B]/10"}`,
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start gap-2.5 min-w-0",
-						children: [info.connectionState === "NETWORK_OFFLINE" ? /* @__PURE__ */ import_jsx_runtime.jsx(WifiOff, { className: "h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24] mt-0.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: `h-4 w-4 shrink-0 mt-0.5 ${info.connectionState === "RECONNECTING" ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]"}` }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						children: [info.connectionState === "NETWORK_OFFLINE" ? /* @__PURE__ */ import_jsx_runtime.jsx(WifiOff, { className: "h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24] mt-0.5" }) : /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: `h-4 w-4 shrink-0 mt-0.5 ${info.connectionState === "RECONNECTING" ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]"}` }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "min-w-0",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: `font-semibold ${info.connectionState === "RECONNECTING" ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+								className: `font-semibold ${info.connectionState === "RECONNECTING" ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 								children: info.connectionState === "NETWORK_OFFLINE" ? isId ? "Internet terputus — sesi auth tersimpan aman" : "Internet offline — auth session preserved" : info.connectionState === "RECONNECTING" ? isId ? "Koneksi WhatsApp sedang menyambung ulang otomatis" : "WhatsApp auto-reconnecting" : isId ? "Koneksi WhatsApp terputus" : `WhatsApp connection ${info.connectionState.toLowerCase()}`
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-[var(--md-on-surface)]",
@@ -13696,10 +13735,10 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 					className: "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-4 py-3 text-xs",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start gap-2.5 min-w-0",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0 text-[#BE123C] dark:text-[#FB7185] mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0 text-[#9F1239] dark:text-[#FB7185] mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "min-w-0",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "font-semibold text-[#BE123C] dark:text-[#FB7185]",
+								className: "font-semibold text-[#9F1239] dark:text-[#FB7185]",
 								children: [
 									erroredPlugins.length,
 									" ",
@@ -13719,7 +13758,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
 							onClick: () => onNavigate("plugins-ecosystem"),
-							className: "rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-dim)] px-3 py-1.5 font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[var(--md-surface-container-high)]",
+							className: "rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-dim)] px-3 py-1.5 font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[var(--md-surface-container-high)]",
 							children: isId ? "Buka Plugin Host" : "Open Plugin Host"
 						}), onOpenTechnicalDrawer && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							type: "button",
@@ -13795,7 +13834,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 															"aria-hidden": "true",
 															children: "·"
 														}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-															className: "font-medium text-[#B45309] dark:text-[#FBBF24]",
+															className: "font-medium text-[#92400E] dark:text-[#FBBF24]",
 															children: releaseChannel
 														})] }),
 														/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -13806,8 +13845,9 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 															className: "font-medium text-[var(--md-primary)]",
 															children: [
 																activeBotLabel,
-																" · ",
-																botOperationalLabel
+																" (",
+																botOperationalLabel,
+																")"
 															]
 														})
 													]
@@ -13833,13 +13873,13 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-start gap-3 min-w-0 flex-1",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Compass, {
-												className: `h-5 w-5 shrink-0 mt-0.5 ${guidedStep.tone === "error" ? "text-[#BE123C] dark:text-[#FB7185]" : guidedStep.tone === "warning" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+												className: `h-5 w-5 shrink-0 mt-0.5 ${guidedStep.tone === "error" ? "text-[#9F1239] dark:text-[#FB7185]" : guidedStep.tone === "warning" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 												"aria-hidden": "true"
 											}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "min-w-0 space-y-0.5",
 												children: [
 													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: `text-xs font-medium ${guidedStep.tone === "error" ? "text-[#BE123C] dark:text-[#FB7185]" : guidedStep.tone === "warning" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+														className: `text-xs font-medium ${guidedStep.tone === "error" ? "text-[#9F1239] dark:text-[#FB7185]" : guidedStep.tone === "warning" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 														children: guidedStep.stepLabel
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -13907,14 +13947,14 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 															children: isId ? "Coba lagi" : "Retry"
 														}) : null]
 													}), pluginRegistryState?.status === "ERROR" && !pluginSnapshot ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: "mt-0.5 font-semibold text-[#BE123C] dark:text-[#FB7185] truncate",
+														className: "mt-0.5 font-semibold text-[#9F1239] dark:text-[#FB7185] truncate",
 														title: pluginRegistryState.errorMessage || void 0,
 														children: isId ? "Gagal dimuat" : "Load error"
 													}) : !pluginSnapshot && !info.isMock && (pluginRegistryState?.status === "LOADING" || pluginRegistryState?.status === "IDLE") ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: "mt-0.5 font-semibold text-[#B45309] dark:text-[#FBBF24]",
+														className: "mt-0.5 font-semibold text-[#92400E] dark:text-[#FBBF24]",
 														children: isId ? "Memuat..." : "Loading..."
 													}) : /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-														className: `mt-0.5 font-semibold tabular-nums ${pluginRegistryState?.status === "ERROR" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+														className: `mt-0.5 font-semibold tabular-nums ${pluginRegistryState?.status === "ERROR" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 														title: pluginRegistryState?.status === "ERROR" ? pluginRegistryState.errorMessage || void 0 : void 0,
 														children: [
 															enabledPluginsCount,
@@ -13922,7 +13962,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 															plugins.length,
 															" on",
 															erroredPlugins.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-																className: "text-[#BE123C] dark:text-[#FB7185]",
+																className: "text-[#9F1239] dark:text-[#FB7185]",
 																children: [
 																	" · ",
 																	erroredPlugins.length,
@@ -13930,7 +13970,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 																]
 															}) : null,
 															pluginRegistryState?.status === "ERROR" ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-																className: "text-[#BE123C] dark:text-[#FB7185]",
+																className: "text-[#9F1239] dark:text-[#FB7185]",
 																children: " · stale"
 															}) : null
 														]
@@ -13975,7 +14015,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 														children: lang === "id" ? "Runtime Node.js" : "Node.js Runtime"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: `mt-0.5 text-xs font-semibold tabular-nums ${info.isMock ? "text-[#B45309] dark:text-[#FBBF24]" : backendReachable ? "text-[#047857] dark:text-[#34D399]" : hostStateUpper === "RESTARTING" || hostStateUpper === "STARTING" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[#BE123C] dark:text-[#FB7185]"}`,
+														className: `mt-0.5 text-xs font-semibold tabular-nums ${info.isMock ? "text-[#92400E] dark:text-[#FBBF24]" : backendReachable ? "text-[#065F46] dark:text-[#34D399]" : hostStateUpper === "RESTARTING" || hostStateUpper === "STARTING" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[#9F1239] dark:text-[#FB7185]"}`,
 														children: info.isMock ? "Mock Preview" : backendReachable ? `${runtimeLifecycleLabel} · ${wsConnected ? "WS Live" : "Polling"}` : runtimeLifecycleLabel
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -13998,7 +14038,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 														children: lang === "id" ? "Izin Latar" : "Background Guard"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-														className: `mt-0.5 text-xs font-semibold tabular-nums ${reliabilityStatus?.allRequiredReady ? "text-[#047857] dark:text-[#34D399]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+														className: `mt-0.5 text-xs font-semibold tabular-nums ${reliabilityStatus?.allRequiredReady ? "text-[#065F46] dark:text-[#34D399]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 														children: reliabilityStatus?.allRequiredReady ? lang === "id" ? "Siap (3/3 Wajib)" : "Ready (3/3 Required)" : lang === "id" ? "Perlu Konfigurasi" : "Setup Required"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -14017,7 +14057,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 														children: lang === "id" ? "Daya & Termal" : "Power & Thermal"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-														className: `mt-0.5 text-xs font-semibold tabular-nums ${thermalState === "CRITICAL" || thermalState === "HIGH" ? "text-[#BE123C] dark:text-[#FB7185]" : thermalState === "MODERATE" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[#047857] dark:text-[#34D399]"}`,
+														className: `mt-0.5 text-xs font-semibold tabular-nums ${thermalState === "CRITICAL" || thermalState === "HIGH" ? "text-[#9F1239] dark:text-[#FB7185]" : thermalState === "MODERATE" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[#065F46] dark:text-[#34D399]"}`,
 														children: [
 															activeBatteryMode,
 															" · ",
@@ -14037,7 +14077,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 								className: "flex flex-wrap items-center gap-2.5 pt-1",
 								children: [
 									pairingSuccessNotice && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "w-full rounded-[18px] bg-[#10B981]/12 px-4 py-2.5 text-xs text-[#047857] dark:text-[#34D399] flex items-center justify-between gap-2",
+										className: "w-full rounded-[18px] bg-[#10B981]/12 px-4 py-2.5 text-xs text-[#065F46] dark:text-[#34D399] flex items-center justify-between gap-2",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											className: "flex items-center gap-2 font-medium",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
@@ -14047,7 +14087,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 										}), onDismissPairingSuccessNotice && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: onDismissPairingSuccessNotice,
-											className: "text-[11px] font-semibold underline hover:text-[#047857] dark:hover:text-[#6EE7B7]",
+											className: "text-[11px] font-semibold underline hover:text-[#065F46] dark:hover:text-[#6EE7B7]",
 											children: lang === "id" ? "Tutup" : "Dismiss"
 										})]
 									}),
@@ -14067,7 +14107,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 										onClick: onStop,
 										className: "cuyara-btn-interactive inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--md-surface-container-high)]/90 px-5 py-2 text-xs sm:text-sm font-semibold text-[var(--md-on-surface)] hover:bg-[#F43F5E]/20 hover:text-[#9F1239] dark:hover:text-[#FB7185] disabled:opacity-45 whitespace-nowrap",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Square, {
-											className: "h-3.5 w-3.5 text-[#BE123C] dark:text-[#FB7185]",
+											className: "h-3.5 w-3.5 text-[#9F1239] dark:text-[#FB7185]",
 											"aria-hidden": "true"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: copy.controls.stop })]
 									}),
@@ -14202,7 +14242,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 												className: "font-mono text-right",
 												children: [
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: `font-semibold ${info.reconnectRecoveryStatus === "EXHAUSTED" ? "text-[#BE123C] dark:text-[#FB7185]" : info.reconnectRecoveryStatus === "WAITING_NETWORK" ? "text-[var(--md-primary)]" : info.reconnectRecoveryStatus === "RECONNECTING" ? "text-[#B45309] dark:text-[#FBBF24]" : info.reconnectRecoveryStatus === "RECOVERED" ? "text-[var(--md-primary)]" : "text-[var(--md-on-surface)]"}`,
+														className: `font-semibold ${info.reconnectRecoveryStatus === "EXHAUSTED" ? "text-[#9F1239] dark:text-[#FB7185]" : info.reconnectRecoveryStatus === "WAITING_NETWORK" ? "text-[var(--md-primary)]" : info.reconnectRecoveryStatus === "RECONNECTING" ? "text-[#92400E] dark:text-[#FBBF24]" : info.reconnectRecoveryStatus === "RECOVERED" ? "text-[var(--md-primary)]" : "text-[var(--md-on-surface)]"}`,
 														children: info.reconnectRecoveryStatus ?? "IDLE"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
@@ -14236,7 +14276,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 													info.latencySummary.maxLatencyMs,
 													"ms",
 													info.latencySummary.slowHandlersCount > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-														className: "text-[#B45309] dark:text-[#FBBF24]",
+														className: "text-[#92400E] dark:text-[#FBBF24]",
 														children: [
 															" ",
 															"· slow ",
@@ -14273,7 +14313,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 													" ·",
 													" ",
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: info.privacySummary?.markOnlineOnConnect ?? config.privacySettings?.markOnlineOnConnect ?? false ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]",
+														className: info.privacySummary?.markOnlineOnConnect ?? config.privacySettings?.markOnlineOnConnect ?? false ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]",
 														children: info.privacySummary?.markOnlineOnConnect ?? config.privacySettings?.markOnlineOnConnect ?? false ? "Online: ON" : "Online: OFF"
 													}),
 													" · ",
@@ -14286,14 +14326,14 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 											children: [info.lastError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-2",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("dt", {
-													className: "text-[#BE123C] dark:text-[#FB7185] font-semibold",
+													className: "text-[#9F1239] dark:text-[#FB7185] font-semibold",
 													children: lang === "id" ? "Peringatan / Error Terakhir" : "Latest Warning / Error"
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("dd", {
-													className: "mt-0.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185] break-words",
+													className: "mt-0.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185] break-words",
 													children: info.lastError
 												})]
 											}), powerThermal?.thermalThrottled && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-												className: "flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+												className: "flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Thermometer, {
 													className: "h-3.5 w-3.5 shrink-0",
 													"aria-hidden": "true"
@@ -14314,7 +14354,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 												children: /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 													type: "button",
 													onClick: onOpenBackgroundSetup,
-													className: `font-mono font-semibold underline decoration-dotted underline-offset-4 ${reliabilityStatus.allRequiredReady ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+													className: `font-mono font-semibold underline decoration-dotted underline-offset-4 ${reliabilityStatus.allRequiredReady ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 													children: reliabilityStatus.allRequiredReady ? lang === "id" ? "Siap (3/3 Wajib)" : "Ready (3/3 Required)" : lang === "id" ? "Perlu Konfigurasi" : "Setup Required"
 												})
 											})]
@@ -14426,7 +14466,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 										className: "text-xs font-medium text-[var(--md-on-surface-variant)]",
 										children: "Proteksi & Plugin Bot"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx(PhoneOff, {
-										className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]",
+										className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]",
 										"aria-hidden": "true"
 									})]
 								}),
@@ -14653,8 +14693,8 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 					];
 					const toneClass = (tone) => {
 						if (tone === "emerald") return "text-[var(--md-primary)]";
-						if (tone === "amber") return "text-[#B45309] dark:text-[#FBBF24]";
-						if (tone === "rose") return "text-[#BE123C] dark:text-[#FB7185]";
+						if (tone === "amber") return "text-[#92400E] dark:text-[#FBBF24]";
+						if (tone === "rose") return "text-[#9F1239] dark:text-[#FB7185]";
 						if (tone === "cyan") return "text-[var(--md-primary)]";
 						return "text-[var(--md-on-surface)]";
 					};
@@ -14727,7 +14767,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 										" white ·",
 										" ",
 										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-[#B45309] dark:text-[#FBBF24]",
+											className: "text-[#92400E] dark:text-[#FBBF24]",
 											children: [(config?.priorityNumbers ?? []).length, " prioritas"]
 										})
 									]
@@ -14755,7 +14795,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 									className: "text-[var(--md-on-surface)]",
 									children: "Mode Akses (#self / #public)"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: `font-mono font-semibold ${(config.accessMode ?? "SELF") === "SELF" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+									className: `font-mono font-semibold ${(config.accessMode ?? "SELF") === "SELF" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 									children: config.accessMode ?? "SELF"
 								})]
 							})
@@ -14790,7 +14830,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 						className: "divide-y divide-black/[0.08] dark:divide-white/[0.08]",
 						children: recentLogs.map((entry) => {
 							const SeverityIcon = entry.severity === "ERROR" ? CircleX : entry.severity === "WARN" ? TriangleAlert : entry.severity === "SUCCESS" ? CircleCheck : Info;
-							const iconColor = entry.severity === "ERROR" ? "text-[#BE123C] dark:text-[#FB7185]" : entry.severity === "WARN" ? "text-[#B45309] dark:text-[#FBBF24]" : entry.severity === "SUCCESS" ? "text-[#34D399]" : "text-[var(--md-primary)]";
+							const iconColor = entry.severity === "ERROR" ? "text-[#9F1239] dark:text-[#FB7185]" : entry.severity === "WARN" ? "text-[#92400E] dark:text-[#FBBF24]" : entry.severity === "SUCCESS" ? "text-[#065F46] dark:text-[#34D399]" : "text-[var(--md-primary)]";
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-start gap-3 py-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(SeverityIcon, {
@@ -14878,7 +14918,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 									className: "text-[11px] uppercase text-[var(--md-on-surface-variant)]",
 									children: "WhatsApp Aktif"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: `mt-1 font-mono text-sm font-bold tabular-nums ${opsSummary && opsSummary.waConnectedCount > 0 ? "text-[#047857] dark:text-[#34D399]" : "text-[var(--md-on-surface)]"}`,
+									className: `mt-1 font-mono text-sm font-bold tabular-nums ${opsSummary && opsSummary.waConnectedCount > 0 ? "text-[#065F46] dark:text-[#34D399]" : "text-[var(--md-on-surface)]"}`,
 									children: opsSummary ? `${opsSummary.waConnectedCount} / ${opsSummary.waTotalCount}` : "—"
 								})]
 							}),
@@ -14888,7 +14928,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 									className: "text-[11px] uppercase text-[var(--md-on-surface-variant)]",
 									children: "Tunnel Remote"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: `mt-1 font-mono text-sm font-bold ${opsSummary?.remoteTunnelState === "CONNECTED" ? "text-[#34D399]" : opsSummary?.remoteTunnelState === "ERROR" ? "text-[#BE123C] dark:text-[#FB7185]" : opsSummary?.remoteMode === "DISABLED" ? "text-[var(--md-on-surface-variant)]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+									className: `mt-1 font-mono text-sm font-bold ${opsSummary?.remoteTunnelState === "CONNECTED" ? "text-[#065F46] dark:text-[#34D399]" : opsSummary?.remoteTunnelState === "ERROR" ? "text-[#9F1239] dark:text-[#FB7185]" : opsSummary?.remoteMode === "DISABLED" ? "text-[var(--md-on-surface-variant)]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 									children: opsSummary ? opsSummary.remoteTunnelState : "—"
 								})]
 							}),
@@ -14928,7 +14968,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 									className: "text-[11px] uppercase text-[var(--md-on-surface-variant)]",
 									children: "Skor Kesehatan"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: `mt-1 font-mono text-sm font-bold tabular-nums ${opsSummary?.healthGrade === "OPTIMAL" ? "text-[var(--md-primary)]" : opsSummary?.healthGrade === "CRITICAL" ? "text-[#BE123C] dark:text-[#FB7185]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+									className: `mt-1 font-mono text-sm font-bold tabular-nums ${opsSummary?.healthGrade === "OPTIMAL" ? "text-[var(--md-primary)]" : opsSummary?.healthGrade === "CRITICAL" ? "text-[#9F1239] dark:text-[#FB7185]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 									children: opsSummary ? `${opsSummary.healthScore} (${opsSummary.healthGrade})` : "—"
 								})]
 							})
@@ -14958,9 +14998,9 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 					children: (() => {
 						const badgeStyle = (badge) => {
 							if (badge === "Available") return "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]";
-							if (badge === "Needs Configuration") return "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]";
+							if (badge === "Needs Configuration") return "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]";
 							if (badge === "Disabled") return "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]";
-							return "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]";
+							return "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]";
 						};
 						const fwd = readinessData.forwarder;
 						const fwdActiveDest = (Array.isArray(fwd?.destinations) ? fwd.destinations : []).filter((d) => d.enabled).length;
@@ -15069,7 +15109,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 						onOpenBackgroundSetup && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: onOpenBackgroundSetup,
-							className: `inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${reliabilityStatus?.allRequiredReady ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)] hover:border-[var(--md-primary)]" : "border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25"}`,
+							className: `inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${reliabilityStatus?.allRequiredReady ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)] hover:border-[var(--md-primary)]" : "border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -15078,7 +15118,7 @@ var BotDashboardView = ({ info, infoHydrated = true, config, logs, busy, backend
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => onNavigate("github"),
-							className: `inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${releaseStatus?.hasUpdate ? "border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60"}`,
+							className: `inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${releaseStatus?.hasUpdate ? "border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -15151,7 +15191,7 @@ var ErrorBoundary = class extends import_react.Component {
 			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "flex items-start gap-3",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-					className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]",
+					className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]",
 					children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 						className: "h-5 w-5",
 						"aria-hidden": "true"
@@ -15222,7 +15262,7 @@ function RouteSuspenseGuard({ language, timeoutMs = 8e3, onRetry, onBackToDashbo
 		className: "flex min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#F59E0B]/35 bg-[var(--md-surface-container)]/92 p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.65)]",
 		children: [
 			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "flex h-11 w-11 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]",
+				className: "flex h-11 w-11 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]",
 				children: /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 					className: "h-5 w-5",
 					"aria-hidden": "true"
@@ -15442,12 +15482,12 @@ var WelcomePopupModal = ({ open, config, hasAppUpdate = false, latestAppVersion 
 						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-2.5 text-[var(--md-on-surface)]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
-								className: "h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]",
+								className: "h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24]",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 								"Versi terbaru ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-									className: "text-[#B45309] dark:text-[#FBBF24]",
+									className: "text-[#92400E] dark:text-[#FBBF24]",
 									children: latestAppVersion
 								}),
 								" ",
@@ -15640,7 +15680,7 @@ var UpdateAvailableModal = ({ open, language, releaseStatus, onRemindLater, onCl
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "min-w-0",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "inline-flex items-center gap-1 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]",
+								className: "inline-flex items-center gap-1 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#92400E] dark:text-[#FBBF24]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, {
 									className: "h-3 w-3",
 									"aria-hidden": "true"
@@ -15686,7 +15726,7 @@ var UpdateAvailableModal = ({ open, language, releaseStatus, onRemindLater, onCl
 						className: "border-l border-black/[0.08] dark:border-white/[0.08] pl-3",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+								className: "text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 								children: isId ? "Versi Terbaru" : "Latest Version"
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -15746,7 +15786,7 @@ var UpdateAvailableModal = ({ open, language, releaseStatus, onRemindLater, onCl
 									className: "font-semibold text-[var(--md-on-surface)]",
 									children: progress.state === "VERIFYING" ? isId ? "Memverifikasi integritas & sertifikat APK…" : "Verifying APK integrity & signature…" : isId ? "Mengunduh APK pembaruan…" : "Downloading update APK…"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono text-[#B45309] dark:text-[#FBBF24]",
+									className: "font-mono text-[#92400E] dark:text-[#FBBF24]",
 									children: progress.progressPercent >= 0 ? `${progress.progressPercent}%` : "…"
 								})]
 							}),
@@ -15780,7 +15820,7 @@ var UpdateAvailableModal = ({ open, language, releaseStatus, onRemindLater, onCl
 							})] })]
 						}),
 						needsInstallPerm && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "space-y-2 text-[#B45309] dark:text-[#FBBF24]",
+							className: "space-y-2 text-[#92400E] dark:text-[#FBBF24]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-start gap-2",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
@@ -15792,7 +15832,7 @@ var UpdateAvailableModal = ({ open, language, releaseStatus, onRemindLater, onCl
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: handleOpenUnknownSources,
-									className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25",
+									className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Settings, {
 										className: "h-3.5 w-3.5",
 										"aria-hidden": "true"
@@ -15806,7 +15846,7 @@ var UpdateAvailableModal = ({ open, language, releaseStatus, onRemindLater, onCl
 							})]
 						}),
 						hasError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-start gap-2 text-[#BE123C] dark:text-[#FB7185]",
+							className: "flex items-start gap-2 text-[#9F1239] dark:text-[#FB7185]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 								className: "mt-0.5 h-4 w-4 shrink-0",
 								"aria-hidden": "true"
@@ -15819,7 +15859,7 @@ var UpdateAvailableModal = ({ open, language, releaseStatus, onRemindLater, onCl
 					children: [isDownloading ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						onClick: handleCancelDownload,
-						className: "inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#F43F5E]/50 bg-[#F43F5E]/10 px-4 py-2 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/20",
+						className: "inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#F43F5E]/50 bg-[#F43F5E]/10 px-4 py-2 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/20",
 						children: isId ? "Batalkan Unduhan" : "Cancel Download"
 					}) : /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
@@ -15899,15 +15939,15 @@ var PREVIEW_OEM_PROFILES = [
 function getCheckBadgeMeta(state, isId) {
 	if (state === "ACTIVE") return {
 		label: isId ? "Aktif" : "Active",
-		className: "text-[#047857] dark:text-[#34D399]"
+		className: "text-[#065F46] dark:text-[#34D399]"
 	};
 	if (state === "INACTIVE") return {
 		label: isId ? "Belum aktif" : "Inactive",
-		className: "text-[#BE123C] dark:text-[#FB7185]"
+		className: "text-[#9F1239] dark:text-[#FB7185]"
 	};
 	return {
 		label: isId ? "Perlu dicek" : "Cannot verify",
-		className: "text-[#B45309] dark:text-[#FBBF24]"
+		className: "text-[#92400E] dark:text-[#FBBF24]"
 	};
 }
 function getOemBatteryButtonLabel(status, isId) {
@@ -16090,7 +16130,7 @@ var BackgroundSetupModal = ({ open, language, status, adapter, onClosePreviewOrC
 							})
 						}) : /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							title: isId ? "Lengkapi 3 izin wajib terlebih dahulu" : "Complete required steps first",
-							className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]",
+							className: "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]",
 							children: /* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
 								className: "h-4 w-4",
 								"aria-hidden": "true"
@@ -16125,7 +16165,7 @@ var BackgroundSetupModal = ({ open, language, status, adapter, onClosePreviewOrC
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Periksa ulang" : "Refresh" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: `text-xs font-semibold tabular-nums ${status.allRequiredReady ? "text-[#047857] dark:text-[#34D399]" : "text-[var(--md-on-surface-variant)]"}`,
+									className: `text-xs font-semibold tabular-nums ${status.allRequiredReady ? "text-[#065F46] dark:text-[#34D399]" : "text-[var(--md-on-surface-variant)]"}`,
 									children: [progressPercent, "%"]
 								})]
 							})]
@@ -16218,7 +16258,7 @@ var BackgroundSetupModal = ({ open, language, status, adapter, onClosePreviewOrC
 						}),
 						actionNotice && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							role: "status",
-							className: `flex items-start gap-2.5 rounded-2xl p-3.5 text-xs ${actionNotice.tone === "warning" ? "bg-[#F59E0B]/12 text-amber-800 dark:text-[#FDE68A]" : actionNotice.tone === "success" ? "bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]" : "bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]"}`,
+							className: `flex items-start gap-2.5 rounded-2xl p-3.5 text-xs ${actionNotice.tone === "warning" ? "bg-[#F59E0B]/12 text-amber-800 dark:text-[#FDE68A]" : actionNotice.tone === "success" ? "bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]" : "bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Info, {
 								className: "mt-0.5 h-4 w-4 shrink-0",
 								"aria-hidden": "true"
@@ -16256,7 +16296,7 @@ var BackgroundSetupModal = ({ open, language, status, adapter, onClosePreviewOrC
 														children: isId ? "1. Jalankan Otomatis / Mulai Otomatis (Autostart)" : "1. Enable Autostart / Background Launch"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185]",
+														className: "text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185]",
 														children: isId ? "Wajib" : "Required"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -16333,7 +16373,7 @@ var BackgroundSetupModal = ({ open, language, status, adapter, onClosePreviewOrC
 														children: isId ? "2. Izin Seluruh Notifikasi" : "2. Allow All Notifications"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185]",
+														className: "text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185]",
 														children: isId ? "Wajib" : "Required"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -16391,7 +16431,7 @@ var BackgroundSetupModal = ({ open, language, status, adapter, onClosePreviewOrC
 														children: isId ? "3. Matikan Penghematan Baterai (Tidak Dibatasi)" : "3. Disable Battery Optimization (Unrestricted)"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-														className: "text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185]",
+														className: "text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185]",
 														children: isId ? "Wajib" : "Required"
 													}),
 													/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -16444,7 +16484,7 @@ var BackgroundSetupModal = ({ open, language, status, adapter, onClosePreviewOrC
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-start gap-3",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${checkStates.autoRevoke === "ACTIVE" ? "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]"}`,
+										className: `mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${checkStates.autoRevoke === "ACTIVE" ? "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]"}`,
 										children: checkStates.autoRevoke === "ACTIVE" ? /* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
 											className: "h-4 w-4",
 											"aria-hidden": "true"
@@ -16551,7 +16591,7 @@ var MandatoryLocationPermissionPage = ({ language, permissions, evaluation, veri
 							className: "flex flex-wrap items-center gap-1.5 text-xs text-[var(--md-on-surface-muted)]",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
-									className: "h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]",
+									className: "h-3.5 w-3.5 text-[#92400E] dark:text-[#FBBF24]",
 									"aria-hidden": "true"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -16563,7 +16603,7 @@ var MandatoryLocationPermissionPage = ({ language, permissions, evaluation, veri
 									children: "·"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-medium text-[#BE123C] dark:text-[#FB7185]",
+									className: "font-medium text-[#9F1239] dark:text-[#FB7185]",
 									children: badgeText.charAt(0) + badgeText.slice(1).toLowerCase()
 								})
 							]
@@ -16609,7 +16649,7 @@ var MandatoryLocationPermissionPage = ({ language, permissions, evaluation, veri
 								className: "text-[var(--md-on-surface-variant)]",
 								children: isId ? "Izin Android" : "Android Permission"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: loc.granted ? "text-[#047857] dark:text-[#34D399] font-semibold" : "text-[#BE123C] dark:text-[#FB7185] font-semibold",
+								className: loc.granted ? "text-[#065F46] dark:text-[#34D399] font-semibold" : "text-[#9F1239] dark:text-[#FB7185] font-semibold",
 								children: loc.granted ? isId ? "Diizinkan" : "Granted" : loc.state
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -16618,7 +16658,7 @@ var MandatoryLocationPermissionPage = ({ language, permissions, evaluation, veri
 								className: "text-[var(--md-on-surface-variant)]",
 								children: isId ? "Dashboard Utama" : "Main Dashboard"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "text-[#B45309] dark:text-[#FBBF24] font-semibold",
+								className: "text-[#92400E] dark:text-[#FBBF24] font-semibold",
 								children: isId ? "Terkunci" : "Locked"
 							})]
 						})]
@@ -17167,28 +17207,28 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 };
 // src/App.tsx
 var lazyNamed = createRetryableLazyComponent;
-var PairingSessionView = lazyNamed(() => __vitePreload(() => import("./PairingSessionView-8qtT0vpv.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8,9,10,11]), import.meta.url), "PairingSessionView");
-var BotFeaturesView = lazyNamed(() => __vitePreload(() => import("./BotFeaturesView-BiSbV08m.js"), __vite__mapDeps([12,1,2,13,14,4,15,16,17,11,18,6,19,7,20,21,22,23,24,10,25,26,27]), import.meta.url), "BotFeaturesView");
-var ListsFilterView = lazyNamed(() => __vitePreload(() => import("./ListsFilterView-Bh9wAvxX.js"), __vite__mapDeps([28,1,2,29,4,19,6]), import.meta.url), "ListsFilterView");
-var PostStoryView = lazyNamed(() => __vitePreload(() => import("./PostStoryView-Cb9QZt3v.js"), __vite__mapDeps([30,1,2,4,31,32,33,26,7,16,9]), import.meta.url), "PostStoryView");
-var ContactsMediaView = lazyNamed(() => __vitePreload(() => import("./ContactsMediaView-FPXufyp3.js"), __vite__mapDeps([34,1,2,35,15,4,36,16,37,31,38,11,39,29,32,9]), import.meta.url), "ContactsMediaView");
-var LogsBridgeView = lazyNamed(() => __vitePreload(() => import("./LogsBridgeView-ChcjMNKP.js"), __vite__mapDeps([40,1,2,6,4,41,27,15,42,43,16]), import.meta.url), "LogsBridgeView");
-var DependenciesDocsView = lazyNamed(() => __vitePreload(() => import("./DependenciesDocsView-CmI45kEQ.js"), __vite__mapDeps([44,1,2,45,38,4,46,7,16]), import.meta.url), "DependenciesDocsView");
-var GitHubPage = lazyNamed(() => __vitePreload(() => import("./GitHubPage-CxoGUcZC.js"), __vite__mapDeps([47,1,2,46,45,38,4,7,48,20]), import.meta.url), "GitHubPage");
-var AboutView = lazyNamed(() => __vitePreload(() => import("./AboutView-DhH1ADrk.js"), __vite__mapDeps([49,1,2,50,4,16]), import.meta.url), "AboutView");
-var PluginEcosystemView = lazyNamed(() => __vitePreload(() => import("./PluginEcosystemView-BWImDF69.js"), __vite__mapDeps([51,1,2,35,4,16,50,21,22,6,52]), import.meta.url), "PluginEcosystemView");
-var AutomationStudioView = lazyNamed(() => __vitePreload(() => import("./AutomationStudioView-C0-60q3G.js"), __vite__mapDeps([53,1,2,16,4,10,19,6,52,43,41,26]), import.meta.url), "AutomationStudioView");
-var ControlRoutingView = lazyNamed(() => __vitePreload(() => import("./ControlRoutingView-D9qqrQoQ.js"), __vite__mapDeps([54,1,2,55,16,4,11,56,19,6,9,52,29]), import.meta.url), "ControlRoutingView");
-var PrivateChatForwarderPanel = lazyNamed(() => __vitePreload(() => import("./PrivateChatForwarderPanel-CgCMNTkb.js"), __vite__mapDeps([55,1,2,16,4,11,56,19,6,9,52]), import.meta.url), "PrivateChatForwarderPanel");
-var SchedulerBroadcastView = lazyNamed(() => __vitePreload(() => import("./SchedulerBroadcastView-C3tLkMff.js"), __vite__mapDeps([57,1,2,4,16,37,42,56,6,26,52]), import.meta.url), "SchedulerBroadcastView");
-var QrPdfAiToolsView = lazyNamed(() => __vitePreload(() => import("./QrPdfAiToolsView-BVI2r3pw.js"), __vite__mapDeps([58,1,2,35,13,43,4,16,3,59,25,6,26,52]), import.meta.url), "QrPdfAiToolsView");
-var SystemControlView = lazyNamed(() => __vitePreload(() => import("./SystemControlView-DTQ4TZgw.js"), __vite__mapDeps([60,1,2,35,7,4,16,25,59,26,3,6,48,52,24,10,31,9,14,61]), import.meta.url), "SystemControlView");
-var MultiBotView = lazyNamed(() => __vitePreload(() => import("./MultiBotView-BDYIauiX.js"), __vite__mapDeps([62,1,2,16,4,63,21,19,3,5,6,52]), import.meta.url), "MultiBotView");
-var BusinessStoreView = lazyNamed(() => __vitePreload(() => import("./BusinessStoreView-CZcbrxlL.js"), __vite__mapDeps([64,1,2,7,4,24,16,63,19,6,26,35,65,37,48,61,23,17,25]), import.meta.url), "BusinessStoreView");
-var PaymentSettingsView = lazyNamed(() => __vitePreload(() => import("./PaymentSettingsView-9R895jn8.js"), __vite__mapDeps([66,1,2,35,7,4,16,19,3,6,26,18,52]), import.meta.url), "PaymentSettingsView");
-var PersonalReminderTodoView = lazyNamed(() => __vitePreload(() => import("./PersonalReminderTodoView-BErqa5yq.js"), __vite__mapDeps([67,1,2,16,4,10,11,56,19,14,5,6,9,52]), import.meta.url), "PersonalReminderTodoView");
-var PersonalVaultView = lazyNamed(() => __vitePreload(() => import("./PersonalVaultView-h-lKIADG.js"), __vite__mapDeps([68,1,2,23,4,16,37,8,31,11,33,39,56,19,29,6,26,32,9,52]), import.meta.url), "PersonalVaultView");
-var StudentWorkspaceView = lazyNamed(() => __vitePreload(() => import("./StudentWorkspaceView-BIQQBl9C.js"), __vite__mapDeps([69,1,2,4,16,10,37,22,18,7,26,36,42,19,6,29,23,65,52]), import.meta.url), "StudentWorkspaceView");
+var PairingSessionView = lazyNamed(() => __vitePreload(() => import("./PairingSessionView-DeOcXuh0.js"), __vite__mapDeps([0,1,2,3,4,5,6,7,8,9,10,11]), import.meta.url), "PairingSessionView");
+var BotFeaturesView = lazyNamed(() => __vitePreload(() => import("./BotFeaturesView-Dnt6Sn1f.js"), __vite__mapDeps([12,1,2,13,14,4,15,16,17,11,18,6,19,7,20,21,22,23,24,10,25,26,27]), import.meta.url), "BotFeaturesView");
+var ListsFilterView = lazyNamed(() => __vitePreload(() => import("./ListsFilterView-C75ovZLM.js"), __vite__mapDeps([28,1,2,29,4,19,6]), import.meta.url), "ListsFilterView");
+var PostStoryView = lazyNamed(() => __vitePreload(() => import("./PostStoryView-Ckl9WPKA.js"), __vite__mapDeps([30,1,2,4,31,32,33,26,7,16,9]), import.meta.url), "PostStoryView");
+var ContactsMediaView = lazyNamed(() => __vitePreload(() => import("./ContactsMediaView-BNc6Hs4d.js"), __vite__mapDeps([34,1,2,35,15,4,36,16,37,31,38,11,39,29,32,9]), import.meta.url), "ContactsMediaView");
+var LogsBridgeView = lazyNamed(() => __vitePreload(() => import("./LogsBridgeView-Ck3nb8Qb.js"), __vite__mapDeps([40,1,2,6,4,41,27,15,42,43,16]), import.meta.url), "LogsBridgeView");
+var DependenciesDocsView = lazyNamed(() => __vitePreload(() => import("./DependenciesDocsView-C_8CEYjZ.js"), __vite__mapDeps([44,1,2,45,38,4,46,7,16]), import.meta.url), "DependenciesDocsView");
+var GitHubPage = lazyNamed(() => __vitePreload(() => import("./GitHubPage-DdktqpOK.js"), __vite__mapDeps([47,1,2,46,45,38,4,7,48,20]), import.meta.url), "GitHubPage");
+var AboutView = lazyNamed(() => __vitePreload(() => import("./AboutView-BiSd-L-z.js"), __vite__mapDeps([49,1,2,50,4,16]), import.meta.url), "AboutView");
+var PluginEcosystemView = lazyNamed(() => __vitePreload(() => import("./PluginEcosystemView-5WXW06cs.js"), __vite__mapDeps([51,1,2,35,4,16,50,21,22,6,52]), import.meta.url), "PluginEcosystemView");
+var AutomationStudioView = lazyNamed(() => __vitePreload(() => import("./AutomationStudioView-CgzFATx-.js"), __vite__mapDeps([53,1,2,16,4,10,19,6,52,43,41,26]), import.meta.url), "AutomationStudioView");
+var ControlRoutingView = lazyNamed(() => __vitePreload(() => import("./ControlRoutingView-CUZ9-n0R.js"), __vite__mapDeps([54,1,2,55,16,4,11,56,19,6,9,52,29]), import.meta.url), "ControlRoutingView");
+var PrivateChatForwarderPanel = lazyNamed(() => __vitePreload(() => import("./PrivateChatForwarderPanel-C44LIbr3.js"), __vite__mapDeps([55,1,2,16,4,11,56,19,6,9,52]), import.meta.url), "PrivateChatForwarderPanel");
+var SchedulerBroadcastView = lazyNamed(() => __vitePreload(() => import("./SchedulerBroadcastView-Dvh_JIQg.js"), __vite__mapDeps([57,1,2,4,16,37,42,56,6,26,52]), import.meta.url), "SchedulerBroadcastView");
+var QrPdfAiToolsView = lazyNamed(() => __vitePreload(() => import("./QrPdfAiToolsView-BGvVxCUd.js"), __vite__mapDeps([58,1,2,35,13,43,4,16,3,59,25,6,26,52]), import.meta.url), "QrPdfAiToolsView");
+var SystemControlView = lazyNamed(() => __vitePreload(() => import("./SystemControlView-CKEfAO9i.js"), __vite__mapDeps([60,1,2,35,7,4,16,25,59,26,3,6,48,52,24,10,31,9,14,61]), import.meta.url), "SystemControlView");
+var MultiBotView = lazyNamed(() => __vitePreload(() => import("./MultiBotView-DrO8fjrL.js"), __vite__mapDeps([62,1,2,16,4,63,21,19,3,5,6,52]), import.meta.url), "MultiBotView");
+var BusinessStoreView = lazyNamed(() => __vitePreload(() => import("./BusinessStoreView-DsqYX3V1.js"), __vite__mapDeps([64,1,2,7,4,24,16,63,19,6,26,35,65,37,48,61,23,17,25]), import.meta.url), "BusinessStoreView");
+var PaymentSettingsView = lazyNamed(() => __vitePreload(() => import("./PaymentSettingsView-CERpV9Of.js"), __vite__mapDeps([66,1,2,35,7,4,16,19,3,6,26,18,52]), import.meta.url), "PaymentSettingsView");
+var PersonalReminderTodoView = lazyNamed(() => __vitePreload(() => import("./PersonalReminderTodoView-B1_JupQ9.js"), __vite__mapDeps([67,1,2,16,4,10,11,56,19,14,5,6,9,52]), import.meta.url), "PersonalReminderTodoView");
+var PersonalVaultView = lazyNamed(() => __vitePreload(() => import("./PersonalVaultView-DTzVect_.js"), __vite__mapDeps([68,1,2,23,4,16,37,8,31,11,33,39,56,19,29,6,26,32,9,52]), import.meta.url), "PersonalVaultView");
+var StudentWorkspaceView = lazyNamed(() => __vitePreload(() => import("./StudentWorkspaceView-Sz8_Rggt.js"), __vite__mapDeps([69,1,2,4,16,10,37,22,18,7,26,36,42,19,6,29,23,65,52]), import.meta.url), "StudentWorkspaceView");
 var NAV_ITEM_DEFINITIONS = [
 	{
 		id: "dashboard",
@@ -17372,18 +17412,7 @@ function App() {
 		logRetentionLimitRef.current = corePrefs.logRetentionLimit;
 	}, [corePrefs.logRetentionLimit]);
 	import_react.useEffect(() => {
-		if (typeof document === "undefined") return;
-		const seedId = corePrefs.materialYouSeed;
-		const isDark = corePrefs.themeMode === "dark";
-		document.documentElement.classList.toggle("dark", isDark);
-		document.documentElement.classList.toggle("light", !isDark);
-		document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-		document.documentElement.dataset.m3Seed = seedId;
-		document.documentElement.style.setProperty("--lg-blur-scale", (corePrefs.glassBlurIntensity / 100).toFixed(2));
-		document.documentElement.style.setProperty("--md-ambient-scale", (corePrefs.ambientLightingIntensity / 100).toFixed(2));
-		const seedMeta = MATERIAL_YOU_SEEDS.find((s) => s.id === seedId) ?? MATERIAL_YOU_SEEDS[0];
-		const themeMeta = document.querySelector("meta[name=\"theme-color\"]");
-		if (themeMeta && seedMeta) themeMeta.setAttribute("content", isDark ? seedMeta.surfaceDim : seedMeta.surfaceDimLight);
+		applyThemePreferencesToDocument(corePrefs);
 	}, [
 		corePrefs.themeMode,
 		corePrefs.materialYouSeed,
@@ -19003,7 +19032,7 @@ function App() {
 									type: "button",
 									onClick: () => navigateToSection(info.connectionState === "CONNECTED" && !info.isMock ? "dashboard" : "pairing"),
 									"aria-label": info.connectionState === "CONNECTED" && !info.isMock ? lang === "id" ? "Bot terhubung" : "Bot connected" : lang === "id" ? "Buka pairing bot" : "Open bot pairing",
-									className: `inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold whitespace-nowrap ${info.connectionState === "CONNECTED" && !info.isMock ? "bg-[#10B981]/15 text-[#047857] dark:text-[#34D399]" : info.connectionState === "ERROR" || info.connectionState === "LOGGED_OUT" ? "bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]" : "bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]"}`,
+									className: `inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold whitespace-nowrap ${info.connectionState === "CONNECTED" && !info.isMock ? "bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]" : info.connectionState === "ERROR" || info.connectionState === "LOGGED_OUT" ? "bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]" : "bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]"}`,
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 										className: `h-2 w-2 rounded-full ${info.connectionState === "CONNECTED" && !info.isMock ? "bg-[#10B981]" : info.connectionState === "ERROR" || info.connectionState === "LOGGED_OUT" ? "bg-[#F43F5E]" : "bg-[#F59E0B]"}`,
 										"aria-hidden": "true"
@@ -19125,7 +19154,7 @@ function App() {
 										},
 										"aria-label": copy.controls.backgroundGuard,
 										title: copy.controls.backgroundGuard,
-										className: `inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all ${reliabilityStatus.allRequiredReady ? "border-[#10B981]/35 bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]" : "border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]"}`,
+										className: `inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all ${reliabilityStatus.allRequiredReady ? "border-[#10B981]/35 bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]" : "border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]"}`,
 										children: /* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
 											className: "h-4 w-4",
 											"aria-hidden": "true"
@@ -19142,9 +19171,9 @@ function App() {
 										},
 										"aria-label": releaseStatus?.hasUpdate ? `${copy.controls.updateAvailable} ${releaseStatus.latestVersion}` : checkingUpdate ? copy.controls.checkingUpdate : copy.controls.checkUpdate,
 										title: releaseStatus?.hasUpdate ? `${copy.controls.updateAvailable}: ${releaseStatus.latestVersion} (rilis publik itsmecuya/CUYARA-Core)` : checkingUpdate ? copy.controls.checkingUpdate : `${copy.controls.checkUpdate} · itsmecuya/CUYARA-Core`,
-										className: `cuyara-btn-interactive relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all ${releaseStatus?.hasUpdate ? "border-[#F59E0B]/75 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface)] hover:border-[var(--md-outline)]"}`,
+										className: `cuyara-btn-interactive relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all ${releaseStatus?.hasUpdate ? "border-[#F59E0B]/75 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface)] hover:border-[var(--md-outline)]"}`,
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, {
-											className: `h-4 w-4 ${checkingUpdate ? "animate-pulse text-[var(--md-primary)]" : releaseStatus?.hasUpdate ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+											className: `h-4 w-4 ${checkingUpdate ? "animate-pulse text-[var(--md-primary)]" : releaseStatus?.hasUpdate ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 											"aria-hidden": "true"
 										}), releaseStatus?.hasUpdate && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 											"aria-hidden": "true",
@@ -19317,7 +19346,7 @@ function App() {
 										title: copy.controls.stop,
 										className: "inline-flex h-9 w-9 sm:h-auto sm:w-auto sm:min-h-[32px] items-center justify-center gap-1.5 rounded-full bg-[var(--md-surface-container-high)] sm:px-3.5 sm:py-1 text-xs font-medium text-[var(--md-on-surface)] hover:bg-[#F43F5E]/20 hover:text-[#9F1239] dark:hover:text-[#FB7185] disabled:opacity-40",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Square, {
-											className: "h-3.5 w-3.5 text-[#BE123C] dark:text-[#FB7185]",
+											className: "h-3.5 w-3.5 text-[#9F1239] dark:text-[#FB7185]",
 											"aria-hidden": "true"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "hidden sm:inline",
@@ -19343,7 +19372,7 @@ function App() {
 							})]
 						}), actionFeedback && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							role: "alert",
-							className: `mx-auto mt-2 flex max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3.5 py-2 text-xs ${actionFeedback.tone === "error" ? "border-[#F43F5E]/40 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]" : actionFeedback.tone === "success" ? "border-[#10B981]/40 bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]" : "border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]"}`,
+							className: `mx-auto mt-2 flex max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3.5 py-2 text-xs ${actionFeedback.tone === "error" ? "border-[#F43F5E]/40 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]" : actionFeedback.tone === "success" ? "border-[#10B981]/40 bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]" : "border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 								className: "min-w-0 break-words",
 								children: actionFeedback.message
@@ -19364,7 +19393,7 @@ function App() {
 						"aria-live": "polite",
 						className: "border-b border-[#F59E0B]/45 bg-[#F59E0B]/12 px-4 py-2.5 sm:px-8",
 						children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]",
+							className: "mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center gap-2 min-w-0",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, {
@@ -19377,7 +19406,7 @@ function App() {
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => setUpdateModalOpen(true),
-								className: "inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/50 bg-[var(--md-surface-dim)]/60 px-3.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/15 whitespace-nowrap",
+								className: "inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/50 bg-[var(--md-surface-dim)]/60 px-3.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/15 whitespace-nowrap",
 								children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: lang === "id" ? "Download Update" : "Download Update" })
 							})]
 						})
@@ -19399,7 +19428,7 @@ function App() {
 						return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							role: "status",
 							"aria-live": "polite",
-							className: `border-b px-4 py-2 sm:px-8 ${isTransitional ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+							className: `border-b px-4 py-2 sm:px-8 ${isTransitional ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 							children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {

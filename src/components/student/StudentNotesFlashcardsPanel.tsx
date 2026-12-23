@@ -173,8 +173,8 @@ export const StudentNotesFlashcardsPanel: React.FC<Props> = ({
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {(
                   [
-                    { q: 1 as const, label: isId ? 'Lupa' : 'Again', color: 'border-[#FB7185]/50 text-[#BE123C] dark:text-[#FB7185]' },
-                    { q: 3 as const, label: isId ? 'Sulit' : 'Hard', color: 'border-[#FBBF24]/50 text-[#B45309] dark:text-[#FBBF24]' },
+                    { q: 1 as const, label: isId ? 'Lupa' : 'Again', color: 'border-[#FB7185]/50 text-[#9F1239] dark:text-[#FB7185]' },
+                    { q: 3 as const, label: isId ? 'Sulit' : 'Hard', color: 'border-[#FBBF24]/50 text-[#92400E] dark:text-[#FBBF24]' },
                     { q: 4 as const, label: isId ? 'Baik' : 'Good', color: 'border-[var(--md-primary)]/50 text-[var(--md-primary)]' },
                     { q: 5 as const, label: isId ? 'Mudah' : 'Easy', color: 'border-[var(--md-primary)]/50 text-[var(--md-primary)]' },
                   ] as const
@@ -337,7 +337,7 @@ export const StudentNotesFlashcardsPanel: React.FC<Props> = ({
                   </div>
                 </div>
               ) : (
-                <p className="text-xs text-[#B45309] dark:text-[#FBBF24]">
+                <p className="text-xs text-[#92400E] dark:text-[#FBBF24]">
                   {isId ? 'Buat deck terlebih dahulu di panel kiri.' : 'Create a deck first on the left.'}
                 </p>
               )}
@@ -526,7 +526,7 @@ export const StudentNotesFlashcardsPanel: React.FC<Props> = ({
             type="button"
             onClick={() => setNoteFav((v) => !v)}
             className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 ${
-              noteFav ? 'border-[#FBBF24] bg-[#FBBF24]/20 text-[#B45309] dark:text-[#FBBF24]' : 'border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]'
+              noteFav ? 'border-[#FBBF24] bg-[#FBBF24]/20 text-[#92400E] dark:text-[#FBBF24]' : 'border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]'
             }`}
           >
             <Star className="h-3.5 w-3.5" /> Fav

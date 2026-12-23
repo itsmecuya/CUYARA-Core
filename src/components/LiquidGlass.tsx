@@ -95,7 +95,7 @@ export function GlassButton({
     variant === 'primary'
       ? 'border-transparent bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold hover:brightness-105'
       : variant === 'danger'
-        ? 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185] font-medium hover:bg-[#F43F5E]/25'
+        ? 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185] font-medium hover:bg-[#F43F5E]/25'
         : variant === 'outline'
           ? 'border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] font-medium hover:brightness-110'
           : variant === 'ghost'
@@ -563,31 +563,45 @@ export interface GlassDropdownProps {
 export function GlassDropdown({ label, options, icon }: GlassDropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
-    const onPointerDown = (e: MouseEvent) => {
+    const onPointerDown = (e: PointerEvent | MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
-    window.addEventListener('mousedown', onPointerDown);
-    return () => window.removeEventListener('mousedown', onPointerDown);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    const pointerEventName = typeof window !== 'undefined' && 'PointerEvent' in window ? 'pointerdown' : 'mousedown';
+    window.addEventListener(pointerEventName, onPointerDown as EventListener);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener(pointerEventName, onPointerDown as EventListener);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [open]);
 
   return (
     <div ref={ref} className="relative inline-block">
-      <GlassButton
-        variant="secondary"
-        size="sm"
+      <button
+        ref={triggerRef}
+        type="button"
         onClick={() => setOpen((prev) => !prev)}
-        icon={icon}
         aria-expanded={open}
         aria-haspopup="menu"
+        className="cuyara-btn-interactive inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/85 px-3.5 py-1.5 text-xs font-medium text-[var(--md-on-surface)] whitespace-nowrap shrink-0 hover:border-[var(--md-outline)] hover:bg-[var(--md-surface-container-highest)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75"
       >
+        {icon}
         <span>{label}</span>
         <ChevronDown className="h-3.5 w-3.5 text-[var(--md-on-surface-variant)]" aria-hidden="true" />
-      </GlassButton>
+      </button>
       {open && (
         <div
           role="menu"

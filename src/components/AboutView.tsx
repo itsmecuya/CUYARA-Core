@@ -84,12 +84,12 @@ export const AboutView: React.FC<AboutViewProps> = ({
     if (state === 'INACTIVE') {
       return {
         label: isId ? 'BELUM AKTIF' : 'INACTIVE',
-        className: 'border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]',
+        className: 'border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]',
       };
     }
     return {
       label: isId ? 'TIDAK DAPAT DIVERIFIKASI' : 'CANNOT VERIFY',
-      className: 'border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]',
+      className: 'border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]',
     };
   };
 
@@ -271,7 +271,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
             <dd className="flex items-center gap-2 font-mono text-xs text-[var(--md-on-surface)]">
               <span>{formatInstalledVersionLabel(installedInfo)}</span>
               {isPrerelease && (
-                <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/12 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[#B45309] dark:text-[#FBBF24]">
+                <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/12 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[#92400E] dark:text-[#FBBF24]">
                   {releaseChannel}
                 </span>
               )}
@@ -414,7 +414,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185]">
+                  <span className="rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185]">
                     {isId ? 'WAJIB' : 'REQUIRED'}
                   </span>
                   <span
@@ -483,7 +483,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185]">
+                  <span className="rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185]">
                     {isId ? 'WAJIB' : 'REQUIRED'}
                   </span>
                   <span
@@ -546,7 +546,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185]">
+                  <span className="rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185]">
                     {isId ? 'WAJIB' : 'REQUIRED'}
                   </span>
                   <span
@@ -591,14 +591,14 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   {checkStates.autoRevoke === 'ACTIVE' ? (
                     <ShieldCheck className="h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
                   ) : (
-                    <ShieldAlert className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+                    <ShieldAlert className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
                   )}
                   <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                     {isId ? 'Izin Aplikasi & Anti Auto-Revoke' : 'App Permissions & Auto-Revoke'}
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                  <span className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]">
                     {isId ? 'DISARANKAN' : 'RECOMMENDED'}
                   </span>
                   <span

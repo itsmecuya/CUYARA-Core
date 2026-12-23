@@ -69,7 +69,7 @@ export const OwnerReauthModal: React.FC<OwnerReauthModalProps> = ({
         </p>
 
         {errorMsg && (
-          <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
+          <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]">
             {errorMsg}
           </div>
         )}

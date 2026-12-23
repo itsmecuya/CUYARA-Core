@@ -198,7 +198,7 @@ export const StudentAcademicToolsPanel: React.FC<Props> = ({
               </span>
               <span
                 className={`font-mono text-xl font-extrabold ${
-                  liveCalcPreview.ok ? 'text-[var(--md-primary)]' : 'text-[#BE123C] dark:text-[#FB7185] text-xs'
+                  liveCalcPreview.ok ? 'text-[var(--md-primary)]' : 'text-[#9F1239] dark:text-[#FB7185] text-xs'
                 }`}
               >
                 {liveCalcPreview.ok ? liveCalcPreview.formatted : liveCalcPreview.error}
@@ -254,7 +254,7 @@ export const StudentAcademicToolsPanel: React.FC<Props> = ({
               type="button"
               disabled={busy || snapshot.calcHistory.history.length === 0}
               onClick={() => void onClearCalc()}
-              className="text-xs text-[#BE123C] dark:text-[#FB7185] hover:underline disabled:opacity-40"
+              className="text-xs text-[#9F1239] dark:text-[#FB7185] hover:underline disabled:opacity-40"
             >
               {isId ? 'Bersihkan' : 'Clear'}
             </button>
@@ -573,7 +573,7 @@ export const StudentAcademicToolsPanel: React.FC<Props> = ({
               <p>{citLivePreview}</p>
             </div>
           )}
-          {citError && <p className="text-[#BE123C] dark:text-[#FB7185]">{citError}</p>}
+          {citError && <p className="text-[#9F1239] dark:text-[#FB7185]">{citError}</p>}
 
           <button
             type="button"

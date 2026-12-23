@@ -566,26 +566,26 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
   const getStatusBadge = (status: PluginRuntimeRecord['status']) => {
     if (status === 'ACTIVE') {
-      return 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]';
+      return 'border-[#10B981]/45 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]';
     }
     if (status === 'ERROR') {
-      return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]';
+      return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]';
     }
     if (status === 'INCOMPATIBLE') {
-      return 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]';
+      return 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]';
     }
     return 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]';
   };
 
   const getTrustBadge = (trustLevel?: PluginRuntimeRecord['trustLevel']) => {
     if (trustLevel === 'BUILTIN' || trustLevel === 'BUNDLED_VERIFIED' || trustLevel === 'STORE_CATALOG_VERIFIED') {
-      return 'border-[#10B981]/40 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]';
+      return 'border-[#10B981]/40 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]';
     }
     if (trustLevel === 'OWNER_APPROVED') {
       return 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]';
     }
     if (trustLevel === 'UNTRUSTED') {
-      return 'border-[#F43F5E]/45 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]';
+      return 'border-[#F43F5E]/45 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]';
     }
     return 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]';
   };
@@ -659,7 +659,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
         </div>
 
         {userRole !== 'ADMIN' && (
-          <div className="mt-4 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
+          <div className="mt-4 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]">
             {language === 'id'
               ? 'Mode Baca: Instalasi, toggle, dan pengeditan kode plugin server-wide hanya tersedia untuk Owner (Admin Utama). Anda tetap dapat mengelola Auto-Responder, Scheduler, Automation Studio, Store, dan AI di bot Anda sendiri.'
               : 'Read-only view: Server-wide plugin installation, toggles, and custom code editing require Owner (Admin) role. You can still manage your own bot Auto-Responder, Scheduler, Automation, Store, and AI.'}
@@ -690,7 +690,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
           </div>
           <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2.5">
             <p className="text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]">Error / Incompatible</p>
-            <p className="mt-0.5 text-base font-bold text-[#BE123C] dark:text-[#FB7185] tabular-nums">
+            <p className="mt-0.5 text-base font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums">
               {counts.error}
             </p>
           </div>
@@ -700,7 +700,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
           <div
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
               errorMsg
-                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -814,12 +814,12 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           </span>
                         )}
                         {plugin.access === 'OWNER' && (
-                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                             OWNER ONLY
                           </span>
                         )}
                         {!plugin.isBuiltIn && plugin.pluginFormat === 'CJS_LEGACY' && (
-                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                             LEGACY CJS ADAPTER
                           </span>
                         )}
@@ -852,7 +852,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                         <div className="flex flex-wrap items-center gap-1">
                           <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">Permissions:</span>
                           {plugin.permissions.length === 0 ? (
-                            <span className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                            <span className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                               NONE (FAIL-CLOSED)
                             </span>
                           ) : (
@@ -869,13 +869,13 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                       )}
 
                       {plugin.compatibilityOk === false && plugin.compatibilityIssues && plugin.compatibilityIssues.length > 0 && (
-                        <div className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                        <div className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                           Compatibility Diagnostic: {plugin.compatibilityIssues.join(' · ')}
                         </div>
                       )}
 
                       {plugin.lastError && (
-                        <div className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                        <div className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                           Last Error ({plugin.errorCount}x): {plugin.lastError}
                         </div>
                       )}
@@ -923,7 +923,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                             setApproveRiskPlugin(plugin);
                             setApproveRiskChecked(false);
                           }}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/55 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-45"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/55 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-45"
                         >
                           <ShieldAlert className="h-3.5 w-3.5" />
                           <span>{language === 'id' ? 'Setujui Risiko' : 'Approve Risk'}</span>
@@ -935,7 +935,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           type="button"
                           disabled={busyId === plugin.id}
                           onClick={() => void handleRevokeTrust(plugin)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/20 disabled:opacity-45"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/20 disabled:opacity-45"
                         >
                           <span>{language === 'id' ? 'Cabut Trust' : 'Revoke Trust'}</span>
                         </button>
@@ -980,7 +980,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                             disabled={busyId === plugin.id}
                             onClick={() => void handleDeleteCustom(plugin)}
                             aria-label={`Delete ${plugin.name}`}
-                            className="inline-flex items-center justify-center rounded-md border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1.5 text-[#BE123C] dark:text-[#FB7185]"
+                            className="inline-flex items-center justify-center rounded-md border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1.5 text-[#9F1239] dark:text-[#FB7185]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1068,7 +1068,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                             type="button"
                             disabled={busyId === editingPlugin.id}
                             onClick={() => void handleRollbackPluginBackup(bk.id)}
-                            className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/20 disabled:opacity-50"
+                            className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/20 disabled:opacity-50"
                           >
                             Rollback
                           </button>
@@ -1134,7 +1134,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
           </div>
 
           {storeSnapshot?.securityNotice && (
-            <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
+            <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-3.5 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{storeSnapshot.securityNotice}</span>
             </div>
@@ -1158,7 +1158,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                         </span>
                       </div>
                       {item.updateAvailable && (
-                        <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                        <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]">
                           <ArrowUpCircle className="h-3 w-3" />
                           <span>Update dari v{item.installedVersion}</span>
                         </span>
@@ -1235,7 +1235,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           type="button"
                           disabled={busyId === item.id}
                           onClick={() => setConfirmUninstallItem(item)}
-                          className="ml-auto inline-flex items-center gap-1 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185]"
+                          className="ml-auto inline-flex items-center gap-1 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span>Uninstall</span>
@@ -1351,7 +1351,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   className={`rounded-lg border px-3 py-2 text-xs space-y-1 ${
                     validationResult.valid
                       ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-                      : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                      : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                   }`}
                 >
                   <p className="font-mono font-semibold">
@@ -1363,7 +1363,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                     <p key={idx}>{err}</p>
                   ))}
                   {validationResult.warnings.map((w, idx) => (
-                    <p key={idx} className="text-[#B45309] dark:text-[#FBBF24]">
+                    <p key={idx} className="text-[#92400E] dark:text-[#FBBF24]">
                       {w}
                     </p>
                   ))}
@@ -1380,7 +1380,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24] cursor-pointer">
+              <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={acceptCustomRisk}
@@ -1470,14 +1470,14 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                 : `Approve External Plugin "${approveRiskPlugin.name}"?`}
             </h4>
             <p className="text-xs text-[var(--md-on-surface-variant)]">
-              Plugin ini berstatus <code className="font-mono text-[#BE123C] dark:text-[#FB7185]">UNTRUSTED</code> (kode lokal atau pihak ketiga tidak cocok dengan katalog resmi CUYARA Store). Karena <code className="font-mono text-[var(--md-primary)]">node:vm</code> dan <code className="font-mono text-[var(--md-primary)]">import()</code> berjalan di dalam proses host yang sama, hanya setujui plugin yang kodenya telah Anda audit.
+              Plugin ini berstatus <code className="font-mono text-[#9F1239] dark:text-[#FB7185]">UNTRUSTED</code> (kode lokal atau pihak ketiga tidak cocok dengan katalog resmi CUYARA Store). Karena <code className="font-mono text-[var(--md-primary)]">node:vm</code> dan <code className="font-mono text-[var(--md-primary)]">import()</code> berjalan di dalam proses host yang sama, hanya setujui plugin yang kodenya telah Anda audit.
             </p>
             {approveRiskPlugin.codeSha256 && (
               <p className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--md-primary)] break-all">
                 SHA-256: {approveRiskPlugin.codeSha256}
               </p>
             )}
-            <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24] cursor-pointer">
+            <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24] cursor-pointer">
               <input
                 type="checkbox"
                 checked={approveRiskChecked}

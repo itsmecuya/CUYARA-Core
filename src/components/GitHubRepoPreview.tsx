@@ -91,7 +91,7 @@ export const GitHubRepoPreview: React.FC<{
             rel="noopener noreferrer"
             className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3.5 py-2 text-xs font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 whitespace-nowrap"
           >
-            <CircleDot className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+            <CircleDot className="h-3.5 w-3.5 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
             <span>Issues</span>
           </a>
         </div>

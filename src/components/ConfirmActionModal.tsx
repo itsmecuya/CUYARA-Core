@@ -53,7 +53,7 @@ export const ConfirmActionModal: React.FC<ConfirmActionModalProps> = ({
               className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                 isPrimary
                   ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
-                  : 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
+                  : 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]'
               }`}
             >
               <AlertTriangle className="h-4 w-4" aria-hidden="true" />

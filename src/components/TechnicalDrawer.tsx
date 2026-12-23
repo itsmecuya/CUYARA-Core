@@ -398,13 +398,13 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                             {plugin.id} · v{plugin.version}
                           </p>
                           {plugin.lastError ? (
-                            <p className="mt-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]">{plugin.lastError}</p>
+                            <p className="mt-1 text-[11px] text-[#9F1239] dark:text-[#FB7185]">{plugin.lastError}</p>
                           ) : null}
                         </div>
                         <span
                           className={`font-mono text-[11px] shrink-0 ${
                             plugin.lastError
-                              ? 'text-[#BE123C] dark:text-[#FB7185]'
+                              ? 'text-[#9F1239] dark:text-[#FB7185]'
                               : plugin.enabled
                                 ? 'text-[var(--md-primary)]'
                                 : 'text-[var(--md-on-surface-muted)]'
@@ -504,7 +504,7 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                     {reliabilitySnap.diagnostics.slice(0, 12).map((d) => (
                       <li key={d.id} className="py-2 space-y-1">
                         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                          <span className={d.lifecycleState === 'READY' ? 'text-[#34D399]' : 'text-[#FB7185]'}>
+                          <span className={d.lifecycleState === 'READY' ? 'text-[#065F46] dark:text-[#34D399]' : 'text-[#9F1239] dark:text-[#FB7185]'}>
                             {d.domain} {d.endpoint}
                           </span>
                           <span className="text-[var(--md-on-surface-muted)]">{d.localTime}</span>

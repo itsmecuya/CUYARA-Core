@@ -592,7 +592,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                   className={`rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${
                     aiDraftState.preview.validationOk
                       ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
-                      : 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                      : 'bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
                   }`}
                 >
                   {aiDraftState.preview.validationOk ? 'VALIDATED JSON' : 'PERLU KOREKSI'}
@@ -600,12 +600,12 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
               </div>
               <p className="text-[11px] text-[var(--md-on-surface-variant)]">{aiDraftState.preview.summary}</p>
               {aiDraftState.preview.validationErrors.length > 0 && (
-                <p className="text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                <p className="text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                   Error: {aiDraftState.preview.validationErrors.join(' · ')}
                 </p>
               )}
               {aiDraftState.preview.warnings.length > 0 && (
-                <p className="text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                <p className="text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                   Peringatan: {aiDraftState.preview.warnings.join(' · ')}
                 </p>
               )}
@@ -666,7 +666,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
             <ArrowDown className="lg:hidden h-4 w-4 text-[var(--md-on-surface-muted)]" />
 
             <div className="shrink-0 rounded-lg border border-[#F59E0B]/45 bg-[var(--md-surface-container)] px-3 py-2 text-xs">
-              <p className="font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+              <p className="font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                 IF ({conditionLogic === 'ANY' ? 'MATCH ANY' : 'MATCH ALL'})
               </p>
               <p className="text-[var(--md-on-surface)]">
@@ -716,7 +716,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
           <div
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -919,7 +919,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                   <button
                     type="button"
                     onClick={() => setConditions((prev) => prev.filter((_, i) => i !== idx))}
-                    className="col-span-1 text-[#BE123C] dark:text-[#FB7185]"
+                    className="col-span-1 text-[#9F1239] dark:text-[#FB7185]"
                     aria-label="Remove condition"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -969,7 +969,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                     <button
                       type="button"
                       onClick={() => setActions((prev) => prev.filter((_, i) => i !== idx))}
-                      className="text-[#BE123C] dark:text-[#FB7185]"
+                      className="text-[#9F1239] dark:text-[#FB7185]"
                       aria-label="Remove action"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -1067,7 +1067,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                     <button
                       type="button"
                       onClick={() => setBranches((prev) => prev.filter((_, i) => i !== bIdx))}
-                      className="text-[#BE123C] dark:text-[#FB7185]"
+                      className="text-[#9F1239] dark:text-[#FB7185]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -1182,7 +1182,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                   <button
                     type="button"
                     onClick={() => setElseActions((prev) => prev.filter((_, i) => i !== idx))}
-                    className="col-span-1 text-[#BE123C] dark:text-[#FB7185]"
+                    className="col-span-1 text-[#9F1239] dark:text-[#FB7185]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -1259,7 +1259,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                 className={`mt-3 rounded-lg border p-3 text-xs ${
                   dryRunResult.matched
                     ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-                    : 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
+                    : 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]'
                 }`}
               >
                 <p className="font-semibold">
@@ -1344,7 +1344,7 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                           type="button"
                           onClick={() => setPendingDeleteWf({ id: wf.id, name: wf.name })}
                           aria-label="Delete workflow"
-                          className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1 text-[#BE123C] dark:text-[#FB7185]"
+                          className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1 text-[#9F1239] dark:text-[#FB7185]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -1371,8 +1371,8 @@ export const AutomationStudioView: React.FC<AutomationStudioViewProps> = ({ lang
                         log.status === 'SUCCESS'
                           ? 'border-[var(--md-primary)]/40 text-[var(--md-primary)]'
                           : log.status === 'FAILED'
-                            ? 'border-[#F43F5E]/40 text-[#BE123C] dark:text-[#FB7185]'
-                            : 'border-[#F59E0B]/40 text-[#B45309] dark:text-[#FBBF24]'
+                            ? 'border-[#F43F5E]/40 text-[#9F1239] dark:text-[#FB7185]'
+                            : 'border-[#F59E0B]/40 text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {log.status}

@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { Et as ShieldCheck, H as createDefaultPreviewStatus, It as Power, Ot as ShieldAlert, Pt as RefreshCw, Qt as Globe, U as createSystemReliabilityBridge, Ut as MapPin, W as detectOemDiagnosticProfile, Xt as Info, _n as Bell, _t as User, f as formatInstalledVersionLabel, h as isPreReleaseVersion, m as getReleaseChannelLabel, p as getInstalledAppVersionInfo, sn as ExternalLink, un as Cpu, w as AppMark, wt as SlidersHorizontal, yn as BatteryCharging } from "./index-BjobnrIA.js";
+import { Et as ShieldCheck, H as createDefaultPreviewStatus, It as Power, Ot as ShieldAlert, Pt as RefreshCw, Qt as Globe, U as createSystemReliabilityBridge, Ut as MapPin, W as detectOemDiagnosticProfile, Xt as Info, _n as Bell, _t as User, f as formatInstalledVersionLabel, h as isPreReleaseVersion, m as getReleaseChannelLabel, p as getInstalledAppVersionInfo, sn as ExternalLink, un as Cpu, w as AppMark, wt as SlidersHorizontal, yn as BatteryCharging } from "./index-GMUVVjTl.js";
 import { t as CodeXml } from "./code-xml-Dkuxh3jG.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 // src/components/AboutView.tsx
@@ -30,11 +30,11 @@ var AboutView = ({ language = "id", reliabilityStatus, reliabilityAdapter, onOpe
 		};
 		if (state === "INACTIVE") return {
 			label: isId ? "BELUM AKTIF" : "INACTIVE",
-			className: "border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"
+			className: "border border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]"
 		};
 		return {
 			label: isId ? "TIDAK DAPAT DIVERIFIKASI" : "CANNOT VERIFY",
-			className: "border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]"
+			className: "border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]"
 		};
 	};
 	const triggerDiagnosticSetting = (action, settingLabel, targetIntent) => {
@@ -283,7 +283,7 @@ var AboutView = ({ language = "id", reliabilityStatus, reliabilityAdapter, onOpe
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("dd", {
 								className: "flex items-center gap-2 font-mono text-xs text-[var(--md-on-surface)]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: formatInstalledVersionLabel(installedInfo) }), isPrerelease && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/12 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[#B45309] dark:text-[#FBBF24]",
+									className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/12 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-[#92400E] dark:text-[#FBBF24]",
 									children: releaseChannel
 								})]
 							})]
@@ -458,7 +458,7 @@ var AboutView = ({ language = "id", reliabilityStatus, reliabilityAdapter, onOpe
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center gap-1.5",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185]",
+												className: "rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185]",
 												children: isId ? "WAJIB" : "REQUIRED"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: `rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${autostartBadge.className}`,
@@ -508,7 +508,7 @@ var AboutView = ({ language = "id", reliabilityStatus, reliabilityAdapter, onOpe
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center gap-1.5",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185]",
+												className: "rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185]",
 												children: isId ? "WAJIB" : "REQUIRED"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: `rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${batteryBadge.className}`,
@@ -558,7 +558,7 @@ var AboutView = ({ language = "id", reliabilityStatus, reliabilityAdapter, onOpe
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center gap-1.5",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185]",
+												className: "rounded bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185]",
 												children: isId ? "WAJIB" : "REQUIRED"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: `rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${notificationsBadge.className}`,
@@ -591,7 +591,7 @@ var AboutView = ({ language = "id", reliabilityStatus, reliabilityAdapter, onOpe
 												className: "h-4 w-4 text-[var(--md-primary)]",
 												"aria-hidden": "true"
 											}) : /* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, {
-												className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]",
+												className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]",
 												"aria-hidden": "true"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 												className: "text-sm font-semibold text-[var(--md-on-surface)]",
@@ -600,7 +600,7 @@ var AboutView = ({ language = "id", reliabilityStatus, reliabilityAdapter, onOpe
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center gap-1.5",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]",
+												className: "rounded border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]",
 												children: isId ? "DISARANKAN" : "RECOMMENDED"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: `rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${autoRevokeBadge.className}`,

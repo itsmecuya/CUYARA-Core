@@ -1022,7 +1022,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 />
               )}
               {fullSaveNotice && (
-                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#047857] dark:text-[#34D399]">
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#065F46] dark:text-[#34D399]">
                   {fullSaveNotice}
                 </div>
               )}
@@ -1155,7 +1155,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               )}
 
               {fullRestoreResult && (
-                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#047857] dark:text-[#34D399] space-y-1.5">
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#065F46] dark:text-[#34D399] space-y-1.5">
                   <p className="font-semibold">
                     {isId
                       ? `Restore Selesai: ${fullRestoreResult.restoredBotsCount} bot, ${fullRestoreResult.restoredSessionsCount} sesi dipulihkan`
@@ -1617,7 +1617,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
 
                 {previewReport.warnings.length > 0 ? (
                   <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-xs space-y-1">
-                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5">
+                    <p className="font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-1.5">
                       <AlertTriangle className="h-4 w-4 shrink-0" />
                       <span>{isId ? 'Peringatan Pratinjau' : 'Preview Warnings'}</span>
                     </p>
@@ -1693,7 +1693,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 {/* Conflicts Table */}
                 {previewReport.conflicts.length > 0 ? (
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                    <p className="text-xs font-semibold text-[#92400E] dark:text-[#FBBF24]">
                       {isId
                         ? `Daftar Konflik (${previewReport.conflicts.length})`
                         : `Conflict Details (${previewReport.conflicts.length})`}
@@ -1821,9 +1821,9 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
         <div className="space-y-5">
           <CoreCard className="border-[#F59E0B]/35 bg-[#F59E0B]/5">
             <div className="flex items-start gap-3 text-xs">
-              <ShieldAlert className="h-5 w-5 text-[#B45309] dark:text-[#FBBF24] shrink-0 mt-0.5" />
+              <ShieldAlert className="h-5 w-5 text-[#92400E] dark:text-[#FBBF24] shrink-0 mt-0.5" />
               <div className="space-y-1.5 text-[var(--md-on-surface)]">
-                <p className="text-sm font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                <p className="text-sm font-semibold text-[#92400E] dark:text-[#FBBF24]">
                   {isId
                     ? 'Alur Khusus Transfer Sesi WhatsApp Terenkripsi (.cuyara.session.enc)'
                     : 'Dedicated Encrypted WhatsApp Session Transfer (.cuyara.session.enc)'}
@@ -1860,7 +1860,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               <form onSubmit={(e) => void handleSessionExportSubmit(e)} className="space-y-4">
                 <div className="flex items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <Smartphone className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />
+                    <Smartphone className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" />
                     <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                       {isId ? 'Ekspor Sesi Perangkat Ini' : 'Export This Device Session'}
                     </h3>
@@ -2011,7 +2011,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
 
                 {sessionFileName ? (
                   <div className="flex items-center justify-between gap-2 rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-3 py-2 text-xs">
-                    <span className="font-mono text-[#B45309] dark:text-[#FBBF24] truncate">{sessionFileName}</span>
+                    <span className="font-mono text-[#92400E] dark:text-[#FBBF24] truncate">{sessionFileName}</span>
                     <span className="font-mono text-[var(--md-on-surface-variant)] shrink-0">
                       {formatBytesLabel(sessionFileSizeBytes)}
                     </span>
@@ -2094,7 +2094,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                       {sessionImportResult.meIdMasked ? ` · ${sessionImportResult.meIdMasked}` : ''}).
                     </p>
                     <p className="text-[var(--md-on-surface)]">{sessionImportResult.oldSessionPreservedWarning}</p>
-                    <p className="text-[#B45309] dark:text-[#FBBF24]">
+                    <p className="text-[#92400E] dark:text-[#FBBF24]">
                       {isId
                         ? 'Langkah selanjutnya: buka tab Status / Pairing lalu tekan Mulai / Reconnect Bot untuk menguji koneksi dengan server WhatsApp.'
                         : 'Next step: open Status / Pairing and tap Start / Reconnect Bot to test connection.'}

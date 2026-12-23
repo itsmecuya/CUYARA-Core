@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { At as Send, C as ConfirmActionModal, Mt as RotateCw, N as controlApiClient, Ot as ShieldAlert, s as formatIndonesianDateTimeWithZone, tn as Forward, z as formatPhoneWithSensor } from "./index-BjobnrIA.js";
+import { At as Send, C as ConfirmActionModal, Mt as RotateCw, N as controlApiClient, Ot as ShieldAlert, s as formatIndonesianDateTimeWithZone, tn as Forward, z as formatPhoneWithSensor } from "./index-GMUVVjTl.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as LoaderCircle } from "./loader-circle-DdAH44Tx.js";
 import { t as Pencil } from "./pencil-ykgFqvfE.js";
@@ -303,7 +303,7 @@ var PrivateChatForwarderPanel = ({ language, isMock, sensorNomor, contacts, botI
 						})]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "break-words",
 							children: errorMsg || noticeMsg
@@ -314,7 +314,7 @@ var PrivateChatForwarderPanel = ({ language, isMock, sensorNomor, contacts, botI
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin text-[var(--md-primary)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Memuat pengaturan Penerusan Chat Pribadi..." })]
 					}),
 					snapshot && snapshot.enabled && snapshot.destinations.filter((d) => d.enabled).length === 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]",
+						className: "flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Penerusan aktif tetapi belum ada tujuan aktif. Tambahkan minimal satu tujuan di bawah (misalnya Pemilik Bot, Nomor WA, atau Grup) lalu uji koneksinya." })]
 					})
 				]
@@ -513,7 +513,7 @@ var PrivateChatForwarderPanel = ({ language, isMock, sensorNomor, contacts, botI
 											type: "button",
 											disabled: mutating,
 											onClick: () => void handleRemoveExcludedDigit(digits),
-											className: "text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80",
+											className: "text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80",
 											"aria-label": `Hapus pengecualian ${digits}`,
 											children: "×"
 										})]
@@ -591,7 +591,7 @@ var PrivateChatForwarderPanel = ({ language, isMock, sensorNomor, contacts, botI
 													label: dest.label
 												}),
 												"aria-label": `Hapus tujuan ${dest.label}`,
-												className: "p-1.5 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80",
+												className: "p-1.5 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80",
 												children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 											})
 										]
@@ -649,7 +649,7 @@ Tidak ada lampiran media
 										kind: "clearLogs",
 										label: "seluruh riwayat penerusan chat pribadi"
 									}),
-									className: "text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:underline",
+									className: "text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:underline",
 									children: "Bersihkan Log"
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -665,7 +665,7 @@ Tidak ada lampiran media
 											className: "flex flex-wrap items-center gap-1.5",
 											children: [
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${log.status === "DELIVERED" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : log.status === "FALLBACK_TEXT" ? "bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]" : log.status === "SKIPPED_LOOP" ? "bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]" : "bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+													className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${log.status === "DELIVERED" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : log.status === "FALLBACK_TEXT" ? "bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]" : log.status === "SKIPPED_LOOP" ? "bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]" : "bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 													children: log.status
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {

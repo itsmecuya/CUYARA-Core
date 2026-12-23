@@ -1,7 +1,7 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { Bt as Package, Et as ShieldCheck, I as AUTOREADSTORY_SOURCE_REPO, N as controlApiClient, hn as BookOpen, sn as ExternalLink, un as Cpu } from "./index-BjobnrIA.js";
-import { t as MarkdownRenderer } from "./MarkdownRenderer-B7XCTM7-.js";
+import { Bt as Package, Et as ShieldCheck, I as AUTOREADSTORY_SOURCE_REPO, N as controlApiClient, hn as BookOpen, sn as ExternalLink, un as Cpu } from "./index-GMUVVjTl.js";
+import { t as MarkdownRenderer } from "./MarkdownRenderer-hcuhcfXm.js";
 import { t as TriangleAlert } from "./triangle-alert-tLbPBaj-.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
@@ -364,7 +364,7 @@ var DependenciesDocsView = ({ config, isMock = false }) => {
 						" di repository untuk membaca panduan penuh."
 					]
 				}) : guideError ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-xs text-[#BE123C] dark:text-[#FB7185]",
+					className: "text-xs text-[#9F1239] dark:text-[#FB7185]",
 					children: guideError
 				}) : userGuideMd ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "max-h-[540px] overflow-y-auto rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-5",
@@ -381,7 +381,7 @@ var DependenciesDocsView = ({ config, isMock = false }) => {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2.5",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
-							className: "h-5 w-5 text-[#B45309] dark:text-[#FBBF24]",
+							className: "h-5 w-5 text-[#92400E] dark:text-[#FBBF24]",
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 							className: "font-display text-lg font-semibold text-[var(--md-on-surface)]",

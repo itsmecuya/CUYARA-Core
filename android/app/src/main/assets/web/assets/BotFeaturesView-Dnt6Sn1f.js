@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { At as Send, C as ConfirmActionModal, Ct as Smartphone, E as PulseStatusDot, Et as ShieldCheck, Ft as Radio, Jt as Languages, N as controlApiClient, Nt as RotateCcw, Ot as ShieldAlert, Pt as RefreshCw, R as DEFAULT_EMOJI_PRESETS, Rt as Play, Sn as Activity, St as Sparkles, Wt as Lock, Yt as KeyRound, Zt as Heart, an as Eye, cn as Download, dn as Copy, gt as Users, jt as Search, l as formatLocalIsoDateSlug, mn as Bot, mt as Workflow, o as formatIndonesianDateTime, on as EyeOff, qt as LayoutDashboard, tn as Forward, vn as BellRing, vt as Thermometer, wt as SlidersHorizontal, yn as BatteryCharging, yt as Terminal, zt as PhoneOff } from "./index-BjobnrIA.js";
+import { At as Send, C as ConfirmActionModal, Ct as Smartphone, E as PulseStatusDot, Et as ShieldCheck, Ft as Radio, Jt as Languages, N as controlApiClient, Nt as RotateCcw, Ot as ShieldAlert, Pt as RefreshCw, R as DEFAULT_EMOJI_PRESETS, Rt as Play, Sn as Activity, St as Sparkles, Wt as Lock, Yt as KeyRound, Zt as Heart, an as Eye, cn as Download, dn as Copy, gt as Users, jt as Search, l as formatLocalIsoDateSlug, mn as Bot, mt as Workflow, o as formatIndonesianDateTime, on as EyeOff, qt as LayoutDashboard, tn as Forward, vn as BellRing, vt as Thermometer, wt as SlidersHorizontal, yn as BatteryCharging, yt as Terminal, zt as PhoneOff } from "./index-GMUVVjTl.js";
 import { n as parseGroupIdentity, r as toBaileysGroupJid } from "./groupIdentity-Dbce-jhf.js";
 import { t as Save } from "./save-DHvXHLz_.js";
 import { n as CircleAlert, t as ScanEye } from "./scan-eye-BgUGm5X-.js";
@@ -2843,7 +2843,7 @@ var VisualWorkflowBuilderPanel = ({ snapshot, busy, onBusyChange, onSnapshotUpda
 											"Status Simulasi:",
 											" ",
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: dryResult.matchedTrigger && dryResult.matchedConditions ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]",
+												className: dryResult.matchedTrigger && dryResult.matchedConditions ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]",
 												children: dryResult.matchedTrigger && dryResult.matchedConditions ? "COCOK — Aksi Terjadwal" : "TIDAK COCOK / TERBLOKIR"
 											})
 										]
@@ -2857,7 +2857,7 @@ var VisualWorkflowBuilderPanel = ({ snapshot, busy, onBusyChange, onSnapshotUpda
 										]
 									}),
 									dryResult.blockedReasons.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-[#BE123C] dark:text-[#FB7185]",
+										className: "text-[#9F1239] dark:text-[#FB7185]",
 										children: ["Diblokir oleh: ", dryResult.blockedReasons.join(" | ")]
 									})
 								]
@@ -2938,7 +2938,7 @@ var VisualWorkflowBuilderPanel = ({ snapshot, busy, onBusyChange, onSnapshotUpda
 												onSnapshotUpdate(res.snapshot, "Workflow dihapus.");
 											}
 										}),
-										className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10 cursor-pointer",
+										className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10 cursor-pointer",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, {
 											className: "h-3 w-3",
 											"aria-hidden": "true"
@@ -2986,7 +2986,7 @@ var VisualWorkflowBuilderPanel = ({ snapshot, busy, onBusyChange, onSnapshotUpda
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "text-right shrink-0",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: `font-mono text-[11px] font-semibold ${ex.status === "SUCCESS" ? "text-[var(--md-primary)]" : ex.status === "BLOCKED" || ex.status === "PARTIAL" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[#BE123C] dark:text-[#FB7185]"}`,
+								className: `font-mono text-[11px] font-semibold ${ex.status === "SUCCESS" ? "text-[var(--md-primary)]" : ex.status === "BLOCKED" || ex.status === "PARTIAL" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[#9F1239] dark:text-[#FB7185]"}`,
 								children: ex.status
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "font-mono text-[11px] text-[var(--md-on-surface-variant)]",
@@ -3062,7 +3062,7 @@ var AuditRecoveryPanel = ({ snapshot, busy, onSnapshotUpdate, onFeedback, reques
 						className: "text-sm font-bold text-[var(--md-on-surface)] flex items-center gap-1.5",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, {
-								className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]",
+								className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]",
 								"aria-hidden": "true"
 							}),
 							"Pratinjau Rollback (",
@@ -3092,7 +3092,7 @@ var AuditRecoveryPanel = ({ snapshot, busy, onSnapshotUpdate, onFeedback, reques
 								children: d.path
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "text-[#BE123C] dark:text-[#FB7185] truncate",
+								className: "text-[#9F1239] dark:text-[#FB7185] truncate",
 								children: ["- Sekarang: ", JSON.stringify(d.currentValue)]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -3241,7 +3241,7 @@ var AuditRecoveryPanel = ({ snapshot, busy, onSnapshotUpdate, onFeedback, reques
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "shrink-0 text-right space-y-1",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: `inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${entry.status === "SUCCESS" ? "border-[var(--md-primary)]/45 text-[var(--md-primary)]" : entry.status === "BLOCKED" || entry.status === "PARTIAL" ? "border-[#FBBF24]/45 text-[#B45309] dark:text-[#FBBF24]" : "border-[#FB7185]/45 text-[#BE123C] dark:text-[#FB7185]"}`,
+											className: `inline-block rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${entry.status === "SUCCESS" ? "border-[var(--md-primary)]/45 text-[var(--md-primary)]" : entry.status === "BLOCKED" || entry.status === "PARTIAL" ? "border-[#FBBF24]/45 text-[#92400E] dark:text-[#FBBF24]" : "border-[#FB7185]/45 text-[#9F1239] dark:text-[#FB7185]"}`,
 											children: entry.status
 										}), (Object.keys(entry.beforePreview ?? {}).length > 0 || Object.keys(entry.afterPreview ?? {}).length > 0) && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
@@ -3252,7 +3252,7 @@ var AuditRecoveryPanel = ({ snapshot, busy, onSnapshotUpdate, onFeedback, reques
 									})]
 								}),
 								entry.errorCode && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "text-[11px] font-mono text-[#BE123C] dark:text-[#FB7185]",
+									className: "text-[11px] font-mono text-[#9F1239] dark:text-[#FB7185]",
 									children: ["Error: ", entry.errorCode]
 								}),
 								expanded && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -3261,7 +3261,7 @@ var AuditRecoveryPanel = ({ snapshot, busy, onSnapshotUpdate, onFeedback, reques
 										className: "text-[var(--md-on-surface-variant)] mb-1",
 										children: "Sebelum:"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("pre", {
-										className: "max-h-28 overflow-auto whitespace-pre-wrap text-[#BE123C] dark:text-[#FB7185]",
+										className: "max-h-28 overflow-auto whitespace-pre-wrap text-[#9F1239] dark:text-[#FB7185]",
 										children: JSON.stringify(entry.beforePreview ?? {}, null, 2)
 									})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-[var(--md-on-surface-variant)] mb-1",
@@ -3324,7 +3324,7 @@ var AuditRecoveryPanel = ({ snapshot, busy, onSnapshotUpdate, onFeedback, reques
 							type: "button",
 							disabled: busy || loadingPreview,
 							onClick: () => void handleOpenPreview(v.id),
-							className: "shrink-0 rounded border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-1 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer",
+							className: "shrink-0 rounded border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-1 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer",
 							children: "Pratinjau Rollback"
 						})]
 					}, v.id)) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -3372,9 +3372,9 @@ var MultiAccountManagerPanel = ({ busy, onBusyChange, onFeedback, onSnapshotRefr
 		}
 	}, [overview, selectedBotId]);
 	const statusBadgeStyle = (state) => {
-		if (state === "CONNECTED") return "border-[#10B981]/50 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]";
-		if (state === "ERROR") return "border-[#FB7185]/50 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]";
-		if (state === "PAIRING" || state === "CONNECTING" || state === "RECOVERING") return "border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]";
+		if (state === "CONNECTED") return "border-[#10B981]/50 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]";
+		if (state === "ERROR") return "border-[#FB7185]/50 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]";
+		if (state === "PAIRING" || state === "CONNECTING" || state === "RECOVERING") return "border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]";
 		return "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]";
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -3409,7 +3409,7 @@ var MultiAccountManagerPanel = ({ busy, onBusyChange, onFeedback, onSnapshotRefr
 				})]
 			}),
 			error && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#BE123C] dark:text-[#FB7185]",
+				className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#9F1239] dark:text-[#FB7185]",
 				children: error
 			}),
 			overview && overview.accounts.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -3488,7 +3488,7 @@ var MultiAccountManagerPanel = ({ busy, onBusyChange, onFeedback, onSnapshotRefr
 										className: "text-[var(--md-on-surface-variant)]",
 										children: "Warn / Mod"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "font-bold text-[#B45309] dark:text-[#FBBF24]",
+										className: "font-bold text-[#92400E] dark:text-[#FBBF24]",
 										children: [
 											acc.warningsCount,
 											" / ",
@@ -3520,7 +3520,7 @@ var MultiAccountManagerPanel = ({ busy, onBusyChange, onFeedback, onSnapshotRefr
 							children: acc.isolationScopeNote
 						}),
 						acc.lastError && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2.5 py-1.5 text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+							className: "rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2.5 py-1.5 text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 							children: ["Kendala terakhir: ", acc.lastError]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -3586,7 +3586,7 @@ var MultiAccountManagerPanel = ({ busy, onBusyChange, onFeedback, onSnapshotRefr
 											}
 										})();
 									},
-									className: `rounded border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${acc.enabled ? "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+									className: `rounded border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${acc.enabled ? "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 									children: acc.enabled ? "Nonaktifkan Akun" : "Aktifkan Akun"
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -3767,7 +3767,7 @@ var ReliabilityCapabilityPanel = ({ busy }) => {
 				})]
 			}),
 			error && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#BE123C] dark:text-[#FB7185]",
+				className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#9F1239] dark:text-[#FB7185]",
 				children: error
 			}),
 			report && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
@@ -3926,7 +3926,7 @@ var ReliabilityCapabilityPanel = ({ busy }) => {
 				report.diagnostics.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "rounded-xl border border-[#FBBF24]/45 bg-[var(--md-surface-container)] p-4 space-y-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
-						className: "font-bold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5",
+						className: "font-bold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-1.5",
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 								className: "h-4 w-4",
@@ -3944,7 +3944,7 @@ var ReliabilityCapabilityPanel = ({ busy }) => {
 								/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 									className: "font-semibold text-[var(--md-on-surface)]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: `font-mono text-[11px] mr-1.5 ${d.severity === "ERROR" ? "text-[#BE123C] dark:text-[#FB7185]" : d.severity === "WARN" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+										className: `font-mono text-[11px] mr-1.5 ${d.severity === "ERROR" ? "text-[#9F1239] dark:text-[#FB7185]" : d.severity === "WARN" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 										children: [
 											"[",
 											d.severity,
@@ -4055,7 +4055,7 @@ var ReliabilityCapabilityPanel = ({ busy }) => {
 											children: cap.featureId
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `shrink-0 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${cap.level === "PERMISSION_GRANTED" ? "border-[var(--md-primary)]/50 text-[var(--md-primary)]" : cap.level === "CONFIGURED" ? "border-[#FBBF24]/50 text-[#B45309] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
+										className: `shrink-0 rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${cap.level === "PERMISSION_GRANTED" ? "border-[var(--md-primary)]/50 text-[var(--md-primary)]" : cap.level === "CONFIGURED" ? "border-[#FBBF24]/50 text-[#92400E] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
 										children: cap.level
 									})]
 								}),
@@ -4535,7 +4535,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 									applyNewSnapshot(snap, "Override grup berhasil direset.");
 								}
 							}),
-							className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer",
+							className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(RotateCcw, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -4586,13 +4586,13 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 								"· Sumber:",
 								" ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: snapshot.dataFreshness.snapshotSource === "LIVE_SOCKET_AND_LOCAL" ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]",
+									className: snapshot.dataFreshness.snapshotSource === "LIVE_SOCKET_AND_LOCAL" ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]",
 									children: snapshot.dataFreshness.snapshotSource === "LIVE_SOCKET_AND_LOCAL" ? "Live Socket + Cache Lokal" : "Cache Lokal (Socket Offline)"
 								})
 							]
 						}),
 						dashboardMetrics.isStale && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: "rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+							className: "rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 							children: "STALE (>45d) — Klik Muat Ulang"
 						})
 					]
@@ -4602,7 +4602,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 				})]
 			}),
 			loadError && !snapshot && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-xs text-[#BE123C] dark:text-[#FB7185]",
+				className: "flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-xs text-[#9F1239] dark:text-[#FB7185]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Gagal memuat Pusat Manajemen Grup: ", loadError] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => void loadSnapshot(),
@@ -4618,7 +4618,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 						children: selectedGroupEntry.subject
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-						className: `rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${selectedGroupEntry.botIsAdmin ? "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]"}`,
+						className: `rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${selectedGroupEntry.botIsAdmin ? "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]"}`,
 						children: selectedGroupEntry.botIsAdmin ? "Bot Admin" : "Bot Bukan Admin (Hapus/Kick/Promote Nonaktif)"
 					}),
 					selectedGroupEntry.isAnnounceLocked !== null && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -4641,7 +4641,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 				children: snapshot && snapshot.groups.length === 0 ? "Belum ada grup WhatsApp terdeteksi (bot belum terhubung atau belum tergabung ke grup). Anda tetap dapat mengatur konfigurasi Global / Akun Bot, membangun Workflow Visual, dan meninjau kapabilitas." : `Mengedit profil ${selectedScope === "GLOBAL" ? "Global Semua Akun" : `Akun Bot (${snapshot?.botLabel || "default"})`}. Pilih grup di dropdown atas atau di kartu Dasbor Grup untuk override per-grup.`
 			}),
 			feedback && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: `flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${feedback.tone === "ok" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+				className: `flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${feedback.tone === "ok" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 				children: [feedback.tone === "ok" ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
 					className: "h-4 w-4 shrink-0",
 					"aria-hidden": "true"
@@ -4791,7 +4791,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 										children: "Moderasi & Peringatan"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-lg font-bold text-[#B45309] dark:text-[#FBBF24]",
+										className: "text-lg font-bold text-[#92400E] dark:text-[#FBBF24]",
 										children: [
 											snapshot?.warnings.length ?? 0,
 											" warn · ",
@@ -4887,7 +4887,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 												className: "font-semibold text-[var(--md-on-surface)] truncate",
 												children: g.subject
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `shrink-0 font-mono text-[11px] font-semibold ${g.botIsAdmin ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+												className: `shrink-0 font-mono text-[11px] font-semibold ${g.botIsAdmin ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 												children: g.botIsAdmin ? "ADMIN" : "MEMBER"
 											})]
 										}),
@@ -5000,7 +5000,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 										type: "button",
 										disabled: busy,
 										onClick: () => void handleToggleFeature(f.id, !enabled),
-										className: `shrink-0 rounded border px-2 py-0.5 text-[11px] font-semibold cursor-pointer ${enabled ? needsAdminNow ? "border-[#FBBF24]/50 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
+										className: `shrink-0 rounded border px-2 py-0.5 text-[11px] font-semibold cursor-pointer ${enabled ? needsAdminNow ? "border-[#FBBF24]/50 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
 										children: enabled ? needsAdminNow ? "IZIN" : "ON" : "OFF"
 									})]
 								}, f.id);
@@ -5023,7 +5023,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 								className: "text-[11px] text-[var(--md-on-surface-variant)]",
 								children: ["Target grup aktif: ", selectedGroupEntry?.subject || activeGroupJid || "Belum ada grup dipilih"]
 							})] }), !activeGroupJid && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+								className: "rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 								children: "Hubungkan WhatsApp & pilih grup untuk menjalankan aksi langsung"
 							})]
 						}),
@@ -5114,7 +5114,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 														groupJid: activeGroupJid
 													})
 												}),
-												className: "inline-flex items-center gap-1 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] disabled:opacity-45 cursor-pointer",
+												className: "inline-flex items-center gap-1 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] disabled:opacity-45 cursor-pointer",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, {
 													className: "h-3 w-3",
 													"aria-hidden": "true"
@@ -5132,7 +5132,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 														groupJid: activeGroupJid
 													})
 												}),
-												className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
+												className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
 												children: "Reset Link"
 											})
 										]
@@ -5266,7 +5266,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 													targetJids: splitCsvInput(memberTargetInput)
 												})
 											}),
-											className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-1.5 text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
+											className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-1.5 text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
 											children: "Demote"
 										})
 									]
@@ -5792,7 +5792,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 												applyNewSnapshot(res.snapshot, `${res.cleared} peringatan dibersihkan.`);
 											}
 										}),
-										className: "rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
+										className: "rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
 										children: "Reset Peringatan"
 									})]
 								}),
@@ -5853,7 +5853,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 													w.participantLabel,
 													" · ",
 													/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-														className: "text-[#B45309] dark:text-[#FBBF24]",
+														className: "text-[#92400E] dark:text-[#FBBF24]",
 														children: [w.count, "x"]
 													})
 												]
@@ -5897,7 +5897,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 										className: "rounded-lg border border-[#FBBF24]/30 bg-[var(--md-surface-container)] p-2.5 space-y-0.5",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-												className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+												className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 												children: [
 													"[ANTI-DELETE] ",
 													ad.senderName,
@@ -5958,7 +5958,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 									className: "text-[11px] text-[var(--md-on-surface-variant)]",
 									children: "Deteksi berbasis aturan lokal (tanpa klaim AI/ML) dengan skor risiko LOW / MEDIUM / HIGH / CRITICAL, penjelasan setiap keputusan, dan Mode Simulasi."
 								})] }), draft.moderationSimulationMode && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "rounded border border-[#FBBF24]/55 bg-[#FBBF24]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]",
+									className: "rounded border border-[#FBBF24]/55 bg-[#FBBF24]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]",
 									children: "MODE SIMULASI / OBSERVE AKTIF"
 								})]
 							}),
@@ -6138,7 +6138,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 															")"
 														]
 													}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-														className: "font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+														className: "font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 														children: ["Policy: ", modDryResult.policy ?? "WARN"]
 													})]
 												}),
@@ -6151,7 +6151,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 													children: ["Sinyal: ", modDryResult.signals.map((s) => `${s.rule}(+${s.weight})`).join(", ")]
 												}),
 												modDryResult.actionBlockedReason && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-													className: "text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+													className: "text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 													children: ["Penahanan aksi: ", modDryResult.actionBlockedReason]
 												})
 											]
@@ -6182,7 +6182,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 												applyNewSnapshot(res.snapshot, `${res.clearedCount} profil risiko dibersihkan.`);
 											}
 										}),
-										className: "rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
+										className: "rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer",
 										children: "Bersihkan Profil Risiko"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -6198,7 +6198,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 													" ·",
 													" ",
 													/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-														className: "font-mono text-[#B45309] dark:text-[#FBBF24]",
+														className: "font-mono text-[#92400E] dark:text-[#FBBF24]",
 														children: [
 															prof.lastRiskLevel,
 															" (akhir ",
@@ -6618,7 +6618,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 											className: "text-[var(--md-on-surface-variant)]",
 											children: "Moderasi / Warn"
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-base font-bold text-[#B45309] dark:text-[#FBBF24]",
+											className: "text-base font-bold text-[#92400E] dark:text-[#FBBF24]",
 											children: [
 												selectedGroupEntry.stats.moderationTriggers,
 												" / ",
@@ -6956,7 +6956,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 											className: "flex flex-wrap gap-1.5 text-[11px]",
 											children: [
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: `rounded border px-1.5 py-0.5 font-mono ${f.runtimeCapability === "SUPPORTED" ? "border-[var(--md-primary)]/40 text-[var(--md-primary)]" : f.runtimeCapability === "CONDITIONAL" ? "border-[#FBBF24]/40 text-[#B45309] dark:text-[#FBBF24]" : "border-[#FB7185]/40 text-[#BE123C] dark:text-[#FB7185]"}`,
+													className: `rounded border px-1.5 py-0.5 font-mono ${f.runtimeCapability === "SUPPORTED" ? "border-[var(--md-primary)]/40 text-[var(--md-primary)]" : f.runtimeCapability === "CONDITIONAL" ? "border-[#FBBF24]/40 text-[#92400E] dark:text-[#FBBF24]" : "border-[#FB7185]/40 text-[#9F1239] dark:text-[#FB7185]"}`,
 													children: f.runtimeCapability
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -6964,7 +6964,7 @@ var GroupManagementCenterPanel = ({ lang = "id", compactSummaryOnly = false, onO
 													children: f.permissionLabelId
 												}),
 												f.requiresBotAdmin && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "rounded border border-[#FBBF24]/40 px-1.5 py-0.5 text-[#B45309] dark:text-[#FBBF24]",
+													className: "rounded border border-[#FBBF24]/40 px-1.5 py-0.5 text-[#92400E] dark:text-[#FBBF24]",
 													children: "Butuh Bot Admin"
 												})
 											]
@@ -7489,7 +7489,7 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 										className: "text-sm font-semibold text-[var(--md-on-surface)]",
 										children: lang === "id" ? "Mode Akses Perintah Bot" : "Bot Command Access Mode"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${(config.accessMode ?? "SELF") === "SELF" ? "border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+										className: `rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${(config.accessMode ?? "SELF") === "SELF" ? "border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 										children: config.accessMode ?? "SELF"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -7568,7 +7568,7 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 												className: "text-sm font-semibold text-[var(--md-on-surface)]",
 												children: lang === "id" ? "Eksperimen Native Quick Reply (#testbutton)" : "Native Quick Reply Experiment (#testbutton)"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]",
+												className: "rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]",
 												children: "OPT-IN"
 											})]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -7735,7 +7735,7 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 										})]
 									}),
 									(forwardError || forwardSavedNote) && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: `text-[11px] font-medium ${forwardError ? "text-[#BE123C] dark:text-[#FB7185]" : "text-[var(--md-primary)]"}`,
+										className: `text-[11px] font-medium ${forwardError ? "text-[#9F1239] dark:text-[#FB7185]" : "text-[var(--md-primary)]"}`,
 										children: forwardError || forwardSavedNote
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -7785,7 +7785,7 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 										className: "text-xs font-medium text-[var(--md-on-surface-variant)]",
 										children: lang === "id" ? `Emoji Aktif (${config.emojis.length})` : `Active Emojis (${config.emojis.length})`
 									}), config.emojis.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-4 text-center text-xs text-[#B45309] dark:text-[#FBBF24]",
+										className: "rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-4 text-center text-xs text-[#92400E] dark:text-[#FBBF24]",
 										children: lang === "id" ? "Daftar emoji kosong. Tambahkan minimal 1 emoji agar Auto Like Status bekerja." : "Emoji list is empty. Add at least 1 emoji for Auto Like Status."
 									}) : /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "flex flex-wrap gap-2",
@@ -8056,7 +8056,7 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center gap-1.5 shrink-0",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${ch.status === "COMPLETED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : ch.status === "FAILED" ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]"}`,
+												className: `rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${ch.status === "COMPLETED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : ch.status === "FAILED" ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]"}`,
 												children: ch.status
 											}), !ch.isPermanent && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 												type: "button",
@@ -8100,7 +8100,7 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex flex-wrap items-center gap-2",
 							children: [privacySnapshot && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: `rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${privacySnapshot.pendingSyncToServer ? "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]" : privacySnapshot.connected ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
+								className: `rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${privacySnapshot.pendingSyncToServer ? "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]" : privacySnapshot.connected ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
 								children: privacySnapshot.pendingSyncToServer ? "PENDING SYNC" : privacySnapshot.connected ? "SYNCED TO WA" : "LOCAL CONFIG"
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
@@ -8133,7 +8133,7 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 								disabled: privacyBusy,
 								"aria-checked": effectivePrivacy.markOnlineOnConnect,
 								onClick: () => void handleUpdatePrivacy({ markOnlineOnConnect: !effectivePrivacy.markOnlineOnConnect }),
-								className: `inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold ${effectivePrivacy.markOnlineOnConnect ? "border-[#FBBF24]/45 bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]"}`,
+								className: `inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold ${effectivePrivacy.markOnlineOnConnect ? "border-[#FBBF24]/45 bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]"}`,
 								children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: effectivePrivacy.markOnlineOnConnect ? "ONLINE" : "OFF (STEALTH)" })
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -8279,12 +8279,12 @@ var BotFeaturesView = ({ config, onUpdateConfig, onExecuteCommand, plugins = nul
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[var(--md-on-surface)]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
-							className: "mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]",
+							className: "mt-0.5 h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24]",
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "space-y-1",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+								className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 								children: lang === "id" ? "Batasan Protokol WhatsApp (Delivery Receipt / Centang Dua Abu-Abu)" : "WhatsApp Protocol Boundary (Delivery Receipts / Double Grey Tick)"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-[11px] leading-relaxed text-[var(--md-on-surface-variant)]",

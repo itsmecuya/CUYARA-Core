@@ -63,7 +63,7 @@ export function resolveAuthSessionDisplay(options: {
         language === 'id'
           ? 'Sesi keluar / perlu pairing ulang'
           : 'Session logged out (re-pair required)',
-      toneClass: 'font-medium text-[#FB7185]',
+      toneClass: 'font-medium text-[var(--lg-error-text)]',
     };
   }
 
@@ -78,7 +78,7 @@ export function resolveAuthSessionDisplay(options: {
         language === 'id'
           ? 'Tersimpan · Memulihkan sesi…'
           : 'Saved · Restoring session…',
-      toneClass: 'font-medium text-[#C084FC]',
+      toneClass: 'font-medium text-[var(--lg-info-text)]',
     };
   }
 
@@ -92,7 +92,7 @@ export function resolveAuthSessionDisplay(options: {
             ? 'Tersimpan (verifikasi sesi)'
             : 'Saved (verifying session)'
           : copy.dashboard.sessionPresent,
-      toneClass: 'font-medium text-[#34D399]',
+      toneClass: 'font-medium text-[var(--lg-success-text)]',
     };
   }
 
@@ -102,7 +102,7 @@ export function resolveAuthSessionDisplay(options: {
       hasSavedSession: false,
       label:
         language === 'id' ? 'Memeriksa status sesi…' : 'Checking auth session…',
-      toneClass: 'font-medium text-[#A1A1AA]',
+      toneClass: 'font-medium text-[var(--md-on-surface-variant)]',
     };
   }
 
@@ -110,7 +110,7 @@ export function resolveAuthSessionDisplay(options: {
     state: 'MISSING',
     hasSavedSession: false,
     label: copy.dashboard.sessionMissing,
-    toneClass: 'text-[#FBBF24]',
+    toneClass: 'text-[var(--lg-warning-text)]',
   };
 }
 

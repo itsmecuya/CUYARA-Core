@@ -1,7 +1,7 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
 import { E as onMediaTicketChange, M as setOwnerReauthToken, N as setOwnerToken, a as ensureMediaTicket, n as buildAuthenticatedMediaUrl, o as getApiUrl, r as clearOwnerSecurityTokens, s as getAuthHeaders, v as isRemoteBrowserClient, z as backendReliability } from "./apiBase-BYb2wMRv.js";
-import { C as ConfirmActionModal, Ct as Smartphone, Et as ShieldCheck, G as exportNativeMigrationFile, Gt as LocateFixed, It as Power, J as pickNativeMigrationFile, K as hasNativeMigrationFileExporter, Kt as LifeBuoy, L as DEFAULT_AUTOREADSTORY_CONFIG, Lt as PlugZap, Mt as RotateCw, N as controlApiClient, Nt as RotateCcw, O as DEFAULT_CORE_PREFERENCES, Ot as ShieldAlert, Pt as RefreshCw, Q as subscribeAppPermissions, Qt as Globe, S as CoreStatusTag, Sn as Activity, St as Sparkles, Tt as SlidersVertical, U as createSystemReliabilityBridge, Ut as MapPin, Vt as Moon, Wt as Lock, X as requestNativeBluetoothPermission, Xt as Info, Y as readAppPermissionsStatus, Yt as KeyRound, Z as requestNativeLocationPermission, _ as CoreCard, _n as Bell, an as Eye, b as CoreSectionHeader, bt as Sun, c as formatIndonesianTimeOnly, cn as Download, dn as Copy, g as CoreActionButton, ht as Wifi, i as syncMandatoryDeviceLocationToBackend, jt as Search, kt as Settings, n as formatLocationCoordinates, nn as FolderLock, o as formatIndonesianDateTime, on as EyeOff, pt as MATERIAL_YOU_SEEDS, q as hasNativeMigrationFilePicker, r as openDeviceLocationSettings, sn as ExternalLink, t as captureOnDemandDeviceLocation, un as Cpu, v as CoreEmptyState, vt as Thermometer, x as CoreStatTile, y as CoreErrorBanner, yn as BatteryCharging, yt as Terminal } from "./index-BjobnrIA.js";
+import { C as ConfirmActionModal, Ct as Smartphone, Et as ShieldCheck, G as exportNativeMigrationFile, Gt as LocateFixed, It as Power, J as pickNativeMigrationFile, K as hasNativeMigrationFileExporter, Kt as LifeBuoy, L as DEFAULT_AUTOREADSTORY_CONFIG, Lt as PlugZap, Mt as RotateCw, N as controlApiClient, Nt as RotateCcw, O as DEFAULT_CORE_PREFERENCES, Ot as ShieldAlert, Pt as RefreshCw, Q as subscribeAppPermissions, Qt as Globe, S as CoreStatusTag, Sn as Activity, St as Sparkles, Tt as SlidersVertical, U as createSystemReliabilityBridge, Ut as MapPin, Vt as Moon, Wt as Lock, X as requestNativeBluetoothPermission, Xt as Info, Y as readAppPermissionsStatus, Yt as KeyRound, Z as requestNativeLocationPermission, _ as CoreCard, _n as Bell, an as Eye, b as CoreSectionHeader, bt as Sun, c as formatIndonesianTimeOnly, cn as Download, dn as Copy, g as CoreActionButton, ht as Wifi, i as syncMandatoryDeviceLocationToBackend, jt as Search, kt as Settings, n as formatLocationCoordinates, nn as FolderLock, o as formatIndonesianDateTime, on as EyeOff, pt as MATERIAL_YOU_SEEDS, q as hasNativeMigrationFilePicker, r as openDeviceLocationSettings, sn as ExternalLink, t as captureOnDemandDeviceLocation, un as Cpu, v as CoreEmptyState, vt as Thermometer, x as CoreStatTile, y as CoreErrorBanner, yn as BatteryCharging, yt as Terminal } from "./index-GMUVVjTl.js";
 import { t as TriangleAlert } from "./triangle-alert-tLbPBaj-.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
@@ -290,7 +290,7 @@ var ActivityMonitorSection = ({ language = "id", logs, analytics, systemMonitor,
 						className: "lg:col-span-7 max-h-96 overflow-y-auto rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] divide-y divide-black/[0.08] dark:divide-white/[0.08]",
 						children: filteredEvents.map((ev) => {
 							const active = selectedEvent?.id === ev.id;
-							const levelCls = ev.severity === "ERROR" ? "text-[#BE123C] dark:text-[#FB7185]" : ev.severity === "WARN" ? "text-[#B45309] dark:text-[#FBBF24]" : ev.severity === "SUCCESS" ? "text-[#34D399]" : "text-[var(--md-primary)]";
+							const levelCls = ev.severity === "ERROR" ? "text-[#9F1239] dark:text-[#FB7185]" : ev.severity === "WARN" ? "text-[#92400E] dark:text-[#FBBF24]" : ev.severity === "SUCCESS" ? "text-[#065F46] dark:text-[#34D399]" : "text-[var(--md-primary)]";
 							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => setSelectedEvent(ev),
@@ -452,7 +452,7 @@ var ErrorRecoveryCenterSection = ({ language = "id", botInfo, localRuntimeStatus
 						className: "flex items-center justify-between gap-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 							className: "inline-flex items-center gap-2 text-xs font-semibold text-[var(--md-on-surface)]",
-							children: [latestErrorMessage ? /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 text-[var(--md-primary)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Diagnosa Insiden Terakhir" : "Latest Incident Diagnosis" })]
+							children: [latestErrorMessage ? /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 text-[var(--md-primary)]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Diagnosa Insiden Terakhir" : "Latest Incident Diagnosis" })]
 						}), reliabilitySnap.lastError?.correlationId ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 							className: "font-mono text-[11px] text-[var(--md-on-surface-muted)]",
 							children: ["id:", reliabilitySnap.lastError.correlationId]
@@ -460,7 +460,7 @@ var ErrorRecoveryCenterSection = ({ language = "id", botInfo, localRuntimeStatus
 					}), latestErrorMessage ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "space-y-1.5 text-xs",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-[#BE123C] dark:text-[#FB7185] font-mono break-words",
+							className: "text-[#9F1239] dark:text-[#FB7185] font-mono break-words",
 							children: latestErrorMessage
 						}), reliabilitySnap.lastError?.recoveryAction ? /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 							className: "text-[var(--md-on-surface-variant)]",
@@ -513,7 +513,7 @@ var ErrorRecoveryCenterSection = ({ language = "id", botInfo, localRuntimeStatus
 					children: actionResult
 				}) : null,
 				actionError ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "mt-3 text-xs text-[#BE123C] dark:text-[#FB7185] font-medium",
+					className: "mt-3 text-xs text-[#9F1239] dark:text-[#FB7185] font-medium",
 					children: actionError
 				}) : null
 			] }),
@@ -524,7 +524,7 @@ var ErrorRecoveryCenterSection = ({ language = "id", botInfo, localRuntimeStatus
 				className: "mt-3 divide-y divide-black/[0.08] dark:divide-white/[0.08]",
 				children: failedPlugins.map((p) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 					className: "py-2.5 flex items-start gap-2.5 text-xs",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsx(PlugZap, { className: "h-4 w-4 text-[#BE123C] dark:text-[#FB7185] shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(PlugZap, { className: "h-4 w-4 text-[#9F1239] dark:text-[#FB7185] shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "min-w-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 							className: "font-semibold text-[var(--md-on-surface)]",
@@ -535,7 +535,7 @@ var ErrorRecoveryCenterSection = ({ language = "id", botInfo, localRuntimeStatus
 								")"
 							]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185] break-words",
+							className: "font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185] break-words",
 							children: p.lastError
 						})]
 					})]
@@ -556,7 +556,7 @@ var ErrorRecoveryCenterSection = ({ language = "id", botInfo, localRuntimeStatus
 							className: "flex flex-wrap items-center justify-between gap-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 								className: "inline-flex items-center gap-1.5 font-mono text-[11px]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: `h-3.5 w-3.5 shrink-0 ${item.lifecycleState === "READY" ? "text-[#34D399]" : "text-[#FB7185]"}` }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: `h-3.5 w-3.5 shrink-0 ${item.lifecycleState === "READY" ? "text-[#065F46] dark:text-[#34D399]" : "text-[#9F1239] dark:text-[#FB7185]"}` }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 									className: "text-[var(--md-on-surface)]",
 									children: [
 										item.domain,
@@ -2297,7 +2297,7 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 							message: fullExportError
 						}),
 						fullSaveNotice && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#047857] dark:text-[#34D399]",
+							className: "rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#065F46] dark:text-[#34D399]",
 							children: fullSaveNotice
 						}),
 						fullExportResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -2406,7 +2406,7 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 							]
 						}),
 						fullRestoreResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#047857] dark:text-[#34D399] space-y-1.5",
+							className: "rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#065F46] dark:text-[#34D399] space-y-1.5",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "font-semibold",
 								children: isId ? `Restore Selesai: ${fullRestoreResult.restoredBotsCount} bot, ${fullRestoreResult.restoredSessionsCount} sesi dipulihkan` : `Restore Complete: ${fullRestoreResult.restoredBotsCount} bots, ${fullRestoreResult.restoredSessionsCount} sessions`
@@ -2801,7 +2801,7 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 								previewReport.warnings.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-xs space-y-1",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5",
+										className: "font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-1.5",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Peringatan Pratinjau" : "Preview Warnings" })]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 										className: "list-disc pl-5 text-[var(--md-on-surface)] space-y-0.5",
@@ -2864,7 +2864,7 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 								previewReport.conflicts.length > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "space-y-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-xs font-semibold text-[#B45309] dark:text-[#FBBF24]",
+										className: "text-xs font-semibold text-[#92400E] dark:text-[#FBBF24]",
 										children: isId ? `Daftar Konflik (${previewReport.conflicts.length})` : `Conflict Details (${previewReport.conflicts.length})`
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 										className: "max-h-56 overflow-y-auto rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] divide-y divide-black/[0.08] dark:divide-white/[0.08]",
@@ -3003,10 +3003,10 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 					className: "border-[#F59E0B]/35 bg-[#F59E0B]/5",
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start gap-3 text-xs",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-5 w-5 text-[#B45309] dark:text-[#FBBF24] shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-5 w-5 text-[#92400E] dark:text-[#FBBF24] shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "space-y-1.5 text-[var(--md-on-surface)]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-								className: "text-sm font-semibold text-[#B45309] dark:text-[#FBBF24]",
+								className: "text-sm font-semibold text-[#92400E] dark:text-[#FBBF24]",
 								children: isId ? "Alur Khusus Transfer Sesi WhatsApp Terenkripsi (.cuyara.session.enc)" : "Dedicated Encrypted WhatsApp Session Transfer (.cuyara.session.enc)"
 							}), /* @__PURE__ */ import_jsx_runtime.jsxs("ul", {
 								className: "list-disc pl-4 space-y-1 text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -3029,7 +3029,7 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 								className: "flex items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Smartphone, { className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" }), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Smartphone, { className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" }), /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 										className: "text-sm font-semibold text-[var(--md-on-surface)]",
 										children: isId ? "Ekspor Sesi Perangkat Ini" : "Export This Device Session"
 									})]
@@ -3164,7 +3164,7 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 							sessionFileName ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center justify-between gap-2 rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-3 py-2 text-xs",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "font-mono text-[#B45309] dark:text-[#FBBF24] truncate",
+									className: "font-mono text-[#92400E] dark:text-[#FBBF24] truncate",
 									children: sessionFileName
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 									className: "font-mono text-[var(--md-on-surface-variant)] shrink-0",
@@ -3238,7 +3238,7 @@ var EncryptedConfigMigrationPanel = ({ language = "id", onSyncConfigState }) => 
 										children: sessionImportResult.oldSessionPreservedWarning
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-[#B45309] dark:text-[#FBBF24]",
+										className: "text-[#92400E] dark:text-[#FBBF24]",
 										children: isId ? "Langkah selanjutnya: buka tab Status / Pairing lalu tekan Mulai / Reconnect Bot untuk menguji koneksi dengan server WhatsApp." : "Next step: open Status / Pairing and tap Start / Reconnect Bot to test connection."
 									})
 								]
@@ -3705,7 +3705,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "space-y-6",
 		children: [(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+			className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 			children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "grid gap-6 lg:grid-cols-12",
@@ -3730,7 +3730,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 									type: "button",
 									disabled: busy,
 									onClick: () => void handleLockApp(),
-									className: "inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20",
+									className: "inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Lock, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Kunci Aplikasi" })]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
@@ -3744,7 +3744,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 						ownerStatus && (ownerStatus.storageMode === "KEYSTORE_FAILED" || ownerStatus.keystoreAvailable === false) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "rounded-xl border border-[#F43F5E]/50 bg-[#F43F5E]/10 p-3 text-xs space-y-1",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-1.5",
+								className: "font-semibold text-[#9F1239] dark:text-[#FB7185] flex items-center gap-1.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Kegagalan Android Keystore", ownerStatus.keystoreErrorCode && ownerStatus.keystoreErrorCode !== "NONE" ? ` (${ownerStatus.keystoreErrorCode})` : ""] })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -3754,7 +3754,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 						ownerStatus && ownerStatus.storageMode === "LOCAL_KEY_FILE" && ownerStatus.keystoreWarning && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: "font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5",
+								className: "font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-1.5",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Mode Master Key File Lokal" })]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-[var(--md-on-surface-variant)] leading-relaxed",
@@ -3770,7 +3770,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 										className: "text-[11px] uppercase text-[var(--md-on-surface-variant)]",
 										children: "Status PIN"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: `mt-0.5 font-semibold ${ownerStatus.configured ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+										className: `mt-0.5 font-semibold ${ownerStatus.configured ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 										children: ownerStatus.configured ? "AKTIF" : "BELUM DIATUR"
 									})]
 								}),
@@ -3827,7 +3827,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 							]
 						}),
 						!ownerStatus?.configured ? ownerStatus?.isLanClient || ownerStatus?.isRemoteClient ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]",
+							className: "rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]",
 							children: "Setup awal PIN Owner hanya dapat dilakukan langsung di HP host (127.0.0.1)."
 						}) : /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 							onSubmit: (e) => void handleSetupPin(e),
@@ -3980,7 +3980,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 							type: "button",
 							disabled: busy,
 							onClick: () => void handleToggleLan(!lanStatus.running),
-							className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${lanStatus.running ? "border border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "bg-[var(--md-primary-container)] text-[var(--md-surface-dim)]"}`,
+							className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${lanStatus.running ? "border border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "bg-[var(--md-primary-container)] text-[var(--md-surface-dim)]"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Power, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: lanStatus.running ? "Matikan LAN" : "Nyalakan LAN" })]
 						})]
 					}), !lanStatus ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -4130,7 +4130,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 										type: "button",
 										disabled: busy,
 										onClick: () => void handleRevokeAll(),
-										className: "text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:underline",
+										className: "text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] hover:underline",
 										children: "Cabut Semua"
 									})]
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -4171,7 +4171,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 											disabled: busy,
 											onClick: () => void handleRevokeToken(t.id),
 											title: "Cabut token ini",
-											className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10",
+											className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Cabut" })]
 										})]
 									}, t.id))
@@ -4263,7 +4263,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 													type: "button",
 													disabled: busy,
 													onClick: () => void handleRevokePairing(p.pairingId),
-													className: "rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+													className: "rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 													children: "Cabut"
 												})]
 											})]
@@ -4310,7 +4310,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 												]
 											})]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: `shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${a.allowed ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+											className: `shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${a.allowed ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 											children: a.statusCode
 										})]
 									}, a.id))
@@ -4338,7 +4338,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 						}), remoteStatus && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex flex-wrap items-center gap-2",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: `inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${remoteStatus.tunnel.connected && remoteStatus.tunnel.state === "CONNECTED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : remoteStatus.tunnel.state === "ERROR" || remoteStatus.config.authStatus === "ERROR" ? "border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]" : remoteStatus.config.enabled ? "border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
+								className: `inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${remoteStatus.tunnel.connected && remoteStatus.tunnel.state === "CONNECTED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : remoteStatus.tunnel.state === "ERROR" || remoteStatus.config.authStatus === "ERROR" ? "border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]" : remoteStatus.config.enabled ? "border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
 								children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 									remoteStatus.config.mode,
 									" · ",
@@ -4393,7 +4393,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: "text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]",
+												className: "text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]",
 												children: "REMOTE INTERNET"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 												className: "mt-0.5 text-[11px] text-[var(--md-on-surface-variant)] truncate",
@@ -4447,7 +4447,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 													children: "Authentication"
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-													className: `mt-0.5 font-mono text-[11px] font-semibold ${remoteStatus.config.authStatus === "SECURE" ? "text-[var(--md-primary)]" : remoteStatus.config.authStatus === "ERROR" ? "text-[#BE123C] dark:text-[#FB7185]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+													className: `mt-0.5 font-mono text-[11px] font-semibold ${remoteStatus.config.authStatus === "SECURE" ? "text-[var(--md-primary)]" : remoteStatus.config.authStatus === "ERROR" ? "text-[#9F1239] dark:text-[#FB7185]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 													children: remoteStatus.config.authStatus === "SECURE" ? "secure" : remoteStatus.config.authStatus === "ERROR" ? "error" : "provisioning required"
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -4464,7 +4464,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 													children: "Host Tunnel"
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-													className: `mt-0.5 font-mono font-semibold ${remoteStatus.tunnel.connected ? "text-[var(--md-primary)]" : remoteStatus.tunnel.state === "ERROR" ? "text-[#BE123C] dark:text-[#FB7185]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+													className: `mt-0.5 font-mono font-semibold ${remoteStatus.tunnel.connected ? "text-[var(--md-primary)]" : remoteStatus.tunnel.state === "ERROR" ? "text-[#9F1239] dark:text-[#FB7185]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 													children: remoteStatus.tunnel.connected ? "connected" : "disconnected"
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -4564,11 +4564,11 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 											]
 										}),
 										remoteStatus.config.authStatusReason && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: `text-[11px] ${remoteStatus.config.authStatus === "ERROR" ? "text-[#FCA5A5]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+											className: `text-[11px] ${remoteStatus.config.authStatus === "ERROR" ? "text-[#FCA5A5]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 											children: remoteStatus.config.authStatusReason
 										}),
 										remoteStatus.tunnel.state === "RECONNECTING" && remoteStatus.tunnel.nextRetryDelayMs !== null && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-											className: "text-[11px] text-[#B45309] dark:text-[#FBBF24] font-medium",
+											className: "text-[11px] text-[#92400E] dark:text-[#FBBF24] font-medium",
 											children: [
 												"Menjadwalkan reconnect otomatis dalam ~",
 												Math.max(1, Math.round(remoteStatus.tunnel.nextRetryDelayMs / 1e3)),
@@ -4596,7 +4596,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 									})]
 								}),
 								remoteStatus.tunnel.lastError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-2.5 text-[11px] text-[#BE123C] dark:text-[#FB7185] space-y-1",
+									className: "rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-2.5 text-[11px] text-[#9F1239] dark:text-[#FB7185] space-y-1",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: ["Diagnostik gangguan terakhir: ", remoteStatus.tunnel.lastError] }), getTunnelTroubleshootingHint(remoteStatus.tunnel.lastError) && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "text-[11px] text-[#FCA5A5]",
 										children: getTunnelTroubleshootingHint(remoteStatus.tunnel.lastError)
@@ -4903,7 +4903,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 														type: "button",
 														disabled: busy,
 														onClick: () => void handleRevokeRemotePairing(p.pairingId),
-														className: "rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+														className: "rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 														children: "Cabut"
 													})]
 												})]
@@ -4944,7 +4944,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 											type: "button",
 											disabled: busy,
 											onClick: () => void handleRevokeAllRemoteDevices(),
-											className: "text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:underline",
+											className: "text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] hover:underline",
 											children: "Cabut Semua"
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -4965,7 +4965,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 																children: d.deviceName
 															}),
 															/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-																className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${d.online ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : d.active ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+																className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${d.online ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : d.active ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 																children: d.online ? `ONLINE (${d.activeWsCount} WS)` : d.active ? "TERDAFTAR" : d.revoked ? "DICABUT" : "KEDALUWARSA"
 															}),
 															/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -5010,7 +5010,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 													type: "button",
 													disabled: busy,
 													onClick: () => void handleRevokeRemoteDevice(d.deviceId),
-													className: "rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10",
+													className: "rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10",
 													children: "Cabut"
 												})]
 											})]
@@ -5056,7 +5056,7 @@ var LocalSecurityLanPanel = ({ onOwnerStatusChanged, onLocked }) => {
 													]
 												})]
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${a.allowed ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+												className: `shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${a.allowed ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 												children: a.statusCode
 											})]
 										}, a.id))
@@ -5379,7 +5379,7 @@ function AssetImageSettingsPanel({ isId }) {
 				})]
 			}),
 			feedback && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: `flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs ${feedback.tone === "ok" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]"}`,
+				className: `flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs ${feedback.tone === "ok" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FDA4AF]"}`,
 				children: [feedback.tone === "ok" ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: feedback.text })]
 			}),
 			loading && !snapshot ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -5392,7 +5392,7 @@ function AssetImageSettingsPanel({ isId }) {
 					const busy = busyKey === item.key;
 					const previewSrc = isSafeHttpsPreviewUrl(item.url) ? item.url : item.hasLocalFallback ? buildAuthenticatedMediaUrl(`/api/bot/assets/${encodeURIComponent(item.key)}/local`) : "";
 					const showPreview = Boolean(previewSrc) && !brokenPreviewKeys[item.key];
-					const statusTone = item.lastCheckStatus === "REACHABLE" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : item.lastCheckStatus === "UNREACHABLE" ? "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]" : item.hasLocalFallback ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]";
+					const statusTone = item.lastCheckStatus === "REACHABLE" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : item.lastCheckStatus === "UNREACHABLE" ? "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FDA4AF]" : item.hasLocalFallback ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]";
 					return /* @__PURE__ */ import_jsx_runtime.jsxs("article", {
 						className: "flex flex-col justify-between gap-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -5419,7 +5419,7 @@ function AssetImageSettingsPanel({ isId }) {
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex items-center gap-1.5",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `rounded-md border px-1.5 py-0.5 font-mono text-[11px] ${item.source === "CUSTOM" || item.source === "ENV" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : item.source === "LOCAL_FALLBACK" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]"}`,
+												className: `rounded-md border px-1.5 py-0.5 font-mono text-[11px] ${item.source === "CUSTOM" || item.source === "ENV" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : item.source === "LOCAL_FALLBACK" ? "border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FDA4AF]"}`,
 												children: item.source === "CUSTOM" || item.source === "ENV" ? "CDN" : item.source === "LOCAL_FALLBACK" ? "DEFAULT LOCAL" : "NOT CONFIGURED"
 											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 												className: `rounded-md border px-1.5 py-0.5 font-mono text-[11px] ${statusTone}`,
@@ -5459,7 +5459,7 @@ function AssetImageSettingsPanel({ isId }) {
 									className: "w-full rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] focus:border-[var(--md-primary)] focus:outline-none"
 								}),
 								item.lastCheckError && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "flex items-center gap-1 text-[11px] text-[#BE123C] dark:text-[#FDA4AF]",
+									className: "flex items-center gap-1 text-[11px] text-[#9F1239] dark:text-[#FDA4AF]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-3.5 w-3.5 shrink-0" }), item.lastCheckError]
 								}),
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -5717,7 +5717,7 @@ var AppPermissionsPanel = ({ isId }) => {
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2.5",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-										className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]",
+										className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { className: "h-4 w-4" })
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
 										className: "text-sm font-semibold text-[var(--md-on-surface)]",
@@ -5737,7 +5737,7 @@ var AppPermissionsPanel = ({ isId }) => {
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "flex flex-wrap items-center gap-2 pt-1",
 							children: isGranted ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-								className: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#047857] dark:text-[#34D399]",
+								className: "inline-flex items-center gap-1.5 text-xs font-semibold text-[#065F46] dark:text-[#34D399]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4" }), item.key === "location" && snapshot.isNativeAndroid ? isId ? `Aktif (${item.status.fineGranted ? "GPS Presisi" : "Lokasi Perkiraan"})` : `Active (${item.status.fineGranted ? "Precise GPS" : "Approximate"})` : isId ? "Aktif & siap digunakan" : "Active and ready"]
 							}) : isBlocked ? /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
@@ -6274,7 +6274,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 						})
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 					})
 				]
@@ -6537,7 +6537,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 								}), effectiveMonitor.powerThermal && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex flex-wrap items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: `inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-semibold ${effectiveMonitor.powerThermal.thermalState === "CRITICAL" ? "border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]" : effectiveMonitor.powerThermal.thermalState === "HIGH" ? "border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]" : effectiveMonitor.powerThermal.thermalState === "MODERATE" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+										className: `inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-semibold ${effectiveMonitor.powerThermal.thermalState === "CRITICAL" ? "border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]" : effectiveMonitor.powerThermal.thermalState === "HIGH" ? "border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]" : effectiveMonitor.powerThermal.thermalState === "MODERATE" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Thermometer, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Thermal: ", effectiveMonitor.powerThermal.thermalState] })]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 										className: "rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1 font-mono text-[11px] text-[var(--md-on-surface-variant)]",
@@ -6607,7 +6607,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 												children: "Thermal Throttling"
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: `mt-1 text-sm font-bold ${effectiveMonitor.powerThermal.thermalThrottled ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+												className: `mt-1 text-sm font-bold ${effectiveMonitor.powerThermal.thermalThrottled ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 												children: effectiveMonitor.powerThermal.thermalThrottled ? "ACTIVE" : "NORMAL"
 											}),
 											effectiveMonitor.powerThermal.reason && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -6691,7 +6691,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 													className: "text-[11px] text-[var(--md-on-surface-variant)]",
 													children: label
 												}), q.backlogged && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-1 py-0.5 text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24]",
+													className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-1 py-0.5 text-[11px] font-bold text-[#92400E] dark:text-[#FBBF24]",
 													children: "BACKLOG"
 												})]
 											}),
@@ -6818,7 +6818,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											className: "text-[11px] text-[var(--md-on-surface-variant)]",
 											children: "Recovery Status"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: `mt-1 text-sm font-bold ${info.reconnectRecoveryStatus === "EXHAUSTED" ? "text-[#BE123C] dark:text-[#FB7185]" : info.reconnectRecoveryStatus === "WAITING_NETWORK" ? "text-[var(--md-primary)]" : info.reconnectRecoveryStatus === "RECONNECTING" ? "text-[#B45309] dark:text-[#FBBF24]" : info.reconnectRecoveryStatus === "RECOVERED" ? "text-[var(--md-primary)]" : "text-[var(--md-on-surface)]"}`,
+											className: `mt-1 text-sm font-bold ${info.reconnectRecoveryStatus === "EXHAUSTED" ? "text-[#9F1239] dark:text-[#FB7185]" : info.reconnectRecoveryStatus === "WAITING_NETWORK" ? "text-[var(--md-primary)]" : info.reconnectRecoveryStatus === "RECONNECTING" ? "text-[#92400E] dark:text-[#FBBF24]" : info.reconnectRecoveryStatus === "RECOVERED" ? "text-[var(--md-primary)]" : "text-[var(--md-on-surface)]"}`,
 											children: info.reconnectRecoveryStatus ?? "IDLE"
 										})]
 									}),
@@ -6842,7 +6842,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											className: "text-[11px] text-[var(--md-on-surface-variant)]",
 											children: "Slow Handler (≥1.5s)"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "mt-1 text-sm font-bold text-[#B45309] dark:text-[#FBBF24] tabular-nums",
+											className: "mt-1 text-sm font-bold text-[#92400E] dark:text-[#FBBF24] tabular-nums",
 											children: info.latencySummary?.slowHandlersCount ?? 0
 										})]
 									}),
@@ -6874,7 +6874,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											children: "Runtime Intelligence & Self-Healing"
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${intelligence.healthGrade === "OPTIMAL" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : intelligence.healthGrade === "DEGRADED" ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${intelligence.healthGrade === "OPTIMAL" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : intelligence.healthGrade === "DEGRADED" ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 											children: [
 												"Score ",
 												intelligence.healthScore,
@@ -6884,11 +6884,11 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											]
 										}),
 										intelligence.diagnosis && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${intelligence.diagnosis.status === "HEALTHY" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : intelligence.diagnosis.status === "RECOVERING" || intelligence.diagnosis.status === "HIGH_LOAD" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : intelligence.diagnosis.status === "DEGRADED" ? "border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]" : "border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${intelligence.diagnosis.status === "HEALTHY" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : intelligence.diagnosis.status === "RECOVERING" || intelligence.diagnosis.status === "HIGH_LOAD" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : intelligence.diagnosis.status === "DEGRADED" ? "border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]" : "border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 											children: ["Diagnosis: ", intelligence.diagnosis.status]
 										}),
 										intelligence.crashLoopProtection.locked && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "rounded border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-2 py-0.5 text-[11px] font-bold text-[#BE123C] dark:text-[#FB7185]",
+											className: "rounded border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-2 py-0.5 text-[11px] font-bold text-[#9F1239] dark:text-[#FB7185]",
 											children: "CRASH-LOOP LOCKED"
 										})
 									]
@@ -6909,7 +6909,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											type: "button",
 											disabled: busy,
 											onClick: () => void handleOverrideCrashLoop(),
-											className: "rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-50",
+											className: "rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-50",
 											children: "Buka Kunci Crash-Loop"
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -6977,7 +6977,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 												intelligence.subsystems.waTotalAccounts,
 												" online",
 												(intelligence.subsystems.waOfflineAccounts ?? 0) > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "ml-1.5 text-xs font-normal text-[#B45309] dark:text-[#FBBF24]",
+													className: "ml-1.5 text-xs font-normal text-[#92400E] dark:text-[#FBBF24]",
 													children: [
 														"(",
 														intelligence.subsystems.waOfflineAccounts,
@@ -6995,7 +6995,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 												children: "Backpressure"
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-												className: `mt-1 text-sm font-bold tabular-nums ${intelligence.backpressure?.level === "CRITICAL" ? "text-[#BE123C] dark:text-[#FB7185]" : intelligence.backpressure?.level === "HIGH" || intelligence.backpressure?.level === "ELEVATED" ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+												className: `mt-1 text-sm font-bold tabular-nums ${intelligence.backpressure?.level === "CRITICAL" ? "text-[#9F1239] dark:text-[#FB7185]" : intelligence.backpressure?.level === "HIGH" || intelligence.backpressure?.level === "ELEVATED" ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 												children: intelligence.backpressure?.level ?? "NORMAL"
 											}),
 											intelligence.backpressure && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -7107,7 +7107,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 														" /",
 														" ",
 														/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-															className: "text-[#BE123C] dark:text-[#FB7185]",
+															className: "text-[#9F1239] dark:text-[#FB7185]",
 															children: intelligence.queueSummary.failedTotal
 														})
 													]
@@ -7119,7 +7119,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 													className: "text-[11px] text-[var(--md-on-surface-variant)]",
 													children: "Timeout / Retry"
 												}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-													className: "mt-0.5 text-xs font-bold text-[#B45309] dark:text-[#FBBF24] tabular-nums",
+													className: "mt-0.5 text-xs font-bold text-[#92400E] dark:text-[#FBBF24] tabular-nums",
 													children: [
 														intelligence.queueSummary.timedOutTotal,
 														" / ",
@@ -7178,13 +7178,13 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 									intelligence.queueSummary.bottlenecks.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "space-y-1.5 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/8 p-2.5 text-[11px]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+											className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 											children: "Indikator Bottleneck & Rekomendasi Antrean"
 										}), intelligence.queueSummary.bottlenecks.map((b) => /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "text-[var(--md-on-surface)]",
 											children: [
 												/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: `mr-1.5 font-bold ${b.severity === "CRITICAL" ? "text-[#BE123C] dark:text-[#FB7185]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+													className: `mr-1.5 font-bold ${b.severity === "CRITICAL" ? "text-[#9F1239] dark:text-[#FB7185]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 													children: [
 														"[",
 														b.severity,
@@ -7244,7 +7244,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 															className: "text-[var(--md-primary)]",
 															children: acc.botLabel || acc.botId
 														}), acc.backlogged && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-															className: "ml-1.5 rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+															className: "ml-1.5 rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 															children: "BACKLOG"
 														})]
 													}),
@@ -7310,7 +7310,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 													className: "font-mono font-bold text-[var(--md-on-surface)]",
 													children: acc.botId
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: `rounded border px-1.5 py-0.5 font-mono text-[11px] ${acc.locked ? "border-[#F43F5E]/50 text-[#BE123C] dark:text-[#FB7185]" : acc.attemptsInWindow > 0 ? "border-[#F59E0B]/50 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 text-[var(--md-primary)]"}`,
+													className: `rounded border px-1.5 py-0.5 font-mono text-[11px] ${acc.locked ? "border-[#F43F5E]/50 text-[#9F1239] dark:text-[#FB7185]" : acc.attemptsInWindow > 0 ? "border-[#F59E0B]/50 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 text-[var(--md-primary)]"}`,
 													children: acc.locked ? "ISOLATED LOCK" : `${acc.attemptsInWindow} fail · recovery ${acc.totalRecoveries}`
 												})]
 											}),
@@ -7331,7 +7331,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 													type: "button",
 													disabled: busy,
 													onClick: () => void handleOverrideCrashLoop(acc.botId),
-													className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+													className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-1 text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 													children: "Unlock Akun"
 												})]
 											})
@@ -7350,7 +7350,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 										className: "text-[var(--md-primary)]",
 										children: "Tidak ada penalti kesehatan saat ini."
 									}) : intelligence.deductions.map((d, idx) => /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+										className: "text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 										children: [
 											"-",
 											d.points,
@@ -7387,7 +7387,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											className: "min-w-0",
 											children: [
 												/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: `font-mono font-semibold ${item.outcome === "SUCCESS" ? "text-[#34D399]" : "text-[#FB7185]"}`,
+													className: `font-mono font-semibold ${item.outcome === "SUCCESS" ? "text-[#065F46] dark:text-[#34D399]" : "text-[#9F1239] dark:text-[#FB7185]"}`,
 													children: [
 														"[",
 														item.actionTaken ?? item.subsystem,
@@ -7423,7 +7423,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											children: "Incident Overview & End-to-End Job Traces"
 										}),
 										incidentOverview && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${incidentOverview.recentFailedCount > 0 ? "border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]"}`,
+											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${incidentOverview.recentFailedCount > 0 ? "border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]"}`,
 											children: [
 												incidentOverview.recentFailedCount,
 												" failed / ",
@@ -7549,7 +7549,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											className: "text-[11px] text-[var(--md-on-surface-variant)]",
 											children: "Total Failures"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "mt-1 text-sm font-bold text-[#BE123C] dark:text-[#FB7185] tabular-nums",
+											className: "mt-1 text-sm font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums",
 											children: incidentOverview.recentFailedCount
 										})]
 									}),
@@ -7559,7 +7559,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											className: "text-[11px] text-[var(--md-on-surface-variant)]",
 											children: "Transient Retryable"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "mt-1 text-sm font-bold text-[#B45309] dark:text-[#FBBF24] tabular-nums",
+											className: "mt-1 text-sm font-bold text-[#92400E] dark:text-[#FBBF24] tabular-nums",
 											children: incidentOverview.retryableFailedCount
 										})]
 									}),
@@ -7569,7 +7569,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											className: "text-[11px] text-[var(--md-on-surface-variant)]",
 											children: "Permanent Error"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "mt-1 text-sm font-bold text-[#F43F5E] tabular-nums",
+											className: "mt-1 text-sm font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums",
 											children: incidentOverview.permanentFailedCount
 										})]
 									}),
@@ -7590,7 +7590,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 								children: Object.entries(incidentOverview.countsByCategory).map(([cat, count]) => /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 									type: "button",
 									onClick: () => setTraceErrorCategoryFilter(traceErrorCategoryFilter === cat ? "ALL" : cat),
-									className: `rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${traceErrorCategoryFilter === cat ? "border-[var(--md-primary)] bg-[var(--md-primary-container)]/20 text-[var(--md-primary)]" : "border-[#F43F5E]/35 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185] hover:border-[#F43F5E]"}`,
+									className: `rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${traceErrorCategoryFilter === cat ? "border-[var(--md-primary)] bg-[var(--md-primary-container)]/20 text-[var(--md-primary)]" : "border-[#F43F5E]/35 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185] hover:border-[#F43F5E]"}`,
 									children: [
 										cat,
 										": ",
@@ -7599,7 +7599,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 								}, cat))
 							}),
 							traceErrorMsg && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-center gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+								className: "flex items-center gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: traceErrorMsg })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -7620,7 +7620,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											className: "flex flex-wrap items-center gap-1.5 font-mono text-[11px]",
 											children: [
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: `rounded border px-1.5 py-0.5 text-[11px] font-bold ${tr.finalStatus === "COMPLETED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : tr.finalStatus === "FAILED" ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]" : tr.finalStatus === "CANCELLED" ? "border-[#71717A]/45 bg-[#71717A]/10 text-[var(--md-on-surface)]" : "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]"}`,
+													className: `rounded border px-1.5 py-0.5 text-[11px] font-bold ${tr.finalStatus === "COMPLETED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : tr.finalStatus === "FAILED" ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]" : tr.finalStatus === "CANCELLED" ? "border-[#71717A]/45 bg-[#71717A]/10 text-[var(--md-on-surface)]" : "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]"}`,
 													children: tr.finalStatus
 												}),
 												/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -7636,11 +7636,11 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 													children: tr.traceId
 												}),
 												tr.retryCount > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+													className: "rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 													children: ["retry x", tr.retryCount]
 												}),
 												tr.errorClassification && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+													className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 													children: [
 														tr.errorClassification.category,
 														" · ",
@@ -7778,7 +7778,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 										className: "flex flex-wrap items-center gap-1.5 font-mono",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: `rounded border px-1.5 py-0.5 text-[11px] font-bold ${ev.severity === "CRITICAL" || ev.severity === "ERROR" ? "border-[#F43F5E]/45 text-[#BE123C] dark:text-[#FB7185]" : ev.severity === "WARN" ? "border-[#F59E0B]/45 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 text-[var(--md-primary)]"}`,
+												className: `rounded border px-1.5 py-0.5 text-[11px] font-bold ${ev.severity === "CRITICAL" || ev.severity === "ERROR" ? "border-[#F43F5E]/45 text-[#9F1239] dark:text-[#FB7185]" : ev.severity === "WARN" ? "border-[#F59E0B]/45 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 text-[var(--md-primary)]"}`,
 												children: [
 													ev.source,
 													":",
@@ -8002,7 +8002,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center justify-between",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: `font-mono text-[11px] font-semibold ${s.allowed ? "text-[var(--md-primary)]" : "text-[#BE123C] dark:text-[#FB7185]"}`,
+										className: `font-mono text-[11px] font-semibold ${s.allowed ? "text-[var(--md-primary)]" : "text-[#9F1239] dark:text-[#FB7185]"}`,
 										children: [
 											s.allowed ? "ALLOWED" : "BLOCKED",
 											" · ",
@@ -8123,7 +8123,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 											name: ep.name
 										}),
 										"aria-label": `Hapus webhook ${ep.name}`,
-										className: "text-[#BE123C] dark:text-[#FB7185] hover:text-[#F43F5E]",
+										className: "text-[#9F1239] dark:text-[#FB7185] hover:text-[#F43F5E]",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 									})]
 								})]
@@ -8141,7 +8141,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 									className: "truncate text-[var(--md-on-surface-variant)]",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: l.ok ? "text-[var(--md-primary)]" : "text-[#BE123C] dark:text-[#FB7185]",
+											className: l.ok ? "text-[var(--md-primary)]" : "text-[#9F1239] dark:text-[#FB7185]",
 											children: [
 												"[",
 												l.statusCode ?? "ERR",
@@ -8199,7 +8199,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 									className: "flex flex-wrap items-center gap-2",
 									children: [
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${selectedTraceDetail.finalStatus === "COMPLETED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : selectedTraceDetail.finalStatus === "FAILED" ? "border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]" : selectedTraceDetail.finalStatus === "CANCELLED" ? "border-[#71717A]/45 bg-[#71717A]/12 text-[var(--md-on-surface)]" : "border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]"}`,
+											className: `rounded border px-2 py-0.5 text-[11px] font-bold ${selectedTraceDetail.finalStatus === "COMPLETED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]" : selectedTraceDetail.finalStatus === "FAILED" ? "border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]" : selectedTraceDetail.finalStatus === "CANCELLED" ? "border-[#71717A]/45 bg-[#71717A]/12 text-[var(--md-on-surface)]" : "border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]"}`,
 											children: selectedTraceDetail.finalStatus
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("h4", {
@@ -8297,7 +8297,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex flex-wrap items-center justify-between gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "font-mono text-xs font-bold text-[#BE123C] dark:text-[#FB7185]",
+										className: "font-mono text-xs font-bold text-[#9F1239] dark:text-[#FB7185]",
 										children: [
 											selectedTraceDetail.errorClassification.category,
 											" (",
@@ -8351,7 +8351,7 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 										className: "flex items-center justify-between gap-2",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-											className: "text-[#B45309] dark:text-[#FBBF24]",
+											className: "text-[#92400E] dark:text-[#FBBF24]",
 											children: [
 												r.attemptId,
 												" · ",
@@ -8405,11 +8405,11 @@ var SystemControlView = ({ language, isMock, info, logs = [], activeTab, onTabCh
 													children: ev.attemptId
 												}),
 												typeof ev.durationMs === "number" && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-													className: "text-[#B45309] dark:text-[#FBBF24] tabular-nums",
+													className: "text-[#92400E] dark:text-[#FBBF24] tabular-nums",
 													children: [ev.durationMs, "ms"]
 												}),
 												ev.errorCategory && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "text-[#BE123C] dark:text-[#FB7185]",
+													className: "text-[#9F1239] dark:text-[#FB7185]",
 													children: ev.errorCategory
 												})
 											]

@@ -531,7 +531,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
           <div
             className={`mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -673,7 +673,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                             label: entry.alias || entry.phoneNumber,
                           })
                         }
-                        className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185] disabled:opacity-50"
                       >
                         <Trash2 className="h-3 w-3" />
                         <span>Hapus</span>
@@ -731,7 +731,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
               className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${
                 botInfo?.connectionState === 'CONNECTED'
                   ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-                  : 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
+                  : 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]'
               }`}
             >
               WA: {botInfo?.connectionState ?? 'STANDBY'}
@@ -747,7 +747,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
             </div>
             <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2">
               <p className="text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]">Failed</p>
-              <p className="font-mono text-sm font-bold text-[#BE123C] dark:text-[#FB7185] tabular-nums">
+              <p className="font-mono text-sm font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums">
                 {forwarding?.failedCount ?? 0}
               </p>
             </div>
@@ -964,7 +964,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                             onClick={() =>
                               setRuleExtraTargets((prev) => prev.filter((_, i) => i !== idx))
                             }
-                            className="text-[#BE123C] dark:text-[#FB7185] hover:text-[var(--md-on-surface)]"
+                            className="text-[#9F1239] dark:text-[#FB7185] hover:text-[var(--md-on-surface)]"
                             aria-label="Hapus tujuan ekstra"
                           >
                             ×
@@ -1079,7 +1079,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                               })
                             }
                             aria-label={`Hapus aturan ${r.scope}:${r.key}`}
-                            className="p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80 disabled:opacity-50"
+                            className="p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80 disabled:opacity-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -1205,7 +1205,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                         })
                       }
                       aria-label={`Hapus alert ${al.keyword}`}
-                      className="shrink-0 p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80 disabled:opacity-50"
+                      className="shrink-0 p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80 disabled:opacity-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -1274,7 +1274,7 @@ export const ControlRoutingView: React.FC<ControlRoutingViewProps> = ({
                         })
                       }
                       aria-label={`Hapus monitor ${m.phoneNumber}`}
-                      className="shrink-0 p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80 disabled:opacity-50"
+                      className="shrink-0 p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80 disabled:opacity-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

@@ -188,7 +188,7 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
         </div>
 
         {/* Sticky Footer */}
-        <div className="flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-black/[0.07] dark:border-white/[0.08] bg-[var(--md-surface-container-low)]/85 px-4 py-3 sm:px-6 text-xs text-[#B45309] dark:text-[#FBBF24]">
+        <div className="flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-black/[0.07] dark:border-white/[0.08] bg-[var(--md-surface-container-low)]/85 px-4 py-3 sm:px-6 text-xs text-[#92400E] dark:text-[#FBBF24]">
           <div className="flex items-start sm:items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 sm:mt-0" />
             <span className="leading-snug text-[11px] sm:text-xs">

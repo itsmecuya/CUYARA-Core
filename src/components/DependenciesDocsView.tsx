@@ -190,7 +190,7 @@ export const DependenciesDocsView: React.FC<DependenciesDocsViewProps> = ({ conf
             Mode Mock aktif. Jalankan runtime lokal atau buka file <code className="font-mono text-[var(--md-primary)]">docs/USER_GUIDE.md</code> di repository untuk membaca panduan penuh.
           </p>
         ) : guideError ? (
-          <p className="text-xs text-[#BE123C] dark:text-[#FB7185]">{guideError}</p>
+          <p className="text-xs text-[#9F1239] dark:text-[#FB7185]">{guideError}</p>
         ) : userGuideMd ? (
           <div className="max-h-[540px] overflow-y-auto rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-5">
             <MarkdownRenderer markdown={userGuideMd} />
@@ -204,7 +204,7 @@ export const DependenciesDocsView: React.FC<DependenciesDocsViewProps> = ({ conf
       <section className="rounded-xl border border-[#FBBF24]/45 bg-[var(--md-surface-container)] p-6 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <AlertTriangle className="h-5 w-5 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+            <AlertTriangle className="h-5 w-5 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
             <h2 className="font-display text-lg font-semibold text-[var(--md-on-surface)]">
               {lang === 'id'
                 ? 'Aturan Kompatibilitas ARM64 & Bundling CJS'

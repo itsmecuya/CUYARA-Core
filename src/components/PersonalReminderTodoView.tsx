@@ -484,7 +484,7 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
           <div
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -775,7 +775,7 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
                                 rem.status === 'ACTIVE'
                                   ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                                   : rem.status === 'SNOOZED'
-                                  ? 'bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                                  ? 'bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
                                   : 'bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]'
                               }`}
                             >
@@ -818,7 +818,7 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
                                   disabled={mutating}
                                   onClick={() => void handleSnoozeReminder(rem, mins)}
                                   title={`Snooze +${mins} menit`}
-                                  className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24] hover:border-[#FBBF24]/60 disabled:opacity-50"
+                                  className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24] hover:border-[#FBBF24]/60 disabled:opacity-50"
                                 >
                                   +{mins}m
                                 </button>
@@ -864,7 +864,7 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
                               })
                             }
                             aria-label={`Hapus pengingat ${rem.title}`}
-                            className="p-1.5 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80"
+                            className="p-1.5 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -980,7 +980,7 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
                     type="button"
                     disabled={mutating}
                     onClick={() => setPendingConfirm({ kind: 'clearCompletedTodos' })}
-                    className="text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:underline"
+                    className="text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:underline"
                   >
                     Hapus Selesai ({doneTodosCount})
                   </button>
@@ -1036,9 +1036,9 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
                         <span
                           className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
                             todo.priority === 'HIGH'
-                              ? 'bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]'
+                              ? 'bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]'
                               : todo.priority === 'NORMAL'
-                              ? 'bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                              ? 'bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
                               : 'bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]'
                           }`}
                         >
@@ -1082,7 +1082,7 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
                           })
                         }
                         aria-label={`Hapus to-do ${todo.title}`}
-                        className="p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80"
+                        className="p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1106,7 +1106,7 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
               type="button"
               disabled={mutating}
               onClick={() => setPendingConfirm({ kind: 'clearLogs' })}
-              className="text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:underline"
+              className="text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:underline"
             >
               Bersihkan Log
             </button>
@@ -1125,8 +1125,8 @@ export const PersonalReminderTodoView: React.FC<PersonalReminderTodoViewProps> =
                         log.status === 'DELIVERED'
                           ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                           : log.status === 'LOCAL_TRIGGERED'
-                          ? 'bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
-                          : 'bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]'
+                          ? 'bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
+                          : 'bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]'
                       }`}
                     >
                       {log.status}

@@ -9,11 +9,11 @@ export const DEFAULT_LOG_WINDOW_SIZE = 120;
 export function getLogSeverityTextColor(severity: BotLogSeverity): string {
   switch (severity) {
     case 'SUCCESS':
-      return 'text-[#047857] dark:text-[#34D399]';
+      return 'text-[#065F46] dark:text-[#34D399]';
     case 'WARN':
-      return 'text-[#B45309] dark:text-[#FBBF24]';
+      return 'text-[#92400E] dark:text-[#FBBF24]';
     case 'ERROR':
-      return 'text-[#BE123C] dark:text-[#FB7185]';
+      return 'text-[#9F1239] dark:text-[#FB7185]';
     case 'INFO':
     default:
       return 'text-[#6D28D9] dark:text-[#C084FC]';
@@ -31,11 +31,11 @@ export function getLogSeverityFilterClass(
     case 'INFO':
       return 'bg-[#A855F7]/15 dark:bg-[#A855F7]/20 text-[#6D28D9] dark:text-[#C084FC] border border-[#A855F7]/40 dark:border-[#A855F7]/50';
     case 'SUCCESS':
-      return 'bg-[#10B981]/15 dark:bg-[#10B981]/20 text-[#047857] dark:text-[#34D399] border border-[#10B981]/40 dark:border-[#10B981]/50';
+      return 'bg-[#10B981]/15 dark:bg-[#10B981]/20 text-[#065F46] dark:text-[#34D399] border border-[#10B981]/40 dark:border-[#10B981]/50';
     case 'WARN':
-      return 'bg-[#F59E0B]/15 dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#FBBF24] border border-[#F59E0B]/40 dark:border-[#F59E0B]/50';
+      return 'bg-[#F59E0B]/15 dark:bg-[#F59E0B]/20 text-[#92400E] dark:text-[#FBBF24] border border-[#F59E0B]/40 dark:border-[#F59E0B]/50';
     case 'ERROR':
-      return 'bg-[#F43F5E]/15 dark:bg-[#F43F5E]/20 text-[#BE123C] dark:text-[#FB7185] border border-[#F43F5E]/40 dark:border-[#F43F5E]/50';
+      return 'bg-[#F43F5E]/15 dark:bg-[#F43F5E]/20 text-[#9F1239] dark:text-[#FB7185] border border-[#F43F5E]/40 dark:border-[#F43F5E]/50';
     case 'ALL':
     default:
       return 'bg-[#6D47F5] dark:bg-[#9333EA] text-[#F8FAFC]';
@@ -45,14 +45,14 @@ export function getLogSeverityFilterClass(
 export function getLogConnectionTone(state: BotConnectionState): string {
   switch (state) {
     case 'CONNECTED':
-      return 'text-[#047857] dark:text-[#34D399] border-[#10B981]/40 bg-[#10B981]/10';
+      return 'text-[#065F46] dark:text-[#34D399] border-[#10B981]/40 bg-[#10B981]/10';
     case 'ERROR':
     case 'LOGGED_OUT':
-      return 'text-[#BE123C] dark:text-[#FB7185] border-[#F43F5E]/40 bg-[#F43F5E]/10';
+      return 'text-[#9F1239] dark:text-[#FB7185] border-[#F43F5E]/40 bg-[#F43F5E]/10';
     case 'NETWORK_OFFLINE':
     case 'QR_REQUIRED':
     case 'PAIRING_CODE_REQUIRED':
-      return 'text-[#B45309] dark:text-[#FBBF24] border-[#F59E0B]/40 bg-[#F59E0B]/10';
+      return 'text-[#92400E] dark:text-[#FBBF24] border-[#F59E0B]/40 bg-[#F59E0B]/10';
     case 'RECONNECTING':
     case 'CONNECTING':
       return 'text-[#6D28D9] dark:text-[#C084FC] border-[#A855F7]/40 bg-[#A855F7]/10';
@@ -64,12 +64,12 @@ export function getLogConnectionTone(state: BotConnectionState): string {
 
 export function getLogReliabilityBadgeTone(lifecycleState?: string | null): string {
   if (lifecycleState === 'READY') {
-    return 'border-[#10B981]/40 dark:border-[#10B981]/45 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]';
+    return 'border-[#10B981]/40 dark:border-[#10B981]/45 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]';
   }
   if (lifecycleState === 'STARTING' || lifecycleState === 'RESTARTING') {
-    return 'border-[#F59E0B]/40 dark:border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]';
+    return 'border-[#F59E0B]/40 dark:border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]';
   }
-  return 'border-[#F43F5E]/40 dark:border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]';
+  return 'border-[#F43F5E]/40 dark:border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]';
 }
 
 export interface LogWindowResult<T> {

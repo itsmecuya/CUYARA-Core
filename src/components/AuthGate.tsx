@@ -637,8 +637,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <div
                 className={`rounded-xl border p-4 text-xs space-y-2.5 ${
                   lcState === 'ERROR' || lcState === 'UNAVAILABLE'
-                    ? 'border-[#FB7185]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
-                    : 'border-[#FBBF24]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
+                    ? 'border-[#FB7185]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
+                    : 'border-[#FBBF24]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -708,7 +708,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
           ) : isLanTokenGate ? (
             <div className="space-y-4 text-xs">
               <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-4 space-y-1.5">
-                <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-2">
+                <p className="font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-2">
                   <Wifi className="h-4 w-4 shrink-0" />
                   <span>Token Local Web Dashboard Diperlukan / Kedaluwarsa</span>
                 </p>
@@ -748,7 +748,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 </button>
               </div>
               {errorMsg && (
-                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
+                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               )}
@@ -853,7 +853,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 </button>
               </div>
               {errorMsg && (
-                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
+                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               )}
@@ -994,7 +994,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             <div className="space-y-4">
               {keystoreFailed && (
                 <div className="rounded-xl border border-[#F43F5E]/55 bg-[#F43F5E]/12 p-3.5 text-xs space-y-1.5">
-                  <p className="font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-2">
+                  <p className="font-semibold text-[#9F1239] dark:text-[#FB7185] flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 shrink-0" />
                     <span>
                       Android Keystore Tidak Tersedia / Gagal
@@ -1012,7 +1012,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
               {keystoreLocalFileWarning && (
                 <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1">
-                  <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-2">
+                  <p className="font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     <span>Mode Kunci File Lokal (Non-Keystore)</span>
                   </p>
@@ -1049,7 +1049,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 !authStatus?.user &&
                 hasExistingAccount && (
                   <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1">
-                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                    <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">
                       PIN Owner Terverifikasi — Sesi Akun Diperlukan
                     </p>
                     <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
@@ -1062,7 +1062,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
               {lockFileUnreadable && (
                 <div className="rounded-xl border border-[#F43F5E]/45 bg-[#F43F5E]/10 p-3.5 text-xs space-y-1.5">
-                  <p className="font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-2">
+                  <p className="font-semibold text-[#9F1239] dark:text-[#FB7185] flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 shrink-0" />
                     <span>File PIN Terenkripsi Tidak Dapat Dibuka (Data Tetap Disimpan)</span>
                   </p>
@@ -1126,7 +1126,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               </div>
 
               {errorMsg && (
-                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
+                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               )}
@@ -1141,7 +1141,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 <div className="space-y-4 text-xs">
                   {!hasExistingAccount && !hasLocalPin ? (
                     <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-4 space-y-2.5">
-                      <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">Belum Ada Akun atau PIN Owner</p>
+                      <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">Belum Ada Akun atau PIN Owner</p>
                       <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                         Perangkat ini belum memiliki akun Owner atau PIN lokal. Silakan buat akun
                         Owner terlebih dahulu lewat menu <strong>Daftar Akun</strong>.
@@ -1563,7 +1563,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               {activeTab === 'forgot' && (
                 <div className="space-y-4 text-xs">
                   <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[var(--md-on-surface-variant)] leading-relaxed space-y-1">
-                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                    <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">
                       Reset Kata Sandi Offline / Lokal (Tanpa Email Server)
                     </p>
                     <p>
@@ -1594,7 +1594,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     </div>
                   ) : !hasLocalPin ? (
                     <div className="rounded-xl border border-[#F43F5E]/35 bg-[#F43F5E]/10 p-4 space-y-2">
-                      <p className="font-semibold text-[#BE123C] dark:text-[#FB7185]">
+                      <p className="font-semibold text-[#9F1239] dark:text-[#FB7185]">
                         Metode Pemulihan Lokal Belum Aktif
                       </p>
                       <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
@@ -1779,7 +1779,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   </div>
 
                   <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[var(--md-on-surface-variant)] leading-relaxed space-y-1.5">
-                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">Cara Pemulihan Resmi (Offline / Host)</p>
+                    <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">Cara Pemulihan Resmi (Offline / Host)</p>
                     <p>
                       1. Masukkan salah satu <strong className="text-[var(--md-on-surface)]">Kode Pemulihan</strong>{' '}
                       (<code className="font-mono text-[var(--md-primary)]">CYR-XXXX-XXXX</code>), atau

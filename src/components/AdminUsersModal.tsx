@@ -158,7 +158,7 @@ export const AdminUsersModal: React.FC<AdminUsersModalProps> = ({ open, onClose 
           </div>
         )}
         {err && (
-          <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
+          <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]">
             {err}
           </div>
         )}
@@ -179,7 +179,7 @@ export const AdminUsersModal: React.FC<AdminUsersModalProps> = ({ open, onClose 
               onClick={() => void handleToggleSelfReg()}
               className={`rounded-lg border px-3 py-1.5 font-semibold ${
                 policy.allowSelfRegistration
-                  ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
                   : 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
               }`}
             >
@@ -267,7 +267,7 @@ export const AdminUsersModal: React.FC<AdminUsersModalProps> = ({ open, onClose 
                         {u.role}
                       </span>
                       {u.disabled && (
-                        <span className="rounded border border-[#F43F5E]/45 bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                        <span className="rounded border border-[#F43F5E]/45 bg-[#F43F5E]/15 px-1.5 py-0.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                           NONAKTIF
                         </span>
                       )}
@@ -297,7 +297,7 @@ export const AdminUsersModal: React.FC<AdminUsersModalProps> = ({ open, onClose 
                         className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium ${
                           u.disabled
                             ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-                            : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                            : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                         }`}
                       >
                         {u.disabled ? (

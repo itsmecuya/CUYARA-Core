@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { C as ConfirmActionModal, N as controlApiClient, Ot as ShieldAlert, St as Sparkles, Vt as Moon, bn as ArrowRight, c as formatIndonesianTimeOnly, cn as Download, dn as Copy, en as GitBranch, mt as Workflow } from "./index-BjobnrIA.js";
+import { C as ConfirmActionModal, N as controlApiClient, Ot as ShieldAlert, St as Sparkles, Vt as Moon, bn as ArrowRight, c as formatIndonesianTimeOnly, cn as Download, dn as Copy, en as GitBranch, mt as Workflow } from "./index-GMUVVjTl.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as Clock } from "./clock-D67shP_E.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
@@ -264,7 +264,7 @@ var SmartResponderPanel = ({ isMock }) => {
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: notice })]
 			}),
 			error && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex items-center gap-2 rounded-lg border border-[#FB7185]/40 bg-[#FB7185]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]",
+				className: "flex items-center gap-2 rounded-lg border border-[#FB7185]/40 bg-[#FB7185]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: error })]
 			}),
 			subTab === "keywords" && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -1252,7 +1252,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 												})
 											]
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: `rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${aiDraftState.preview.validationOk ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]"}`,
+											className: `rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${aiDraftState.preview.validationOk ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : "bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]"}`,
 											children: aiDraftState.preview.validationOk ? "VALIDATED JSON" : "PERLU KOREKSI"
 										})]
 									}),
@@ -1261,11 +1261,11 @@ var AutomationStudioView = ({ language, isMock }) => {
 										children: aiDraftState.preview.summary
 									}),
 									aiDraftState.preview.validationErrors.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+										className: "text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 										children: ["Error: ", aiDraftState.preview.validationErrors.join(" · ")]
 									}),
 									aiDraftState.preview.warnings.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+										className: "text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 										children: ["Peringatan: ", aiDraftState.preview.warnings.join(" · ")]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -1343,7 +1343,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 								/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "shrink-0 rounded-lg border border-[#F59E0B]/45 bg-[var(--md-surface-container)] px-3 py-2 text-xs",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-										className: "font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+										className: "font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 										children: [
 											"IF (",
 											conditionLogic === "ANY" ? "MATCH ANY" : "MATCH ALL",
@@ -1409,7 +1409,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 						})]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 					})
 				]
@@ -1596,7 +1596,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setConditions((prev) => prev.filter((_, i) => i !== idx)),
-											className: "col-span-1 text-[#BE123C] dark:text-[#FB7185]",
+											className: "col-span-1 text-[#9F1239] dark:text-[#FB7185]",
 											"aria-label": "Remove condition",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})
@@ -1641,7 +1641,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setActions((prev) => prev.filter((_, i) => i !== idx)),
-											className: "text-[#BE123C] dark:text-[#FB7185]",
+											className: "text-[#9F1239] dark:text-[#FB7185]",
 											"aria-label": "Remove action",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})]
@@ -1723,7 +1723,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setBranches((prev) => prev.filter((_, i) => i !== bIdx)),
-											className: "text-[#BE123C] dark:text-[#FB7185]",
+											className: "text-[#9F1239] dark:text-[#FB7185]",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -1807,7 +1807,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setElseActions((prev) => prev.filter((_, i) => i !== idx)),
-											className: "col-span-1 text-[#BE123C] dark:text-[#FB7185]",
+											className: "col-span-1 text-[#9F1239] dark:text-[#FB7185]",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})
 									]
@@ -1878,7 +1878,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 									className: "mt-2 w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
 								}),
 								dryRunResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: `mt-3 rounded-lg border p-3 text-xs ${dryRunResult.matched ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]"}`,
+									className: `mt-3 rounded-lg border p-3 text-xs ${dryRunResult.matched ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]"}`,
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 										className: "font-semibold",
 										children: [
@@ -1972,7 +1972,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 														name: wf.name
 													}),
 													"aria-label": "Delete workflow",
-													className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1 text-[#BE123C] dark:text-[#FB7185]",
+													className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1 text-[#9F1239] dark:text-[#FB7185]",
 													children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 												})
 											]
@@ -2001,7 +2001,7 @@ var AutomationStudioView = ({ language, isMock }) => {
 										className: "flex items-center gap-2 min-w-0",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `rounded border px-1.5 py-0.5 font-mono text-[11px] ${log.status === "SUCCESS" ? "border-[var(--md-primary)]/40 text-[var(--md-primary)]" : log.status === "FAILED" ? "border-[#F43F5E]/40 text-[#BE123C] dark:text-[#FB7185]" : "border-[#F59E0B]/40 text-[#B45309] dark:text-[#FBBF24]"}`,
+												className: `rounded border px-1.5 py-0.5 font-mono text-[11px] ${log.status === "SUCCESS" ? "border-[var(--md-primary)]/40 text-[var(--md-primary)]" : log.status === "FAILED" ? "border-[#F43F5E]/40 text-[#9F1239] dark:text-[#FB7185]" : "border-[#F59E0B]/40 text-[#92400E] dark:text-[#FBBF24]"}`,
 												children: log.status
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {

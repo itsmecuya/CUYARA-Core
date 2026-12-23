@@ -72,12 +72,12 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
             <AppMark size={40} />
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--md-on-surface-muted)]">
-                <Lock className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+                <Lock className="h-3.5 w-3.5 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
                 <span className="font-medium text-[var(--md-on-surface-variant)]">
                   {isId ? 'Kebijakan wajib' : 'Mandatory policy'}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="font-medium text-[#BE123C] dark:text-[#FB7185]">
+                <span className="font-medium text-[#9F1239] dark:text-[#FB7185]">
                   {badgeText.charAt(0) + badgeText.slice(1).toLowerCase()}
                 </span>
               </div>
@@ -114,13 +114,13 @@ export const MandatoryLocationPermissionPage: React.FC<MandatoryLocationPermissi
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div className="rounded-xl bg-black/[0.035] dark:bg-white/[0.04] px-3.5 py-2.5 flex items-center justify-between">
               <span className="text-[var(--md-on-surface-variant)]">{isId ? 'Izin Android' : 'Android Permission'}</span>
-              <span className={loc.granted ? 'text-[#047857] dark:text-[#34D399] font-semibold' : 'text-[#BE123C] dark:text-[#FB7185] font-semibold'}>
+              <span className={loc.granted ? 'text-[#065F46] dark:text-[#34D399] font-semibold' : 'text-[#9F1239] dark:text-[#FB7185] font-semibold'}>
                 {loc.granted ? (isId ? 'Diizinkan' : 'Granted') : loc.state}
               </span>
             </div>
             <div className="rounded-xl bg-black/[0.035] dark:bg-white/[0.04] px-3.5 py-2.5 flex items-center justify-between">
               <span className="text-[var(--md-on-surface-variant)]">{isId ? 'Dashboard Utama' : 'Main Dashboard'}</span>
-              <span className="text-[#B45309] dark:text-[#FBBF24] font-semibold">
+              <span className="text-[#92400E] dark:text-[#FBBF24] font-semibold">
                 {isId ? 'Terkunci' : 'Locked'}
               </span>
             </div>

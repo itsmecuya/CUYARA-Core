@@ -31,7 +31,7 @@ export function RouteSuspenseGuard({
         role="alert"
         className="flex min-h-[260px] flex-col items-center justify-center gap-4 rounded-2xl border border-[#F59E0B]/35 bg-[var(--md-surface-container)]/92 p-8 text-center shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
       >
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]">
           <AlertTriangle className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="max-w-md space-y-1.5">

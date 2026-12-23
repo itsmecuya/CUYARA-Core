@@ -1,8 +1,8 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
 import { n as CUYARA_REPO_URL, r as loadCuyaraReadme, t as CUYARA_README_BLOB_URL } from "./githubReadme-U_0vn4Np.js";
-import { Ht as MessageCircle, Pt as RefreshCw, a as GitHubGlyph, h as isPreReleaseVersion, m as getReleaseChannelLabel, o as formatIndonesianDateTime, p as getInstalledAppVersionInfo, sn as ExternalLink, u as COMMUNITY_WHATSAPP_URL, vn as BellRing } from "./index-BjobnrIA.js";
-import { t as MarkdownRenderer } from "./MarkdownRenderer-B7XCTM7-.js";
+import { Ht as MessageCircle, Pt as RefreshCw, a as GitHubGlyph, h as isPreReleaseVersion, m as getReleaseChannelLabel, o as formatIndonesianDateTime, p as getInstalledAppVersionInfo, sn as ExternalLink, u as COMMUNITY_WHATSAPP_URL, vn as BellRing } from "./index-GMUVVjTl.js";
+import { t as MarkdownRenderer } from "./MarkdownRenderer-hcuhcfXm.js";
 import { t as TriangleAlert } from "./triangle-alert-tLbPBaj-.js";
 import { t as WifiOff } from "./wifi-off-DKqUA086.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
@@ -61,7 +61,7 @@ var GitHubPage = ({ releaseStatus = null, checkingUpdate = false, onRefreshUpdat
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-center gap-2.5 min-w-0",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(BellRing, {
-							className: `h-4 w-4 shrink-0 ${releaseStatus?.hasUpdate ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+							className: `h-4 w-4 shrink-0 ${releaseStatus?.hasUpdate ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "min-w-0",
@@ -86,7 +86,7 @@ var GitHubPage = ({ releaseStatus = null, checkingUpdate = false, onRefreshUpdat
 									"· Rilis terbaru:",
 									" ",
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `font-mono font-semibold ${releaseStatus?.hasUpdate ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
+										className: `font-mono font-semibold ${releaseStatus?.hasUpdate ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[var(--md-primary)]"}`,
 										children: releaseStatus?.latestVersion ? `${releaseStatus.latestVersion}${releaseStatus.latestVersionCode ? ` (Build ${releaseStatus.latestVersionCode})` : ""}` : releaseStatus?.status === "no-release" ? "Belum ada release/tag" : releaseStatus?.status === "offline" ? "Offline (cek tertunda)" : "Memeriksa…"
 									}),
 									releaseStatus?.hasUpdate ? " (Update Tersedia!)" : ""
@@ -109,7 +109,7 @@ var GitHubPage = ({ releaseStatus = null, checkingUpdate = false, onRefreshUpdat
 							releaseStatus?.hasUpdate && onOpenUpdateModal ? /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: onOpenUpdateModal,
-								className: "inline-flex min-h-[40px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/60 bg-[#FBBF24]/15 px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] transition-all hover:bg-[#FBBF24]/25",
+								className: "inline-flex min-h-[40px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/60 bg-[#FBBF24]/15 px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] transition-all hover:bg-[#FBBF24]/25",
 								children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 									"Download Update (",
 									releaseStatus.latestVersion,
@@ -208,10 +208,10 @@ var GitHubPage = ({ releaseStatus = null, checkingUpdate = false, onRefreshUpdat
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-start gap-2.5 text-xs text-[var(--md-on-surface)]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Database, {
-						className: "mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]",
+						className: "mt-0.5 h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24]",
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "font-semibold text-[#B45309] dark:text-[#FBBF24]",
+						className: "font-semibold text-[#92400E] dark:text-[#FBBF24]",
 						children: "Menampilkan Konten Cache Terakhir"
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 						className: "mt-0.5 text-[var(--md-on-surface-variant)]",
@@ -254,13 +254,13 @@ var GitHubPage = ({ releaseStatus = null, checkingUpdate = false, onRefreshUpdat
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-start gap-3",
 					children: [state?.errorKind === "offline" ? /* @__PURE__ */ import_jsx_runtime.jsx(WifiOff, {
-						className: "mt-0.5 h-5 w-5 shrink-0 text-[#BE123C] dark:text-[#FB7185]",
+						className: "mt-0.5 h-5 w-5 shrink-0 text-[#9F1239] dark:text-[#FB7185]",
 						"aria-hidden": "true"
 					}) : state?.errorKind === "empty" ? /* @__PURE__ */ import_jsx_runtime.jsx(FileWarning, {
-						className: "mt-0.5 h-5 w-5 shrink-0 text-[#B45309] dark:text-[#FBBF24]",
+						className: "mt-0.5 h-5 w-5 shrink-0 text-[#92400E] dark:text-[#FBBF24]",
 						"aria-hidden": "true"
 					}) : /* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
-						className: "mt-0.5 h-5 w-5 shrink-0 text-[#BE123C] dark:text-[#FB7185]",
+						className: "mt-0.5 h-5 w-5 shrink-0 text-[#9F1239] dark:text-[#FB7185]",
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "space-y-1",

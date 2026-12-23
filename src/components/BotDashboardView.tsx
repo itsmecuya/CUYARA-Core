@@ -486,18 +486,18 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             >
               <div className="flex items-start gap-2.5 min-w-0">
                 {info.connectionState === 'NETWORK_OFFLINE' ? (
-                  <WifiOff className="h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24] mt-0.5" />
+                  <WifiOff className="h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24] mt-0.5" />
                 ) : (
                   <AlertTriangle
                     className={`h-4 w-4 shrink-0 mt-0.5 ${
-                      info.connectionState === 'RECONNECTING' ? 'text-[var(--md-primary)]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                      info.connectionState === 'RECONNECTING' ? 'text-[var(--md-primary)]' : 'text-[#92400E] dark:text-[#FBBF24]'
                     }`}
                   />
                 )}
                 <div className="min-w-0">
                   <p
                     className={`font-semibold ${
-                      info.connectionState === 'RECONNECTING' ? 'text-[var(--md-primary)]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                      info.connectionState === 'RECONNECTING' ? 'text-[var(--md-primary)]' : 'text-[#92400E] dark:text-[#FBBF24]'
                     }`}
                   >
                     {info.connectionState === 'NETWORK_OFFLINE'
@@ -550,9 +550,9 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
           {showPluginErrorNotice && (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-4 py-3 text-xs">
               <div className="flex items-start gap-2.5 min-w-0">
-                <XCircle className="h-4 w-4 shrink-0 text-[#BE123C] dark:text-[#FB7185] mt-0.5" />
+                <XCircle className="h-4 w-4 shrink-0 text-[#9F1239] dark:text-[#FB7185] mt-0.5" />
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#BE123C] dark:text-[#FB7185]">
+                  <p className="font-semibold text-[#9F1239] dark:text-[#FB7185]">
                     {erroredPlugins.length} {isId ? 'plugin mengalami error terisolasi' : 'plugin error(s) isolated'}
                   </p>
                   <p className="text-[var(--md-on-surface)] truncate">
@@ -564,7 +564,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('plugins-ecosystem')}
-                  className="rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-dim)] px-3 py-1.5 font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[var(--md-surface-container-high)]"
+                  className="rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-dim)] px-3 py-1.5 font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[var(--md-surface-container-high)]"
                 >
                   {isId ? 'Buka Plugin Host' : 'Open Plugin Host'}
                 </button>
@@ -634,14 +634,14 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       {isPrerelease && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="font-medium text-[#B45309] dark:text-[#FBBF24]">
+                          <span className="font-medium text-[#92400E] dark:text-[#FBBF24]">
                             {releaseChannel}
                           </span>
                         </>
                       )}
                       <span aria-hidden="true">·</span>
                       <span className="font-medium text-[var(--md-primary)]">
-                        {activeBotLabel} · {botOperationalLabel}
+                        {activeBotLabel} ({botOperationalLabel})
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs text-[var(--md-on-surface-muted)]">
@@ -675,9 +675,9 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     <Compass
                       className={`h-5 w-5 shrink-0 mt-0.5 ${
                         guidedStep.tone === 'error'
-                          ? 'text-[#BE123C] dark:text-[#FB7185]'
+                          ? 'text-[#9F1239] dark:text-[#FB7185]'
                           : guidedStep.tone === 'warning'
-                          ? 'text-[#B45309] dark:text-[#FBBF24]'
+                          ? 'text-[#92400E] dark:text-[#FBBF24]'
                           : 'text-[var(--md-primary)]'
                       }`}
                       aria-hidden="true"
@@ -686,9 +686,9 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       <p
                         className={`text-xs font-medium ${
                           guidedStep.tone === 'error'
-                            ? 'text-[#BE123C] dark:text-[#FB7185]'
+                            ? 'text-[#9F1239] dark:text-[#FB7185]'
                             : guidedStep.tone === 'warning'
-                            ? 'text-[#B45309] dark:text-[#FBBF24]'
+                            ? 'text-[#92400E] dark:text-[#FBBF24]'
                             : 'text-[var(--md-primary)]'
                         }`}
                       >
@@ -752,7 +752,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       </div>
                       {pluginRegistryState?.status === 'ERROR' && !pluginSnapshot ? (
                         <p
-                          className="mt-0.5 font-semibold text-[#BE123C] dark:text-[#FB7185] truncate"
+                          className="mt-0.5 font-semibold text-[#9F1239] dark:text-[#FB7185] truncate"
                           title={pluginRegistryState.errorMessage || undefined}
                         >
                           {isId ? 'Gagal dimuat' : 'Load error'}
@@ -761,14 +761,14 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                         !info.isMock &&
                         (pluginRegistryState?.status === 'LOADING' ||
                           pluginRegistryState?.status === 'IDLE') ? (
-                        <p className="mt-0.5 font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                        <p className="mt-0.5 font-semibold text-[#92400E] dark:text-[#FBBF24]">
                           {isId ? 'Memuat...' : 'Loading...'}
                         </p>
                       ) : (
                         <p
                           className={`mt-0.5 font-semibold tabular-nums ${
                             pluginRegistryState?.status === 'ERROR'
-                              ? 'text-[#B45309] dark:text-[#FBBF24]'
+                              ? 'text-[#92400E] dark:text-[#FBBF24]'
                               : 'text-[var(--md-primary)]'
                           }`}
                           title={
@@ -779,10 +779,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                         >
                           {enabledPluginsCount}/{plugins.length} on
                           {erroredPlugins.length > 0 ? (
-                            <span className="text-[#BE123C] dark:text-[#FB7185]"> · {erroredPlugins.length} err</span>
+                            <span className="text-[#9F1239] dark:text-[#FB7185]"> · {erroredPlugins.length} err</span>
                           ) : null}
                           {pluginRegistryState?.status === 'ERROR' ? (
-                            <span className="text-[#BE123C] dark:text-[#FB7185]"> · stale</span>
+                            <span className="text-[#9F1239] dark:text-[#FB7185]"> · stale</span>
                           ) : null}
                         </p>
                       )}
@@ -814,12 +814,12 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   <p
                     className={`mt-0.5 text-xs font-semibold tabular-nums ${
                       info.isMock
-                        ? 'text-[#B45309] dark:text-[#FBBF24]'
+                        ? 'text-[#92400E] dark:text-[#FBBF24]'
                         : backendReachable
-                        ? 'text-[#047857] dark:text-[#34D399]'
+                        ? 'text-[#065F46] dark:text-[#34D399]'
                         : hostStateUpper === 'RESTARTING' || hostStateUpper === 'STARTING'
-                        ? 'text-[#B45309] dark:text-[#FBBF24]'
-                        : 'text-[#BE123C] dark:text-[#FB7185]'
+                        ? 'text-[#92400E] dark:text-[#FBBF24]'
+                        : 'text-[#9F1239] dark:text-[#FB7185]'
                     }`}
                   >
                     {info.isMock
@@ -848,7 +848,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   </p>
                   <p
                     className={`mt-0.5 text-xs font-semibold tabular-nums ${
-                      reliabilityStatus?.allRequiredReady ? 'text-[#047857] dark:text-[#34D399]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                      reliabilityStatus?.allRequiredReady ? 'text-[#065F46] dark:text-[#34D399]' : 'text-[#92400E] dark:text-[#FBBF24]'
                     }`}
                   >
                     {reliabilityStatus?.allRequiredReady
@@ -875,10 +875,10 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   <p
                     className={`mt-0.5 text-xs font-semibold tabular-nums ${
                       thermalState === 'CRITICAL' || thermalState === 'HIGH'
-                        ? 'text-[#BE123C] dark:text-[#FB7185]'
+                        ? 'text-[#9F1239] dark:text-[#FB7185]'
                         : thermalState === 'MODERATE'
-                        ? 'text-[#B45309] dark:text-[#FBBF24]'
-                        : 'text-[#047857] dark:text-[#34D399]'
+                        ? 'text-[#92400E] dark:text-[#FBBF24]'
+                        : 'text-[#065F46] dark:text-[#34D399]'
                     }`}
                   >
                     {activeBatteryMode} · {thermalState}
@@ -898,7 +898,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               {pairingSuccessNotice && (
-                <div className="w-full rounded-[18px] bg-[#10B981]/12 px-4 py-2.5 text-xs text-[#047857] dark:text-[#34D399] flex items-center justify-between gap-2">
+                <div className="w-full rounded-[18px] bg-[#10B981]/12 px-4 py-2.5 text-xs text-[#065F46] dark:text-[#34D399] flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 font-medium">
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{pairingSuccessNotice}</span>
@@ -907,7 +907,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     <button
                       type="button"
                       onClick={onDismissPairingSuccessNotice}
-                      className="text-[11px] font-semibold underline hover:text-[#047857] dark:hover:text-[#6EE7B7]"
+                      className="text-[11px] font-semibold underline hover:text-[#065F46] dark:hover:text-[#6EE7B7]"
                     >
                       {lang === 'id' ? 'Tutup' : 'Dismiss'}
                     </button>
@@ -941,7 +941,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 onClick={onStop}
                 className="cuyara-btn-interactive inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--md-surface-container-high)]/90 px-5 py-2 text-xs sm:text-sm font-semibold text-[var(--md-on-surface)] hover:bg-[#F43F5E]/20 hover:text-[#9F1239] dark:hover:text-[#FB7185] disabled:opacity-45 whitespace-nowrap"
               >
-                <Square className="h-3.5 w-3.5 text-[#BE123C] dark:text-[#FB7185]" aria-hidden="true" />
+                <Square className="h-3.5 w-3.5 text-[#9F1239] dark:text-[#FB7185]" aria-hidden="true" />
                 <span>{copy.controls.stop}</span>
               </button>
 
@@ -1036,11 +1036,11 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   <span
                     className={`font-semibold ${
                       info.reconnectRecoveryStatus === 'EXHAUSTED'
-                        ? 'text-[#BE123C] dark:text-[#FB7185]'
+                        ? 'text-[#9F1239] dark:text-[#FB7185]'
                         : info.reconnectRecoveryStatus === 'WAITING_NETWORK'
                         ? 'text-[var(--md-primary)]'
                         : info.reconnectRecoveryStatus === 'RECONNECTING'
-                        ? 'text-[#B45309] dark:text-[#FBBF24]'
+                        ? 'text-[#92400E] dark:text-[#FBBF24]'
                         : info.reconnectRecoveryStatus === 'RECOVERED'
                         ? 'text-[var(--md-primary)]'
                         : 'text-[var(--md-on-surface)]'
@@ -1068,7 +1068,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   <dd className="font-mono text-[11px] text-[var(--md-on-surface)] text-right tabular-nums">
                     avg {info.latencySummary.avgLatencyMs}ms · max {info.latencySummary.maxLatencyMs}ms
                     {info.latencySummary.slowHandlersCount > 0 && (
-                      <span className="text-[#B45309] dark:text-[#FBBF24]">
+                      <span className="text-[#92400E] dark:text-[#FBBF24]">
                         {' '}
                         · slow {info.latencySummary.slowHandlersCount}
                       </span>
@@ -1100,7 +1100,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       (info.privacySummary?.markOnlineOnConnect ??
                         config.privacySettings?.markOnlineOnConnect ??
                         false)
-                        ? 'text-[#B45309] dark:text-[#FBBF24]'
+                        ? 'text-[#92400E] dark:text-[#FBBF24]'
                         : 'text-[var(--md-primary)]'
                     }
                   >
@@ -1122,16 +1122,16 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 <div className="py-2.5 space-y-1.5">
                   {info.lastError && (
                     <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-2">
-                      <dt className="text-[#BE123C] dark:text-[#FB7185] font-semibold">
+                      <dt className="text-[#9F1239] dark:text-[#FB7185] font-semibold">
                         {lang === 'id' ? 'Peringatan / Error Terakhir' : 'Latest Warning / Error'}
                       </dt>
-                      <dd className="mt-0.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185] break-words">
+                      <dd className="mt-0.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185] break-words">
                         {info.lastError}
                       </dd>
                     </div>
                   )}
                   {powerThermal?.thermalThrottled && (
-                    <div className="flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                    <div className="flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                       <Thermometer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>
                         Thermal Governor: {powerThermal.thermalState}
@@ -1153,7 +1153,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                       className={`font-mono font-semibold underline decoration-dotted underline-offset-4 ${
                         reliabilityStatus.allRequiredReady
                           ? 'text-[var(--md-primary)]'
-                          : 'text-[#B45309] dark:text-[#FBBF24]'
+                          : 'text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {reliabilityStatus.allRequiredReady
@@ -1230,7 +1230,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
           <div className="p-5 sm:border-l sm:border-t sm:border-white/[0.08] xl:border-l-0 xl:border-t-0">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">Proteksi &amp; Plugin Bot</p>
-              <PhoneOff className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+              <PhoneOff className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
             </div>
             <p className="mt-2.5 font-display text-2xl font-bold tabular-nums text-[var(--md-on-surface)]">
               {safeStats.callsRejected +
@@ -1526,8 +1526,8 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
 
           const toneClass = (tone?: 'emerald' | 'amber' | 'rose' | 'cyan' | 'neutral') => {
             if (tone === 'emerald') return 'text-[var(--md-primary)]';
-            if (tone === 'amber') return 'text-[#B45309] dark:text-[#FBBF24]';
-            if (tone === 'rose') return 'text-[#BE123C] dark:text-[#FB7185]';
+            if (tone === 'amber') return 'text-[#92400E] dark:text-[#FBBF24]';
+            if (tone === 'rose') return 'text-[#9F1239] dark:text-[#FB7185]';
             if (tone === 'cyan') return 'text-[var(--md-primary)]';
             return 'text-[var(--md-on-surface)]';
           };
@@ -1600,7 +1600,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 className="font-mono text-[var(--md-on-surface-variant)] hover:text-[var(--md-primary)] text-right transition-colors"
               >
                 {safeBlackList.length} black · {safeWhiteList.length} white ·{' '}
-                <span className="text-[#B45309] dark:text-[#FBBF24]">{(config?.priorityNumbers ?? []).length} prioritas</span>
+                <span className="text-[#92400E] dark:text-[#FBBF24]">{(config?.priorityNumbers ?? []).length} prioritas</span>
               </button>
             </div>
             <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
@@ -1624,7 +1624,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               <span className="text-[var(--md-on-surface)]">Mode Akses (#self / #public)</span>
               <span
                 className={`font-mono font-semibold ${
-                  (config.accessMode ?? 'SELF') === 'SELF' ? 'text-[#B45309] dark:text-[#FBBF24]' : 'text-[var(--md-primary)]'
+                  (config.accessMode ?? 'SELF') === 'SELF' ? 'text-[#92400E] dark:text-[#FBBF24]' : 'text-[var(--md-primary)]'
                 }`}
               >
                 {config.accessMode ?? 'SELF'}
@@ -1674,11 +1674,11 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                     : Info;
                 const iconColor =
                   entry.severity === 'ERROR'
-                    ? 'text-[#BE123C] dark:text-[#FB7185]'
+                    ? 'text-[#9F1239] dark:text-[#FB7185]'
                     : entry.severity === 'WARN'
-                    ? 'text-[#B45309] dark:text-[#FBBF24]'
+                    ? 'text-[#92400E] dark:text-[#FBBF24]'
                     : entry.severity === 'SUCCESS'
-                    ? 'text-[#34D399]'
+                    ? 'text-[#065F46] dark:text-[#34D399]'
                     : 'text-[var(--md-primary)]';
                 return (
                   <div key={entry.id} className="flex items-start gap-3 py-3">
@@ -1775,7 +1775,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">WhatsApp Aktif</p>
               <p
                 className={`mt-1 font-mono text-sm font-bold tabular-nums ${
-                  opsSummary && opsSummary.waConnectedCount > 0 ? 'text-[#047857] dark:text-[#34D399]' : 'text-[var(--md-on-surface)]'
+                  opsSummary && opsSummary.waConnectedCount > 0 ? 'text-[#065F46] dark:text-[#34D399]' : 'text-[var(--md-on-surface)]'
                 }`}
               >
                 {opsSummary ? `${opsSummary.waConnectedCount} / ${opsSummary.waTotalCount}` : '—'}
@@ -1786,12 +1786,12 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               <p
                 className={`mt-1 font-mono text-sm font-bold ${
                   opsSummary?.remoteTunnelState === 'CONNECTED'
-                    ? 'text-[#34D399]'
+                    ? 'text-[#065F46] dark:text-[#34D399]'
                     : opsSummary?.remoteTunnelState === 'ERROR'
-                      ? 'text-[#BE123C] dark:text-[#FB7185]'
+                      ? 'text-[#9F1239] dark:text-[#FB7185]'
                       : opsSummary?.remoteMode === 'DISABLED'
                         ? 'text-[var(--md-on-surface-variant)]'
-                        : 'text-[#B45309] dark:text-[#FBBF24]'
+                        : 'text-[#92400E] dark:text-[#FBBF24]'
                 }`}
               >
                 {opsSummary ? opsSummary.remoteTunnelState : '—'}
@@ -1828,8 +1828,8 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                   opsSummary?.healthGrade === 'OPTIMAL'
                     ? 'text-[var(--md-primary)]'
                     : opsSummary?.healthGrade === 'CRITICAL'
-                      ? 'text-[#BE123C] dark:text-[#FB7185]'
-                      : 'text-[#B45309] dark:text-[#FBBF24]'
+                      ? 'text-[#9F1239] dark:text-[#FB7185]'
+                      : 'text-[#92400E] dark:text-[#FBBF24]'
                 }`}
               >
                 {opsSummary ? `${opsSummary.healthScore} (${opsSummary.healthGrade})` : '—'}
@@ -1875,12 +1875,12 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
                 return 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]';
               }
               if (badge === 'Needs Configuration') {
-                return 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]';
+                return 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]';
               }
               if (badge === 'Disabled') {
                 return 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]';
               }
-              return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]';
+              return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]';
             };
 
             const fwd = readinessData.forwarder;
@@ -2057,7 +2057,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
               className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${
                 reliabilityStatus?.allRequiredReady
                   ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)] hover:border-[var(--md-primary)]'
-                  : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25'
+                  : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25'
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2071,7 +2071,7 @@ export const BotDashboardView: React.FC<BotDashboardViewProps> = ({
             onClick={() => onNavigate('github')}
             className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium ${
               releaseStatus?.hasUpdate
-                ? 'border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25'
+                ? 'border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25'
                 : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60'
             }`}
           >

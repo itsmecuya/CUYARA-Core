@@ -279,7 +279,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
@@ -306,7 +306,7 @@ export const AppPermissionsPanel: React.FC<AppPermissionsPanelProps> = ({ isId }
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {isGranted ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#047857] dark:text-[#34D399]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#065F46] dark:text-[#34D399]">
                     <CheckCircle2 className="h-4 w-4" />
                     {item.key === 'location' && snapshot.isNativeAndroid
                       ? isId

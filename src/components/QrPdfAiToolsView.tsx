@@ -656,7 +656,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
           <div
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -971,7 +971,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                             setBusy(false);
                           }
                         }}
-                        className="rounded border border-[#FB7185]/45 px-3 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
+                        className="rounded border border-[#FB7185]/45 px-3 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
                       >
                         Hapus API Key
                       </button>
@@ -1201,7 +1201,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                             <button
                               type="button"
                               onClick={() => setPdfImages((prev) => prev.filter((_, i) => i !== idx))}
-                              className="p-1 text-[#BE123C] dark:text-[#FB7185]"
+                              className="p-1 text-[#9F1239] dark:text-[#FB7185]"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -1995,7 +1995,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   },
                   invalid_key: {
                     label: 'API Key invalid',
-                    cls: 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]',
+                    cls: 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]',
                   },
                   quota_exceeded: {
                     label: 'Kuota penuh',
@@ -2003,7 +2003,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   },
                   unavailable: {
                     label: 'Layanan tidak tersedia',
-                    cls: 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]',
+                    cls: 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]',
                   },
                   disabled: {
                     label: 'Dinonaktifkan',
@@ -2092,7 +2092,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   </span>
                 </div>
                 {aiSettings?.providers[aiProviderTab]?.lastError && (
-                  <p className="pt-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                  <p className="pt-1 text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                     {aiSettings.providers[aiProviderTab].lastError}
                   </p>
                 )}
@@ -2175,7 +2175,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                   className={`rounded-lg border px-3 py-2 disabled:opacity-40 ${
                     confirmDeleteKey
                       ? 'border-[#FB7185] bg-[#FB7185] font-semibold text-white'
-                      : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                      : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                   }`}
                 >
                   {confirmDeleteKey ? 'Konfirmasi Hapus' : 'Hapus Key'}
@@ -2221,7 +2221,7 @@ export const QrPdfAiToolsView: React.FC<QrPdfAiToolsViewProps> = ({
                 className={`rounded-lg border px-3 py-2 text-xs ${
                   aiTestResult.ok
                     ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-                    : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                    : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 }`}
               >
                 <p className="font-mono font-semibold">

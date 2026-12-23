@@ -232,11 +232,11 @@ export const ActivityMonitorSection: React.FC<ActivityMonitorSectionProps> = ({
                   const active = selectedEvent?.id === ev.id;
                   const levelCls =
                     ev.severity === 'ERROR'
-                      ? 'text-[#BE123C] dark:text-[#FB7185]'
+                      ? 'text-[#9F1239] dark:text-[#FB7185]'
                       : ev.severity === 'WARN'
-                        ? 'text-[#B45309] dark:text-[#FBBF24]'
+                        ? 'text-[#92400E] dark:text-[#FBBF24]'
                         : ev.severity === 'SUCCESS'
-                          ? 'text-[#34D399]'
+                          ? 'text-[#065F46] dark:text-[#34D399]'
                           : 'text-[var(--md-primary)]';
                   return (
                     <button
@@ -450,7 +450,7 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--md-on-surface)]">
               {latestErrorMessage ? (
-                <AlertTriangle className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />
+                <AlertTriangle className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" />
               ) : (
                 <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)]" />
               )}
@@ -465,7 +465,7 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
 
           {latestErrorMessage ? (
             <div className="space-y-1.5 text-xs">
-              <p className="text-[#BE123C] dark:text-[#FB7185] font-mono break-words">{latestErrorMessage}</p>
+              <p className="text-[#9F1239] dark:text-[#FB7185] font-mono break-words">{latestErrorMessage}</p>
               {reliabilitySnap.lastError?.recoveryAction ? (
                 <p className="text-[var(--md-on-surface-variant)]">
                   <strong className="text-[var(--md-on-surface)]">Rekomendasi:</strong>{' '}
@@ -520,7 +520,7 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
           <p className="mt-3 text-xs text-[var(--md-primary)] font-medium">{actionResult}</p>
         ) : null}
         {actionError ? (
-          <p className="mt-3 text-xs text-[#BE123C] dark:text-[#FB7185] font-medium">{actionError}</p>
+          <p className="mt-3 text-xs text-[#9F1239] dark:text-[#FB7185] font-medium">{actionError}</p>
         ) : null}
       </CoreCard>
 
@@ -538,12 +538,12 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
           <ul className="mt-3 divide-y divide-black/[0.08] dark:divide-white/[0.08]">
             {failedPlugins.map((p) => (
               <li key={p.id} className="py-2.5 flex items-start gap-2.5 text-xs">
-                <PlugZap className="h-4 w-4 text-[#BE123C] dark:text-[#FB7185] shrink-0 mt-0.5" />
+                <PlugZap className="h-4 w-4 text-[#9F1239] dark:text-[#FB7185] shrink-0 mt-0.5" />
                 <div className="min-w-0">
                   <p className="font-semibold text-[var(--md-on-surface)]">
                     {p.name} ({p.id})
                   </p>
-                  <p className="font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185] break-words">{p.lastError}</p>
+                  <p className="font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185] break-words">{p.lastError}</p>
                 </div>
               </li>
             ))}
@@ -574,7 +574,7 @@ export const ErrorRecoveryCenterSection: React.FC<ErrorRecoveryCenterSectionProp
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
                     <ShieldAlert
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        item.lifecycleState === 'READY' ? 'text-[#34D399]' : 'text-[#FB7185]'
+                        item.lifecycleState === 'READY' ? 'text-[#065F46] dark:text-[#34D399]' : 'text-[#9F1239] dark:text-[#FB7185]'
                       }`}
                     />
                     <span className="text-[var(--md-on-surface)]">

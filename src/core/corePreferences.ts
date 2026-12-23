@@ -4,7 +4,7 @@
  * Never stores WhatsApp sessions, pairing keys, passphrases, or API tokens.
  */
 
-import type { MaterialYouSeedId } from './designTokens';
+import { MATERIAL_YOU_SEEDS, type MaterialYouSeedId } from './designTokens';
 
 export type ExperienceMode = 'BEGINNER' | 'ADVANCED';
 export type ThemeMode = 'light' | 'dark';
@@ -171,4 +171,53 @@ export function resetCorePreferences(
     // ignore storage quota errors
   }
   return next;
+}
+
+export interface ThemeDocumentLike {
+  documentElement: {
+    classList: { toggle: (token: string, force?: boolean) => boolean | void };
+    style: {
+      colorScheme: string;
+      setProperty: (name: string, value: string) => void;
+    };
+    dataset: Record<string, string | undefined>;
+  };
+  querySelector: (selector: string) => { setAttribute: (name: string, value: string) => void } | null;
+}
+
+export function applyThemePreferencesToDocument(
+  prefs: Pick<
+    CoreUiPreferences,
+    'themeMode' | 'materialYouSeed' | 'glassBlurIntensity' | 'ambientLightingIntensity'
+  >,
+  doc?: ThemeDocumentLike | null
+): { isDark: boolean; seedId: MaterialYouSeedId; themeColor: string } | null {
+  const target = doc ?? (typeof document !== 'undefined' ? (document as unknown as ThemeDocumentLike) : null);
+  if (!target) return null;
+
+  const safePrefs = sanitizeCorePreferences(prefs);
+  const seedId = safePrefs.materialYouSeed;
+  const isDark = safePrefs.themeMode === 'dark';
+  const seedMeta = MATERIAL_YOU_SEEDS.find((s) => s.id === seedId) ?? MATERIAL_YOU_SEEDS[0];
+  const themeColor = isDark ? seedMeta.surfaceDim : seedMeta.surfaceDimLight;
+
+  target.documentElement.classList.toggle('dark', isDark);
+  target.documentElement.classList.toggle('light', !isDark);
+  target.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  target.documentElement.dataset.m3Seed = seedId;
+  target.documentElement.style.setProperty(
+    '--lg-blur-scale',
+    (safePrefs.glassBlurIntensity / 100).toFixed(2)
+  );
+  target.documentElement.style.setProperty(
+    '--md-ambient-scale',
+    (safePrefs.ambientLightingIntensity / 100).toFixed(2)
+  );
+
+  const themeMeta = target.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', themeColor);
+  }
+
+  return { isDark, seedId, themeColor };
 }

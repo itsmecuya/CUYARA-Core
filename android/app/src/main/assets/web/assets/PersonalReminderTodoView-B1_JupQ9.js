@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { C as ConfirmActionModal, Ct as Smartphone, Mt as RotateCw, N as controlApiClient, Nt as RotateCcw, _n as Bell, s as formatIndonesianDateTimeWithZone, xn as AlarmClock } from "./index-BjobnrIA.js";
+import { C as ConfirmActionModal, Ct as Smartphone, Mt as RotateCw, N as controlApiClient, Nt as RotateCcw, _n as Bell, s as formatIndonesianDateTimeWithZone, xn as AlarmClock } from "./index-GMUVVjTl.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
 import { t as Clock } from "./clock-D67shP_E.js";
@@ -458,7 +458,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 						]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "break-words",
 							children: errorMsg || noticeMsg
@@ -795,7 +795,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 													className: "flex flex-wrap items-center gap-1.5",
 													children: [
 														/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-															className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${rem.status === "ACTIVE" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : rem.status === "SNOOZED" ? "bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]" : "bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
+															className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${rem.status === "ACTIVE" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : rem.status === "SNOOZED" ? "bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]" : "bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
 															children: rem.status
 														}),
 														/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -848,7 +848,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 													disabled: mutating,
 													onClick: () => void handleSnoozeReminder(rem, mins),
 													title: `Snooze +${mins} menit`,
-													className: "rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24] hover:border-[#FBBF24]/60 disabled:opacity-50",
+													className: "rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24] hover:border-[#FBBF24]/60 disabled:opacity-50",
 													children: [
 														"+",
 														mins,
@@ -885,7 +885,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 														label: rem.title
 													}),
 													"aria-label": `Hapus pengingat ${rem.title}`,
-													className: "p-1.5 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80",
+													className: "p-1.5 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80",
 													children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 												})
 											]
@@ -1008,7 +1008,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 									type: "button",
 									disabled: mutating,
 									onClick: () => setPendingConfirm({ kind: "clearCompletedTodos" }),
-									className: "text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:underline",
+									className: "text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:underline",
 									children: [
 										"Hapus Selesai (",
 										doneTodosCount,
@@ -1058,7 +1058,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 												className: "flex flex-wrap items-center gap-1.5",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${todo.priority === "HIGH" ? "bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]" : todo.priority === "NORMAL" ? "bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]" : "bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
+													className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${todo.priority === "HIGH" ? "bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]" : todo.priority === "NORMAL" ? "bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]" : "bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
 													children: todo.priority
 												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 													className: `text-xs font-semibold break-words ${todo.completed ? "line-through text-[var(--md-on-surface-variant)]" : "text-[var(--md-on-surface)]"}`,
@@ -1098,7 +1098,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 												label: todo.title
 											}),
 											"aria-label": `Hapus to-do ${todo.title}`,
-											className: "p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80",
+											className: "p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})]
 									})
@@ -1123,7 +1123,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 						type: "button",
 						disabled: mutating,
 						onClick: () => setPendingConfirm({ kind: "clearLogs" }),
-						className: "text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:underline",
+						className: "text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:underline",
 						children: "Bersihkan Log"
 					})]
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -1139,7 +1139,7 @@ var PersonalReminderTodoView = ({ language, isMock, botId = "default", contacts 
 								className: "flex flex-wrap items-center gap-1.5",
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${log.status === "DELIVERED" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : log.status === "LOCAL_TRIGGERED" ? "bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]" : "bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+										className: `rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${log.status === "DELIVERED" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : log.status === "LOCAL_TRIGGERED" ? "bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]" : "bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 										children: log.status
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("span", {

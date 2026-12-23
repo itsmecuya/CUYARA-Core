@@ -244,7 +244,7 @@ export const SmartResponderPanel: React.FC<SmartResponderPanelProps> = ({ isMock
         </div>
       )}
       {error && (
-        <div className="flex items-center gap-2 rounded-lg border border-[#FB7185]/40 bg-[#FB7185]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
+        <div className="flex items-center gap-2 rounded-lg border border-[#FB7185]/40 bg-[#FB7185]/10 px-3 py-2 text-xs text-[#9F1239] dark:text-[#FB7185]">
           <XCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>

@@ -574,7 +574,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
           <div
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -826,9 +826,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   <span
                     className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-semibold ${
                       effectiveMonitor.powerThermal.thermalState === 'CRITICAL'
-                        ? 'border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
+                        ? 'border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]'
                         : effectiveMonitor.powerThermal.thermalState === 'HIGH'
-                        ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                        ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
                         : effectiveMonitor.powerThermal.thermalState === 'MODERATE'
                         ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                         : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
@@ -915,7 +915,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   <p
                     className={`mt-1 text-sm font-bold ${
                       effectiveMonitor.powerThermal.thermalThrottled
-                        ? 'text-[#B45309] dark:text-[#FBBF24]'
+                        ? 'text-[#92400E] dark:text-[#FBBF24]'
                         : 'text-[var(--md-primary)]'
                     }`}
                   >
@@ -989,7 +989,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       <div className="flex items-center justify-between gap-1">
                         <p className="text-[11px] text-[var(--md-on-surface-variant)]">{label}</p>
                         {q.backlogged && (
-                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-1 py-0.5 text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24]">
+                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-1 py-0.5 text-[11px] font-bold text-[#92400E] dark:text-[#FBBF24]">
                             BACKLOG
                           </span>
                         )}
@@ -1059,11 +1059,11 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     <p
                       className={`mt-1 text-sm font-bold ${
                         info.reconnectRecoveryStatus === 'EXHAUSTED'
-                          ? 'text-[#BE123C] dark:text-[#FB7185]'
+                          ? 'text-[#9F1239] dark:text-[#FB7185]'
                           : info.reconnectRecoveryStatus === 'WAITING_NETWORK'
                           ? 'text-[var(--md-primary)]'
                           : info.reconnectRecoveryStatus === 'RECONNECTING'
-                          ? 'text-[#B45309] dark:text-[#FBBF24]'
+                          ? 'text-[#92400E] dark:text-[#FBBF24]'
                           : info.reconnectRecoveryStatus === 'RECOVERED'
                           ? 'text-[var(--md-primary)]'
                           : 'text-[var(--md-on-surface)]'
@@ -1081,7 +1081,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   </div>
                   <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
                     <p className="text-[11px] text-[var(--md-on-surface-variant)]">Slow Handler (&ge;1.5s)</p>
-                    <p className="mt-1 text-sm font-bold text-[#B45309] dark:text-[#FBBF24] tabular-nums">
+                    <p className="mt-1 text-sm font-bold text-[#92400E] dark:text-[#FBBF24] tabular-nums">
                       {info.latencySummary?.slowHandlersCount ?? 0}
                     </p>
                   </div>
@@ -1116,8 +1116,8 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         intelligence.healthGrade === 'OPTIMAL'
                           ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                           : intelligence.healthGrade === 'DEGRADED'
-                            ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
-                            : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                            ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]'
+                            : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                       }`}
                     >
                       Score {intelligence.healthScore}/100 ({intelligence.healthGrade})
@@ -1131,15 +1131,15 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                                 intelligence.diagnosis.status === 'HIGH_LOAD'
                               ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]'
                               : intelligence.diagnosis.status === 'DEGRADED'
-                                ? 'border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]'
-                                : 'border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
+                                ? 'border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]'
+                                : 'border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]'
                         }`}
                       >
                         Diagnosis: {intelligence.diagnosis.status}
                       </span>
                     )}
                     {intelligence.crashLoopProtection.locked && (
-                      <span className="rounded border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-2 py-0.5 text-[11px] font-bold text-[#BE123C] dark:text-[#FB7185]">
+                      <span className="rounded border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-2 py-0.5 text-[11px] font-bold text-[#9F1239] dark:text-[#FB7185]">
                         CRASH-LOOP LOCKED
                       </span>
                     )}
@@ -1162,7 +1162,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleOverrideCrashLoop()}
-                      className="rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-50"
+                      className="rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-50"
                     >
                       Buka Kunci Crash-Loop
                     </button>
@@ -1203,7 +1203,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   <p className="mt-1 text-sm font-bold text-[var(--md-primary)] tabular-nums">
                     {intelligence.subsystems.waConnectedAccounts}/{intelligence.subsystems.waTotalAccounts} online
                     {(intelligence.subsystems.waOfflineAccounts ?? 0) > 0 && (
-                      <span className="ml-1.5 text-xs font-normal text-[#B45309] dark:text-[#FBBF24]">
+                      <span className="ml-1.5 text-xs font-normal text-[#92400E] dark:text-[#FBBF24]">
                         ({intelligence.subsystems.waOfflineAccounts} net-wait)
                       </span>
                     )}
@@ -1214,10 +1214,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   <p
                     className={`mt-1 text-sm font-bold tabular-nums ${
                       intelligence.backpressure?.level === 'CRITICAL'
-                        ? 'text-[#BE123C] dark:text-[#FB7185]'
+                        ? 'text-[#9F1239] dark:text-[#FB7185]'
                         : intelligence.backpressure?.level === 'HIGH' ||
                             intelligence.backpressure?.level === 'ELEVATED'
-                          ? 'text-[#B45309] dark:text-[#FBBF24]'
+                          ? 'text-[#92400E] dark:text-[#FBBF24]'
                           : 'text-[var(--md-primary)]'
                     }`}
                   >
@@ -1300,14 +1300,14 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       <p className="text-[11px] text-[var(--md-on-surface-variant)]">Completed / Failed</p>
                       <p className="mt-0.5 text-xs font-bold text-[var(--md-primary)] tabular-nums">
                         {intelligence.queueSummary.completedTotal} /{' '}
-                        <span className="text-[#BE123C] dark:text-[#FB7185]">
+                        <span className="text-[#9F1239] dark:text-[#FB7185]">
                           {intelligence.queueSummary.failedTotal}
                         </span>
                       </p>
                     </div>
                     <div className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-2">
                       <p className="text-[11px] text-[var(--md-on-surface-variant)]">Timeout / Retry</p>
-                      <p className="mt-0.5 text-xs font-bold text-[#B45309] dark:text-[#FBBF24] tabular-nums">
+                      <p className="mt-0.5 text-xs font-bold text-[#92400E] dark:text-[#FBBF24] tabular-nums">
                         {intelligence.queueSummary.timedOutTotal} / {intelligence.queueSummary.retriedTotal}
                       </p>
                     </div>
@@ -1335,14 +1335,14 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
 
                   {intelligence.queueSummary.bottlenecks.length > 0 && (
                     <div className="space-y-1.5 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/8 p-2.5 text-[11px]">
-                      <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                      <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">
                         Indikator Bottleneck &amp; Rekomendasi Antrean
                       </p>
                       {intelligence.queueSummary.bottlenecks.map((b) => (
                         <div key={b.id} className="text-[var(--md-on-surface)]">
                           <span
                             className={`mr-1.5 font-bold ${
-                              b.severity === 'CRITICAL' ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                              b.severity === 'CRITICAL' ? 'text-[#9F1239] dark:text-[#FB7185]' : 'text-[#92400E] dark:text-[#FBBF24]'
                             }`}
                           >
                             [{b.severity}]
@@ -1374,7 +1374,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                               <td className="px-2.5 py-1.5">
                                 <span className="text-[var(--md-primary)]">{acc.botLabel || acc.botId}</span>
                                 {acc.backlogged && (
-                                  <span className="ml-1.5 rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                                  <span className="ml-1.5 rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                                     BACKLOG
                                   </span>
                                 )}
@@ -1417,9 +1417,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                           <span
                             className={`rounded border px-1.5 py-0.5 font-mono text-[11px] ${
                               acc.locked
-                                ? 'border-[#F43F5E]/50 text-[#BE123C] dark:text-[#FB7185]'
+                                ? 'border-[#F43F5E]/50 text-[#9F1239] dark:text-[#FB7185]'
                                 : acc.attemptsInWindow > 0
-                                  ? 'border-[#F59E0B]/50 text-[#B45309] dark:text-[#FBBF24]'
+                                  ? 'border-[#F59E0B]/50 text-[#92400E] dark:text-[#FBBF24]'
                                   : 'border-[var(--md-primary)]/45 text-[var(--md-primary)]'
                             }`}
                           >
@@ -1447,7 +1447,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                               type="button"
                               disabled={busy}
                               onClick={() => void handleOverrideCrashLoop(acc.botId)}
-                              className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]"
+                              className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-1 text-[11px] text-[#92400E] dark:text-[#FBBF24]"
                             >
                               Unlock Akun
                             </button>
@@ -1467,7 +1467,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       <p className="text-[var(--md-primary)]">Tidak ada penalti kesehatan saat ini.</p>
                     ) : (
                       intelligence.deductions.map((d, idx) => (
-                        <p key={idx} className="text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                        <p key={idx} className="text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                           -{d.points} pts · {d.reasonId}
                         </p>
                       ))
@@ -1493,7 +1493,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         <div className="min-w-0">
                           <span
                             className={`font-mono font-semibold ${
-                              item.outcome === 'SUCCESS' ? 'text-[#34D399]' : 'text-[#FB7185]'
+                              item.outcome === 'SUCCESS' ? 'text-[#065F46] dark:text-[#34D399]' : 'text-[#9F1239] dark:text-[#FB7185]'
                             }`}
                           >
                             [{item.actionTaken ?? item.subsystem}]
@@ -1524,7 +1524,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     <span
                       className={`rounded border px-2 py-0.5 text-[11px] font-bold ${
                         incidentOverview.recentFailedCount > 0
-                          ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]'
+                          ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]'
                           : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]'
                       }`}
                     >
@@ -1584,19 +1584,19 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                 </div>
                 <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
                   <p className="text-[11px] text-[var(--md-on-surface-variant)]">Total Failures</p>
-                  <p className="mt-1 text-sm font-bold text-[#BE123C] dark:text-[#FB7185] tabular-nums">
+                  <p className="mt-1 text-sm font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums">
                     {incidentOverview.recentFailedCount}
                   </p>
                 </div>
                 <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
                   <p className="text-[11px] text-[var(--md-on-surface-variant)]">Transient Retryable</p>
-                  <p className="mt-1 text-sm font-bold text-[#B45309] dark:text-[#FBBF24] tabular-nums">
+                  <p className="mt-1 text-sm font-bold text-[#92400E] dark:text-[#FBBF24] tabular-nums">
                     {incidentOverview.retryableFailedCount}
                   </p>
                 </div>
                 <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
                   <p className="text-[11px] text-[var(--md-on-surface-variant)]">Permanent Error</p>
-                  <p className="mt-1 text-sm font-bold text-[#F43F5E] tabular-nums">
+                  <p className="mt-1 text-sm font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums">
                     {incidentOverview.permanentFailedCount}
                   </p>
                 </div>
@@ -1625,7 +1625,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                     className={`rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
                       traceErrorCategoryFilter === cat
                         ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/20 text-[var(--md-primary)]'
-                        : 'border-[#F43F5E]/35 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185] hover:border-[#F43F5E]'
+                        : 'border-[#F43F5E]/35 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185] hover:border-[#F43F5E]'
                     }`}
                   >
                     {cat}: {count}
@@ -1635,7 +1635,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
             )}
 
             {traceErrorMsg && (
-              <div className="flex items-center gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+              <div className="flex items-center gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 <span>{traceErrorMsg}</span>
               </div>
@@ -1665,10 +1665,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                             tr.finalStatus === 'COMPLETED'
                               ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                               : tr.finalStatus === 'FAILED'
-                                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                                 : tr.finalStatus === 'CANCELLED'
                                   ? 'border-[#71717A]/45 bg-[#71717A]/10 text-[var(--md-on-surface)]'
-                                  : 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
+                                  : 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]'
                           }`}
                         >
                           {tr.finalStatus}
@@ -1677,12 +1677,12 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         <span className="text-[var(--md-primary)]">{tr.botId}</span>
                         <span className="text-[var(--md-on-surface-variant)]">{tr.traceId}</span>
                         {tr.retryCount > 0 && (
-                          <span className="rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                          <span className="rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                             retry x{tr.retryCount}
                           </span>
                         )}
                         {tr.errorClassification && (
-                          <span className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                          <span className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                             {tr.errorClassification.category} · {tr.errorClassification.disposition}
                           </span>
                         )}
@@ -1761,9 +1761,9 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                           <span
                             className={`rounded border px-1.5 py-0.5 text-[11px] font-bold ${
                               ev.severity === 'CRITICAL' || ev.severity === 'ERROR'
-                                ? 'border-[#F43F5E]/45 text-[#BE123C] dark:text-[#FB7185]'
+                                ? 'border-[#F43F5E]/45 text-[#9F1239] dark:text-[#FB7185]'
                                 : ev.severity === 'WARN'
-                                  ? 'border-[#F59E0B]/45 text-[#B45309] dark:text-[#FBBF24]'
+                                  ? 'border-[#F59E0B]/45 text-[#92400E] dark:text-[#FBBF24]'
                                   : 'border-[var(--md-primary)]/45 text-[var(--md-primary)]'
                             }`}
                           >
@@ -1978,7 +1978,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       <div className="flex items-center justify-between">
                         <span
                           className={`font-mono text-[11px] font-semibold ${
-                            s.allowed ? 'text-[var(--md-primary)]' : 'text-[#BE123C] dark:text-[#FB7185]'
+                            s.allowed ? 'text-[var(--md-primary)]' : 'text-[#9F1239] dark:text-[#FB7185]'
                           }`}
                         >
                           {s.allowed ? 'ALLOWED' : 'BLOCKED'} · {s.action}
@@ -2080,7 +2080,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         type="button"
                         onClick={() => setPendingDeleteWebhook({ id: ep.id, name: ep.name })}
                         aria-label={`Hapus webhook ${ep.name}`}
-                        className="text-[#BE123C] dark:text-[#FB7185] hover:text-[#F43F5E]"
+                        className="text-[#9F1239] dark:text-[#FB7185] hover:text-[#F43F5E]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -2095,7 +2095,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
               {webhooks.logs.map((l) => (
                 <div key={l.id} className="flex items-center justify-between gap-2 py-2">
                   <span className="truncate text-[var(--md-on-surface-variant)]">
-                    <span className={l.ok ? 'text-[var(--md-primary)]' : 'text-[#BE123C] dark:text-[#FB7185]'}>
+                    <span className={l.ok ? 'text-[var(--md-primary)]' : 'text-[#9F1239] dark:text-[#FB7185]'}>
                       [{l.statusCode ?? 'ERR'}]
                     </span>{' '}
                     {l.webhookName} · {l.event} · {l.detail}
@@ -2152,10 +2152,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                       selectedTraceDetail.finalStatus === 'COMPLETED'
                         ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]'
                         : selectedTraceDetail.finalStatus === 'FAILED'
-                          ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]'
+                          ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]'
                           : selectedTraceDetail.finalStatus === 'CANCELLED'
                             ? 'border-[#71717A]/45 bg-[#71717A]/12 text-[var(--md-on-surface)]'
-                            : 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]'
+                            : 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]'
                     }`}
                   >
                     {selectedTraceDetail.finalStatus}
@@ -2218,7 +2218,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
             {selectedTraceDetail.errorClassification && (
               <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/8 p-3.5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-[#BE123C] dark:text-[#FB7185]">
+                  <span className="font-mono text-xs font-bold text-[#9F1239] dark:text-[#FB7185]">
                     {selectedTraceDetail.errorClassification.category} (
                     {selectedTraceDetail.errorClassification.disposition})
                   </span>
@@ -2276,7 +2276,7 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                   {selectedTraceDetail.retryHistory.map((r) => (
                     <div key={r.attemptId} className="px-3 py-2 font-mono text-[11px] space-y-0.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[#B45309] dark:text-[#FBBF24]">
+                        <span className="text-[#92400E] dark:text-[#FBBF24]">
                           {r.attemptId} · {r.errorCategory} · backoff {r.delayMs}ms
                         </span>
                         <span className="text-[11px] text-[var(--md-on-surface-variant)]">
@@ -2309,10 +2309,10 @@ export const SystemControlView: React.FC<SystemControlViewProps> = ({
                         <span className="text-[var(--md-primary)]">{ev.stage}</span>
                         {ev.attemptId && <span className="text-[var(--md-on-surface-variant)]">{ev.attemptId}</span>}
                         {typeof ev.durationMs === 'number' && (
-                          <span className="text-[#B45309] dark:text-[#FBBF24] tabular-nums">{ev.durationMs}ms</span>
+                          <span className="text-[#92400E] dark:text-[#FBBF24] tabular-nums">{ev.durationMs}ms</span>
                         )}
                         {ev.errorCategory && (
-                          <span className="text-[#BE123C] dark:text-[#FB7185]">{ev.errorCategory}</span>
+                          <span className="text-[#9F1239] dark:text-[#FB7185]">{ev.errorCategory}</span>
                         )}
                       </div>
                       <p className="text-[var(--md-on-surface)] break-words">{ev.message}</p>

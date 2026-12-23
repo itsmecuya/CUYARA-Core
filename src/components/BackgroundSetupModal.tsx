@@ -52,18 +52,18 @@ function getCheckBadgeMeta(
   if (state === 'ACTIVE') {
     return {
       label: isId ? 'Aktif' : 'Active',
-      className: 'text-[#047857] dark:text-[#34D399]',
+      className: 'text-[#065F46] dark:text-[#34D399]',
     };
   }
   if (state === 'INACTIVE') {
     return {
       label: isId ? 'Belum aktif' : 'Inactive',
-      className: 'text-[#BE123C] dark:text-[#FB7185]',
+      className: 'text-[#9F1239] dark:text-[#FB7185]',
     };
   }
   return {
     label: isId ? 'Perlu dicek' : 'Cannot verify',
-    className: 'text-[#B45309] dark:text-[#FBBF24]',
+    className: 'text-[#92400E] dark:text-[#FBBF24]',
   };
 }
 
@@ -304,7 +304,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                 ) : (
                   <span
                     title={isId ? 'Lengkapi 3 izin wajib terlebih dahulu' : 'Complete required steps first'}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]"
                   >
                     <Lock className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -339,7 +339,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     <span
                       className={`text-xs font-semibold tabular-nums ${
                         status.allRequiredReady
-                          ? 'text-[#047857] dark:text-[#34D399]'
+                          ? 'text-[#065F46] dark:text-[#34D399]'
                           : 'text-[var(--md-on-surface-variant)]'
                       }`}
                     >
@@ -498,7 +498,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                     actionNotice.tone === 'warning'
                       ? 'bg-[#F59E0B]/12 text-amber-800 dark:text-[#FDE68A]'
                       : actionNotice.tone === 'success'
-                      ? 'bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]'
+                      ? 'bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]'
                       : 'bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
                   }`}
                 >
@@ -536,7 +536,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                             ? '1. Jalankan Otomatis / Mulai Otomatis (Autostart)'
                             : '1. Enable Autostart / Background Launch'}
                         </h3>
-                        <span className="text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185]">
+                        <span className="text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185]">
                           {isId ? 'Wajib' : 'Required'}
                         </span>
                         <span aria-hidden="true" className="text-[var(--md-on-surface-muted)]">·</span>
@@ -646,7 +646,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                         <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                           {isId ? '2. Izin Seluruh Notifikasi' : '2. Allow All Notifications'}
                         </h3>
-                        <span className="text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185]">
+                        <span className="text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185]">
                           {isId ? 'Wajib' : 'Required'}
                         </span>
                         <span aria-hidden="true" className="text-[var(--md-on-surface-muted)]">·</span>
@@ -727,7 +727,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                             ? '3. Matikan Penghematan Baterai (Tidak Dibatasi)'
                             : '3. Disable Battery Optimization (Unrestricted)'}
                         </h3>
-                        <span className="text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185]">
+                        <span className="text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185]">
                           {isId ? 'Wajib' : 'Required'}
                         </span>
                         <span aria-hidden="true" className="text-[var(--md-on-surface-muted)]">·</span>
@@ -814,7 +814,7 @@ export const BackgroundSetupModal: React.FC<BackgroundSetupModalProps> = ({
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                         checkStates.autoRevoke === 'ACTIVE'
                           ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
-                          : 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                          : 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {checkStates.autoRevoke === 'ACTIVE' ? (

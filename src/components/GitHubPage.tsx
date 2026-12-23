@@ -83,7 +83,7 @@ export const GitHubPage: React.FC<GitHubPageProps> = ({
           <div className="flex items-center gap-2.5 min-w-0">
             <BellRing
               className={`h-4 w-4 shrink-0 ${
-                releaseStatus?.hasUpdate ? 'text-[#B45309] dark:text-[#FBBF24]' : 'text-[var(--md-primary)]'
+                releaseStatus?.hasUpdate ? 'text-[#92400E] dark:text-[#FBBF24]' : 'text-[var(--md-primary)]'
               }`}
               aria-hidden="true"
             />
@@ -101,7 +101,7 @@ export const GitHubPage: React.FC<GitHubPageProps> = ({
                 · Rilis terbaru:{' '}
                 <span
                   className={`font-mono font-semibold ${
-                    releaseStatus?.hasUpdate ? 'text-[#B45309] dark:text-[#FBBF24]' : 'text-[var(--md-primary)]'
+                    releaseStatus?.hasUpdate ? 'text-[#92400E] dark:text-[#FBBF24]' : 'text-[var(--md-primary)]'
                   }`}
                 >
                   {releaseStatus?.latestVersion
@@ -137,7 +137,7 @@ export const GitHubPage: React.FC<GitHubPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenUpdateModal}
-                className="inline-flex min-h-[40px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/60 bg-[#FBBF24]/15 px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] transition-all hover:bg-[#FBBF24]/25"
+                className="inline-flex min-h-[40px] sm:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/60 bg-[#FBBF24]/15 px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] transition-all hover:bg-[#FBBF24]/25"
               >
                 <span>Download Update ({releaseStatus.latestVersion})</span>
               </button>
@@ -244,9 +244,9 @@ export const GitHubPage: React.FC<GitHubPageProps> = ({
           className="flex flex-col gap-3 rounded-xl border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5 text-xs text-[var(--md-on-surface)]">
-            <Database className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+            <Database className="mt-0.5 h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
+              <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">
                 Menampilkan Konten Cache Terakhir
               </p>
               <p className="mt-0.5 text-[var(--md-on-surface-variant)]">{state.errorMessage}</p>
@@ -296,11 +296,11 @@ export const GitHubPage: React.FC<GitHubPageProps> = ({
         >
           <div className="flex items-start gap-3">
             {state?.errorKind === 'offline' ? (
-              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#BE123C] dark:text-[#FB7185]" aria-hidden="true" />
+              <WifiOff className="mt-0.5 h-5 w-5 shrink-0 text-[#9F1239] dark:text-[#FB7185]" aria-hidden="true" />
             ) : state?.errorKind === 'empty' ? (
-              <FileWarning className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+              <FileWarning className="mt-0.5 h-5 w-5 shrink-0 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
             ) : (
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#BE123C] dark:text-[#FB7185]" aria-hidden="true" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#9F1239] dark:text-[#FB7185]" aria-hidden="true" />
             )}
             <div className="space-y-1">
               <h2 className="font-display text-base font-bold text-[var(--md-on-surface)]">

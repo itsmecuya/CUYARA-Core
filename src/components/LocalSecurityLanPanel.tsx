@@ -592,7 +592,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
         <div
           className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
             errorMsg
-              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
               : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
           }`}
         >
@@ -632,7 +632,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleLockApp()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20"
                 >
                   <Lock className="h-3.5 w-3.5" />
                   <span>Kunci Aplikasi</span>
@@ -652,7 +652,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
           {ownerStatus &&
             (ownerStatus.storageMode === 'KEYSTORE_FAILED' || ownerStatus.keystoreAvailable === false) && (
               <div className="rounded-xl border border-[#F43F5E]/50 bg-[#F43F5E]/10 p-3 text-xs space-y-1">
-                <p className="font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-1.5">
+                <p className="font-semibold text-[#9F1239] dark:text-[#FB7185] flex items-center gap-1.5">
                   <ShieldAlert className="h-4 w-4 shrink-0" />
                   <span>
                     Kegagalan Android Keystore
@@ -672,7 +672,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
             ownerStatus.storageMode === 'LOCAL_KEY_FILE' &&
             ownerStatus.keystoreWarning && (
               <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1">
-                <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5">
+                <p className="font-semibold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-1.5">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>Mode Master Key File Lokal</span>
                 </p>
@@ -686,7 +686,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Status PIN</p>
                 <p
                   className={`mt-0.5 font-semibold ${
-                    ownerStatus.configured ? 'text-[var(--md-primary)]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                    ownerStatus.configured ? 'text-[var(--md-primary)]' : 'text-[#92400E] dark:text-[#FBBF24]'
                   }`}
                 >
                   {ownerStatus.configured ? 'AKTIF' : 'BELUM DIATUR'}
@@ -753,7 +753,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
 
           {!ownerStatus?.configured ? (
             ownerStatus?.isLanClient || ownerStatus?.isRemoteClient ? (
-              <div className="rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]">
+              <div className="rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]">
                 Setup awal PIN Owner hanya dapat dilakukan langsung di HP host (127.0.0.1).
               </div>
             ) : (
@@ -899,7 +899,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 onClick={() => void handleToggleLan(!lanStatus.running)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                   lanStatus.running
-                    ? 'border border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                    ? 'border border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                     : 'bg-[var(--md-primary-container)] text-[var(--md-surface-dim)]'
                 }`}
               >
@@ -1013,7 +1013,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleRevokeAll()}
-                      className="text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:underline"
+                      className="text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] hover:underline"
                     >
                       Cabut Semua
                     </button>
@@ -1051,7 +1051,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                             disabled={busy}
                             onClick={() => void handleRevokeToken(t.id)}
                             title="Cabut token ini"
-                            className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
+                            className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
                           >
                             <Trash2 className="h-3 w-3" />
                             <span>Cabut</span>
@@ -1128,7 +1128,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                               type="button"
                               disabled={busy}
                               onClick={() => void handleRevokePairing(p.pairingId)}
-                              className="rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#BE123C] dark:text-[#FB7185]"
+                              className="rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#9F1239] dark:text-[#FB7185]"
                             >
                               Cabut
                             </button>
@@ -1165,7 +1165,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                           className={`shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${
                             a.allowed
                               ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
-                              : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
+                              : 'bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]'
                           }`}
                         >
                           {a.statusCode}
@@ -1202,9 +1202,9 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     remoteStatus.tunnel.connected && remoteStatus.tunnel.state === 'CONNECTED'
                       ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]'
                       : remoteStatus.tunnel.state === 'ERROR' || remoteStatus.config.authStatus === 'ERROR'
-                        ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]'
+                        ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]'
                         : remoteStatus.config.enabled
-                          ? 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]'
+                          ? 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]'
                           : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
                   }`}
                 >
@@ -1248,7 +1248,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     </p>
                   </div>
                   <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
-                    <p className="text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">REMOTE INTERNET</p>
+                    <p className="text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]">REMOTE INTERNET</p>
                     <p className="mt-0.5 text-[11px] text-[var(--md-on-surface-variant)] truncate">
                       {remoteStatus.config.enabled
                         ? `${remoteStatus.config.hostId} (${remoteStatus.config.mode})`
@@ -1289,8 +1289,8 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                         remoteStatus.config.authStatus === 'SECURE'
                           ? 'text-[var(--md-primary)]'
                           : remoteStatus.config.authStatus === 'ERROR'
-                            ? 'text-[#BE123C] dark:text-[#FB7185]'
-                            : 'text-[#B45309] dark:text-[#FBBF24]'
+                            ? 'text-[#9F1239] dark:text-[#FB7185]'
+                            : 'text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {remoteStatus.config.authStatus === 'SECURE'
@@ -1312,8 +1312,8 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                         remoteStatus.tunnel.connected
                           ? 'text-[var(--md-primary)]'
                           : remoteStatus.tunnel.state === 'ERROR'
-                            ? 'text-[#BE123C] dark:text-[#FB7185]'
-                            : 'text-[#B45309] dark:text-[#FBBF24]'
+                            ? 'text-[#9F1239] dark:text-[#FB7185]'
+                            : 'text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {remoteStatus.tunnel.connected ? 'connected' : 'disconnected'}
@@ -1386,7 +1386,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       className={`text-[11px] ${
                         remoteStatus.config.authStatus === 'ERROR'
                           ? 'text-[#FCA5A5]'
-                          : 'text-[#B45309] dark:text-[#FBBF24]'
+                          : 'text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {remoteStatus.config.authStatusReason}
@@ -1394,7 +1394,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   )}
                   {remoteStatus.tunnel.state === 'RECONNECTING' &&
                     remoteStatus.tunnel.nextRetryDelayMs !== null && (
-                      <p className="text-[11px] text-[#B45309] dark:text-[#FBBF24] font-medium">
+                      <p className="text-[11px] text-[#92400E] dark:text-[#FBBF24] font-medium">
                         Menjadwalkan reconnect otomatis dalam ~
                         {Math.max(1, Math.round(remoteStatus.tunnel.nextRetryDelayMs / 1000))} detik…
                       </p>
@@ -1428,7 +1428,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 )}
 
                 {remoteStatus.tunnel.lastError && (
-                  <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-2.5 text-[11px] text-[#BE123C] dark:text-[#FB7185] space-y-1">
+                  <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-2.5 text-[11px] text-[#9F1239] dark:text-[#FB7185] space-y-1">
                     <p>Diagnostik gangguan terakhir: {remoteStatus.tunnel.lastError}</p>
                     {getTunnelTroubleshootingHint(remoteStatus.tunnel.lastError) && (
                       <p className="text-[11px] text-[#FCA5A5]">
@@ -1689,7 +1689,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void handleRevokeRemotePairing(p.pairingId)}
-                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]"
+                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185]"
                               >
                                 Cabut
                               </button>
@@ -1730,7 +1730,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                         type="button"
                         disabled={busy}
                         onClick={() => void handleRevokeAllRemoteDevices()}
-                        className="text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:underline"
+                        className="text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] hover:underline"
                       >
                         Cabut Semua
                       </button>
@@ -1751,7 +1751,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                                     ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                                     : d.active
                                       ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
-                                      : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
+                                      : 'bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]'
                                 }`}
                               >
                                 {d.online ? `ONLINE (${d.activeWsCount} WS)` : d.active ? 'TERDAFTAR' : d.revoked ? 'DICABUT' : 'KEDALUWARSA'}
@@ -1783,7 +1783,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void handleRevokeRemoteDevice(d.deviceId)}
-                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
+                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
                               >
                                 Cabut
                               </button>
@@ -1818,7 +1818,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                             className={`shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${
                               a.allowed
                                 ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
-                                : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
+                                : 'bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]'
                             }`}
                           >
                             {a.statusCode}

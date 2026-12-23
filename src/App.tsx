@@ -65,6 +65,7 @@ import {
   shouldDisplayBackendStatusBanner,
 } from './core/authSessionViewModel';
 import {
+  applyThemePreferencesToDocument,
   loadCorePreferences,
   resetCorePreferences,
   saveCorePreferences,
@@ -72,7 +73,6 @@ import {
   type ExperienceMode,
   type TechnicalDrawerTab,
 } from './core/corePreferences';
-import { MATERIAL_YOU_SEEDS } from './core/designTokens';
 import { UI_COPY } from './core/i18n';
 import { AppMark } from './components/AppMark';
 import { MaterialYouPalettePicker } from './components/MaterialYouPalettePicker';
@@ -346,26 +346,7 @@ export default function App() {
   }, [corePrefs.logRetentionLimit]);
 
   useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const seedId = corePrefs.materialYouSeed;
-    const isDark = corePrefs.themeMode === 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.classList.toggle('light', !isDark);
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    document.documentElement.dataset.m3Seed = seedId;
-    document.documentElement.style.setProperty(
-      '--lg-blur-scale',
-      (corePrefs.glassBlurIntensity / 100).toFixed(2)
-    );
-    document.documentElement.style.setProperty(
-      '--md-ambient-scale',
-      (corePrefs.ambientLightingIntensity / 100).toFixed(2)
-    );
-    const seedMeta = MATERIAL_YOU_SEEDS.find((s) => s.id === seedId) ?? MATERIAL_YOU_SEEDS[0];
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta && seedMeta) {
-      themeMeta.setAttribute('content', isDark ? seedMeta.surfaceDim : seedMeta.surfaceDimLight);
-    }
+    applyThemePreferencesToDocument(corePrefs);
   }, [
     corePrefs.themeMode,
     corePrefs.materialYouSeed,
@@ -2468,10 +2449,10 @@ export default function App() {
               }
               className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold whitespace-nowrap ${
                 info.connectionState === 'CONNECTED' && !info.isMock
-                  ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#34D399]'
+                  ? 'bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]'
                   : info.connectionState === 'ERROR' || info.connectionState === 'LOGGED_OUT'
-                    ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
-                    : 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                    ? 'bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]'
+                    : 'bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
               }`}
             >
               <span
@@ -2657,8 +2638,8 @@ export default function App() {
               title={copy.controls.backgroundGuard}
               className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
                 reliabilityStatus.allRequiredReady
-                  ? 'border-[#10B981]/35 bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]'
-                  : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  ? 'border-[#10B981]/35 bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]'
+                  : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
               }`}
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -2690,7 +2671,7 @@ export default function App() {
               }
               className={`cuyara-btn-interactive relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all ${
                 releaseStatus?.hasUpdate
-                  ? 'border-[#F59E0B]/75 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  ? 'border-[#F59E0B]/75 bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
                   : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface)] hover:border-[var(--md-outline)]'
               }`}
             >
@@ -2699,7 +2680,7 @@ export default function App() {
                   checkingUpdate
                     ? 'animate-pulse text-[var(--md-primary)]'
                     : releaseStatus?.hasUpdate
-                    ? 'text-[#B45309] dark:text-[#FBBF24]'
+                    ? 'text-[#92400E] dark:text-[#FBBF24]'
                     : 'text-[var(--md-primary)]'
                 }`}
                 aria-hidden="true"
@@ -2872,7 +2853,7 @@ export default function App() {
                 title={copy.controls.stop}
                 className="inline-flex h-9 w-9 sm:h-auto sm:w-auto sm:min-h-[32px] items-center justify-center gap-1.5 rounded-full bg-[var(--md-surface-container-high)] sm:px-3.5 sm:py-1 text-xs font-medium text-[var(--md-on-surface)] hover:bg-[#F43F5E]/20 hover:text-[#9F1239] dark:hover:text-[#FB7185] disabled:opacity-40"
               >
-                <Square className="h-3.5 w-3.5 text-[#BE123C] dark:text-[#FB7185]" aria-hidden="true" />
+                <Square className="h-3.5 w-3.5 text-[#9F1239] dark:text-[#FB7185]" aria-hidden="true" />
                 <span className="hidden sm:inline">{copy.controls.stop}</span>
               </button>
 
@@ -2895,9 +2876,9 @@ export default function App() {
               role="alert"
               className={`mx-auto mt-2 flex max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3.5 py-2 text-xs ${
                 actionFeedback.tone === 'error'
-                  ? 'border-[#F43F5E]/40 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]'
+                  ? 'border-[#F43F5E]/40 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]'
                   : actionFeedback.tone === 'success'
-                    ? 'border-[#10B981]/40 bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]'
+                    ? 'border-[#10B981]/40 bg-[#10B981]/12 text-[#065F46] dark:text-[#34D399]'
                     : 'border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
               }`}
             >
@@ -2921,7 +2902,7 @@ export default function App() {
             aria-live="polite"
             className="border-b border-[#F59E0B]/45 bg-[#F59E0B]/12 px-4 py-2.5 sm:px-8"
           >
-            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]">
               <div className="flex items-center gap-2 min-w-0">
                 <BellRing className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="font-medium leading-snug">
@@ -2933,7 +2914,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setUpdateModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/50 bg-[var(--md-surface-dim)]/60 px-3.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/15 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/50 bg-[var(--md-surface-dim)]/60 px-3.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/15 whitespace-nowrap"
               >
                 <span>{lang === 'id' ? 'Download Update' : 'Download Update'}</span>
               </button>
@@ -2983,8 +2964,8 @@ export default function App() {
                 aria-live="polite"
                 className={`border-b px-4 py-2 sm:px-8 ${
                   isTransitional
-                    ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
-                    : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                    ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]'
+                    : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]'
                 }`}
               >
                 <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs">

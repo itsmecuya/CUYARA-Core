@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { Ct as Smartphone, D as ScannableQrSvg, Et as ShieldCheck, M as UI_COPY, Mt as RotateCw, Pt as RefreshCw, T as BotConnectionStateBadge, V as validateWhatsAppPhoneInput, Yt as KeyRound, dn as Copy, fn as Check, j as resolveAuthSessionDisplay, k as hasPersistedBotSession, z as formatPhoneWithSensor } from "./index-BjobnrIA.js";
+import { Ct as Smartphone, D as ScannableQrSvg, Et as ShieldCheck, M as UI_COPY, Mt as RotateCw, Pt as RefreshCw, T as BotConnectionStateBadge, V as validateWhatsAppPhoneInput, Yt as KeyRound, dn as Copy, fn as Check, j as resolveAuthSessionDisplay, k as hasPersistedBotSession, z as formatPhoneWithSensor } from "./index-GMUVVjTl.js";
 import { t as QrCode } from "./qr-code-C7CT17JT.js";
 import { t as Square } from "./square-CJ0bCxnL.js";
 import { t as Trash2 } from "./trash-2-C48vnnli.js";
@@ -135,15 +135,15 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 		};
 		if (info.connectionState === "ERROR" || info.qrStatus === "failed") return {
 			text: lang === "id" ? "Login gagal" : "Login failed",
-			toneClass: "border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]"
+			toneClass: "border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]"
 		};
 		if (isQrExpired) return {
 			text: lang === "id" ? "QR kedaluwarsa" : "QR expired",
-			toneClass: "border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]"
+			toneClass: "border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]"
 		};
 		if (info.qrStatus === "refreshed" && qrData) return {
 			text: lang === "id" ? "QR diperbarui · Menunggu scan" : "QR refreshed · Waiting scan",
-			toneClass: "border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]"
+			toneClass: "border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]"
 		};
 		if (qrData) return {
 			text: lang === "id" ? "QR tersedia · Menunggu scan" : "QR available · Waiting scan",
@@ -151,7 +151,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 		};
 		if (info.connectionState === "NETWORK_OFFLINE") return {
 			text: lang === "id" ? "Menunggu internet untuk QR…" : "Waiting for network for QR…",
-			toneClass: "border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]"
+			toneClass: "border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]"
 		};
 		if (info.connectionState === "CONNECTING" || info.connectionState === "RECONNECTING") return {
 			text: lang === "id" ? "Membuat socket QR…" : "Initializing QR socket…",
@@ -205,7 +205,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 				})]
 			}),
 			info.connectionState === "CONNECTED" && info.sessionExists && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-3 text-xs text-[#34D399]",
+				className: "flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-3 text-xs text-[#065F46] dark:text-[#34D399]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-2.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldCheck, {
@@ -347,14 +347,14 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 						}),
 						pairingError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							role: "alert",
-							className: "flex items-start gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 p-3 text-xs text-[#BE123C] dark:text-[#FB7185]",
+							className: "flex items-start gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 p-3 text-xs text-[#9F1239] dark:text-[#FB7185]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 								className: "mt-0.5 h-4 w-4 shrink-0",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: pairingError })]
 						}),
 						info.lastError && !pairingError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-start gap-2 rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-3 text-xs text-[#BE123C] dark:text-[#FB7185]",
+							className: "flex items-start gap-2 rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-3 text-xs text-[#9F1239] dark:text-[#FB7185]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 								className: "mt-0.5 h-4 w-4 shrink-0",
 								"aria-hidden": "true"
@@ -398,7 +398,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 										})
 									}),
 									info.isMock && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-[#B45309] dark:text-[#FBBF24]",
+										className: "flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-[#92400E] dark:text-[#FBBF24]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 											className: "mt-0.5 h-4 w-4 shrink-0",
 											"aria-hidden": "true"
@@ -439,7 +439,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 												type: "button",
 												disabled: busy,
 												onClick: onStop,
-												className: "inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45",
+												className: "inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, {
 													className: "h-3.5 w-3.5",
 													"aria-hidden": "true"
@@ -457,7 +457,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 							className: "space-y-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-5",
 							children: [
 								info.isMock && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]",
+									className: "flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 										className: "mt-0.5 h-4 w-4 shrink-0",
 										"aria-hidden": "true"
@@ -506,7 +506,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--md-on-surface-variant)]",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: lang === "id" ? "Mendukung 628..., 08..., atau +62 8... (otomatis dinormalisasi ke digit internasional)." : "Supports 628..., 08..., or +62 8... (auto-normalized to international digits)." }), normalizedEnteredPhone && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: `font-mono ${phoneValidation.valid ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+												className: `font-mono ${phoneValidation.valid ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 												children: [
 													lang === "id" ? "Format terkirim" : "Normalized",
 													": ",
@@ -545,7 +545,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 											type: "button",
 											disabled: busy,
 											onClick: onStop,
-											className: "inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45",
+											className: "inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45",
 											children: [/* @__PURE__ */ import_jsx_runtime.jsx(X, {
 												className: "h-3.5 w-3.5",
 												"aria-hidden": "true"
@@ -705,7 +705,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 							type: "button",
 							disabled: busy,
 							onClick: () => setDeleteDialogOpen(true),
-							className: "ml-auto inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/10",
+							className: "ml-auto inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/10",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -732,7 +732,7 @@ var PairingSessionView = ({ info, infoHydrated = true, config, qrData, busy, pai
 							children: copy.pairing.deleteConfirmBody
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+							className: "rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 							children: info.sessionDirectory
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {

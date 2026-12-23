@@ -100,7 +100,7 @@ function renderItemTypeIcon(itemType: PersonalVaultItemType): React.ReactNode {
     case 'DOCUMENT':
       return <FileText className="h-3.5 w-3.5 text-[#38BDF8]" />;
     case 'AUDIO':
-      return <Music className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" />;
+      return <Music className="h-3.5 w-3.5 text-[#92400E] dark:text-[#FBBF24]" />;
     case 'VOICE_NOTE':
       return <Mic className="h-3.5 w-3.5 text-[var(--md-primary)]" />;
     case 'STICKER':
@@ -478,7 +478,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
             <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[var(--md-on-surface)]">
               Total: {snapshot?.stats.totalItems ?? 0} item
             </span>
-            <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[#B45309] dark:text-[#FBBF24]">
+            <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[#92400E] dark:text-[#FBBF24]">
               Favorit: {snapshot?.stats.favoritesCount ?? 0}
             </span>
             <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono">
@@ -496,7 +496,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                     count: snapshot?.stats.totalItems ?? 0,
                   })
                 }
-                className="text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185] hover:underline"
+                className="text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185] hover:underline"
               >
                 Kosongkan Vault
               </button>
@@ -508,7 +508,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
           <div
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -701,7 +701,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
               onClick={() => setFavoriteOnly((v) => !v)}
               className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium ${
                 favoriteOnly
-                  ? 'border-[#FBBF24]/60 bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  ? 'border-[#FBBF24]/60 bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
                   : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
               }`}
             >
@@ -822,7 +822,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                       >
                         <Star
                           className={`h-4 w-4 ${
-                            item.favorite ? 'fill-[#FBBF24] text-[#B45309] dark:text-[#FBBF24]' : ''
+                            item.favorite ? 'fill-[#FBBF24] text-[#92400E] dark:text-[#FBBF24]' : ''
                           }`}
                         />
                       </button>
@@ -846,7 +846,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                           })
                         }
                         aria-label="Hapus item"
-                        className="p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80"
+                        className="p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -911,7 +911,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                         </div>
                       )}
                       {item.note && (
-                        <p className="rounded bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                        <p className="rounded bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                           Catatan: {item.note}
                         </p>
                       )}

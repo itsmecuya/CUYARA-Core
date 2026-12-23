@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { $t as GraduationCap, At as Send, Mt as RotateCw, N as controlApiClient, Nt as RotateCcw, Pt as RefreshCw, Rt as Play, St as Sparkles, _n as Bell, cn as Download, dn as Copy, hn as BookOpen, jt as Search, kt as Settings, qt as LayoutDashboard } from "./index-BjobnrIA.js";
+import { $t as GraduationCap, At as Send, Mt as RotateCw, N as controlApiClient, Nt as RotateCcw, Pt as RefreshCw, Rt as Play, St as Sparkles, _n as Bell, cn as Download, dn as Copy, hn as BookOpen, jt as Search, kt as Settings, qt as LayoutDashboard } from "./index-GMUVVjTl.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as Clock } from "./clock-D67shP_E.js";
@@ -935,7 +935,7 @@ var StudentDashboardPanel = ({ language, snapshot, busy, onNavigateTab, onToggle
 							]
 						}),
 						snapshot.diagnostics.quarantinedFiles.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-							className: "text-xs text-[#B45309] dark:text-[#FBBF24]",
+							className: "text-xs text-[#92400E] dark:text-[#FBBF24]",
 							children: [
 								"⚠️ ",
 								snapshot.diagnostics.quarantinedFiles.length,
@@ -989,7 +989,7 @@ var StudentDashboardPanel = ({ language, snapshot, busy, onNavigateTab, onToggle
 				})]
 			}),
 			snapshot.scheduleConflicts.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-4 text-xs text-[#B45309] dark:text-[#FBBF24]",
+				className: "rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-4 text-xs text-[#92400E] dark:text-[#FBBF24]",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-start gap-2.5",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 shrink-0 mt-0.5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -1042,14 +1042,14 @@ var StudentDashboardPanel = ({ language, snapshot, busy, onNavigateTab, onToggle
 						children: [
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								className: "flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Deadline Tugas" : "Assignments" }), /* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" })]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Deadline Tugas" : "Assignments" }), /* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" })]
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "mt-2 font-display text-2xl font-bold text-[var(--md-on-surface)]",
 								children: snapshot.assignments.activeCount
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-								className: `mt-1 text-[11px] ${snapshot.assignments.overdueCount > 0 ? "text-[#BE123C] dark:text-[#FB7185] font-semibold" : "text-[var(--md-on-surface-variant)]"}`,
+								className: `mt-1 text-[11px] ${snapshot.assignments.overdueCount > 0 ? "text-[#9F1239] dark:text-[#FB7185] font-semibold" : "text-[var(--md-on-surface-variant)]"}`,
 								children: [
 									snapshot.assignments.overdueCount,
 									" ",
@@ -1195,7 +1195,7 @@ var StudentDashboardPanel = ({ language, snapshot, busy, onNavigateTab, onToggle
 							className: "border-t border-black/[0.08] dark:border-white/[0.08] pt-4",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
 								className: "mb-2 flex items-center gap-2 text-xs font-semibold text-[var(--md-on-surface)]",
-								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "To-Do Belajar Prioritas" : "Active Study To-Dos" })]
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Flame, { className: "h-3.5 w-3.5 text-[#92400E] dark:text-[#FBBF24]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "To-Do Belajar Prioritas" : "Active Study To-Dos" })]
 							}), pendingTasks.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								className: "text-xs text-[var(--md-on-surface-variant)]",
 								children: isId ? "Semua to-do selesai." : "All study tasks completed."
@@ -1256,7 +1256,7 @@ var StudentDashboardPanel = ({ language, snapshot, busy, onNavigateTab, onToggle
 											children: asg.course || "-"
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: `shrink-0 font-mono text-[11px] ${overdue ? "text-[#BE123C] dark:text-[#FB7185] font-bold" : "text-[#B45309] dark:text-[#FBBF24]"}`,
+										className: `shrink-0 font-mono text-[11px] ${overdue ? "text-[#9F1239] dark:text-[#FB7185] font-bold" : "text-[#92400E] dark:text-[#FBBF24]"}`,
 										children: asg.dueDateYmd ? `${asg.dueDateYmd} ${asg.dueTimeHhMm}` : "No deadline"
 									})]
 								}, asg.id);
@@ -1297,7 +1297,7 @@ var StudentDashboardPanel = ({ language, snapshot, busy, onNavigateTab, onToggle
 									type: "button",
 									onClick: () => onNavigateTab("calculator"),
 									className: "flex items-center gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-left text-xs hover:border-[var(--md-primary)]/45",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+									children: [/* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24] shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "font-semibold text-[var(--md-on-surface)]",
 										children: "Kalkulator & Sitasi"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
@@ -1511,7 +1511,7 @@ var StudentPlannerFocusPanel = ({ mode, language, snapshot, busy, onUpsertCourse
 									type: "button",
 									disabled: busy,
 									onClick: () => void onControlFocus("PAUSE"),
-									className: "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-4 py-2 text-xs font-bold text-[#B45309] dark:text-[#FBBF24]",
+									className: "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-4 py-2 text-xs font-bold text-[#92400E] dark:text-[#FBBF24]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Pause, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Jeda" : "Pause" })]
 								}),
 								t.status === "PAUSED" && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -1645,7 +1645,7 @@ var StudentPlannerFocusPanel = ({ mode, language, snapshot, busy, onUpsertCourse
 		className: "space-y-6",
 		children: [
 			snapshot.scheduleConflicts.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]",
+				className: "rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]",
 				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "flex items-center gap-2 font-semibold",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: snapshot.scheduleConflicts[0].reason })]
@@ -2137,12 +2137,12 @@ var StudentNotesFlashcardsPanel = ({ mode, language, snapshot, busy, onUpsertDec
 							{
 								q: 1,
 								label: isId ? "Lupa" : "Again",
-								color: "border-[#FB7185]/50 text-[#BE123C] dark:text-[#FB7185]"
+								color: "border-[#FB7185]/50 text-[#9F1239] dark:text-[#FB7185]"
 							},
 							{
 								q: 3,
 								label: isId ? "Sulit" : "Hard",
-								color: "border-[#FBBF24]/50 text-[#B45309] dark:text-[#FBBF24]"
+								color: "border-[#FBBF24]/50 text-[#92400E] dark:text-[#FBBF24]"
 							},
 							{
 								q: 4,
@@ -2316,7 +2316,7 @@ var StudentNotesFlashcardsPanel = ({ mode, language, snapshot, busy, onUpsertDec
 								})
 							]
 						}) : /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "text-xs text-[#B45309] dark:text-[#FBBF24]",
+							className: "text-xs text-[#92400E] dark:text-[#FBBF24]",
 							children: isId ? "Buat deck terlebih dahulu di panel kiri." : "Create a deck first on the left."
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -2502,7 +2502,7 @@ var StudentNotesFlashcardsPanel = ({ mode, language, snapshot, busy, onUpsertDec
 						/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 							type: "button",
 							onClick: () => setNoteFav((v) => !v),
-							className: `inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 ${noteFav ? "border-[#FBBF24] bg-[#FBBF24]/20 text-[#B45309] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
+							className: `inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 ${noteFav ? "border-[#FBBF24] bg-[#FBBF24]/20 text-[#92400E] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: "h-3.5 w-3.5" }), " Fav"]
 						})
 					]
@@ -2669,7 +2669,7 @@ var StudentAssignmentsAlarmsPanel = ({ language, snapshot, busy, alarmCaps, onUp
 								"· Exact Alarm:",
 								" ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("strong", {
-									className: alarmCaps.canScheduleExactAlarms ? "text-[var(--md-primary)]" : "text-[#B45309] dark:text-[#FBBF24]",
+									className: alarmCaps.canScheduleExactAlarms ? "text-[var(--md-primary)]" : "text-[#92400E] dark:text-[#FBBF24]",
 									children: alarmCaps.canScheduleExactAlarms ? "ALLOWED" : "INEXACT FALLBACK"
 								})
 							] })
@@ -2687,7 +2687,7 @@ var StudentAssignmentsAlarmsPanel = ({ language, snapshot, busy, alarmCaps, onUp
 				}), alarmCaps.isNativeAndroid && !alarmCaps.canScheduleExactAlarms && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					type: "button",
 					onClick: onOpenExactAlarmSettings,
-					className: "inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-3 py-1.5 font-semibold text-[#B45309] dark:text-[#FBBF24]",
+					className: "inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-3 py-1.5 font-semibold text-[#92400E] dark:text-[#FBBF24]",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Settings, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? "Izinkan Exact Alarm" : "Grant Exact Alarm" })]
 				})]
 			})]
@@ -2833,7 +2833,7 @@ var StudentAssignmentsAlarmsPanel = ({ language, snapshot, busy, alarmCaps, onUp
 					className: "flex flex-wrap items-center justify-between gap-2",
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h3", {
 						className: "flex items-center gap-2 font-display text-sm font-bold text-[var(--md-on-surface)]",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? `Daftar Tugas (${filtered.length})` : `Assignments (${filtered.length})` })]
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isId ? `Daftar Tugas (${filtered.length})` : `Assignments (${filtered.length})` })]
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						className: "flex gap-1 text-[11px]",
 						children: [
@@ -2874,7 +2874,7 @@ var StudentAssignmentsAlarmsPanel = ({ language, snapshot, busy, alarmCaps, onUp
 													children: a.priority
 												}),
 												isOverdue && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-													className: "rounded bg-[#FB7185]/20 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#BE123C] dark:text-[#FB7185]",
+													className: "rounded bg-[#FB7185]/20 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#9F1239] dark:text-[#FB7185]",
 													children: "OVERDUE"
 												})
 											]
@@ -3072,7 +3072,7 @@ var StudentAcademicToolsPanel = ({ mode, language, snapshot, busy, onEvaluateCal
 							className: "font-mono text-xs text-[var(--md-on-surface-variant)]",
 							children: liveCalcPreview.ok ? "= " : "⚠️ "
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-							className: `font-mono text-xl font-extrabold ${liveCalcPreview.ok ? "text-[var(--md-primary)]" : "text-[#BE123C] dark:text-[#FB7185] text-xs"}`,
+							className: `font-mono text-xl font-extrabold ${liveCalcPreview.ok ? "text-[var(--md-primary)]" : "text-[#9F1239] dark:text-[#FB7185] text-xs"}`,
 							children: liveCalcPreview.ok ? liveCalcPreview.formatted : liveCalcPreview.error
 						})]
 					})]
@@ -3122,7 +3122,7 @@ var StudentAcademicToolsPanel = ({ mode, language, snapshot, busy, onEvaluateCal
 					type: "button",
 					disabled: busy || snapshot.calcHistory.history.length === 0,
 					onClick: () => void onClearCalc(),
-					className: "text-xs text-[#BE123C] dark:text-[#FB7185] hover:underline disabled:opacity-40",
+					className: "text-xs text-[#9F1239] dark:text-[#FB7185] hover:underline disabled:opacity-40",
 					children: isId ? "Bersihkan" : "Clear"
 				})]
 			}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -3510,7 +3510,7 @@ var StudentAcademicToolsPanel = ({ mode, language, snapshot, busy, onEvaluateCal
 					}), /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: citLivePreview })]
 				}),
 				citError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-					className: "text-[#BE123C] dark:text-[#FB7185]",
+					className: "text-[#9F1239] dark:text-[#FB7185]",
 					children: citError
 				}),
 				/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -3836,7 +3836,7 @@ var StudentFinanceArchiveWaPanel = ({ mode, language, snapshot, busy, onAddFinan
 								")"
 							]
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "mt-1 font-display text-lg font-bold text-[#BE123C] dark:text-[#FB7185]",
+							className: "mt-1 font-display text-lg font-bold text-[#9F1239] dark:text-[#FB7185]",
 							children: formatRupiah(ms.expense)
 						})]
 					}),
@@ -3856,7 +3856,7 @@ var StudentFinanceArchiveWaPanel = ({ mode, language, snapshot, busy, onAddFinan
 							className: "text-xs text-[var(--md-on-surface-variant)]",
 							children: "Budget Bulanan"
 						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "mt-1 font-display text-lg font-bold text-[#B45309] dark:text-[#FBBF24]",
+							className: "mt-1 font-display text-lg font-bold text-[#92400E] dark:text-[#FBBF24]",
 							children: snapshot.finance.monthlyBudget > 0 ? `${ms.budgetUsedPercent}%` : "Belum diatur"
 						})]
 					})
@@ -3875,7 +3875,7 @@ var StudentFinanceArchiveWaPanel = ({ mode, language, snapshot, busy, onAddFinan
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
 								onClick: () => setTxType("EXPENSE"),
-								className: `rounded-lg border py-2 font-bold ${txType === "EXPENSE" ? "border-[#FB7185] bg-[#FB7185]/20 text-[#BE123C] dark:text-[#FB7185]" : "border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
+								className: `rounded-lg border py-2 font-bold ${txType === "EXPENSE" ? "border-[#FB7185] bg-[#FB7185]/20 text-[#9F1239] dark:text-[#FB7185]" : "border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]"}`,
 								children: isId ? "Pengeluaran" : "Expense"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 								type: "button",
@@ -3977,7 +3977,7 @@ var StudentFinanceArchiveWaPanel = ({ mode, language, snapshot, busy, onAddFinan
 											className: "text-[var(--md-on-surface)]",
 											children: cat
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "font-mono text-[#BE123C] dark:text-[#FB7185]",
+											className: "font-mono text-[#9F1239] dark:text-[#FB7185]",
 											children: formatRupiah(amt)
 										})]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -4007,7 +4007,7 @@ var StudentFinanceArchiveWaPanel = ({ mode, language, snapshot, busy, onAddFinan
 								})] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: `font-mono font-bold ${tx.type === "INCOME" ? "text-[var(--md-primary)]" : "text-[#BE123C] dark:text-[#FB7185]"}`,
+										className: `font-mono font-bold ${tx.type === "INCOME" ? "text-[var(--md-primary)]" : "text-[#9F1239] dark:text-[#FB7185]"}`,
 										children: [tx.type === "INCOME" ? "+" : "-", formatRupiah(tx.amount)]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
@@ -4103,7 +4103,7 @@ var StudentFinanceArchiveWaPanel = ({ mode, language, snapshot, busy, onAddFinan
 										type: "button",
 										disabled: busy,
 										onClick: () => void onCancelAnnouncementDraft(d.token),
-										className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-3 py-1 text-[#BE123C] dark:text-[#FB7185]",
+										className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-3 py-1 text-[#9F1239] dark:text-[#FB7185]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Batalkan" })]
 									})]
 								})
@@ -4181,7 +4181,7 @@ var StudentFinanceArchiveWaPanel = ({ mode, language, snapshot, busy, onAddFinan
 								}), q.status === "PENDING" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => void onCancelWaQueue(q.id),
-									className: "text-[#BE123C] dark:text-[#FB7185] hover:underline",
+									className: "text-[#9F1239] dark:text-[#FB7185] hover:underline",
 									children: "Batal"
 								})]
 							})]
@@ -5635,7 +5635,7 @@ var StudentWorkspaceView = ({ language, isMock, activeBotId, reliabilityAdapter,
 				})]
 			}),
 			error && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "flex items-center justify-between gap-2 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/10 px-4 py-2.5 text-xs text-[#BE123C] dark:text-[#FB7185]",
+				className: "flex items-center justify-between gap-2 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/10 px-4 py-2.5 text-xs text-[#9F1239] dark:text-[#FB7185]",
 				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: error }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					type: "button",
 					onClick: () => setError(null),

@@ -229,19 +229,19 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
     if (info.connectionState === 'ERROR' || info.qrStatus === 'failed') {
       return {
         text: lang === 'id' ? 'Login gagal' : 'Login failed',
-        toneClass: 'border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]',
+        toneClass: 'border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]',
       };
     }
     if (isQrExpired) {
       return {
         text: lang === 'id' ? 'QR kedaluwarsa' : 'QR expired',
-        toneClass: 'border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]',
+        toneClass: 'border-[#F43F5E]/50 bg-[#F43F5E]/12 text-[#9F1239] dark:text-[#FB7185]',
       };
     }
     if (info.qrStatus === 'refreshed' && qrData) {
       return {
         text: lang === 'id' ? 'QR diperbarui · Menunggu scan' : 'QR refreshed · Waiting scan',
-        toneClass: 'border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]',
+        toneClass: 'border-[#F59E0B]/50 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]',
       };
     }
     if (qrData) {
@@ -253,7 +253,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
     if (info.connectionState === 'NETWORK_OFFLINE') {
       return {
         text: lang === 'id' ? 'Menunggu internet untuk QR…' : 'Waiting for network for QR…',
-        toneClass: 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]',
+        toneClass: 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#92400E] dark:text-[#FBBF24]',
       };
     }
     if (info.connectionState === 'CONNECTING' || info.connectionState === 'RECONNECTING') {
@@ -317,7 +317,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
       )}
 
       {info.connectionState === 'CONNECTED' && info.sessionExists && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-3 text-xs text-[#34D399]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-4 py-3 text-xs text-[#065F46] dark:text-[#34D399]">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
@@ -450,7 +450,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
           {pairingError && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 p-3 text-xs text-[#BE123C] dark:text-[#FB7185]"
+              className="flex items-start gap-2 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 p-3 text-xs text-[#9F1239] dark:text-[#FB7185]"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{pairingError}</span>
@@ -458,7 +458,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
           )}
 
           {info.lastError && !pairingError && (
-            <div className="flex items-start gap-2 rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-3 text-xs text-[#BE123C] dark:text-[#FB7185]">
+            <div className="flex items-start gap-2 rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-3 text-xs text-[#9F1239] dark:text-[#FB7185]">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{info.lastError}</span>
             </div>
@@ -512,7 +512,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
                 </div>
 
                 {info.isMock && (
-                  <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-[#B45309] dark:text-[#FBBF24]">
+                  <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-[#92400E] dark:text-[#FBBF24]">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
                       {lang === 'id'
@@ -572,7 +572,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={onStop}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45"
                     >
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{lang === 'id' ? 'Batalkan Pairing' : 'Cancel Pairing'}</span>
@@ -591,7 +591,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
               className="space-y-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-5"
             >
               {info.isMock && (
-                <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]">
+                <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>
                     {lang === 'id'
@@ -653,7 +653,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
                   {normalizedEnteredPhone && (
                     <span
                       className={`font-mono ${
-                        phoneValidation.valid ? 'text-[var(--md-primary)]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                        phoneValidation.valid ? 'text-[var(--md-primary)]' : 'text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {lang === 'id' ? 'Format terkirim' : 'Normalized'}: {normalizedEnteredPhone}
@@ -701,7 +701,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={onStop}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/10 disabled:opacity-45"
                   >
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{lang === 'id' ? 'Batalkan Pairing' : 'Cancel Pairing'}</span>
@@ -851,7 +851,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
               type="button"
               disabled={busy}
               onClick={() => setDeleteDialogOpen(true)}
-              className="ml-auto inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/10"
+              className="ml-auto inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#F43F5E]/45 bg-[var(--md-surface-container-high)] px-3.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/10"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{copy.controls.deleteSession}</span>
@@ -878,7 +878,7 @@ export const PairingSessionView: React.FC<PairingSessionViewProps> = ({
             <p className="text-sm leading-relaxed text-[var(--md-on-surface-variant)]">
               {copy.pairing.deleteConfirmBody}
             </p>
-            <p className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+            <p className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
               {info.sessionDirectory}
             </p>
             <div className="flex items-center justify-end gap-3 pt-1">

@@ -83,7 +83,7 @@ test('Audit 2: Semantic status color helpers keep SUCCESS/CONNECTED/READY emeral
 test('Audit 2b: Key UI components maintain cohesive semantic status styling without purple-emerald clashes', () => {
   const logsSrc = readProjectFile('src/components/LogsBridgeView.tsx');
   assert.match(logsSrc, /isLiveStreaming[\s\S]{0,220}bg-\[#10B981\]\/10/);
-  assert.match(logsSrc, /commandResult\.ok \? 'text-\[#34D399\]' : 'text-\[#FB7185\]'/);
+  assert.match(logsSrc, /commandResult\.ok \? 'text-\[#065F46\] dark:text-\[#34D399\]' : 'text-\[#9F1239\] dark:text-\[#FB7185\]'/);
   assert.match(logsSrc, /<AlertCircle className="h-3\.5 w-3\.5"/);
 
   const migrationSrc = readProjectFile('src/components/EncryptedConfigMigrationPanel.tsx');
@@ -100,15 +100,15 @@ test('Audit 2b: Key UI components maintain cohesive semantic status styling with
   assert.equal(qrSrc.includes('hover:text-[#6EE7B7]'), false);
 
   const recoverySrc = readProjectFile('src/components/ActivityRecoveryPanel.tsx');
-  assert.match(recoverySrc, /ev\.severity === 'SUCCESS'\s*\?\s*'text-\[#34D399\]'/);
-  assert.match(recoverySrc, /item\.lifecycleState === 'READY' \? 'text-\[#34D399\]'/);
+  assert.match(recoverySrc, /ev\.severity === 'SUCCESS'\s*\?\s*'text-\[#065F46\] dark:text-\[#34D399\]'/);
+  assert.match(recoverySrc, /item\.lifecycleState === 'READY' \? 'text-\[#065F46\] dark:text-\[#34D399\]'/);
 
   const techDrawerSrc = readProjectFile('src/components/TechnicalDrawer.tsx');
-  assert.match(techDrawerSrc, /d\.lifecycleState === 'READY' \? 'text-\[#34D399\]'/);
+  assert.match(techDrawerSrc, /d\.lifecycleState === 'READY' \? 'text-\[#065F46\] dark:text-\[#34D399\]'/);
 
   const dashSrc = readProjectFile('src/components/BotDashboardView.tsx');
-  assert.match(dashSrc, /entry\.severity === 'SUCCESS'\s*\?\s*'text-\[#34D399\]'/);
-  assert.match(dashSrc, /opsSummary\?\.remoteTunnelState === 'CONNECTED'\s*\?\s*'text-\[#34D399\]'/);
+  assert.match(dashSrc, /entry\.severity === 'SUCCESS'\s*\?\s*'text-\[#065F46\] dark:text-\[#34D399\]'/);
+  assert.match(dashSrc, /opsSummary\?\.remoteTunnelState === 'CONNECTED'\s*\?\s*'text-\[#065F46\] dark:text-\[#34D399\]'/);
 
   const groupSrc = readProjectFile('src/components/GroupIntelligencePanels.tsx');
   assert.match(groupSrc, /if \(state === 'CONNECTED'\) return 'border-\[#10B981\]\/50/);
@@ -116,18 +116,18 @@ test('Audit 2b: Key UI components maintain cohesive semantic status styling with
   const pairSrc = readProjectFile('src/components/PairingSessionView.tsx');
   assert.match(
     pairSrc,
-    /info\.connectionState === 'CONNECTED' && info\.sessionExists[\s\S]{0,160}text-\[#34D399\]/
+    /info\.connectionState === 'CONNECTED' && info\.sessionExists[\s\S]{0,180}text-\[#065F46\] dark:text-\[#34D399\]/
   );
 
   const sysSrc = readProjectFile('src/components/SystemControlView.tsx');
-  assert.match(sysSrc, /item\.outcome === 'SUCCESS' \? 'text-\[#34D399\]'/);
+  assert.match(sysSrc, /item\.outcome === 'SUCCESS' \? 'text-\[#065F46\] dark:text-\[#34D399\]'/);
 
   const multiBotSrc = readProjectFile('src/components/MultiBotView.tsx');
   assert.match(multiBotSrc, /healthScore >= 80\s*\?\s*'border-\[#10B981\]\/45/);
   assert.match(multiBotSrc, /intelAcc\.diagnosisStatus === 'HEALTHY'\s*\?\s*'border-\[#10B981\]\/45/);
 
   const pluginSrc = readProjectFile('src/components/PluginEcosystemView.tsx');
-  assert.match(pluginSrc, /if \(status === 'ACTIVE'\)[\s\S]{0,80}text-\[#34D399\]/);
+  assert.match(pluginSrc, /if \(status === 'ACTIVE'\)[\s\S]{0,90}text-\[#065F46\] dark:text-\[#34D399\]/);
 });
 
 test('Audit 3: GlassModal and GlassDrawer provide focus-trap wrapping math and proper ARIA semantics', () => {

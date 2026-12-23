@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { At as Send, Pt as RefreshCw, Rt as Play, Sn as Activity, Wt as Lock, an as Eye, c as formatIndonesianTimeOnly, cn as Download, ht as Wifi, jt as Search, mn as Bot, o as formatIndonesianDateTime, yt as Terminal, zt as PhoneOff } from "./index-BjobnrIA.js";
+import { At as Send, Pt as RefreshCw, Rt as Play, Sn as Activity, Wt as Lock, an as Eye, c as formatIndonesianTimeOnly, cn as Download, ht as Wifi, jt as Search, mn as Bot, o as formatIndonesianDateTime, yt as Terminal, zt as PhoneOff } from "./index-GMUVVjTl.js";
 import { t as Trash2 } from "./trash-2-C48vnnli.js";
 import { t as FlaskConical } from "./flask-conical-Cj-Dijvy.js";
 import { t as UserX } from "./user-x-DCmJP_HF.js";
@@ -12,9 +12,9 @@ import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 function getLogSeverityTextColor(severity) {
 	switch (severity) {
-		case "SUCCESS": return "text-[#047857] dark:text-[#34D399]";
-		case "WARN": return "text-[#B45309] dark:text-[#FBBF24]";
-		case "ERROR": return "text-[#BE123C] dark:text-[#FB7185]";
+		case "SUCCESS": return "text-[#065F46] dark:text-[#34D399]";
+		case "WARN": return "text-[#92400E] dark:text-[#FBBF24]";
+		case "ERROR": return "text-[#9F1239] dark:text-[#FB7185]";
 		default: return "text-[#6D28D9] dark:text-[#C084FC]";
 	}
 }
@@ -22,29 +22,29 @@ function getLogSeverityFilterClass(sev, active) {
 	if (!active) return "text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]";
 	switch (sev) {
 		case "INFO": return "bg-[#A855F7]/15 dark:bg-[#A855F7]/20 text-[#6D28D9] dark:text-[#C084FC] border border-[#A855F7]/40 dark:border-[#A855F7]/50";
-		case "SUCCESS": return "bg-[#10B981]/15 dark:bg-[#10B981]/20 text-[#047857] dark:text-[#34D399] border border-[#10B981]/40 dark:border-[#10B981]/50";
-		case "WARN": return "bg-[#F59E0B]/15 dark:bg-[#F59E0B]/20 text-[#B45309] dark:text-[#FBBF24] border border-[#F59E0B]/40 dark:border-[#F59E0B]/50";
-		case "ERROR": return "bg-[#F43F5E]/15 dark:bg-[#F43F5E]/20 text-[#BE123C] dark:text-[#FB7185] border border-[#F43F5E]/40 dark:border-[#F43F5E]/50";
+		case "SUCCESS": return "bg-[#10B981]/15 dark:bg-[#10B981]/20 text-[#065F46] dark:text-[#34D399] border border-[#10B981]/40 dark:border-[#10B981]/50";
+		case "WARN": return "bg-[#F59E0B]/15 dark:bg-[#F59E0B]/20 text-[#92400E] dark:text-[#FBBF24] border border-[#F59E0B]/40 dark:border-[#F59E0B]/50";
+		case "ERROR": return "bg-[#F43F5E]/15 dark:bg-[#F43F5E]/20 text-[#9F1239] dark:text-[#FB7185] border border-[#F43F5E]/40 dark:border-[#F43F5E]/50";
 		default: return "bg-[#6D47F5] dark:bg-[#9333EA] text-[#F8FAFC]";
 	}
 }
 function getLogConnectionTone(state) {
 	switch (state) {
-		case "CONNECTED": return "text-[#047857] dark:text-[#34D399] border-[#10B981]/40 bg-[#10B981]/10";
+		case "CONNECTED": return "text-[#065F46] dark:text-[#34D399] border-[#10B981]/40 bg-[#10B981]/10";
 		case "ERROR":
-		case "LOGGED_OUT": return "text-[#BE123C] dark:text-[#FB7185] border-[#F43F5E]/40 bg-[#F43F5E]/10";
+		case "LOGGED_OUT": return "text-[#9F1239] dark:text-[#FB7185] border-[#F43F5E]/40 bg-[#F43F5E]/10";
 		case "NETWORK_OFFLINE":
 		case "QR_REQUIRED":
-		case "PAIRING_CODE_REQUIRED": return "text-[#B45309] dark:text-[#FBBF24] border-[#F59E0B]/40 bg-[#F59E0B]/10";
+		case "PAIRING_CODE_REQUIRED": return "text-[#92400E] dark:text-[#FBBF24] border-[#F59E0B]/40 bg-[#F59E0B]/10";
 		case "RECONNECTING":
 		case "CONNECTING": return "text-[#6D28D9] dark:text-[#C084FC] border-[#A855F7]/40 bg-[#A855F7]/10";
 		default: return "text-[#52525B] dark:text-[#A1A1AA] border-black/[0.08] dark:border-white/[0.08] bg-black/[0.04] dark:bg-[#030303]";
 	}
 }
 function getLogReliabilityBadgeTone(lifecycleState) {
-	if (lifecycleState === "READY") return "border-[#10B981]/40 dark:border-[#10B981]/45 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]";
-	if (lifecycleState === "STARTING" || lifecycleState === "RESTARTING") return "border-[#F59E0B]/40 dark:border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]";
-	return "border-[#F43F5E]/40 dark:border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]";
+	if (lifecycleState === "READY") return "border-[#10B981]/40 dark:border-[#10B981]/45 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]";
+	if (lifecycleState === "STARTING" || lifecycleState === "RESTARTING") return "border-[#F59E0B]/40 dark:border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]";
+	return "border-[#F43F5E]/40 dark:border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]";
 }
 function getVisibleLogWindow(entries, showAll, windowSize = 120) {
 	if (showAll || entries.length <= windowSize) return {
@@ -377,7 +377,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 					reliabilitySnap.lastError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "rounded-lg border border-[#F43F5E]/35 bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[11px] space-y-1",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-wrap items-center gap-2 text-[#BE123C] dark:text-[#FB7185]",
+							className: "flex flex-wrap items-center gap-2 text-[#9F1239] dark:text-[#FB7185]",
 							children: [
 								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 									className: "font-semibold",
@@ -416,7 +416,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 					children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex items-start gap-2.5",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(FlaskConical, {
-							className: "mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]",
+							className: "mt-0.5 h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24]",
 							"aria-hidden": "true"
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 							className: "font-display text-sm sm:text-base font-semibold text-[var(--md-on-surface)]",
@@ -459,7 +459,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 								mockController.simulateMockIncomingCall();
 								onRefreshState();
 							},
-							className: "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:border-[#F59E0B]/60",
+							className: "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:border-[#F59E0B]/60",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(PhoneOff, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -471,7 +471,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 								mockController.simulateMockGroupStoryTag();
 								onRefreshState();
 							},
-							className: "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:border-[#F43F5E]/60",
+							className: "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] hover:border-[#F43F5E]/60",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(UserX, {
 								className: "h-3.5 w-3.5",
 								"aria-hidden": "true"
@@ -529,13 +529,13 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 									children: info.connectionState
 								}),
 								isLiveStreaming ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1.5 rounded border border-[#10B981]/45 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#047857] dark:text-[#34D399]",
+									className: "inline-flex items-center gap-1.5 rounded border border-[#10B981]/45 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#065F46] dark:text-[#34D399]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-2 w-2 rounded-full bg-[#10B981] animate-pulse" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "LIVE" })]
 								}) : info.isMock ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1.5 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24]",
+									className: "inline-flex items-center gap-1.5 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#92400E] dark:text-[#FBBF24]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-2 w-2 rounded-full bg-[#F59E0B]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "MOCK PREVIEW" })]
 								}) : /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-1.5 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#BE123C] dark:text-[#FB7185]",
+									className: "inline-flex items-center gap-1.5 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#9F1239] dark:text-[#FB7185]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-2 w-2 rounded-full bg-[#F43F5E]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: isSocketReconnecting ? "STREAM RECONNECTING" : "STREAM OFFLINE" })]
 								})
 							]
@@ -545,7 +545,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 								/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: handleToggleAutoScroll,
-									className: `inline-flex min-h-[32px] items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${autoScroll && !userScrolledUp ? "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]"}`,
+									className: `inline-flex min-h-[32px] items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${autoScroll && !userScrolledUp ? "border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]"}`,
 									title: lang === "id" ? "Jeda atau lanjutkan auto-scroll tail -f" : "Pause or resume tail -f auto-scroll",
 									children: autoScroll && !userScrolledUp ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Pause, {
 										className: "h-3 w-3",
@@ -569,7 +569,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 									type: "button",
 									onClick: onClearLogs,
 									disabled: logs.length === 0,
-									className: "inline-flex min-h-[32px] items-center gap-1.5 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1 font-mono text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185] hover:border-[#F43F5E]/60 disabled:opacity-45",
+									className: "inline-flex min-h-[32px] items-center gap-1.5 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1 font-mono text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185] hover:border-[#F43F5E]/60 disabled:opacity-45",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, {
 										className: "h-3 w-3",
 										"aria-hidden": "true"
@@ -765,7 +765,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 								})]
 							}),
 							commandError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex items-start gap-2 rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-3 py-2 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+								className: "flex items-start gap-2 rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-3 py-2 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleAlert, { className: "mt-0.5 h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: commandError })]
 							}),
 							commandResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -773,7 +773,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex flex-wrap items-center justify-between gap-2 text-[var(--md-on-surface-variant)]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: `inline-flex items-center gap-1.5 font-semibold ${commandResult.ok ? "text-[#34D399]" : "text-[#FB7185]"}`,
+										className: `inline-flex items-center gap-1.5 font-semibold ${commandResult.ok ? "text-[#065F46] dark:text-[#34D399]" : "text-[#9F1239] dark:text-[#FB7185]"}`,
 										children: [commandResult.ok ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, {
 											className: "h-3.5 w-3.5",
 											"aria-hidden": "true"
@@ -782,7 +782,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 											"aria-hidden": "true"
 										}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: commandResult.command || commandInput })]
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: commandResult.ok ? "text-[#34D399]" : "text-[#FB7185]",
+										className: commandResult.ok ? "text-[#065F46] dark:text-[#34D399]" : "text-[#9F1239] dark:text-[#FB7185]",
 										children: commandResult.ok ? "OK" : "REJECTED"
 									})]
 								}), commandResult.output && /* @__PURE__ */ import_jsx_runtime.jsx("pre", {
@@ -801,7 +801,7 @@ var LogsBridgeView = ({ info, config, logs, wsConnected = false, reliabilitySnap
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: lang === "id" ? "Output disanitasi otomatis (auth credentials, key, token, dan digit sensitif disensor)." : "Output auto-sanitized (auth credentials, keys, tokens, and sensitive digits redacted)." })]
 						}), info.lastError && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: "text-[#BE123C] dark:text-[#FB7185] truncate max-w-full sm:max-w-md",
+							className: "text-[#9F1239] dark:text-[#FB7185] truncate max-w-full sm:max-w-md",
 							children: ["lastError: ", info.lastError]
 						})]
 					})

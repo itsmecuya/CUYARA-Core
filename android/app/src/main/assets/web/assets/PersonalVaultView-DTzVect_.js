@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { C as ConfirmActionModal, Mt as RotateCw, N as controlApiClient, cn as Download, dn as Copy, jt as Search, rn as FolderArchive, s as formatIndonesianDateTimeWithZone, sn as ExternalLink, z as formatPhoneWithSensor } from "./index-BjobnrIA.js";
+import { C as ConfirmActionModal, Mt as RotateCw, N as controlApiClient, cn as Download, dn as Copy, jt as Search, rn as FolderArchive, s as formatIndonesianDateTimeWithZone, sn as ExternalLink, z as formatPhoneWithSensor } from "./index-GMUVVjTl.js";
 import { t as Archive } from "./archive-B7-c8q6B.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as FileText } from "./file-text-BOaMTNd3.js";
@@ -153,7 +153,7 @@ function renderItemTypeIcon(itemType) {
 		case "IMAGE": return /* @__PURE__ */ import_jsx_runtime.jsx(Image, { className: "h-3.5 w-3.5 text-[var(--md-primary)]" });
 		case "VIDEO": return /* @__PURE__ */ import_jsx_runtime.jsx(Video, { className: "h-3.5 w-3.5 text-[var(--md-primary)]" });
 		case "DOCUMENT": return /* @__PURE__ */ import_jsx_runtime.jsx(FileText, { className: "h-3.5 w-3.5 text-[#38BDF8]" });
-		case "AUDIO": return /* @__PURE__ */ import_jsx_runtime.jsx(Music, { className: "h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" });
+		case "AUDIO": return /* @__PURE__ */ import_jsx_runtime.jsx(Music, { className: "h-3.5 w-3.5 text-[#92400E] dark:text-[#FBBF24]" });
 		case "VOICE_NOTE": return /* @__PURE__ */ import_jsx_runtime.jsx(Mic, { className: "h-3.5 w-3.5 text-[var(--md-primary)]" });
 		case "STICKER": return /* @__PURE__ */ import_jsx_runtime.jsx(StickyNote, { className: "h-3.5 w-3.5 text-[var(--md-primary)]" });
 		case "LINK": return /* @__PURE__ */ import_jsx_runtime.jsx(Link2, { className: "h-3.5 w-3.5 text-[#38BDF8]" });
@@ -501,7 +501,7 @@ var PersonalVaultView = ({ language, isMock, botId = "default", sensorNomor }) =
 										]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-										className: "rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[#B45309] dark:text-[#FBBF24]",
+										className: "rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[#92400E] dark:text-[#FBBF24]",
 										children: ["Favorit: ", snapshot?.stats.favoritesCount ?? 0]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
@@ -519,14 +519,14 @@ var PersonalVaultView = ({ language, isMock, botId = "default", sensorNomor }) =
 										kind: "clearAll",
 										count: snapshot?.stats.totalItems ?? 0
 									}),
-									className: "text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185] hover:underline",
+									className: "text-[11px] font-medium text-[#9F1239] dark:text-[#FB7185] hover:underline",
 									children: "Kosongkan Vault"
 								})
 							})
 						]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "break-words",
 							children: errorMsg || noticeMsg
@@ -729,7 +729,7 @@ var PersonalVaultView = ({ language, isMock, botId = "default", sensorNomor }) =
 							children: /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 								type: "button",
 								onClick: () => setFavoriteOnly((v) => !v),
-								className: `inline-flex flex-1 items-center justify-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium ${favoriteOnly ? "border-[#FBBF24]/60 bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
+								className: `inline-flex flex-1 items-center justify-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium ${favoriteOnly ? "border-[#FBBF24]/60 bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]" : "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]"}`,
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `h-3.5 w-3.5 ${favoriteOnly ? "fill-[#FBBF24]" : ""}` }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Favorit" })]
 							})
 						})
@@ -846,7 +846,7 @@ var PersonalVaultView = ({ language, isMock, botId = "default", sensorNomor }) =
 												onClick: () => void handleToggleFavorite(item),
 												"aria-label": "Toggle favorit",
 												className: "p-1 text-[var(--md-on-surface-variant)] hover:text-[#92400E] dark:hover:text-[#FBBF24]",
-												children: /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `h-4 w-4 ${item.favorite ? "fill-[#FBBF24] text-[#B45309] dark:text-[#FBBF24]" : ""}` })
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(Star, { className: `h-4 w-4 ${item.favorite ? "fill-[#FBBF24] text-[#92400E] dark:text-[#FBBF24]" : ""}` })
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 												type: "button",
@@ -865,7 +865,7 @@ var PersonalVaultView = ({ language, isMock, botId = "default", sensorNomor }) =
 													label: item.title
 												}),
 												"aria-label": "Hapus item",
-												className: "p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80",
+												className: "p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80",
 												children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 											})
 										]
@@ -924,7 +924,7 @@ var PersonalVaultView = ({ language, isMock, botId = "default", sensorNomor }) =
 									className: "rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-xs text-[var(--md-on-surface)] whitespace-pre-wrap break-words max-h-40 overflow-y-auto",
 									children: item.textContent
 								}), item.note && /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: "rounded bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+									className: "rounded bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 									children: ["Catatan: ", item.note]
 								})] }),
 								item.links.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {

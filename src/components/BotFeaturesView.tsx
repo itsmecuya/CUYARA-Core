@@ -674,7 +674,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 <span
                   className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                     (config.accessMode ?? 'SELF') === 'SELF'
-                      ? 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
+                      ? 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]'
                       : 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                   }`}
                 >
@@ -768,7 +768,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                       ? 'Eksperimen Native Quick Reply (#testbutton)'
                       : 'Native Quick Reply Experiment (#testbutton)'}
                   </p>
-                  <span className="rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                  <span className="rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]">
                     OPT-IN
                   </span>
                 </div>
@@ -972,7 +972,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               {(forwardError || forwardSavedNote) && (
                 <p
                   className={`text-[11px] font-medium ${
-                    forwardError ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[var(--md-primary)]'
+                    forwardError ? 'text-[#9F1239] dark:text-[#FB7185]' : 'text-[var(--md-primary)]'
                   }`}
                 >
                   {forwardError || forwardSavedNote}
@@ -1028,7 +1028,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   : `Active Emojis (${config.emojis.length})`}
               </p>
               {config.emojis.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-4 text-center text-xs text-[#B45309] dark:text-[#FBBF24]">
+                <p className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-4 text-center text-xs text-[#92400E] dark:text-[#FBBF24]">
                   {lang === 'id'
                     ? 'Daftar emoji kosong. Tambahkan minimal 1 emoji agar Auto Like Status bekerja.'
                     : 'Emoji list is empty. Add at least 1 emoji for Auto Like Status.'}
@@ -1347,8 +1347,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                           ch.status === 'COMPLETED'
                             ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                             : ch.status === 'FAILED'
-                              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
-                              : 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
+                              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
+                              : 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]'
                         }`}
                       >
                         {ch.status}
@@ -1403,7 +1403,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 <span
                   className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                     privacySnapshot.pendingSyncToServer
-                      ? 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
+                      ? 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]'
                       : privacySnapshot.connected
                       ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                       : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
@@ -1456,7 +1456,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 }
                 className={`inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
                   effectivePrivacy.markOnlineOnConnect
-                    ? 'border-[#FBBF24]/45 bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                    ? 'border-[#FBBF24]/45 bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
                     : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                 }`}
               >
@@ -1585,9 +1585,9 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
           )}
 
           <div className="flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[var(--md-on-surface)]">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
             <div className="space-y-1">
-              <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
+              <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">
                 {lang === 'id'
                   ? 'Batasan Protokol WhatsApp (Delivery Receipt / Centang Dua Abu-Abu)'
                   : 'WhatsApp Protocol Boundary (Delivery Receipts / Double Grey Tick)'}

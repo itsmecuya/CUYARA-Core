@@ -336,7 +336,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
           </span>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
             <strong>Pemisahan Perintah WA:</strong>{' '}
@@ -349,7 +349,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
           <div
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -480,7 +480,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setBanks((prev) => prev.filter((_, i) => i !== idx))}
-                    className="col-span-1 flex justify-center text-[#BE123C] dark:text-[#FB7185]"
+                    className="col-span-1 flex justify-center text-[#9F1239] dark:text-[#FB7185]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -563,7 +563,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setEwallets((prev) => prev.filter((_, i) => i !== idx))}
-                    className="col-span-1 flex justify-center text-[#BE123C] dark:text-[#FB7185]"
+                    className="col-span-1 flex justify-center text-[#9F1239] dark:text-[#FB7185]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -637,7 +637,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => setPendingConfirm({ type: 'remove_qris' })}
-                  className="inline-flex items-center gap-1 rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185]"
+                  className="inline-flex items-center gap-1 rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Hapus</span>
@@ -753,7 +753,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   placeholder="Nama Merchant tampilan (opsional, otomatis membaca tag 59 jika kosong)"
                   className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-[var(--md-on-surface)]"
                 />
-                <div className="flex items-start gap-2 rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-2 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                <div className="flex items-start gap-2 rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-2 text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <p>
                     Mode Lokal mengubah tag EMVCo <code className="font-mono">010211→010212</code>, menyisipkan tag nominal (<code className="font-mono">54</code>), dan menghitung ulang CRC-16 tanpa gateway. Sebagian bank/acquirer membatasi QR dinamis lokal hanya lewat API resmi, dan mutasi tetap harus Anda cek & konfirmasi manual (tidak pernah lunas otomatis dari chat/gambar).
@@ -842,7 +842,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => setPendingConfirm({ type: 'clear_secrets' })}
-                  className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-2 font-semibold text-[#BE123C] dark:text-[#FB7185]"
+                  className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-2 font-semibold text-[#9F1239] dark:text-[#FB7185]"
                 >
                   Hapus Key/Secret
                 </button>
@@ -910,7 +910,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   Kedaluwarsa: {formatIndonesianDateTime(generatedTx.transaction.expiresAtMs)}
                 </p>
                 {generatedTx.transaction.provider === 'LOCAL_EMVCO' && (
-                  <p className="text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                  <p className="text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                     Status tetap PENDING sampai Anda mengonfirmasi mutasi masuk secara manual.
                   </p>
                 )}
@@ -938,8 +938,8 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                         t.status === 'PAID'
                           ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                           : t.status === 'FAILED'
-                          ? 'bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]'
-                          : 'bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                          ? 'bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]'
+                          : 'bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {t.status}
@@ -972,7 +972,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                               label: `${t.referenceId} · Rp ${t.amount.toLocaleString('id-ID')}`,
                             })
                           }
-                          className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/20"
+                          className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/20"
                         >
                           Gagal
                         </button>

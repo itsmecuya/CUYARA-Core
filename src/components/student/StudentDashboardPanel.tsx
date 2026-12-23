@@ -84,7 +84,7 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             {isId ? 'Penyimpanan Lokal:' : 'Local Storage:'} {snapshot.diagnostics.storageDir}
           </p>
           {snapshot.diagnostics.quarantinedFiles.length > 0 && (
-            <p className="text-xs text-[#B45309] dark:text-[#FBBF24]">
+            <p className="text-xs text-[#92400E] dark:text-[#FBBF24]">
               ⚠️ {snapshot.diagnostics.quarantinedFiles.length}{' '}
               {isId
                 ? 'file korup dikarantina otomatis tanpa menghapus data lain.'
@@ -139,7 +139,7 @@ export const StudentDashboardPanel: React.FC<Props> = ({
 
       {/* Schedule Conflict Warning */}
       {snapshot.scheduleConflicts.length > 0 && (
-        <div className="rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-4 text-xs text-[#B45309] dark:text-[#FBBF24]">
+        <div className="rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-4 text-xs text-[#92400E] dark:text-[#FBBF24]">
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <div className="space-y-1">
@@ -182,12 +182,12 @@ export const StudentDashboardPanel: React.FC<Props> = ({
         >
           <div className="flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]">
             <span>{isId ? 'Deadline Tugas' : 'Assignments'}</span>
-            <Clock className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />
+            <Clock className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" />
           </div>
           <p className="mt-2 font-display text-2xl font-bold text-[var(--md-on-surface)]">
             {snapshot.assignments.activeCount}
           </p>
-          <p className={`mt-1 text-[11px] ${snapshot.assignments.overdueCount > 0 ? 'text-[#BE123C] dark:text-[#FB7185] font-semibold' : 'text-[var(--md-on-surface-variant)]'}`}>
+          <p className={`mt-1 text-[11px] ${snapshot.assignments.overdueCount > 0 ? 'text-[#9F1239] dark:text-[#FB7185] font-semibold' : 'text-[var(--md-on-surface-variant)]'}`}>
             {snapshot.assignments.overdueCount} {isId ? 'terlambat' : 'overdue'}
           </p>
         </button>
@@ -311,7 +311,7 @@ export const StudentDashboardPanel: React.FC<Props> = ({
 
           <div className="border-t border-black/[0.08] dark:border-white/[0.08] pt-4">
             <h4 className="mb-2 flex items-center gap-2 text-xs font-semibold text-[var(--md-on-surface)]">
-              <Flame className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" />
+              <Flame className="h-3.5 w-3.5 text-[#92400E] dark:text-[#FBBF24]" />
               <span>{isId ? 'To-Do Belajar Prioritas' : 'Active Study To-Dos'}</span>
             </h4>
             {pendingTasks.length === 0 ? (
@@ -380,7 +380,7 @@ export const StudentDashboardPanel: React.FC<Props> = ({
                     </div>
                     <span
                       className={`shrink-0 font-mono text-[11px] ${
-                        overdue ? 'text-[#BE123C] dark:text-[#FB7185] font-bold' : 'text-[#B45309] dark:text-[#FBBF24]'
+                        overdue ? 'text-[#9F1239] dark:text-[#FB7185] font-bold' : 'text-[#92400E] dark:text-[#FBBF24]'
                       }`}
                     >
                       {asg.dueDateYmd ? `${asg.dueDateYmd} ${asg.dueTimeHhMm}` : 'No deadline'}
@@ -423,7 +423,7 @@ export const StudentDashboardPanel: React.FC<Props> = ({
               onClick={() => onNavigateTab('calculator')}
               className="flex items-center gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-left text-xs hover:border-[var(--md-primary)]/45"
             >
-              <FileText className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24] shrink-0" />
+              <FileText className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24] shrink-0" />
               <div>
                 <p className="font-semibold text-[var(--md-on-surface)]">Kalkulator & Sitasi</p>
                 <p className="text-[11px] text-[var(--md-on-surface-variant)]">

@@ -15,6 +15,7 @@ export function MaterialYouPalettePicker({
 }: MaterialYouPalettePickerProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const panelId = useId();
   const isId = language === 'id';
   const activeSeed =
@@ -23,7 +24,7 @@ export function MaterialYouPalettePicker({
   useEffect(() => {
     if (!open) return;
 
-    const handlePointerDown = (event: MouseEvent) => {
+    const handlePointerDown = (event: PointerEvent | MouseEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
         setOpen(false);
       }
@@ -31,14 +32,17 @@ export function MaterialYouPalettePicker({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.stopPropagation();
         setOpen(false);
+        triggerRef.current?.focus();
       }
     };
 
-    window.addEventListener('mousedown', handlePointerDown);
+    const pointerEventName = typeof window !== 'undefined' && 'PointerEvent' in window ? 'pointerdown' : 'mousedown';
+    window.addEventListener(pointerEventName, handlePointerDown as EventListener);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      window.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener(pointerEventName, handlePointerDown as EventListener);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open]);
@@ -46,6 +50,7 @@ export function MaterialYouPalettePicker({
   return (
     <div ref={rootRef} className="relative shrink-0">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label={isId ? 'Pilih palet warna Material You' : 'Choose Material You palette'}
@@ -93,6 +98,7 @@ export function MaterialYouPalettePicker({
                   onClick={() => {
                     onChange(seed.id);
                     setOpen(false);
+                    triggerRef.current?.focus();
                   }}
                   className={`flex w-full items-center gap-3 rounded-full px-2.5 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                     active

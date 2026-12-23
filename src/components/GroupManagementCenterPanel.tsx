@@ -553,7 +553,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   },
                 })
               }
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset Override
@@ -598,7 +598,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 className={
                   snapshot.dataFreshness.snapshotSource === 'LIVE_SOCKET_AND_LOCAL'
                     ? 'text-[var(--md-primary)]'
-                    : 'text-[#B45309] dark:text-[#FBBF24]'
+                    : 'text-[#92400E] dark:text-[#FBBF24]'
                 }
               >
                 {snapshot.dataFreshness.snapshotSource === 'LIVE_SOCKET_AND_LOCAL'
@@ -608,7 +608,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             </span>
           )}
           {dashboardMetrics.isStale && (
-            <span className="rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+            <span className="rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
               STALE (&gt;45d) — Klik Muat Ulang
             </span>
           )}
@@ -619,7 +619,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
       </div>
 
       {loadError && !snapshot && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-xs text-[#BE123C] dark:text-[#FB7185]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-xs text-[#9F1239] dark:text-[#FB7185]">
           <span>Gagal memuat Pusat Manajemen Grup: {loadError}</span>
           <button
             type="button"
@@ -639,7 +639,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
               selectedGroupEntry.botIsAdmin
                 ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-                : 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
+                : 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]'
             }`}
           >
             {selectedGroupEntry.botIsAdmin ? 'Bot Admin' : 'Bot Bukan Admin (Hapus/Kick/Promote Nonaktif)'}
@@ -666,7 +666,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
           className={`flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
             feedback.tone === 'ok'
               ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-              : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+              : 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
           }`}
         >
           {feedback.tone === 'ok' ? (
@@ -749,7 +749,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
             </div>
             <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 space-y-1">
               <p className="text-[11px] text-[var(--md-on-surface-variant)]">Moderasi &amp; Peringatan</p>
-              <p className="text-lg font-bold text-[#B45309] dark:text-[#FBBF24]">
+              <p className="text-lg font-bold text-[#92400E] dark:text-[#FBBF24]">
                 {snapshot?.warnings.length ?? 0} warn · {dashboardMetrics.totalMod} moderasi
               </p>
               <p className="text-[11px] text-[var(--md-on-surface-variant)]">
@@ -825,7 +825,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         <p className="font-semibold text-[var(--md-on-surface)] truncate">{g.subject}</p>
                         <span
                           className={`shrink-0 font-mono text-[11px] font-semibold ${
-                            g.botIsAdmin ? 'text-[var(--md-primary)]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                            g.botIsAdmin ? 'text-[var(--md-primary)]' : 'text-[#92400E] dark:text-[#FBBF24]'
                           }`}
                         >
                           {g.botIsAdmin ? 'ADMIN' : 'MEMBER'}
@@ -905,7 +905,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       className={`shrink-0 rounded border px-2 py-0.5 text-[11px] font-semibold cursor-pointer ${
                         enabled
                           ? needsAdminNow
-                            ? 'border-[#FBBF24]/50 text-[#B45309] dark:text-[#FBBF24]'
+                            ? 'border-[#FBBF24]/50 text-[#92400E] dark:text-[#FBBF24]'
                             : 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                           : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
                       }`}
@@ -933,7 +933,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 </p>
               </div>
               {!activeGroupJid && (
-                <span className="rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                <span className="rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                   Hubungkan WhatsApp & pilih grup untuk menjalankan aksi langsung
                 </span>
               )}
@@ -1002,7 +1002,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         onRun: () => runGroupAction({ action: 'LOCK', groupJid: activeGroupJid }),
                       })
                     }
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] disabled:opacity-45 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] disabled:opacity-45 cursor-pointer"
                   >
                     <Lock className="h-3 w-3" aria-hidden="true" />
                     Tutup Grup
@@ -1018,7 +1018,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         onRun: () => runGroupAction({ action: 'RESETLINK', groupJid: activeGroupJid }),
                       })
                     }
-                    className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
+                    className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
                   >
                     Reset Link
                   </button>
@@ -1151,7 +1151,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         }),
                     })
                   }
-                  className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-1.5 text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
+                  className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-1.5 text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
                 >
                   Demote
                 </button>
@@ -1620,7 +1620,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       },
                     })
                   }
-                  className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
+                  className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
                 >
                   Reset Peringatan
                 </button>
@@ -1681,7 +1681,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     >
                       <div className="min-w-0">
                         <p className="font-semibold text-[var(--md-on-surface)]">
-                          {w.participantLabel} · <span className="text-[#B45309] dark:text-[#FBBF24]">{w.count}x</span>
+                          {w.participantLabel} · <span className="text-[#92400E] dark:text-[#FBBF24]">{w.count}x</span>
                         </p>
                         <p className="truncate text-[11px] text-[var(--md-on-surface-variant)]">{w.reason}</p>
                       </div>
@@ -1724,7 +1724,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                     key={ad.id}
                     className="rounded-lg border border-[#FBBF24]/30 bg-[var(--md-surface-container)] p-2.5 space-y-0.5"
                   >
-                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                    <p className="font-semibold text-[#92400E] dark:text-[#FBBF24]">
                       [ANTI-DELETE] {ad.senderName} ({ad.groupSubject})
                     </p>
                     <p className="text-[11px] text-[var(--md-on-surface)]">{ad.contentPreview}</p>
@@ -1768,7 +1768,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                 </p>
               </div>
               {draft.moderationSimulationMode && (
-                <span className="rounded border border-[#FBBF24]/55 bg-[#FBBF24]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">
+                <span className="rounded border border-[#FBBF24]/55 bg-[#FBBF24]/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]">
                   MODE SIMULASI / OBSERVE AKTIF
                 </span>
               )}
@@ -1931,7 +1931,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       <span className="font-semibold text-[var(--md-on-surface)]">
                         Skor: {modDryResult.riskScore ?? 0}/100 ({modDryResult.riskLevel ?? 'LOW'})
                       </span>
-                      <span className="font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                      <span className="font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                         Policy: {modDryResult.policy ?? 'WARN'}
                       </span>
                     </div>
@@ -1942,7 +1942,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       </p>
                     )}
                     {modDryResult.actionBlockedReason && (
-                      <p className="text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                      <p className="text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                         Penahanan aksi: {modDryResult.actionBlockedReason}
                       </p>
                     )}
@@ -1973,7 +1973,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       },
                     })
                   }
-                  className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
+                  className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-45 cursor-pointer"
                 >
                   Bersihkan Profil Risiko
                 </button>
@@ -1988,7 +1988,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                       <div className="min-w-0">
                         <p className="font-semibold text-[var(--md-on-surface)]">
                           {prof.participantLabel} ·{' '}
-                          <span className="font-mono text-[#B45309] dark:text-[#FBBF24]">
+                          <span className="font-mono text-[#92400E] dark:text-[#FBBF24]">
                             {prof.lastRiskLevel} (akhir {prof.lastRiskScore} / max {prof.maxRiskScore})
                           </span>
                         </p>
@@ -2353,7 +2353,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                   </div>
                   <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-2.5">
                     <p className="text-[var(--md-on-surface-variant)]">Moderasi / Warn</p>
-                    <p className="text-base font-bold text-[#B45309] dark:text-[#FBBF24]">
+                    <p className="text-base font-bold text-[#92400E] dark:text-[#FBBF24]">
                       {selectedGroupEntry.stats.moderationTriggers} / {selectedGroupEntry.stats.warningsIssued}
                     </p>
                   </div>
@@ -2619,8 +2619,8 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                           f.runtimeCapability === 'SUPPORTED'
                             ? 'border-[var(--md-primary)]/40 text-[var(--md-primary)]'
                             : f.runtimeCapability === 'CONDITIONAL'
-                              ? 'border-[#FBBF24]/40 text-[#B45309] dark:text-[#FBBF24]'
-                              : 'border-[#FB7185]/40 text-[#BE123C] dark:text-[#FB7185]'
+                              ? 'border-[#FBBF24]/40 text-[#92400E] dark:text-[#FBBF24]'
+                              : 'border-[#FB7185]/40 text-[#9F1239] dark:text-[#FB7185]'
                         }`}
                       >
                         {f.runtimeCapability}
@@ -2629,7 +2629,7 @@ export const GroupManagementCenterPanel: React.FC<GroupManagementCenterPanelProp
                         {f.permissionLabelId}
                       </span>
                       {f.requiresBotAdmin && (
-                        <span className="rounded border border-[#FBBF24]/40 px-1.5 py-0.5 text-[#B45309] dark:text-[#FBBF24]">
+                        <span className="rounded border border-[#FBBF24]/40 px-1.5 py-0.5 text-[#92400E] dark:text-[#FBBF24]">
                           Butuh Bot Admin
                         </span>
                       )}

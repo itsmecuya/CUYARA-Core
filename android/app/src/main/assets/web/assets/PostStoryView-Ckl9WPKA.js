@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { At as Send, B as normalizePhoneNumberInput, fn as Check, gt as Users, z as formatPhoneWithSensor } from "./index-BjobnrIA.js";
+import { At as Send, B as normalizePhoneNumberInput, fn as Check, gt as Users, z as formatPhoneWithSensor } from "./index-GMUVVjTl.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
 import { t as Image } from "./image-ozqALbc_.js";
 import { t as Video } from "./video-D7gE_fZ9.js";
@@ -169,7 +169,7 @@ var PostStoryView = ({ info, config, contacts, busy, onPostStory }) => {
 						})]
 					}),
 					info.isMock && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]",
+						className: "flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, {
 							className: "mt-0.5 h-4 w-4 shrink-0",
 							"aria-hidden": "true"
@@ -296,7 +296,7 @@ var PostStoryView = ({ info, config, contacts, busy, onPostStory }) => {
 							}),
 							submitError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								role: "alert",
-								className: "text-xs font-medium text-[#BE123C] dark:text-[#FB7185]",
+								className: "text-xs font-medium text-[#9F1239] dark:text-[#FB7185]",
 								children: submitError
 							}),
 							submitResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {

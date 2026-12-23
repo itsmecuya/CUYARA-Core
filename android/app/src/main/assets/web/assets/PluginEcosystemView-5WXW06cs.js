@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { It as Power, N as controlApiClient, Ot as ShieldAlert, Pt as RefreshCw, c as formatIndonesianTimeOnly, cn as Download, gn as Blocks, hn as BookOpen, jt as Search, xt as Store } from "./index-BjobnrIA.js";
+import { It as Power, N as controlApiClient, Ot as ShieldAlert, Pt as RefreshCw, c as formatIndonesianTimeOnly, cn as Download, gn as Blocks, hn as BookOpen, jt as Search, xt as Store } from "./index-GMUVVjTl.js";
 import { J as isLifecycleAbortError, R as StaleBotContextError, W as createLifecycleAbortReason } from "./apiBase-BYb2wMRv.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
@@ -531,15 +531,15 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 		}
 	};
 	const getStatusBadge = (status) => {
-		if (status === "ACTIVE") return "border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]";
-		if (status === "ERROR") return "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]";
-		if (status === "INCOMPATIBLE") return "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]";
+		if (status === "ACTIVE") return "border-[#10B981]/45 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]";
+		if (status === "ERROR") return "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]";
+		if (status === "INCOMPATIBLE") return "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]";
 		return "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]";
 	};
 	const getTrustBadge = (trustLevel) => {
-		if (trustLevel === "BUILTIN" || trustLevel === "BUNDLED_VERIFIED" || trustLevel === "STORE_CATALOG_VERIFIED") return "border-[#10B981]/40 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]";
+		if (trustLevel === "BUILTIN" || trustLevel === "BUNDLED_VERIFIED" || trustLevel === "STORE_CATALOG_VERIFIED") return "border-[#10B981]/40 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]";
 		if (trustLevel === "OWNER_APPROVED") return "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]";
-		if (trustLevel === "UNTRUSTED") return "border-[#F43F5E]/45 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]";
+		if (trustLevel === "UNTRUSTED") return "border-[#F43F5E]/45 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]";
 		return "border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]";
 	};
 	if (isMock) return /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
@@ -601,7 +601,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 						})]
 					}),
 					userRole !== "ADMIN" && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-						className: "mt-4 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]",
+						className: "mt-4 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]",
 						children: language === "id" ? "Mode Baca: Instalasi, toggle, dan pengeditan kode plugin server-wide hanya tersedia untuk Owner (Admin Utama). Anda tetap dapat mengelola Auto-Responder, Scheduler, Automation Studio, Store, dan AI di bot Anda sendiri." : "Read-only view: Server-wide plugin installation, toggles, and custom code editing require Owner (Admin) role. You can still manage your own bot Auto-Responder, Scheduler, Automation, Store, and AI."
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -647,14 +647,14 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 									className: "text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]",
 									children: "Error / Incompatible"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "mt-0.5 text-base font-bold text-[#BE123C] dark:text-[#FB7185] tabular-nums",
+									className: "mt-0.5 text-base font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums",
 									children: counts.error
 								})]
 							})
 						]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 					})
 				]
@@ -752,11 +752,11 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 												children: plugin.pluginSourceType === "SINGLE_FILE" ? "SINGLE FILE plugins/*.js" : "FOLDER plugins/"
 											}),
 											plugin.access === "OWNER" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+												className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 												children: "OWNER ONLY"
 											}),
 											!plugin.isBuiltIn && plugin.pluginFormat === "CJS_LEGACY" && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+												className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 												children: "LEGACY CJS ADAPTER"
 											})
 										]
@@ -804,7 +804,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 											className: "font-mono text-[11px] text-[var(--md-on-surface-variant)]",
 											children: "Permissions:"
 										}), plugin.permissions.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+											className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 											children: "NONE (FAIL-CLOSED)"
 										}) : plugin.permissions.map((perm) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 											className: "rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)]",
@@ -812,11 +812,11 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 										}, `${plugin.id}-${perm}`))]
 									}),
 									plugin.compatibilityOk === false && plugin.compatibilityIssues && plugin.compatibilityIssues.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+										className: "rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 										children: ["Compatibility Diagnostic: ", plugin.compatibilityIssues.join(" · ")]
 									}),
 									plugin.lastError && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+										className: "rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 										children: [
 											"Last Error (",
 											plugin.errorCount,
@@ -861,14 +861,14 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 											setApproveRiskPlugin(plugin);
 											setApproveRiskChecked(false);
 										},
-										className: "inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/55 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-45",
+										className: "inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/55 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-45",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: language === "id" ? "Setujui Risiko" : "Approve Risk" })]
 									}),
 									!plugin.isBuiltIn && userRole === "ADMIN" && plugin.trustLevel === "OWNER_APPROVED" && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										disabled: busyId === plugin.id,
 										onClick: () => void handleRevokeTrust(plugin),
-										className: "inline-flex items-center gap-1 rounded-md border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/20 disabled:opacity-45",
+										className: "inline-flex items-center gap-1 rounded-md border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/20 disabled:opacity-45",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: language === "id" ? "Cabut Trust" : "Revoke Trust" })
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -889,7 +889,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 										disabled: busyId === plugin.id,
 										onClick: () => void handleDeleteCustom(plugin),
 										"aria-label": `Delete ${plugin.name}`,
-										className: "inline-flex items-center justify-center rounded-md border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1.5 text-[#BE123C] dark:text-[#FB7185]",
+										className: "inline-flex items-center justify-center rounded-md border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1.5 text-[#9F1239] dark:text-[#FB7185]",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 									})] })
 								]
@@ -990,7 +990,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 										type: "button",
 										disabled: busyId === editingPlugin.id,
 										onClick: () => void handleRollbackPluginBackup(bk.id),
-										className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/20 disabled:opacity-50",
+										className: "rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/20 disabled:opacity-50",
 										children: "Rollback"
 									})]
 								}, bk.id))
@@ -1063,7 +1063,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 						})]
 					}),
 					storeSnapshot?.securityNotice && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-start gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]",
+						className: "flex items-start gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-3.5 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "mt-0.5 h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: storeSnapshot.securityNotice })]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -1094,7 +1094,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 												]
 											}),
 											item.updateAvailable && /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]",
+												className: "inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24]",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx(CircleArrowUp, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: ["Update dari v", item.installedVersion] })]
 											}),
 											item.installed && !item.updateAvailable && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -1160,7 +1160,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 									type: "button",
 									disabled: busyId === item.id,
 									onClick: () => setConfirmUninstallItem(item),
-									className: "ml-auto inline-flex items-center gap-1 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185]",
+									className: "ml-auto inline-flex items-center gap-1 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Uninstall" })]
 								})] })]
 							})]
@@ -1261,7 +1261,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 								className: "mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
 							})] }),
 							validationResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: `rounded-lg border px-3 py-2 text-xs space-y-1 ${validationResult.valid ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+								className: `rounded-lg border px-3 py-2 text-xs space-y-1 ${validationResult.valid ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 								children: [
 									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
 										className: "font-mono font-semibold",
@@ -1269,7 +1269,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 									}),
 									validationResult.errors.map((err, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("p", { children: err }, idx)),
 									validationResult.warnings.map((w, idx) => /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-[#B45309] dark:text-[#FBBF24]",
+										className: "text-[#92400E] dark:text-[#FBBF24]",
 										children: w
 									}, idx))
 								]
@@ -1284,7 +1284,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 								className: "mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
 							})] }),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-								className: "flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24] cursor-pointer",
+								className: "flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24] cursor-pointer",
 								children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 									type: "checkbox",
 									checked: acceptCustomRisk,
@@ -1383,7 +1383,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 							children: [
 								"Plugin ini berstatus ",
 								/* @__PURE__ */ import_jsx_runtime.jsx("code", {
-									className: "font-mono text-[#BE123C] dark:text-[#FB7185]",
+									className: "font-mono text-[#9F1239] dark:text-[#FB7185]",
 									children: "UNTRUSTED"
 								}),
 								" (kode lokal atau pihak ketiga tidak cocok dengan katalog resmi CUYARA Store). Karena ",
@@ -1404,7 +1404,7 @@ var PluginEcosystemView = ({ language, isMock, userRole = "ADMIN", onSyncConfigS
 							children: ["SHA-256: ", approveRiskPlugin.codeSha256]
 						}),
 						/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-							className: "flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24] cursor-pointer",
+							className: "flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24] cursor-pointer",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "checkbox",
 								checked: approveRiskChecked,

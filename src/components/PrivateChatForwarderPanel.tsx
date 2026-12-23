@@ -376,7 +376,7 @@ export const PrivateChatForwarderPanel: React.FC<PrivateChatForwarderPanelProps>
           <div
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -397,7 +397,7 @@ export const PrivateChatForwarderPanel: React.FC<PrivateChatForwarderPanelProps>
         )}
 
         {snapshot && snapshot.enabled && snapshot.destinations.filter((d) => d.enabled).length === 0 && (
-          <div className="flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
+          <div className="flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]">
             <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
             <span>
               Penerusan aktif tetapi belum ada tujuan aktif. Tambahkan minimal satu tujuan di bawah
@@ -591,7 +591,7 @@ export const PrivateChatForwarderPanel: React.FC<PrivateChatForwarderPanelProps>
                       type="button"
                       disabled={mutating}
                       onClick={() => void handleRemoveExcludedDigit(digits)}
-                      className="text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80"
+                      className="text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80"
                       aria-label={`Hapus pengecualian ${digits}`}
                     >
                       &times;
@@ -684,7 +684,7 @@ export const PrivateChatForwarderPanel: React.FC<PrivateChatForwarderPanelProps>
                           })
                         }
                         aria-label={`Hapus tujuan ${dest.label}`}
-                        className="p-1.5 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80"
+                        className="p-1.5 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -743,7 +743,7 @@ Tidak ada lampiran media
                       label: 'seluruh riwayat penerusan chat pribadi',
                     })
                   }
-                  className="text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:underline"
+                  className="text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:underline"
                 >
                   Bersihkan Log
                 </button>
@@ -764,10 +764,10 @@ Tidak ada lampiran media
                             log.status === 'DELIVERED'
                               ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                               : log.status === 'FALLBACK_TEXT'
-                                ? 'bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                                ? 'bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
                                 : log.status === 'SKIPPED_LOOP'
                                   ? 'bg-black/[0.05] dark:bg-white/[0.08] text-[var(--md-on-surface-variant)]'
-                                  : 'bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]'
+                                  : 'bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]'
                           }`}
                         >
                           {log.status}

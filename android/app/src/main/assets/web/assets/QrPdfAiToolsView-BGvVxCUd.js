@@ -1,7 +1,7 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
 import { n as buildAuthenticatedMediaUrl } from "./apiBase-BYb2wMRv.js";
-import { At as Send, N as controlApiClient, Nt as RotateCcw, Qt as Globe, St as Sparkles, Yt as KeyRound, cn as Download, dn as Copy, in as FilePlus2, sn as ExternalLink } from "./index-BjobnrIA.js";
+import { At as Send, N as controlApiClient, Nt as RotateCcw, Qt as Globe, St as Sparkles, Yt as KeyRound, cn as Download, dn as Copy, in as FilePlus2, sn as ExternalLink } from "./index-GMUVVjTl.js";
 import { t as areSameGroupIdentity } from "./groupIdentity-Dbce-jhf.js";
 import { t as ArrowDown } from "./arrow-down-DzbRPQKH.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
@@ -615,7 +615,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 						})
 					})]
 				}), (errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+					className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 					children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 				})]
 			}),
@@ -940,7 +940,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 														setBusy(false);
 													}
 												},
-												className: "rounded border border-[#FB7185]/45 px-3 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10",
+												className: "rounded border border-[#FB7185]/45 px-3 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10",
 												children: "Hapus API Key"
 											})
 										]
@@ -1259,7 +1259,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 												/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 													type: "button",
 													onClick: () => setPdfImages((prev) => prev.filter((_, i) => i !== idx)),
-													className: "p-1 text-[#BE123C] dark:text-[#FB7185]",
+													className: "p-1 text-[#9F1239] dark:text-[#FB7185]",
 													children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 												})
 											]
@@ -2102,7 +2102,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 									},
 									invalid_key: {
 										label: "API Key invalid",
-										cls: "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]"
+										cls: "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]"
 									},
 									quota_exceeded: {
 										label: "Kuota penuh",
@@ -2110,7 +2110,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 									},
 									unavailable: {
 										label: "Layanan tidak tersedia",
-										cls: "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]"
+										cls: "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]"
 									},
 									disabled: {
 										label: "Dinonaktifkan",
@@ -2220,7 +2220,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 											})]
 										}),
 										aiSettings?.providers[aiProviderTab]?.lastError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "pt-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+											className: "pt-1 text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 											children: aiSettings.providers[aiProviderTab].lastError
 										})
 									]
@@ -2285,7 +2285,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 											type: "button",
 											disabled: busy || Boolean(aiSettings?.lanRestricted),
 											onClick: () => void handleDeleteAiKey(),
-											className: `rounded-lg border px-3 py-2 disabled:opacity-40 ${confirmDeleteKey ? "border-[#FB7185] bg-[#FB7185] font-semibold text-white" : "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+											className: `rounded-lg border px-3 py-2 disabled:opacity-40 ${confirmDeleteKey ? "border-[#FB7185] bg-[#FB7185] font-semibold text-white" : "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 											children: confirmDeleteKey ? "Konfirmasi Hapus" : "Hapus Key"
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -2313,7 +2313,7 @@ var QrPdfAiToolsView = ({ language, isMock, initialTab }) => {
 							]
 						}),
 						aiTestResult && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: `rounded-lg border px-3 py-2 text-xs ${aiTestResult.ok ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+							className: `rounded-lg border px-3 py-2 text-xs ${aiTestResult.ok ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("p", {
 								className: "font-mono font-semibold",
 								children: [

@@ -120,7 +120,7 @@ export const StudentFinanceArchiveWaPanel: React.FC<Props> = ({
           </div>
           <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
             <p className="text-xs text-[var(--md-on-surface-variant)]">Pengeluaran ({ms.ym})</p>
-            <p className="mt-1 font-display text-lg font-bold text-[#BE123C] dark:text-[#FB7185]">
+            <p className="mt-1 font-display text-lg font-bold text-[#9F1239] dark:text-[#FB7185]">
               {formatRupiah(ms.expense)}
             </p>
           </div>
@@ -132,7 +132,7 @@ export const StudentFinanceArchiveWaPanel: React.FC<Props> = ({
           </div>
           <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
             <p className="text-xs text-[var(--md-on-surface-variant)]">Budget Bulanan</p>
-            <p className="mt-1 font-display text-lg font-bold text-[#B45309] dark:text-[#FBBF24]">
+            <p className="mt-1 font-display text-lg font-bold text-[#92400E] dark:text-[#FBBF24]">
               {snapshot.finance.monthlyBudget > 0 ? `${ms.budgetUsedPercent}%` : 'Belum diatur'}
             </p>
           </div>
@@ -152,7 +152,7 @@ export const StudentFinanceArchiveWaPanel: React.FC<Props> = ({
                 onClick={() => setTxType('EXPENSE')}
                 className={`rounded-lg border py-2 font-bold ${
                   txType === 'EXPENSE'
-                    ? 'border-[#FB7185] bg-[#FB7185]/20 text-[#BE123C] dark:text-[#FB7185]'
+                    ? 'border-[#FB7185] bg-[#FB7185]/20 text-[#9F1239] dark:text-[#FB7185]'
                     : 'border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]'
                 }`}
               >
@@ -268,7 +268,7 @@ export const StudentFinanceArchiveWaPanel: React.FC<Props> = ({
                     <div key={cat} className="space-y-1">
                       <div className="flex justify-between text-[11px]">
                         <span className="text-[var(--md-on-surface)]">{cat}</span>
-                        <span className="font-mono text-[#BE123C] dark:text-[#FB7185]">{formatRupiah(amt)}</span>
+                        <span className="font-mono text-[#9F1239] dark:text-[#FB7185]">{formatRupiah(amt)}</span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-[var(--md-surface-container-high)]">
                         <div className="h-full rounded-full bg-[var(--md-primary-container)]" style={{ width: `${pct}%` }} />
@@ -294,7 +294,7 @@ export const StudentFinanceArchiveWaPanel: React.FC<Props> = ({
                   <div className="flex items-center gap-2">
                     <span
                       className={`font-mono font-bold ${
-                        tx.type === 'INCOME' ? 'text-[var(--md-primary)]' : 'text-[#BE123C] dark:text-[#FB7185]'
+                        tx.type === 'INCOME' ? 'text-[var(--md-primary)]' : 'text-[#9F1239] dark:text-[#FB7185]'
                       }`}
                     >
                       {tx.type === 'INCOME' ? '+' : '-'}
@@ -403,7 +403,7 @@ export const StudentFinanceArchiveWaPanel: React.FC<Props> = ({
                         type="button"
                         disabled={busy}
                         onClick={() => void onCancelAnnouncementDraft(d.token)}
-                        className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-3 py-1 text-[#BE123C] dark:text-[#FB7185]"
+                        className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-3 py-1 text-[#9F1239] dark:text-[#FB7185]"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         <span>Batalkan</span>
@@ -476,7 +476,7 @@ export const StudentFinanceArchiveWaPanel: React.FC<Props> = ({
                     <button
                       type="button"
                       onClick={() => void onCancelWaQueue(q.id)}
-                      className="text-[#BE123C] dark:text-[#FB7185] hover:underline"
+                      className="text-[#9F1239] dark:text-[#FB7185] hover:underline"
                     >
                       Batal
                     </button>

@@ -63,7 +63,7 @@ interface StateBadgeProps {
 export const AccountStateText: React.FC<StateBadgeProps> = ({ state, isConfirmedOnline }) => {
   if (isConfirmedOnline) {
     return (
-      <span className="inline-flex items-center gap-2 text-xs font-medium text-[#047857] dark:text-[#34D399]">
+      <span className="inline-flex items-center gap-2 text-xs font-medium text-[#065F46] dark:text-[#34D399]">
         <PulseStatusDot active tone="success" />
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>Connected</span>
@@ -74,7 +74,7 @@ export const AccountStateText: React.FC<StateBadgeProps> = ({ state, isConfirmed
   switch (state) {
     case 'V2_SOURCE_PENDING':
       return (
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]">
           <PulseStatusDot active tone="warning" />
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>V2 Source Pending</span>
@@ -83,7 +83,7 @@ export const AccountStateText: React.FC<StateBadgeProps> = ({ state, isConfirmed
     case 'QR_REQUIRED':
     case 'LOGGED_OUT':
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]">
           <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{state === 'LOGGED_OUT' ? 'Logged Out (QR Required)' : 'QR Pairing Required'}</span>
         </span>
@@ -100,7 +100,7 @@ export const AccountStateText: React.FC<StateBadgeProps> = ({ state, isConfirmed
       );
     case 'ERROR':
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185]">
           <PulseStatusDot tone="error" />
           <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Error</span>
@@ -161,7 +161,7 @@ export const BotConnectionStateBadge: React.FC<{
 
   if (unifiedConnectionState === 'RECOVERY_FAILED' && state !== 'CONNECTED') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185]">
         <PulseStatusDot tone="error" />
         <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>{language === 'id' ? 'Pemulihan terhambat' : 'Recovery failed'}</span>
@@ -173,7 +173,7 @@ export const BotConnectionStateBadge: React.FC<{
     case 'CONNECTED': {
       const isBotRunning = !runtimeState || runtimeState === 'RUNNING';
       return (
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#047857] dark:text-[#34D399]">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#065F46] dark:text-[#34D399]">
           <PulseStatusDot active tone={isMock ? 'warning' : 'success'} />
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
@@ -191,7 +191,7 @@ export const BotConnectionStateBadge: React.FC<{
     }
     case 'QR_REQUIRED':
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]">
           <PulseStatusDot active tone="warning" />
           <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
@@ -202,7 +202,7 @@ export const BotConnectionStateBadge: React.FC<{
       );
     case 'PAIRING_CODE_REQUIRED':
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]">
           <PulseStatusDot active tone="warning" />
           <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
@@ -231,7 +231,7 @@ export const BotConnectionStateBadge: React.FC<{
       );
     case 'NETWORK_OFFLINE':
       return (
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]">
           <PulseStatusDot active tone="warning" />
           <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
@@ -244,7 +244,7 @@ export const BotConnectionStateBadge: React.FC<{
       );
     case 'LOGGED_OUT':
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#92400E] dark:text-[#FBBF24]">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>
             {language === 'id' ? 'Belum terhubung (Sesi keluar)' : 'Not connected (Logged out)'}
@@ -253,7 +253,7 @@ export const BotConnectionStateBadge: React.FC<{
       );
     case 'ERROR':
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#BE123C] dark:text-[#FB7185]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9F1239] dark:text-[#FB7185]">
           <PulseStatusDot tone="error" />
           <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{language === 'id' ? 'Gagal menghubungkan' : 'Connection failed'}</span>

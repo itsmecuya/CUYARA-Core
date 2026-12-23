@@ -129,7 +129,7 @@ function renderSyntaxTokens(code: string): React.ReactNode {
       } else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
         cls = 'text-[var(--md-primary)]';
       } else if (/^\d/.test(token)) {
-        cls = 'text-[#B45309] dark:text-[#FBBF24]';
+        cls = 'text-[#92400E] dark:text-[#FBBF24]';
       } else {
         cls = 'text-[var(--md-primary)] font-medium';
       }

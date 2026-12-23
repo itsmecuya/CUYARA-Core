@@ -531,7 +531,7 @@ export const SchedulerBroadcastView: React.FC<SchedulerBroadcastViewProps> = ({
           <div
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]'
                 : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
@@ -790,7 +790,7 @@ export const SchedulerBroadcastView: React.FC<SchedulerBroadcastViewProps> = ({
                           · {task.mediaKind || 'TEXT'}
                         </span>
                         {task.paused && (
-                          <span className="ml-2 rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                          <span className="ml-2 rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                             PAUSED
                           </span>
                         )}
@@ -839,7 +839,7 @@ export const SchedulerBroadcastView: React.FC<SchedulerBroadcastViewProps> = ({
                             })
                           }
                           aria-label={`Hapus jadwal ${task.title}`}
-                          className="rounded border border-[#FB7185]/40 bg-[#FB7185]/10 p-1 text-[#BE123C] dark:text-[#FB7185]"
+                          className="rounded border border-[#FB7185]/40 bg-[#FB7185]/10 p-1 text-[#9F1239] dark:text-[#FB7185]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -883,8 +883,8 @@ export const SchedulerBroadcastView: React.FC<SchedulerBroadcastViewProps> = ({
                             h.status === 'SENT'
                               ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                               : h.status === 'EXPIRED'
-                                ? 'bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
-                                : 'bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]'
+                                ? 'bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]'
+                                : 'bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]'
                           }`}
                         >
                           {h.status}
@@ -975,7 +975,7 @@ export const SchedulerBroadcastView: React.FC<SchedulerBroadcastViewProps> = ({
                           })
                         }
                         aria-label={`Hapus template ${t.name}`}
-                        className="text-[#BE123C] dark:text-[#FB7185]"
+                        className="text-[#9F1239] dark:text-[#FB7185]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1050,7 +1050,7 @@ export const SchedulerBroadcastView: React.FC<SchedulerBroadcastViewProps> = ({
                           })
                         }
                         aria-label={`Hapus profil ${p.name}`}
-                        className="text-[#BE123C] dark:text-[#FB7185]"
+                        className="text-[#9F1239] dark:text-[#FB7185]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

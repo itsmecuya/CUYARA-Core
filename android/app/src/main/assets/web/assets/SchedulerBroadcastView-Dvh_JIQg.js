@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { At as Send, C as ConfirmActionModal, Ft as Radio, N as controlApiClient, Rt as Play, o as formatIndonesianDateTime, pn as CalendarClock, s as formatIndonesianDateTimeWithZone } from "./index-BjobnrIA.js";
+import { At as Send, C as ConfirmActionModal, Ft as Radio, N as controlApiClient, Rt as Play, o as formatIndonesianDateTime, pn as CalendarClock, s as formatIndonesianDateTimeWithZone } from "./index-GMUVVjTl.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as FileText } from "./file-text-BOaMTNd3.js";
@@ -438,7 +438,7 @@ var SchedulerBroadcastView = ({ language, isMock, contacts = [], reliabilityAdap
 						]
 					})]
 				}), (errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-					className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+					className: `mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 					children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 				})]
 			}),
@@ -720,7 +720,7 @@ var SchedulerBroadcastView = ({ language, isMock, contacts = [], reliabilityAdap
 												]
 											}),
 											task.paused && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "ml-2 rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+												className: "ml-2 rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 												children: "PAUSED"
 											})
 										] }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -754,7 +754,7 @@ var SchedulerBroadcastView = ({ language, isMock, contacts = [], reliabilityAdap
 														label: task.title || task.targetJid
 													}),
 													"aria-label": `Hapus jadwal ${task.title}`,
-													className: "rounded border border-[#FB7185]/40 bg-[#FB7185]/10 p-1 text-[#BE123C] dark:text-[#FB7185]",
+													className: "rounded border border-[#FB7185]/40 bg-[#FB7185]/10 p-1 text-[#9F1239] dark:text-[#FB7185]",
 													children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 												})
 											]
@@ -806,7 +806,7 @@ var SchedulerBroadcastView = ({ language, isMock, contacts = [], reliabilityAdap
 										className: "min-w-0",
 										children: [
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `mr-1.5 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${h.status === "SENT" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : h.status === "EXPIRED" ? "bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]" : "bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+												className: `mr-1.5 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${h.status === "SENT" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : h.status === "EXPIRED" ? "bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]" : "bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 												children: h.status
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -916,7 +916,7 @@ var SchedulerBroadcastView = ({ language, isMock, contacts = [], reliabilityAdap
 												label: t.name
 											}),
 											"aria-label": `Hapus template ${t.name}`,
-											className: "text-[#BE123C] dark:text-[#FB7185]",
+											className: "text-[#9F1239] dark:text-[#FB7185]",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})]
 									})]
@@ -999,7 +999,7 @@ var SchedulerBroadcastView = ({ language, isMock, contacts = [], reliabilityAdap
 											label: p.name
 										}),
 										"aria-label": `Hapus profil ${p.name}`,
-										className: "text-[#BE123C] dark:text-[#FB7185]",
+										className: "text-[#9F1239] dark:text-[#FB7185]",
 										children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 									})]
 								})]

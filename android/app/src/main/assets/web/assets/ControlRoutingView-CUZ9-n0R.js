@@ -1,7 +1,7 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { C as ConfirmActionModal, Mt as RotateCw, N as controlApiClient, an as Eye, c as formatIndonesianTimeOnly, en as GitBranch, tn as Forward, vn as BellRing, z as formatPhoneWithSensor } from "./index-BjobnrIA.js";
-import { PrivateChatForwarderPanel } from "./PrivateChatForwarderPanel-CgCMNTkb.js";
+import { C as ConfirmActionModal, Mt as RotateCw, N as controlApiClient, an as Eye, c as formatIndonesianTimeOnly, en as GitBranch, tn as Forward, vn as BellRing, z as formatPhoneWithSensor } from "./index-GMUVVjTl.js";
+import { PrivateChatForwarderPanel } from "./PrivateChatForwarderPanel-C44LIbr3.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as LoaderCircle } from "./loader-circle-DdAH44Tx.js";
 import { t as Pencil } from "./pencil-ykgFqvfE.js";
@@ -417,7 +417,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 						})]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							className: "flex items-center gap-2 min-w-0",
 							children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
@@ -572,7 +572,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 										phoneNumber: entry.phoneNumber,
 										label: entry.alias || entry.phoneNumber
 									}),
-									className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] disabled:opacity-50",
+									className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2 py-1 text-[11px] text-[#9F1239] dark:text-[#FB7185] disabled:opacity-50",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Hapus" })]
 								})]
 							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -614,7 +614,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 								children: botInfo?.connectionState === "CONNECTED" ? `Bot aktif (${botInfo.botLabel || "Bot Utama"}) terhubung — mode OWNER otomatis mengarah ke chat pribadi pemilik.` : `Bot aktif (${botInfo?.botLabel || "Bot Utama"}) saat ini ${botInfo?.connectionState ?? "DISCONNECTED"} — mode OWNER akan resolved otomatis setelah WhatsApp terhubung.`
 							})]
 						}), /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-							className: `shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${botInfo?.connectionState === "CONNECTED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]"}`,
+							className: `shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${botInfo?.connectionState === "CONNECTED" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : "border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]"}`,
 							children: ["WA: ", botInfo?.connectionState ?? "STANDBY"]
 						})]
 					}),
@@ -637,7 +637,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 									className: "text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]",
 									children: "Failed"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: "font-mono text-sm font-bold text-[#BE123C] dark:text-[#FB7185] tabular-nums",
+									className: "font-mono text-sm font-bold text-[#9F1239] dark:text-[#FB7185] tabular-nums",
 									children: forwarding?.failedCount ?? 0
 								})]
 							}),
@@ -919,7 +919,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 													] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 														type: "button",
 														onClick: () => setRuleExtraTargets((prev) => prev.filter((_, i) => i !== idx)),
-														className: "text-[#BE123C] dark:text-[#FB7185] hover:text-[var(--md-on-surface)]",
+														className: "text-[#9F1239] dark:text-[#FB7185] hover:text-[var(--md-on-surface)]",
 														"aria-label": "Hapus tujuan ekstra",
 														children: "×"
 													})]
@@ -1056,7 +1056,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 													label: `${r.scope}:${r.key} (${r.mode})`
 												}),
 												"aria-label": `Hapus aturan ${r.scope}:${r.key}`,
-												className: "p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80 disabled:opacity-50",
+												className: "p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80 disabled:opacity-50",
 												children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 											})
 										]
@@ -1202,7 +1202,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 										label: `"${al.keyword}"`
 									}),
 									"aria-label": `Hapus alert ${al.keyword}`,
-									className: "shrink-0 p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80 disabled:opacity-50",
+									className: "shrink-0 p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80 disabled:opacity-50",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 								})]
 							}, al.id))
@@ -1278,7 +1278,7 @@ var ControlRoutingView = ({ language, isMock, sensorNomor, contacts, botInfo, on
 										label: `${m.label} (${m.phoneNumber})`
 									}),
 									"aria-label": `Hapus monitor ${m.phoneNumber}`,
-									className: "shrink-0 p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80 disabled:opacity-50",
+									className: "shrink-0 p-1 text-[#9F1239] dark:text-[#FB7185] hover:text-[#881337] dark:hover:text-[#FB7185]/80 disabled:opacity-50",
 									children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 								})]
 							}, m.phoneNumber))

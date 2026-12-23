@@ -1,5 +1,5 @@
 import { a as __toESM, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-8HltpAfk.js";
-import { dn as Copy, fn as Check, sn as ExternalLink } from "./index-BjobnrIA.js";
+import { dn as Copy, fn as Check, sn as ExternalLink } from "./index-GMUVVjTl.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
 import { t as ImageOff } from "./image-off-DNZ0MNES.js";
 import { a as resolveMarkdownImageSrc, i as resolveMarkdownHref } from "./githubReadme-U_0vn4Np.js";
@@ -33201,7 +33201,7 @@ function renderSyntaxTokens(code) {
 			let cls = "text-[var(--md-on-surface)]";
 			if (token.startsWith("//") || token.startsWith("#") || token.startsWith("/*")) cls = "text-[var(--md-on-surface-variant)] italic";
 			else if (token.startsWith("\"") || token.startsWith("'") || token.startsWith("`")) cls = "text-[var(--md-primary)]";
-			else if (/^\d/.test(token)) cls = "text-[#B45309] dark:text-[#FBBF24]";
+			else if (/^\d/.test(token)) cls = "text-[#92400E] dark:text-[#FBBF24]";
 			else cls = "text-[var(--md-primary)] font-medium";
 			parts.push(/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: cls,

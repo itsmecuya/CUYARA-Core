@@ -1623,7 +1623,7 @@ export const StudentWorkspaceView: React.FC<Props> = ({
         </div>
       )}
       {error && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/10 px-4 py-2.5 text-xs text-[#BE123C] dark:text-[#FB7185]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/10 px-4 py-2.5 text-xs text-[#9F1239] dark:text-[#FB7185]">
           <span>{error}</span>
           <button type="button" onClick={() => setError(null)} className="font-mono text-[11px] underline">
             Tutup

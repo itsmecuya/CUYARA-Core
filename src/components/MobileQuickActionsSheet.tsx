@@ -130,7 +130,7 @@ export function MobileQuickActionsSheet({
             type="button"
             onClick={onClose}
             aria-label={isId ? 'Tutup kontrol cepat' : 'Close quick controls'}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -146,7 +146,7 @@ export function MobileQuickActionsSheet({
               type="button"
               aria-pressed={themeMode === 'light'}
               onClick={() => onChangeThemeMode('light')}
-              className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors ${
+              className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                 themeMode === 'light'
                   ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm'
                   : 'text-[var(--md-on-surface-variant)]'
@@ -159,7 +159,7 @@ export function MobileQuickActionsSheet({
               type="button"
               aria-pressed={themeMode === 'dark'}
               onClick={() => onChangeThemeMode('dark')}
-              className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors ${
+              className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                 themeMode === 'dark'
                   ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm'
                   : 'text-[var(--md-on-surface-variant)]'
@@ -185,7 +185,7 @@ export function MobileQuickActionsSheet({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onChangeSeed(seed.id)}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs transition-colors ${
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                     active
                       ? 'm3-active-pill font-semibold'
                       : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/80 text-[var(--md-on-surface-variant)]'
@@ -215,8 +215,9 @@ export function MobileQuickActionsSheet({
             <div className="grid grid-cols-2 gap-1 rounded-full bg-black/[0.06] dark:bg-black/25 p-0.5 text-xs">
               <button
                 type="button"
+                aria-pressed={experienceMode === 'BEGINNER'}
                 onClick={() => onChangeMode('BEGINNER')}
-                className={`min-h-[34px] rounded-full font-semibold transition-colors ${
+                className={`min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                   experienceMode === 'BEGINNER'
                     ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
                     : 'text-[var(--md-on-surface-variant)]'
@@ -226,8 +227,9 @@ export function MobileQuickActionsSheet({
               </button>
               <button
                 type="button"
+                aria-pressed={experienceMode === 'ADVANCED'}
                 onClick={() => onChangeMode('ADVANCED')}
-                className={`min-h-[34px] rounded-full font-semibold transition-colors ${
+                className={`min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                   experienceMode === 'ADVANCED'
                     ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
                     : 'text-[var(--md-on-surface-variant)]'
@@ -246,8 +248,9 @@ export function MobileQuickActionsSheet({
             <div className="grid grid-cols-2 gap-1 rounded-full bg-black/[0.06] dark:bg-black/25 p-0.5 text-xs">
               <button
                 type="button"
+                aria-pressed={language === 'id'}
                 onClick={() => onChangeLanguage('id')}
-                className={`min-h-[34px] rounded-full font-semibold transition-colors ${
+                className={`min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                   language === 'id'
                     ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
                     : 'text-[var(--md-on-surface-variant)]'
@@ -257,8 +260,9 @@ export function MobileQuickActionsSheet({
               </button>
               <button
                 type="button"
+                aria-pressed={language === 'en'}
                 onClick={() => onChangeLanguage('en')}
-                className={`min-h-[34px] rounded-full font-semibold transition-colors ${
+                className={`min-h-[34px] rounded-full font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 ${
                   language === 'en'
                     ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
                     : 'text-[var(--md-on-surface-variant)]'
@@ -316,8 +320,8 @@ export function MobileQuickActionsSheet({
             <span
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                 backgroundGuardReady
-                  ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#34D399]'
-                  : 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  ? 'bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]'
+                  : 'bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
               }`}
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -328,7 +332,7 @@ export function MobileQuickActionsSheet({
               </span>
               <span
                 className={`block truncate text-[11px] font-medium ${
-                  backgroundGuardReady ? 'text-[#047857] dark:text-[#34D399]' : 'text-[#B45309] dark:text-[#FBBF24]'
+                  backgroundGuardReady ? 'text-[#065F46] dark:text-[#34D399]' : 'text-[#92400E] dark:text-[#FBBF24]'
                 }`}
               >
                 {backgroundGuardReady
@@ -341,12 +345,12 @@ export function MobileQuickActionsSheet({
           <button
             type="button"
             onClick={() => runAndClose(onCheckUpdate)}
-            className="flex min-h-[54px] items-center gap-3 rounded-[20px] bg-[var(--md-surface-container-low)]/85 px-3.5 py-3 text-left transition-colors hover:bg-[var(--md-surface-container-high)]"
+            className="flex min-h-[54px] items-center gap-3 rounded-[20px] bg-[var(--md-surface-container-low)]/85 px-3.5 py-3 text-left transition-colors hover:bg-[var(--md-surface-container-high)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75"
           >
             <span
               className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                 hasUpdate
-                  ? 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  ? 'bg-[#F59E0B]/15 text-[#92400E] dark:text-[#FBBF24]'
                   : 'bg-[var(--md-secondary-container)] text-[var(--md-primary)]'
               }`}
             >
@@ -359,7 +363,7 @@ export function MobileQuickActionsSheet({
               <span className="block truncate text-xs font-semibold text-[var(--md-on-surface)]">
                 {isId ? 'Cek Update' : 'Updates'}
               </span>
-              <span className={`block truncate text-[11px] ${hasUpdate ? 'text-[#B45309] dark:text-[#FBBF24] font-medium' : 'text-[var(--md-on-surface-muted)]'}`}>
+              <span className={`block truncate text-[11px] ${hasUpdate ? 'text-[#92400E] dark:text-[#FBBF24] font-medium' : 'text-[var(--md-on-surface-muted)]'}`}>
                 {hasUpdate && latestVersion ? `v${latestVersion}` : isId ? 'Versi rilis' : 'Check release'}
               </span>
             </span>
@@ -421,7 +425,7 @@ export function MobileQuickActionsSheet({
             <button
               type="button"
               onClick={() => runAndClose(onLockOwner)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F59E0B]/15 px-3.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F59E0B]/15 px-3.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75"
             >
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isId ? 'Kunci' : 'Lock'}</span>
@@ -432,7 +436,7 @@ export function MobileQuickActionsSheet({
             <button
               type="button"
               onClick={() => runAndClose(onLogout)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F43F5E]/15 px-3.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#F43F5E]/15 px-3.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{isId ? 'Keluar' : 'Logout'}</span>

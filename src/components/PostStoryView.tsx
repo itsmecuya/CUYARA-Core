@@ -186,7 +186,7 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
           </div>
 
           {info.isMock && (
-            <div className="flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]">
+            <div className="flex items-start gap-2 rounded-lg border border-[#FBBF24]/40 bg-[#FBBF24]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 {lang === 'id'
@@ -338,7 +338,7 @@ export const PostStoryView: React.FC<PostStoryViewProps> = ({
             </div>
 
             {submitError && (
-              <p role="alert" className="text-xs font-medium text-[#BE123C] dark:text-[#FB7185]">
+              <p role="alert" className="text-xs font-medium text-[#9F1239] dark:text-[#FB7185]">
                 {submitError}
               </p>
             )}

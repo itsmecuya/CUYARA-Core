@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { B as normalizePhoneNumberInput, Dt as ShieldBan, Et as ShieldCheck, Xt as Info, gt as Users, z as formatPhoneWithSensor } from "./index-BjobnrIA.js";
+import { B as normalizePhoneNumberInput, Dt as ShieldBan, Et as ShieldCheck, Xt as Info, gt as Users, z as formatPhoneWithSensor } from "./index-GMUVVjTl.js";
 import { t as Star } from "./star-DzFoGrTI.js";
 import { t as Plus } from "./plus-C0fnGjlw.js";
 import { t as Trash2 } from "./trash-2-C48vnnli.js";
@@ -69,7 +69,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldBan, {
-										className: "h-4 w-4 text-[#BE123C] dark:text-[#FB7185]",
+										className: "h-4 w-4 text-[#9F1239] dark:text-[#FB7185]",
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ import_jsx_runtime.jsxs("h2", {
 										className: "font-display text-lg font-semibold text-[var(--md-on-surface)]",
@@ -82,7 +82,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 								}), config.blackList.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => void onUpdateConfig({ blackList: [] }),
-									className: "text-xs text-[#BE123C] dark:text-[#FB7185] hover:underline",
+									className: "text-xs text-[#9F1239] dark:text-[#FB7185] hover:underline",
 									children: lang === "id" ? "Kosongkan" : "Clear"
 								})]
 							}),
@@ -110,7 +110,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 							}),
 							blackError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								role: "alert",
-								className: "text-xs font-medium text-[#BE123C] dark:text-[#FB7185]",
+								className: "text-xs font-medium text-[#9F1239] dark:text-[#FB7185]",
 								children: blackError
 							}),
 							config.blackList.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -158,7 +158,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 								}), config.whiteList.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => void onUpdateConfig({ whiteList: [] }),
-									className: "text-xs text-[#BE123C] dark:text-[#FB7185] hover:underline",
+									className: "text-xs text-[#9F1239] dark:text-[#FB7185] hover:underline",
 									children: lang === "id" ? "Kosongkan" : "Clear"
 								})]
 							}),
@@ -186,7 +186,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 							}),
 							whiteError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								role: "alert",
-								className: "text-xs font-medium text-[#BE123C] dark:text-[#FB7185]",
+								className: "text-xs font-medium text-[#9F1239] dark:text-[#FB7185]",
 								children: whiteError
 							}),
 							config.whiteList.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -221,7 +221,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 									className: "flex items-center gap-2",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Star, {
-										className: "h-4 w-4 text-[#B45309] dark:text-[#FBBF24]",
+										className: "h-4 w-4 text-[#92400E] dark:text-[#FBBF24]",
 										"aria-hidden": "true"
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 										className: "font-display text-lg font-semibold text-[var(--md-on-surface)]",
@@ -230,7 +230,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 								}), priorityNumbers.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 									type: "button",
 									onClick: () => void onUpdateConfig({ priorityNumbers: [] }),
-									className: "text-xs text-[#BE123C] dark:text-[#FB7185] hover:underline",
+									className: "text-xs text-[#9F1239] dark:text-[#FB7185] hover:underline",
 									children: lang === "id" ? "Kosongkan" : "Clear"
 								})]
 							}),
@@ -258,7 +258,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 							}),
 							priorityError && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 								role: "alert",
-								className: "text-xs font-medium text-[#BE123C] dark:text-[#FB7185]",
+								className: "text-xs font-medium text-[#9F1239] dark:text-[#FB7185]",
 								children: priorityError
 							}),
 							priorityNumbers.length === 0 ? /* @__PURE__ */ import_jsx_runtime.jsx("p", {
@@ -269,7 +269,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 								children: priorityNumbers.map((num) => /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 									className: "flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-mono text-[#B45309] dark:text-[#FBBF24]",
+										className: "font-mono text-[#92400E] dark:text-[#FBBF24]",
 										children: formatPhoneWithSensor(num, config.sensorNomor)
 									}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
@@ -325,7 +325,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 										type: "button",
 										disabled: inBlack,
 										onClick: () => handleAddNumber("blackList", contact.phoneNumber),
-										className: "rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1 text-xs font-medium text-[#BE123C] dark:text-[#FB7185] hover:border-[#FB7185]/60 disabled:opacity-40",
+										className: "rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1 text-xs font-medium text-[#9F1239] dark:text-[#FB7185] hover:border-[#FB7185]/60 disabled:opacity-40",
 										children: inBlack ? "In Blacklist" : "+ Blacklist"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -339,7 +339,7 @@ var ListsFilterView = ({ config, contacts, onUpdateConfig }) => {
 										type: "button",
 										disabled: inPriority,
 										onClick: () => handleAddNumber("priorityNumbers", contact.phoneNumber),
-										className: "rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1 text-xs font-medium text-[#B45309] dark:text-[#FBBF24] hover:border-[#FBBF24]/60 disabled:opacity-40",
+										className: "rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1 text-xs font-medium text-[#92400E] dark:text-[#FBBF24] hover:border-[#FBBF24]/60 disabled:opacity-40",
 										children: inPriority ? "In Prioritas" : "+ Prioritas"
 									})
 								]

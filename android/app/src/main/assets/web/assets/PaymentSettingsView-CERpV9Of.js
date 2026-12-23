@@ -1,7 +1,7 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
 import { n as buildAuthenticatedMediaUrl } from "./apiBase-BYb2wMRv.js";
-import { C as ConfirmActionModal, Et as ShieldCheck, N as controlApiClient, ln as CreditCard, o as formatIndonesianDateTime } from "./index-BjobnrIA.js";
+import { C as ConfirmActionModal, Et as ShieldCheck, N as controlApiClient, ln as CreditCard, o as formatIndonesianDateTime } from "./index-GMUVVjTl.js";
 import { t as TriangleAlert } from "./triangle-alert-tLbPBaj-.js";
 import { t as createLucideIcon } from "./createLucideIcon-Oxq3VLg2.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
@@ -287,7 +287,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]",
+						className: "flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "mt-0.5 h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
 							/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: "Pemisahan Perintah WA:" }),
 							" ",
@@ -315,7 +315,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 						] })]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#FB7185]/45 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 					})
 				]
@@ -439,7 +439,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setBanks((prev) => prev.filter((_, i) => i !== idx)),
-											className: "col-span-1 flex justify-center text-[#BE123C] dark:text-[#FB7185]",
+											className: "col-span-1 flex justify-center text-[#9F1239] dark:text-[#FB7185]",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})
 									]
@@ -513,7 +513,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 										/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 											type: "button",
 											onClick: () => setEwallets((prev) => prev.filter((_, i) => i !== idx)),
-											className: "col-span-1 flex justify-center text-[#BE123C] dark:text-[#FB7185]",
+											className: "col-span-1 flex justify-center text-[#9F1239] dark:text-[#FB7185]",
 											children: /* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" })
 										})
 									]
@@ -592,7 +592,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 									type: "button",
 									disabled: busy,
 									onClick: () => setPendingConfirm({ type: "remove_qris" }),
-									className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185]",
+									className: "inline-flex items-center gap-1 rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185]",
 									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Hapus" })]
 								})]
 							})]
@@ -720,7 +720,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 										className: "w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-[var(--md-on-surface)]"
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "flex items-start gap-2 rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-2 text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+										className: "flex items-start gap-2 rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-2 text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(TriangleAlert, { className: "mt-0.5 h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 											"Mode Lokal mengubah tag EMVCo ",
 											/* @__PURE__ */ import_jsx_runtime.jsx("code", {
@@ -819,7 +819,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 									type: "button",
 									disabled: busy,
 									onClick: () => setPendingConfirm({ type: "clear_secrets" }),
-									className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-2 font-semibold text-[#BE123C] dark:text-[#FB7185]",
+									className: "rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-2 font-semibold text-[#9F1239] dark:text-[#FB7185]",
 									children: "Hapus Key/Secret"
 								})]
 							})
@@ -903,7 +903,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 										children: ["Kedaluwarsa: ", formatIndonesianDateTime(generatedTx.transaction.expiresAtMs)]
 									}),
 									generatedTx.transaction.provider === "LOCAL_EMVCO" && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+										className: "text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 										children: "Status tetap PENDING sampai Anda mengonfirmasi mutasi masuk secara manual."
 									})
 								]
@@ -942,7 +942,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 											children: ["Rp ", t.amount.toLocaleString("id-ID")]
 										}),
 										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-											className: `rounded px-1.5 py-0.5 text-[11px] ${t.status === "PAID" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : t.status === "FAILED" ? "bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]" : "bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]"}`,
+											className: `rounded px-1.5 py-0.5 text-[11px] ${t.status === "PAID" ? "bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]" : t.status === "FAILED" ? "bg-[#FB7185]/15 text-[#9F1239] dark:text-[#FB7185]" : "bg-[#FBBF24]/15 text-[#92400E] dark:text-[#FBBF24]"}`,
 											children: t.status
 										}),
 										t.status === "PENDING" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -965,7 +965,7 @@ var PaymentSettingsView = ({ language, isMock, botsSnapshot }) => {
 												status: "FAILED",
 												label: `${t.referenceId} · Rp ${t.amount.toLocaleString("id-ID")}`
 											}),
-											className: "rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/20",
+											className: "rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/20",
 											children: "Gagal"
 										})] })
 									]

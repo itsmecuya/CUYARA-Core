@@ -173,7 +173,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
               <div className="flex items-center gap-3 min-w-0">
                 <AppMark size={40} glow />
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                  <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#92400E] dark:text-[#FBBF24]">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     <span>{isId ? 'Pembaruan Tersedia' : 'Update Available'}</span>
                   </span>
@@ -214,7 +214,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                 </p>
               </div>
               <div className="border-l border-black/[0.08] dark:border-white/[0.08] pl-3">
-                <p className="text-[11px] text-[#B45309] dark:text-[#FBBF24]">
+                <p className="text-[11px] text-[#92400E] dark:text-[#FBBF24]">
                   {isId ? 'Versi Terbaru' : 'Latest Version'}
                 </p>
                 <p className="mt-0.5 font-mono text-sm font-bold text-[var(--md-primary)]">
@@ -282,7 +282,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                           ? 'Mengunduh APK pembaruan…'
                           : 'Downloading update APK…'}
                       </span>
-                      <span className="font-mono text-[#B45309] dark:text-[#FBBF24]">
+                      <span className="font-mono text-[#92400E] dark:text-[#FBBF24]">
                         {progress.progressPercent >= 0 ? `${progress.progressPercent}%` : '…'}
                       </span>
                     </div>
@@ -331,7 +331,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                 )}
 
                 {needsInstallPerm && (
-                  <div className="space-y-2 text-[#B45309] dark:text-[#FBBF24]">
+                  <div className="space-y-2 text-[#92400E] dark:text-[#FBBF24]">
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <p>
@@ -345,7 +345,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                       <button
                         type="button"
                         onClick={handleOpenUnknownSources}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#F59E0B]/60 bg-[#F59E0B]/15 px-3 py-1.5 font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25"
                       >
                         <Settings className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{isId ? 'Buka Izin Pasang APK' : 'Open Install Permission'}</span>
@@ -362,7 +362,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                 )}
 
                 {hasError && (
-                  <div className="flex items-start gap-2 text-[#BE123C] dark:text-[#FB7185]">
+                  <div className="flex items-start gap-2 text-[#9F1239] dark:text-[#FB7185]">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <p>{progress.errorMessage || (isId ? 'Gagal memproses pembaruan.' : 'Update failed.')}</p>
                   </div>
@@ -376,7 +376,7 @@ export const UpdateAvailableModal: React.FC<UpdateAvailableModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCancelDownload}
-                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#F43F5E]/50 bg-[#F43F5E]/10 px-4 py-2 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/20"
+                  className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#F43F5E]/50 bg-[#F43F5E]/10 px-4 py-2 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] hover:bg-[#F43F5E]/20"
                 >
                   {isId ? 'Batalkan Unduhan' : 'Cancel Download'}
                 </button>

@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-8HltpAfk.js";
 import { a as require_react, i as require_jsx_runtime } from "./vendor-motion-mJTYOpsk.js";
-import { A as isStartBotButtonDisabled, Mt as RotateCw, N as controlApiClient, Ot as ShieldAlert, Pt as RefreshCw, Qt as Globe, Rt as Play, Sn as Activity, T as BotConnectionStateBadge, c as formatIndonesianTimeOnly, j as resolveAuthSessionDisplay, k as hasPersistedBotSession, mn as Bot, o as formatIndonesianDateTime, z as formatPhoneWithSensor } from "./index-BjobnrIA.js";
+import { A as isStartBotButtonDisabled, Mt as RotateCw, N as controlApiClient, Ot as ShieldAlert, Pt as RefreshCw, Qt as Globe, Rt as Play, Sn as Activity, T as BotConnectionStateBadge, c as formatIndonesianTimeOnly, j as resolveAuthSessionDisplay, k as hasPersistedBotSession, mn as Bot, o as formatIndonesianDateTime, z as formatPhoneWithSensor } from "./index-GMUVVjTl.js";
 import { t as CircleCheck } from "./circle-check-B3AJVTNL.js";
 import { t as PenLine } from "./pen-line-DYIbFTDy.js";
 import { t as History } from "./history-D8kItT7e.js";
@@ -277,7 +277,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 									className: "text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]",
 									children: "Avg Health Score"
 								}), /* @__PURE__ */ import_jsx_runtime.jsxs("p", {
-									className: `mt-0.5 text-base font-bold tabular-nums ${avgHealthScore >= 80 ? "text-[var(--md-primary)]" : avgHealthScore >= 50 ? "text-[#B45309] dark:text-[#FBBF24]" : "text-[#BE123C] dark:text-[#FB7185]"}`,
+									className: `mt-0.5 text-base font-bold tabular-nums ${avgHealthScore >= 80 ? "text-[var(--md-primary)]" : avgHealthScore >= 50 ? "text-[#92400E] dark:text-[#FBBF24]" : "text-[#9F1239] dark:text-[#FB7185]"}`,
 									children: [avgHealthScore, " / 100"]
 								})]
 							}),
@@ -287,7 +287,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 									className: "text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]",
 									children: "Crash-Loop Locked"
 								}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
-									className: `mt-0.5 text-base font-bold tabular-nums ${crashLoopLockedCount > 0 ? "text-[#BE123C] dark:text-[#FB7185]" : "text-[var(--md-primary)]"}`,
+									className: `mt-0.5 text-base font-bold tabular-nums ${crashLoopLockedCount > 0 ? "text-[#9F1239] dark:text-[#FB7185]" : "text-[var(--md-primary)]"}`,
 									children: crashLoopLockedCount
 								})]
 							}),
@@ -315,7 +315,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 											totalActiveJobs,
 											" aktif",
 											totalBackloggedAccounts > 0 ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "ml-1 text-[#B45309] dark:text-[#FBBF24]",
+												className: "ml-1 text-[#92400E] dark:text-[#FBBF24]",
 												children: [
 													"(",
 													totalBackloggedAccounts,
@@ -370,7 +370,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 						]
 					}),
 					(errorMsg || noticeMsg) && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+						className: `flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${errorMsg ? "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 						children: [errorMsg ? /* @__PURE__ */ import_jsx_runtime.jsx(CircleX, { className: "h-4 w-4 shrink-0" }) : /* @__PURE__ */ import_jsx_runtime.jsx(CircleCheck, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: errorMsg || noticeMsg })]
 					})
 				]
@@ -441,15 +441,15 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 												children: "ACTIVE CONSOLE"
 											}),
 											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: `inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-semibold ${healthScore >= 80 ? "border-[#10B981]/45 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]" : healthScore >= 50 ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]"}`,
+												className: `inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-semibold ${healthScore >= 80 ? "border-[#10B981]/45 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]" : healthScore >= 50 ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]" : "border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FB7185]"}`,
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Activity, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [healthScore, "/100"] })]
 											}),
 											intelAcc?.diagnosisStatus && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: `rounded border px-1.5 py-0.5 text-[11px] font-semibold ${intelAcc.diagnosisStatus === "HEALTHY" ? "border-[#10B981]/45 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]" : intelAcc.diagnosisStatus === "RECOVERING" || intelAcc.diagnosisStatus === "HIGH_LOAD" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : intelAcc.diagnosisStatus === "DEGRADED" ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]" : "border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]"}`,
+												className: `rounded border px-1.5 py-0.5 text-[11px] font-semibold ${intelAcc.diagnosisStatus === "HEALTHY" ? "border-[#10B981]/45 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]" : intelAcc.diagnosisStatus === "RECOVERING" || intelAcc.diagnosisStatus === "HIGH_LOAD" ? "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]" : intelAcc.diagnosisStatus === "DEGRADED" ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]" : "border-[#F43F5E]/50 bg-[#F43F5E]/15 text-[#9F1239] dark:text-[#FB7185]"}`,
 												children: intelAcc.diagnosisStatus
 											}),
 											intelAcc?.crashLoopLocked && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-1.5 py-0.5 text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185]",
+												className: "rounded border border-[#F43F5E]/50 bg-[#F43F5E]/15 px-1.5 py-0.5 text-[11px] font-semibold text-[#9F1239] dark:text-[#FB7185]",
 												children: "CRASH-LOOP LOCKED"
 											})
 										]
@@ -485,7 +485,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 											disabled: isBusy,
 											onClick: () => void handleToggleAccessMode(bot),
 											title: "Klik untuk ganti SELF / PUBLIC",
-											className: `rounded border px-2 py-0.5 text-[11px] font-semibold ${(bot.config.accessMode ?? "SELF") === "SELF" ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
+											className: `rounded border px-2 py-0.5 text-[11px] font-semibold ${(bot.config.accessMode ?? "SELF") === "SELF" ? "border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#92400E] dark:text-[#FBBF24]" : "border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]"}`,
 											children: ["Mode: ", bot.config.accessMode ?? "SELF"]
 										}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 											type: "button",
@@ -601,7 +601,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 											" · lst ",
 											intelAcc.queueStats.attachedListeners,
 											intelAcc.queueStats.backlogged ? /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "ml-1.5 rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#B45309] dark:text-[#FBBF24]",
+												className: "ml-1.5 rounded border border-[#F59E0B]/45 px-1 text-[11px] text-[#92400E] dark:text-[#FBBF24]",
 												children: "BACKLOG"
 											}) : null
 										]
@@ -650,7 +650,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 									(bot.info.reconnectAttempts ?? intelAcc?.reconnectAttempts ?? 0) > 0 ? ` · Attempt #${bot.info.reconnectAttempts ?? intelAcc?.reconnectAttempts}` : "",
 									bot.info.lastRecoveryCause ? ` · Cause: ${bot.info.lastRecoveryCause}` : ""
 								] }), bot.info.nextRetryAtMs ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "text-[#B45309] dark:text-[#FBBF24] tabular-nums",
+									className: "text-[#92400E] dark:text-[#FBBF24] tabular-nums",
 									children: ["Next Retry: ", formatIndonesianTimeOnly(bot.info.nextRetryAtMs)]
 								}) : bot.info.lastRecoveredAtMs ? /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 									className: "text-[var(--md-primary)] tabular-nums",
@@ -702,7 +702,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 								})]
 							}),
 							bot.info.lastError && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-3 py-1.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]",
+								className: "rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-3 py-1.5 font-mono text-[11px] text-[#9F1239] dark:text-[#FB7185]",
 								children: bot.info.lastError
 							}),
 							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
@@ -736,7 +736,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 										type: "button",
 										disabled: isBusy || !isRunning,
 										onClick: () => void handleBotLifecycle(bot, "stop"),
-										className: "inline-flex items-center gap-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185] disabled:opacity-40",
+										className: "inline-flex items-center gap-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185] disabled:opacity-40",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Square, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Stop" })]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
@@ -750,21 +750,21 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 										type: "button",
 										disabled: isBusy || !bot.enabled,
 										onClick: () => void handleBotLifecycle(bot, "override_reconnect"),
-										className: "inline-flex items-center gap-1 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/15 px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] disabled:opacity-40",
+										className: "inline-flex items-center gap-1 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/15 px-2.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:text-[#FB7185] disabled:opacity-40",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Reset Isolasi & Reconnect" })]
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 										type: "button",
 										disabled: isBusy,
 										onClick: () => setConfirmResetSessionBot(bot),
-										className: "rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 text-xs text-[#B45309] dark:text-[#FBBF24]",
+										className: "rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 text-xs text-[#92400E] dark:text-[#FBBF24]",
 										children: "Logout / Reset Sesi"
 									}),
 									!bot.isDefault && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
 										disabled: isBusy,
 										onClick: () => setConfirmRemoveBot(bot),
-										className: "ml-auto inline-flex items-center gap-1 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185]",
+										className: "ml-auto inline-flex items-center gap-1 rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#9F1239] dark:text-[#FB7185]",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Hapus Bot" })]
 									})
 								]
@@ -834,7 +834,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "flex flex-wrap items-center justify-between gap-3 pt-2",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("label", {
-							className: "flex items-center gap-2 text-xs text-[#B45309] dark:text-[#FBBF24]",
+							className: "flex items-center gap-2 text-xs text-[#92400E] dark:text-[#FBBF24]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 								type: "checkbox",
 								checked: applyGlobalToExisting,
@@ -856,7 +856,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 					className: "w-full max-w-md rounded-xl border border-[#F59E0B]/50 bg-[var(--md-surface-container)] p-5 space-y-4",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2 text-[#B45309] dark:text-[#FBBF24]",
+							className: "flex items-center gap-2 text-[#92400E] dark:text-[#FBBF24]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(ShieldAlert, { className: "h-5 w-5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
 								className: "font-display text-base font-bold text-[var(--md-on-surface)]",
 								children: [
@@ -897,7 +897,7 @@ var MultiBotView = ({ language, isMock, userRole = "ADMIN", activeBotId, botsSna
 					className: "w-full max-w-md rounded-xl border border-[#F43F5E]/50 bg-[var(--md-surface-container)] p-5 space-y-4",
 					children: [
 						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2 text-[#BE123C] dark:text-[#FB7185]",
+							className: "flex items-center gap-2 text-[#9F1239] dark:text-[#FB7185]",
 							children: [/* @__PURE__ */ import_jsx_runtime.jsx(Trash2, { className: "h-5 w-5" }), /* @__PURE__ */ import_jsx_runtime.jsxs("h4", {
 								className: "font-display text-base font-bold text-[var(--md-on-surface)]",
 								children: [

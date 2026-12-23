@@ -718,7 +718,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                     className={
                       dryResult.matchedTrigger && dryResult.matchedConditions
                         ? 'text-[var(--md-primary)]'
-                        : 'text-[#B45309] dark:text-[#FBBF24]'
+                        : 'text-[#92400E] dark:text-[#FBBF24]'
                     }
                   >
                     {dryResult.matchedTrigger && dryResult.matchedConditions
@@ -735,7 +735,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                   </p>
                 )}
                 {dryResult.blockedReasons.length > 0 && (
-                  <p className="text-[#BE123C] dark:text-[#FB7185]">
+                  <p className="text-[#9F1239] dark:text-[#FB7185]">
                     Diblokir oleh: {dryResult.blockedReasons.join(' | ')}
                   </p>
                 )}
@@ -836,7 +836,7 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                             },
                           })
                         }
-                        className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#9F1239] dark:text-[#FB7185] hover:bg-[#FB7185]/10 cursor-pointer"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden="true" />
                         Hapus
@@ -879,8 +879,8 @@ export const VisualWorkflowBuilderPanel: React.FC<{
                       ex.status === 'SUCCESS'
                         ? 'text-[var(--md-primary)]'
                         : ex.status === 'BLOCKED' || ex.status === 'PARTIAL'
-                          ? 'text-[#B45309] dark:text-[#FBBF24]'
-                          : 'text-[#BE123C] dark:text-[#FB7185]'
+                          ? 'text-[#92400E] dark:text-[#FBBF24]'
+                          : 'text-[#9F1239] dark:text-[#FB7185]'
                     }`}
                   >
                     {ex.status}
@@ -970,7 +970,7 @@ export const AuditRecoveryPanel: React.FC<{
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 className="text-sm font-bold text-[var(--md-on-surface)] flex items-center gap-1.5">
-                <RotateCcw className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+                <RotateCcw className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
                 Pratinjau Rollback ({rollbackPreview.reason})
               </h4>
               <p className="text-[11px] text-[var(--md-on-surface-variant)]">{rollbackPreview.honestWhatsAppNotice}</p>
@@ -996,7 +996,7 @@ export const AuditRecoveryPanel: React.FC<{
                   className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 font-mono text-[11px]"
                 >
                   <p className="font-semibold text-[var(--md-on-surface)]">{d.path}</p>
-                  <p className="text-[#BE123C] dark:text-[#FB7185] truncate">- Sekarang: {JSON.stringify(d.currentValue)}</p>
+                  <p className="text-[#9F1239] dark:text-[#FB7185] truncate">- Sekarang: {JSON.stringify(d.currentValue)}</p>
                   <p className="text-[var(--md-primary)] truncate">+ Akan menjadi: {JSON.stringify(d.targetValue)}</p>
                 </div>
               ))
@@ -1092,8 +1092,8 @@ export const AuditRecoveryPanel: React.FC<{
                             entry.status === 'SUCCESS'
                               ? 'border-[var(--md-primary)]/45 text-[var(--md-primary)]'
                               : entry.status === 'BLOCKED' || entry.status === 'PARTIAL'
-                                ? 'border-[#FBBF24]/45 text-[#B45309] dark:text-[#FBBF24]'
-                                : 'border-[#FB7185]/45 text-[#BE123C] dark:text-[#FB7185]'
+                                ? 'border-[#FBBF24]/45 text-[#92400E] dark:text-[#FBBF24]'
+                                : 'border-[#FB7185]/45 text-[#9F1239] dark:text-[#FB7185]'
                           }`}
                         >
                           {entry.status}
@@ -1111,13 +1111,13 @@ export const AuditRecoveryPanel: React.FC<{
                       </div>
                     </div>
                     {entry.errorCode && (
-                      <p className="text-[11px] font-mono text-[#BE123C] dark:text-[#FB7185]">Error: {entry.errorCode}</p>
+                      <p className="text-[11px] font-mono text-[#9F1239] dark:text-[#FB7185]">Error: {entry.errorCode}</p>
                     )}
                     {expanded && (
                       <div className="grid gap-2 sm:grid-cols-2 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2 font-mono text-[11px]">
                         <div>
                           <p className="text-[var(--md-on-surface-variant)] mb-1">Sebelum:</p>
-                          <pre className="max-h-28 overflow-auto whitespace-pre-wrap text-[#BE123C] dark:text-[#FB7185]">
+                          <pre className="max-h-28 overflow-auto whitespace-pre-wrap text-[#9F1239] dark:text-[#FB7185]">
                             {JSON.stringify(entry.beforePreview ?? {}, null, 2)}
                           </pre>
                         </div>
@@ -1171,7 +1171,7 @@ export const AuditRecoveryPanel: React.FC<{
                     type="button"
                     disabled={busy || loadingPreview}
                     onClick={() => void handleOpenPreview(v.id)}
-                    className="shrink-0 rounded border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-1 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer"
+                    className="shrink-0 rounded border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-1 text-[11px] font-semibold text-[#92400E] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20 cursor-pointer"
                   >
                     Pratinjau Rollback
                   </button>
@@ -1240,10 +1240,10 @@ export const MultiAccountManagerPanel: React.FC<{
   }, [overview, selectedBotId]);
 
   const statusBadgeStyle = (state: MultiAccountAutomationItem['normalizedState']) => {
-    if (state === 'CONNECTED') return 'border-[#10B981]/50 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]';
-    if (state === 'ERROR') return 'border-[#FB7185]/50 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]';
+    if (state === 'CONNECTED') return 'border-[#10B981]/50 bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399]';
+    if (state === 'ERROR') return 'border-[#FB7185]/50 bg-[#FB7185]/10 text-[#9F1239] dark:text-[#FB7185]';
     if (state === 'PAIRING' || state === 'CONNECTING' || state === 'RECOVERING') {
-      return 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]';
+      return 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]';
     }
     return 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]';
   };
@@ -1279,7 +1279,7 @@ export const MultiAccountManagerPanel: React.FC<{
       </div>
 
       {error && (
-        <div className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#BE123C] dark:text-[#FB7185]">
+        <div className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#9F1239] dark:text-[#FB7185]">
           {error}
         </div>
       )}
@@ -1338,7 +1338,7 @@ export const MultiAccountManagerPanel: React.FC<{
                 </div>
                 <div className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-2">
                   <p className="text-[var(--md-on-surface-variant)]">Warn / Mod</p>
-                  <p className="font-bold text-[#B45309] dark:text-[#FBBF24]">
+                  <p className="font-bold text-[#92400E] dark:text-[#FBBF24]">
                     {acc.warningsCount} / {acc.moderationTriggersCount}
                   </p>
                 </div>
@@ -1351,7 +1351,7 @@ export const MultiAccountManagerPanel: React.FC<{
               <p className="text-[11px] text-[var(--md-on-surface-variant)]">{acc.isolationScopeNote}</p>
 
               {acc.lastError && (
-                <p className="rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2.5 py-1.5 text-[11px] text-[#BE123C] dark:text-[#FB7185]">
+                <p className="rounded border border-[#FB7185]/40 bg-[#FB7185]/10 px-2.5 py-1.5 text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                   Kendala terakhir: {acc.lastError}
                 </p>
               )}
@@ -1419,7 +1419,7 @@ export const MultiAccountManagerPanel: React.FC<{
                   }}
                   className={`rounded border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
                     acc.enabled
-                      ? 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
+                      ? 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#92400E] dark:text-[#FBBF24]'
                       : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                   }`}
                 >
@@ -1602,7 +1602,7 @@ export const ReliabilityCapabilityPanel: React.FC<{
       </div>
 
       {error && (
-        <div className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#BE123C] dark:text-[#FB7185]">
+        <div className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3.5 py-2.5 text-[#9F1239] dark:text-[#FB7185]">
           {error}
         </div>
       )}
@@ -1690,7 +1690,7 @@ export const ReliabilityCapabilityPanel: React.FC<{
           {/* Diagnostics & Honest Disclaimers */}
           {report.diagnostics.length > 0 && (
             <div className="rounded-xl border border-[#FBBF24]/45 bg-[var(--md-surface-container)] p-4 space-y-2">
-              <h4 className="font-bold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5">
+              <h4 className="font-bold text-[#92400E] dark:text-[#FBBF24] flex items-center gap-1.5">
                 <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                 Diagnostik &amp; Rekomendasi Nyata ({report.diagnostics.length})
               </h4>
@@ -1704,9 +1704,9 @@ export const ReliabilityCapabilityPanel: React.FC<{
                       <span
                         className={`font-mono text-[11px] mr-1.5 ${
                           d.severity === 'ERROR'
-                            ? 'text-[#BE123C] dark:text-[#FB7185]'
+                            ? 'text-[#9F1239] dark:text-[#FB7185]'
                             : d.severity === 'WARN'
-                              ? 'text-[#B45309] dark:text-[#FBBF24]'
+                              ? 'text-[#92400E] dark:text-[#FBBF24]'
                               : 'text-[var(--md-primary)]'
                         }`}
                       >
@@ -1780,7 +1780,7 @@ export const ReliabilityCapabilityPanel: React.FC<{
                         cap.level === 'PERMISSION_GRANTED'
                           ? 'border-[var(--md-primary)]/50 text-[var(--md-primary)]'
                           : cap.level === 'CONFIGURED'
-                            ? 'border-[#FBBF24]/50 text-[#B45309] dark:text-[#FBBF24]'
+                            ? 'border-[#FBBF24]/50 text-[#92400E] dark:text-[#FBBF24]'
                             : 'border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]'
                       }`}
                     >

@@ -73,7 +73,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                 <>
                   {' '}
                   · Exact Alarm:{' '}
-                  <strong className={alarmCaps.canScheduleExactAlarms ? 'text-[var(--md-primary)]' : 'text-[#B45309] dark:text-[#FBBF24]'}>
+                  <strong className={alarmCaps.canScheduleExactAlarms ? 'text-[var(--md-primary)]' : 'text-[#92400E] dark:text-[#FBBF24]'}>
                     {alarmCaps.canScheduleExactAlarms ? 'ALLOWED' : 'INEXACT FALLBACK'}
                   </strong>
                 </>
@@ -95,7 +95,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
             <button
               type="button"
               onClick={onOpenExactAlarmSettings}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-3 py-1.5 font-semibold text-[#B45309] dark:text-[#FBBF24]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-3 py-1.5 font-semibold text-[#92400E] dark:text-[#FBBF24]"
             >
               <Settings className="h-3.5 w-3.5" />
               <span>{isId ? 'Izinkan Exact Alarm' : 'Grant Exact Alarm'}</span>
@@ -215,7 +215,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
         <div className="space-y-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[var(--md-on-surface)]">
-              <Clock className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />
+              <Clock className="h-4 w-4 text-[#92400E] dark:text-[#FBBF24]" />
               <span>{isId ? `Daftar Tugas (${filtered.length})` : `Assignments (${filtered.length})`}</span>
             </h3>
             <div className="flex gap-1 text-[11px]">
@@ -265,7 +265,7 @@ export const StudentAssignmentsAlarmsPanel: React.FC<Props> = ({
                             {a.priority}
                           </span>
                           {isOverdue && (
-                            <span className="rounded bg-[#FB7185]/20 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#BE123C] dark:text-[#FB7185]">
+                            <span className="rounded bg-[#FB7185]/20 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#9F1239] dark:text-[#FB7185]">
                               OVERDUE
                             </span>
                           )}

@@ -184,9 +184,9 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
               {hasAppUpdate && latestAppVersion && (
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-3 text-xs">
                   <div className="flex items-center gap-2.5 text-[var(--md-on-surface)]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#92400E] dark:text-[#FBBF24]" aria-hidden="true" />
                     <span>
-                      Versi terbaru <strong className="text-[#B45309] dark:text-[#FBBF24]">{latestAppVersion}</strong>{' '}
+                      Versi terbaru <strong className="text-[#92400E] dark:text-[#FBBF24]">{latestAppVersion}</strong>{' '}
                       telah tersedia. Segera perbarui aplikasi untuk fitur &amp; stabilitas optimal.
                     </span>
                   </div>

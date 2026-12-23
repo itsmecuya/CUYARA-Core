@@ -397,7 +397,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
           className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs ${
             feedback.tone === 'ok'
               ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-              : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
+              : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FDA4AF]'
           }`}
         >
           {feedback.tone === 'ok' ? (
@@ -430,7 +430,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
               item.lastCheckStatus === 'REACHABLE'
                 ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                 : item.lastCheckStatus === 'UNREACHABLE'
-                  ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
+                  ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FDA4AF]'
                   : item.hasLocalFallback
                     ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                     : 'border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]';
@@ -463,7 +463,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                               ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                               : item.source === 'LOCAL_FALLBACK'
                                 ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
-                                : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
+                                : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#9F1239] dark:text-[#FDA4AF]'
                           }`}
                         >
                           {item.source === 'CUSTOM' || item.source === 'ENV'
@@ -500,7 +500,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                     className="w-full rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                   {item.lastCheckError && (
-                    <p className="flex items-center gap-1 text-[11px] text-[#BE123C] dark:text-[#FDA4AF]">
+                    <p className="flex items-center gap-1 text-[11px] text-[#9F1239] dark:text-[#FDA4AF]">
                       <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
                       {item.lastCheckError}
                     </p>

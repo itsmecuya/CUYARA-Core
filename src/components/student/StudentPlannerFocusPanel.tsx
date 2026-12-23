@@ -245,7 +245,7 @@ export const StudentPlannerFocusPanel: React.FC<Props> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => void onControlFocus('PAUSE')}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-4 py-2 text-xs font-bold text-[#B45309] dark:text-[#FBBF24]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/15 px-4 py-2 text-xs font-bold text-[#92400E] dark:text-[#FBBF24]"
                 >
                   <Pause className="h-3.5 w-3.5" />
                   <span>{isId ? 'Jeda' : 'Pause'}</span>
@@ -385,7 +385,7 @@ export const StudentPlannerFocusPanel: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {snapshot.scheduleConflicts.length > 0 && (
-        <div className="rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]">
+        <div className="rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-3 text-xs text-[#92400E] dark:text-[#FBBF24]">
           <div className="flex items-center gap-2 font-semibold">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>{snapshot.scheduleConflicts[0].reason}</span>
