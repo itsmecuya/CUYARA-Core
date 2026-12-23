@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
-import { buildSync } from 'esbuild';
+import { build } from 'esbuild';
 
 const rootDir = path.resolve(import.meta.dirname, '..');
 const assetsDir = path.join(rootDir, 'android', 'app', 'src', 'main', 'assets');
@@ -247,7 +247,24 @@ function readSingleAndroidVersionSource() {
   return { appPackageId, appVersionName, appVersionCode };
 }
 
-function buildStandaloneBotRuntime() {
+export const HOOKIFIED_CONTROL_CHAR_REGEX_LITERAL = '/[\\p{Cc}\\p{Zl}\\p{Zp}]/gu';
+export const HOOKIFIED_NON_ICU_CONTROL_CHAR_REGEX_LITERAL =
+  '/[\\x00-\\x1F\\x7F-\\x9F\\u2028\\u2029]/g';
+
+export function rewriteHookifiedControlCharRegex(source) {
+  if (!source.includes(HOOKIFIED_CONTROL_CHAR_REGEX_LITERAL)) {
+    return { changed: false, contents: source };
+  }
+  return {
+    changed: true,
+    contents: source.replaceAll(
+      HOOKIFIED_CONTROL_CHAR_REGEX_LITERAL,
+      HOOKIFIED_NON_ICU_CONTROL_CHAR_REGEX_LITERAL
+    ),
+  };
+}
+
+async function buildStandaloneBotRuntime() {
   const existingReadmePath = path.join(botRuntimeDir, 'README.md');
   const existingReadme = fs.existsSync(existingReadmePath)
     ? fs.readFileSync(existingReadmePath, 'utf8')
@@ -260,7 +277,24 @@ function buildStandaloneBotRuntime() {
   }
 
   const bundleOutPath = path.join(botRuntimeDir, 'server-bundle.cjs');
-  buildSync({
+  const nonIcuRegexCompatPlugin = {
+    name: 'cuyara-non-icu-regex-compat',
+    setup(buildApi) {
+      buildApi.onLoad({ filter: /[\\/]hookified[\\/]dist[\\/].+\.(?:js|cjs|mjs)$/ }, (args) => {
+        const source = fs.readFileSync(args.path, 'utf8');
+        const rewritten = rewriteHookifiedControlCharRegex(source);
+        if (!rewritten.changed) {
+          return null;
+        }
+        return {
+          contents: rewritten.contents,
+          loader: 'js',
+        };
+      });
+    },
+  };
+
+  await build({
     entryPoints: [path.join(rootDir, 'server.ts')],
     outfile: bundleOutPath,
     bundle: true,
@@ -270,6 +304,7 @@ function buildStandaloneBotRuntime() {
     banner: { js: '(function() {' },
     footer: { js: '})();' },
     sourcemap: false,
+    plugins: [nonIcuRegexCompatPlugin],
     // Intentionally keep minify: false for Android Javet 6.0.4 diagnostics and deterministic
     // line-number stack traces (e.g. embeddedRuntime.test.ts codegen check at line 20).
     // Benchmark vs full minify: 15.61 MiB (352,778 lines) vs 9.42 MiB (1,207 lines);
@@ -353,11 +388,11 @@ function buildStandaloneBotRuntime() {
   );
 }
 
-function main() {
+async function main() {
   fs.mkdirSync(assetsDir, { recursive: true });
 
   // 1. Bundle standalone Node.js runtime + aset pendukung ke assets/bot-runtime/
-  buildStandaloneBotRuntime();
+  await buildStandaloneBotRuntime();
 
   // 2. Bangun arsip project.zip lengkap untuk referensi source
   const singleFiles = [
@@ -447,5 +482,8 @@ const isMainEntry =
   Boolean(process.argv[1]) &&
   path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMainEntry) {
-  main();
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
 }
