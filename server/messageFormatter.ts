@@ -2,7 +2,7 @@ import { formatIndonesianDateTimeWithZone } from './timeFormat.ts';
 import type { DeviceLocationStatus } from './types.ts';
 
 export const CUYARA_ASSISTANT_FOOTER = '✨ CUYARA CORE — @ITSME.CUYA';
-export const CUYARA_BUILD_VERSION = '1.1.0';
+export const CUYARA_BUILD_VERSION = '1.2.0';
 export const PERMANENT_DEVELOPER_WHATSAPP = '628172300004';
 
 export type NotificationTone = 'SUCCESS' | 'WARNING' | 'ERROR' | 'INFORMATION';

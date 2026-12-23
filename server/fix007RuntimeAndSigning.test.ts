@@ -428,8 +428,8 @@ test('FIX-007 Part B & C: Android Gradle, Manifest, and CI workflow preserve SDK
   assert.match(appGradle, /targetSdk\s*=\s*36/);
   assert.match(appGradle, /minSdk\s*=\s*26/);
   assert.match(appGradle, /abiFilters\s*\+=\s*listOf\("arm64-v8a"\)/);
-  assert.match(appGradle, /versionCode\s*=\s*2/);
-  assert.match(appGradle, /versionName\s*=\s*"1\.1\.0"/);
+  assert.match(appGradle, /versionCode\s*=\s*3/);
+  assert.match(appGradle, /versionName\s*=\s*"1\.2\.0"/);
   assert.match(appGradle, /applicationIdSuffix\s*=\s*"\.debug"/);
   assert.match(appGradle, /versionNameSuffix\s*=\s*"-debug"/);
   assert.match(appGradle, /CUYARA_CORE_DEBUG_STORE_FILE/);
@@ -534,7 +534,7 @@ test('FIX-009 Task G: Release signing fails fast when missing, keeps Debug indep
   assert.deepEqual(checkForbiddenFiles(rootDir), []);
 });
 
-test('CUYARA Core v1.1.0 (Build 2): Gradle metadata, package.json, welcome config, Developer Hub manifest, CI APK naming, and CHANGELOG.md match Core release candidate contract', () => {
+test('CUYARA Core v1.2.0 (Build 3): Gradle metadata, package.json, welcome config, Developer Hub manifest, CI APK naming, and CHANGELOG.md match Core release candidate contract', () => {
   const rootDir = process.cwd();
   const appGradle = fs.readFileSync(path.join(rootDir, 'android', 'app', 'build.gradle.kts'), 'utf8');
   const releaseYml = fs.readFileSync(
@@ -560,24 +560,26 @@ test('CUYARA Core v1.1.0 (Build 2): Gradle metadata, package.json, welcome confi
   );
 
   assert.match(appGradle, /applicationId\s*=\s*"com\.cuyara\.core"/);
-  assert.match(appGradle, /versionCode\s*=\s*2/);
-  assert.match(appGradle, /versionName\s*=\s*"1\.1\.0"/);
+  assert.match(appGradle, /versionCode\s*=\s*3/);
+  assert.match(appGradle, /versionName\s*=\s*"1\.2\.0"/);
   assert.match(appGradle, /abiFilters\s*\+=\s*listOf\("arm64-v8a"\)/);
-  assert.equal(pkgJson.version, '1.1.0');
-  assert.equal(welcomeJson.version, '1.1.0');
-  assert.equal(welcomeJson.latestAppVersion, '1.1.0');
-  assert.equal(welcomeJson.latestAppVersionCode, 2);
-  assert.equal(distWelcomeJson.version, '1.1.0');
-  assert.equal(distWelcomeJson.latestAppVersion, '1.1.0');
-  assert.equal(distWelcomeJson.latestAppVersionCode, 2);
+  assert.equal(pkgJson.version, '1.2.0');
+  assert.equal(welcomeJson.version, '1.2.0');
+  assert.equal(welcomeJson.latestAppVersion, '1.2.0');
+  assert.equal(welcomeJson.latestAppVersionCode, 3);
+  assert.equal(distWelcomeJson.version, '1.2.0');
+  assert.equal(distWelcomeJson.latestAppVersion, '1.2.0');
+  assert.equal(distWelcomeJson.latestAppVersionCode, 3);
   assert.equal(productJson.packageName, 'com.cuyara.core');
-  assert.equal(productJson.version, '1.1.0');
-  assert.equal(productJson.versionCode, 2);
+  assert.equal(productJson.version, '1.2.0');
+  assert.equal(productJson.versionCode, 3);
   assert.match(releaseYml, /CUYARA\.Core\.v\$\{RELEASE_VERSION_NAME\}\.\$\{RELEASE_VERSION_CODE\}\.apk/);
   assert.match(releaseYml, /\$\{RELEASE_APK\}\.sha256/);
 
   assert.equal(fs.existsSync(changelogPath), true, 'CHANGELOG.md must exist');
   const changelog = fs.readFileSync(changelogPath, 'utf8');
+  assert.match(changelog, /^## \[1\.2\.0\] - 2026-12-23/m);
+  assert.match(changelog, /versionCode:\s*3/i);
   assert.match(changelog, /^## \[v1\.1\.0\]/m);
   assert.match(changelog, /versionCode:\s*2/i);
   assert.match(changelog, /^## \[v1\.0\.0\]/m);

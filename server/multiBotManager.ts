@@ -1578,7 +1578,7 @@ export class MultiBotManager {
     return exportEncryptedFullMigration({
       passphrase: params.passphrase,
       ownerConfirmed: params.ownerConfirmed,
-      appVersion: '1.1.0',
+      appVersion: '1.2.0',
       baileysVersion: '7.0.2',
       activeBotId: this.activeBotId,
       globalConfig: this.cloneConfig(this.globalConfig),

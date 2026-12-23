@@ -1,6 +1,56 @@
-# Changelog — CUYARA Core (Rilis Resmi)
+# Changelog — CUYARA Core
 
-Catatan pembaruan resmi **CUYARA Core** (`com.cuyara.core`) untuk pengguna.
+All notable releases of **CUYARA Core** (`com.cuyara.core`) are documented here. Dates and test counts reflect verified workspace records only.
+
+---
+
+## [1.2.0] - 2026-12-23
+
+- **Package:** `com.cuyara.core`
+- **Version:** `1.2.0` (`versionCode: 3`)
+- **Architecture:** Android `arm64-v8a` (API 26–36)
+- **Expected Release APK:** `CUYARA.Core.v1.2.0.3.apk` *(not built in this workspace; prepared for GitHub sync and release pipeline build)*
+
+### Added
+- **AMOLED Black + Purple Liquid Glass + Material You Design System:** Dual-mode design system combining a soft accessible **Light Mode** default for new installs with an **AMOLED Black + Purple Liquid Glass** Dark Mode and **5 dynamic Material You seed palettes** (`Iris Glass`, `Nordic Sky`, `Mineral Moss`, `Warm Pearl`, `Studio Silver`).
+- **Theme Preference Persistence & Legacy Compatibility:** Centralized `applyThemePreferencesToDocument()` helper in `src/core/corePreferences.ts` syncing `html.dark`/`html.light`, `color-scheme`, `data-m3-seed`, `--lg-blur-scale`, `--md-ambient-scale`, and `<meta name="theme-color">` immediately with no reload. Preserves existing users' saved Dark Mode preferences while safely recovering from invalid or corrupted storage entries.
+- **Material You Palette Picker & Mobile Quick Actions Sheet:** Added live tonal palette selection (`MaterialYouPalettePicker`) in the desktop header and a compact mobile navigation/header layout with a floating bottom bar (`Home`, `Bots`, `Pair`, `Log`, `Menu`) and `MobileQuickActionsSheet`.
+- **Theme & UI Regression Suite (`src/core/themeAndUiRegression.test.ts`):** Added 8 automated tests verifying default Light Mode, all 5 Material You CSS seed blocks, theme switching/persistence, legacy Dark preference preservation, invalid preference recovery, DOM/meta synchronization, mathematical WCAG AA (`>= 4.5:1`) contrast across all seeds and tinted overlays, absence of un-themed dark-only semantic text hex classes in `src/`, and accessibility invariants.
+- **Visual Documentation Showcase:** Added real live screenshots of `v1.2.0 (Build 3)` captured via headless Chromium (`playwright-cli`) under `docs/assets/screenshots/after/`, archived `v1.1.0 (Build 2)` baselines under `docs/assets/screenshots/before/`, and generated side-by-side comparisons under `docs/assets/screenshots/comparisons/`.
+
+### Changed
+- **Before → After (Default Visual Identity & Surface Architecture):**
+  - *Before (`v1.1.0`):* Single dark-only `Obsidian Emerald Core` theme with crammed mobile header controls (`Da...` title truncation and 6 icon buttons).
+  - *After (`v1.2.0`):* Accessible **Light Mode** default for new installs, **AMOLED Black + Purple Liquid Glass** Dark Mode, 5 Material You seed palettes, cleaner mobile header with status badge + Quick Actions trigger, and bottom navigation bar.
+- **Before → After (Semantic Color Contrast — UI-01):**
+  - *Before (`v1.1.0`):* Shared dark-tuned semantic foreground hexes (`#34D399` 1.66:1, `#FBBF24` 1.44:1, `#FB7185` 2.32:1 against Light `#EFEDF8`) and borderline `--md-on-surface-muted` values failed WCAG AA on light containers.
+  - *After (`v1.2.0`):* Theme-separated semantic tokens in `src/core/designTokens.ts` and `src/index.css` (`light`: success `#065F46`, warning `#92400E`, error `#9F1239`, info `#6D28D9`; `dark`: success `#34D399`, warning `#FBBF24`, error `#FDA4AF`, info `#D8B4FE`), updated `--md-on-surface-muted` across all 5 seeds, and migrated 466 semantic text utilities across 50 source files plus `authSessionViewModel.ts` and `logsViewModel.ts`.
+- **Canonical Version Metadata:** Bumped version from `1.1.0` (`versionCode: 2`) to `1.2.0` (`versionCode: 3`) across `android/app/build.gradle.kts`, `package.json`, `src/core/releaseNotifier.ts`, `AppUpdateManager.kt` fallback, `cuyara-welcome.json` (root, `docs/distribution/`, and Android bot-runtime asset), `docs/distribution/developer-hub/product.json`, `server/pluginTrust.ts`, `server/messageFormatter.ts`, and `server/multiBotManager.ts`.
+- **Developer Hub Manifest (`docs/distribution/developer-hub/product.json`):** Updated `version`, `versionCode`, `accentColor` (`#8B5CF6`), badges, and `brand.theme` to match `v1.2.0`.
+- **Documentation (`README.md`):** Rewritten into structured technical English covering release `1.2.0 (3)`, theme system, architecture, configuration, development, testing, build instructions, and verified relative screenshot links.
+
+### Improved
+- **Keyboard & Focus Accessibility:** Added `triggerRef` focus restoration, `event.stopPropagation()` on Escape, and `pointerdown` outside-dismiss handling to `MaterialYouPalettePicker` and `GlassDropdown`; added `aria-pressed` state attributes and `focus-visible` ring styling across `MobileQuickActionsSheet` controls.
+- **Dashboard Metadata Formatting:** Updated `src/components/BotDashboardView.tsx` to render `{activeBotLabel} ({botOperationalLabel})` consistently with the rest of the dashboard, removing a redundant middot separator in the header metadata row.
+
+### Fixed
+- **Un-Themed Semantic Hover States:** Replaced 8 remaining light-mode-unsafe `hover:text-[#FB7185]/80` classes in `ControlRoutingView.tsx`, `PersonalReminderTodoView.tsx`, `PersonalVaultView.tsx`, and `PrivateChatForwarderPanel.tsx` with `hover:text-[#881337] dark:hover:text-[#FB7185]/80`.
+- **Environment Documentation (`Audit 1`):** Restored `PORT=` entry in `.env.example` to stay aligned with `package.json` and `server.ts`.
+- **Dashboard Validation Test Mismatch:** Aligned `BotDashboardView.tsx` operational status formatting with `server/taskHIValidation.test.ts` without weakening any test assertion.
+
+### Security
+- **Preserved Hardening:** Maintained all `v1.1.0` security controls unchanged — Android Keystore ECDSA P-256 identity, `AES-256-GCM` + `scrypt` encrypted migration archives, RBAC scopes, fail-closed WebSocket/Origin/SSRF checks, and secret-free asset packaging verification (`FORBIDDEN_ASSET_PATTERNS`).
+- **Bundle Discipline:** Kept documentation screenshots under `docs/assets/screenshots/` excluded from `project.zip` and `bot-runtime/docs/` (the bundler only includes `*.md` from `docs/`).
+- **Safe Screenshots:** Verified all captured screenshots contain zero active QR codes, phone numbers, session credentials, tokens, or API keys.
+
+### Technical
+- **Android Asset Bundler (`npm run bundle:android-assets`):** Regenerates `server-bundle.cjs`, `build-stamp.json` (schema version `2`, `appVersionName: "1.2.0"`, `appVersionCode: 3`), `android/app/src/main/assets/web/`, and `android/app/src/main/assets/project.zip` directly from `android/app/build.gradle.kts` without manual edits to `build-stamp.json`.
+- **No Backend/Native Contract Changes:** Preserved `com.cuyara.core`, Baileys `7.0.2`, Javet `6.0.4`, Remote Control relay protocol, signing configuration, and GitHub Actions workflows untouched.
+
+### Testing
+- **Frontend Suite (`src/**/*.test.ts`):** Updated `releaseNotifier.test.ts` for `1.2.0 (3)`, tightened `postTransformationAudit.test.ts` dual-theme assertions, and added `themeAndUiRegression.test.ts` (all 65 frontend tests passing prior to final documentation/version verification run; final run recorded in release verification summary).
+- **Server Release Contract Test (`server/fix007RuntimeAndSigning.test.ts`):** Updated contract check to assert `1.2.0` / `versionCode: 3` and `## [1.2.0] - 2026-12-23` while preserving historical `v1.1.0` and `v1.0.0` changelog checks.
+- **Physical Android WebView Verification:** `NOT VERIFIED` in this cloud preview environment; smoke-test live WebView insets, keyboard resize, hardware back-button dismissal, and backdrop-filter performance on device after building the Release APK.
 
 ---
 

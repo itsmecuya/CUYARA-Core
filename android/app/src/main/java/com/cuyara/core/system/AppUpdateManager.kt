@@ -53,8 +53,8 @@ class AppUpdateManager(
 
     fun getInstalledVersionInfoJson(): JSONObject {
         val pkgInfo = getInstalledPackageInfo(withSigning = false)
-        val versionName = pkgInfo?.versionName ?: "1.1.0"
-        val versionCode = if (pkgInfo != null) PackageInfoCompat.getLongVersionCode(pkgInfo) else 2L
+        val versionName = pkgInfo?.versionName ?: "1.2.0"
+        val versionCode = if (pkgInfo != null) PackageInfoCompat.getLongVersionCode(pkgInfo) else 3L
         val canInstall = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             context.packageManager.canRequestPackageInstalls()
         } else {

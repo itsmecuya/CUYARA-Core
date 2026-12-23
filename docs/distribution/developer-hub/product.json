@@ -28,12 +28,13 @@
     "Embedded Node.js",
     "Multi-Bot",
     "Business POS",
-    "Obsidian Emerald Core"
+    "Material You",
+    "Purple Liquid Glass"
   ],
-  "accentColor": "#10B981",
+  "accentColor": "#8B5CF6",
   "packageName": "com.cuyara.core",
-  "version": "1.1.0",
-  "versionCode": 2,
+  "version": "1.2.0",
+  "versionCode": 3,
   "minAndroidVersion": "Android 8.0 Oreo (API 26)",
   "targetAndroidVersion": "Android 16 (API 36)",
   "architectures": [
@@ -59,7 +60,7 @@
     "releases": "https://github.com/itsmecuya/CUYARA-Core/releases"
   },
   "brand": {
-    "theme": "Obsidian Emerald Core",
+    "theme": "AMOLED Black + Purple Liquid Glass + Material You",
     "logo": "https://raw.githubusercontent.com/itsmecuya/CUYARA-Core/main/assets/brand/cuyara-core-logo.svg",
     "heroBanner": "https://raw.githubusercontent.com/itsmecuya/CUYARA-Core/main/assets/banners/cuyara-core-hero.svg",
     "welcomeBanner": "https://raw.githubusercontent.com/itsmecuya/CUYARA-Core/main/assets/welcome-banner.jpg"

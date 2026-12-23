@@ -1,563 +1,370 @@
 <div align="center">
 
-![CUYARA Core Hero Banner](assets/banners/cuyara-core-hero.svg)
+# CUYARA Core
 
-<br />
+**Standalone Android WhatsApp Automation Host, Visual Workflow Studio & Offline-Ready Business POS**
 
-<img src="assets/brand/cuyara-core-logo.svg" alt="CUYARA Core Logo" width="360" />
+[![Package ID](https://img.shields.io/badge/Package-com.cuyara.core-8B5CF6?style=for-the-badge&logo=android&logoColor=white)](https://github.com/itsmecuya/CUYARA-Core/releases)
+[![Version](https://img.shields.io/badge/Version-1.2.0%20%28Build%203%29-6D28D9?style=for-the-badge)](CHANGELOG.md)
+[![Platform](https://img.shields.io/badge/Android-8.0%2B%20%7C%20arm64--v8a-065F46?style=for-the-badge)](https://github.com/itsmecuya/CUYARA-Core)
+[![Runtime](https://img.shields.io/badge/Node.js-22%20%7C%20Baileys%207.0.2-111827?style=for-the-badge)](#9-whatsapp-runtime--bot-management)
 
-<br /><br />
-
-[![Package ID](https://img.shields.io/badge/Android%20Package-com.cuyara.core-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/itsmecuya/CUYARA-Core/releases/latest)
-[![Platform](https://img.shields.io/badge/Android-8.0%2B%20%7C%20arm64--v8a-06B6D4?style=for-the-badge)](https://github.com/itsmecuya/CUYARA-Core)
-[![Theme](https://img.shields.io/badge/Design-Obsidian%20Emerald%20Core-131D2E?style=for-the-badge&labelColor=070B12)](https://github.com/itsmecuya/CUYARA-Core)
-[![Developer](https://img.shields.io/badge/Developer-%40ITSME.CUYA-10B981?style=for-the-badge)](https://trakteer.com/itsme.cuya)
-
-<br />
-
-[Tentang Aplikasi](#-apa-itu-cuyara-core) ·
-[Fitur Utama](#-fitur-yang-tersedia) ·
-[Persyaratan](#-persyaratan-perangkat--android) ·
-[Cara Instalasi](#-cara-instalasi) ·
-[Panduan Pairing](#-cara-pairing-whatsapp) ·
-[Business Center](#-panduan-business-center-pos--inventori) ·
-[Printer Thermal](#-panduan-printer-thermal--invoice-a4) ·
-[Troubleshooting](#-troubleshooting) ·
-[Download](#-download--update-aplikasi) ·
-[Dukung Developer](#-dukungan-pengembang)
+[Overview](#1-project-overview) ·
+[Features](#3-feature-overview) ·
+[Design System](#4-uiux-design-system) ·
+[Visual Showcase](#17-screenshots--visual-showcase) ·
+[Architecture](#11-android-architecture--native-integration) ·
+[Setup](#13-installation--setup) ·
+[Development](#15-development-guide) ·
+[Testing & Build](#16-testing--build-instructions)
 
 </div>
 
 ---
 
-## 📋 Daftar Isi
+## Table of Contents
 
-<details open>
-<summary><strong>Klik untuk buka/tutup navigasi panduan lengkap</strong></summary>
-
-1. [Apa Itu CUYARA Core?](#-apa-itu-cuyara-core)
-2. [Tujuan & Manfaat Aplikasi](#-tujuan--manfaat-aplikasi)
-3. [Siapa yang Cocok Menggunakan?](#-siapa-yang-cocok-menggunakan)
-4. [Status Fitur Jujur (Verified vs Testing vs Planned)](#-status-fitur-jujur)
-5. [Fitur yang Tersedia](#-fitur-yang-tersedia)
-6. [Galeri Tampilan Aplikasi (Screenshot Nyata)](#-galeri-tampilan-aplikasi)
-7. [Kelebihan & Kekurangan](#-kelebihan--kekurangan)
-8. [Persyaratan Perangkat & Android](#-persyaratan-perangkat--android)
-9. [Cara Instalasi](#-cara-instalasi)
-10. [Cara Pairing WhatsApp (QR & Pairing Code)](#-cara-pairing-whatsapp)
-11. [Cara Menjalankan & Menghentikan Bot](#-cara-menjalankan--menghentikan-bot)
-12. [Panduan Dashboard](#-panduan-dashboard)
-13. [Panduan Konfigurasi & Pengaturan](#-panduan-konfigurasi--pengaturan)
-14. [Panduan Fitur Automation](#-panduan-fitur-automation)
-15. [Panduan Business Center, POS & Inventori](#-panduan-business-center-pos--inventori)
-16. [Panduan Printer Thermal & Invoice A4](#-panduan-printer-thermal--invoice-a4)
-17. [Panduan Koneksi & Pemulihan Otomatis](#-panduan-koneksi--pemulihan-otomatis)
-18. [Pengelolaan Sesi & Keamanan Akun](#-pengelolaan-sesi--keamanan-akun)
-19. [Privasi & Pengelolaan Data](#-privasi--pengelolaan-data)
-20. [Troubleshooting](#-troubleshooting)
-21. [FAQ (Pertanyaan Umum)](#-faq)
-22. [Ringkasan Changelog](#-ringkasan-changelog)
-23. [Download & Update Aplikasi](#-download--update-aplikasi)
-24. [Informasi Pengembang & Dukungan](#-dukungan-pengembang)
-
-</details>
+1. [Project Overview](#1-project-overview)
+2. [Current Release & Application Metadata](#2-current-release--application-metadata)
+3. [Feature Overview](#3-feature-overview)
+4. [UI/UX Design System](#4-uiux-design-system)
+5. [Theme System & Material You](#5-theme-system--material-you)
+6. [Light Mode & Dark Mode](#6-light-mode--dark-mode)
+7. [AMOLED Black + Purple Liquid Glass](#7-amoled-black--purple-liquid-glass)
+8. [Accessibility](#8-accessibility)
+9. [WhatsApp Runtime & Bot Management](#9-whatsapp-runtime--bot-management)
+10. [Remote Control Architecture](#10-remote-control-architecture)
+11. [Android Architecture & Native Integration](#11-android-architecture--native-integration)
+12. [Security & Privacy](#12-security--privacy)
+13. [Installation & Setup](#13-installation--setup)
+14. [Configuration](#14-configuration)
+15. [Development Guide](#15-development-guide)
+16. [Testing & Build Instructions](#16-testing--build-instructions)
+17. [Screenshots & Visual Showcase](#17-screenshots--visual-showcase)
+18. [Project Structure](#18-project-structure)
+19. [Credits & License](#19-credits--license)
 
 ---
 
-## 🚀 Apa Itu CUYARA Core?
+## 1. Project Overview
 
-**CUYARA Core** (`com.cuyara.core`) adalah aplikasi Android mandiri yang menggabungkan **Bot Otomasi WhatsApp**, **Studio Alur Kerja Visual**, **Pusat Bisnis Terpadu (POS Kasir, Stok, Toko WhatsApp, Laporan Laba Rugi)**, dan **Cetak Struk Printer Thermal** langsung dari smartphone Anda — tanpa perlu menginstal Termux dan tanpa wajib menyewa server VPS bulanan.
+**CUYARA Core** (`com.cuyara.core`) is a standalone Android application that bundles a **WhatsApp multi-device automation host**, **Visual Workflow Studio**, **All-in-One Business Center (POS, inventory, COGS/HPP, WhatsApp Commerce, profit & loss)**, and **ESC/POS thermal receipt / A4 PDF invoicing** directly on an Android device — with no Termux dependency and no mandatory cloud VPS.
 
-<div align="center">
-
-![Cara Kerja CUYARA Core](assets/banners/cuyara-core-architecture.svg)
-
-</div>
-
-> **Pemisahan Penuh dengan CUYARA Lite (`com.cuyara.lite`):**  
-> **CUYARA Core** adalah aplikasi yang **terpisah sepenuhnya** dari CUYARA Lite. Keduanya memiliki identitas aplikasi, penyimpanan data, dan sesi WhatsApp sendiri sehingga bisa dipasang bersamaan tanpa saling menimpa. Anda cukup menautkan akun WhatsApp baru melalui QR Code atau Pairing Code di dalam CUYARA Core.
+CUYARA Core is completely isolated from **CUYARA Lite** (`com.cuyara.lite`). Both apps maintain separate package IDs, local storage directories, and WhatsApp session folders so they can run side by side without conflict.
 
 ---
 
-## 🎯 Tujuan & Manfaat Aplikasi
+## 2. Current Release & Application Metadata
 
-- **Satu Aplikasi untuk Otomasi & Usaha:** Kelola pesan otomatis, moderasi grup, catatan pribadi, hingga kasir toko dalam satu konsol **Obsidian Emerald Core** yang bersih dan ramah pemula.
-- **Hemat Biaya Operasional:** Mesin bot berjalan langsung di HP Android Anda sendiri tanpa biaya sewa server cloud bulanan.
-- **Data Tetap di Tangan Anda:** Riwayat pesanan, daftar produk, data pelanggan, hingga sesi akun disimpan lokal di perangkat Anda.
-- **Siap untuk Pemula Maupun Pengguna Lanjut:** Dilengkapi tombol **Mode Pemula** yang sederhana dan **Mode Teknis / Inspector** bagi pengguna yang ingin melihat detail lebih dalam.
-
----
-
-## 👥 Siapa yang Cocok Menggunakan?
-
-| Profil Pengguna | Kegunaan Utama di CUYARA Core |
+| Field | Value |
 | :--- | :--- |
-| **Pemilik Toko / UMKM / Online Shop** | Membuka kasir POS, mencatat modal & HPP, menerima pesanan otomatis via chat WhatsApp (`#katalog` / `#checkout`), memantau omzet & laba rugi, serta mencetak struk belanja. |
-| **Admin Grup & Komunitas WhatsApp** | Menjalankan 34 fitur moderasi pintar (anti-link, anti-toxic, sambutan anggota baru, peringatan otomatis, anti-tag story grup). |
-| **Pengguna Produktivitas Pribadi** | Auto-Read & Auto-Like Story, simpan media status & foto sekali lihat (*View Once*), arsip pesan yang dihapus/diedit pengirim, pengingat `#ingat`, dan jadwal pesan `#jadwal`. |
-| **Tim Usaha Multi-Cabang** | Mengelola lebih dari satu toko/cabang, memisahkan hak akses staf (Kasir, Gudang, Admin, Owner), dan menggunakan antrean kasir saat internet toko sedang lambat. |
+| **Application Name** | CUYARA Core |
+| **Package ID** | `com.cuyara.core` |
+| **Version Name** | `1.2.0` |
+| **Version Code** | `3` |
+| **Platform** | Android 8.0 Oreo (`minSdk 26`) to Android 16 (`targetSdk 36`), `arm64-v8a` |
+| **Frontend Stack** | React 19, TypeScript, Vite 8, Tailwind CSS 4 |
+| **Backend & Embedded Runtime** | Express + Node.js `22.22.0` via Javet `6.0.4`, Baileys `7.0.2` |
+| **Developer** | SURYA ALFARIZKY (`@ITSME.CUYA`) |
+| **Distribution Repository** | [`itsmecuya/CUYARA-Core`](https://github.com/itsmecuya/CUYARA-Core) |
+| **Changelog** | [CHANGELOG.md](CHANGELOG.md) |
 
 ---
 
-## 📊 Status Fitur Jujur
+## 3. Feature Overview
 
-Sebagai komitmen keterbukaan kepada pengguna, berikut status aktual setiap bagian aplikasi pada versi saat ini:
-
-| Status | Modul & Penjelasan Jujur |
+| Category | Capabilities |
 | :--- | :--- |
-| ✅ **TERSEDIA** *(Fitur aplikasi)* | Obsidian Emerald Core (Mode Pemula & Teknis), Pairing QR & Pairing Code 8-digit, Multi-Bot, Auto-Read/Auto-Like Story, Download Media & View Once, Anti-Delete/Anti-Edit, Blacklist/Whitelist, Post Story, Personal Vault, Scheduler & Reminder, Visual Automation Studio (IF/ELSE-IF/ELSE), 34 Fitur Grup, Plugin Store, QR Maker dengan deteksi gambar dan auto-upload ke layanan hosting, format forward WhatsApp dengan identitas pengirim/penerima, **Remote Control Internet lintas HP dan lintas jaringan**, serta Business Center (Multi-Toko, POS + antrean offline, HPP, katalog CSV, WhatsApp Commerce, CRM, reseller, Laba Rugi, RBAC, Backup/Restore), generator struk 58/80mm/custom dan Invoice PDF A4. AI Gemini bersifat opsional dengan API Key milik pengguna. |
-| 🧪 **TERIMPLEMENTASI & DIVERIFIKASI OTOMATIS — QA PERANGKAT TETAP BERJALAN** | Remote reverse tunnel memiliki tes integrasi dua-node HTTP/WebSocket dan kontrol akses; ketahanan sesi, Android WebView/native bridge, dan printer memiliki tes serta pemeriksaan implementasi masing-masing. Kompilasi APK kandidat, R8, tanda tangan rilis, serta pengujian fisik lintas perangkat tetap menjadi gerbang rilis terpisah. |
-| 🗓️ **PENYEMPURNAAN BERIKUTNYA** | Perluasan matriks QA perangkat Android/printer, pengujian soak jaringan seluler/Wi-Fi dan kondisi Doze OEM, serta pembaruan screenshot terbaru dari preview Google AI Studio. |
+| **WhatsApp Automation** | QR and 8-digit Pairing Code linking, Auto-Read & Auto-Like Story, Media & View-Once saver, Anti-Delete / Anti-Edit capture, Anti-Call, Post Story (`#poststory`), Native WhatsApp Polls, PN/LID-normalized forwarding (`#forward` / `#tujuan`), and Blacklist / Whitelist filtering. |
+| **Multi-Bot & Lifecycle** | Isolated multi-account bot profiles (`MultiBotManager`), per-bot temporary workspaces, Start / Stop / Reconnect controls, battery/thermal governor (`BATTERY_SAVER`, `BALANCED`, `PERFORMANCE`), and automatic session recovery. |
+| **Automation Studio & Group Tools** | Visual `IF` / `ELSE-IF` / `ELSE` workflow builder with anti-loop guards, keyword auto-replies, AFK mode, business hours, 34 Smart Group moderation tools, Message Scheduler (`#jadwal`), Reminder & To-Do (`#ingat` / `#todo`), and local Personal Vault (`#save` / `#vault`). |
+| **Plugin Ecosystem & Utilities** | Trust-scoped plugin loader (`OpenPluginHost`, bundled ESM verification via SHA-256, Owner approval gate for third-party plugins), QR Maker with optional HTTPS image hosting, PDF/DOCX conversion, and optional Gemini AI integration using the user's own API key. |
+| **Business Center & POS** | Multi-store management, POS cashier with shifts, barcode/SKU lookup, wholesale pricing, split/cash/QRIS/transfer/credit payments, offline queue with stock conflict detection, HPP/COGS inventory + CSV import/export, WhatsApp Commerce (`#katalog`, `#keranjang`, `#checkout`, `#cekorder`), CRM & resellers, P&L reports, 7-role RBAC, and JSON backup/restore. |
+| **Printing & Invoicing** | ESC/POS thermal receipt generator (`58mm`, `80mm`, custom), order QR codes, `[REPRINT]` audit marking, A4 PDF invoice export, Bluetooth SPP and LAN (`9100`) printing bridges. |
+| **Encrypted Migration** | Full Migration V2 (`CUYARA_CORE_FULL_MIGRATION_V2`, `.cuyara.full.enc`) using `AES-256-GCM` + `scrypt` with atomic 10-stage restore/rollback, backward-compatible with `CUYARA_CORE_CONFIG_MIGRATION_V1`. |
+
+> **Honest Hardware Note:** Automated unit, integration, and browser-preview checks pass in this workspace. Physical Android WebView smoke testing (gesture insets, keyboard resize, hardware back-button dismissal, backdrop-filter performance) and physical Bluetooth/LAN printer verification are **NOT VERIFIED** inside the cloud environment and must be tested on real devices after building the Release APK.
 
 ---
 
-## ✨ Fitur yang Tersedia
+## 4. UI/UX Design System
 
-<div align="center">
+CUYARA Core `1.2.0` introduces a unified design token architecture centered in `src/core/designTokens.ts` and `src/index.css`:
 
-![Fitur WhatsApp Automation](assets/features/feature-showcase-whatsapp.svg)
-
-</div>
-
-<table>
-  <tr>
-    <td width="64" align="center"><img src="assets/icons/icon-whatsapp.svg" width="44" alt="WhatsApp" /></td>
-    <td>
-      <strong>Otomasi Status, Media &amp; Perlindungan Chat</strong><br />
-      Auto-Read Story, Auto-Like dengan emoji pilihan, unduh media status &amp; foto/video sekali lihat (<em>View Once</em>), tangkap pesan yang dihapus (<em>Anti-Delete</em>) atau diubah (<em>Anti-Edit</em>), tolak panggilan tak diinginkan, serta publikasi story langsung dari aplikasi.
-    </td>
-  </tr>
-  <tr>
-    <td width="64" align="center"><img src="assets/icons/icon-automation.svg" width="44" alt="Automation" /></td>
-    <td>
-      <strong>Visual Automation Studio, Smart Grup &amp; Personal Tools</strong><br />
-      Susun aturan otomatis <code>IF</code> / <code>ELSE-IF</code> / <code>ELSE</code>, aktifkan balas kata kunci, mode AFK (<code>#afk</code>), jam operasional toko, jadwalkan pengiriman pesan berulang (<code>#jadwal</code>), pengingat (<code>#ingat</code> / <code>#todo</code>), catatan lokal (<code>#vault</code>), serta 34 fitur moderasi grup WhatsApp.
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-
-![Fitur Business Center](assets/features/feature-showcase-business.svg)
-
-</div>
-
-<table>
-  <tr>
-    <td width="64" align="center"><img src="assets/icons/icon-business.svg" width="44" alt="Business" /></td>
-    <td>
-      <strong>All-in-One Business Center &amp; WhatsApp Commerce</strong><br />
-      Kelola banyak cabang toko, kasir POS lengkap dengan diskon &amp; pembayaran campuran (Tunai/QRIS/Transfer/E-Wallet/Kredit), antrean kasir saat offline, modal/HPP, impor katalog massal CSV, pencatatan supplier, pelanggan memesan langsung lewat chat WhatsApp, laporan Laba Rugi, serta ekspor/impor backup data JSON.
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-
-![Fitur Printer Thermal](assets/features/feature-showcase-printer.svg)
-
-</div>
-
-<table>
-  <tr>
-    <td width="64" align="center"><img src="assets/icons/icon-printer.svg" width="44" alt="Printer" /></td>
-    <td>
-      <strong>Printer Thermal 58/80mm &amp; Invoice A4 PDF</strong><br />
-      Cetak struk belanja dengan pratinjau langsung, kode QR pesanan, kertas <code>58mm</code>, <code>80mm</code>, atau ukuran custom, dukungan potong kertas otomatis, pembuka laci kasir, tanda cetak ulang <code>[REPRINT]</code>, serta ekspor Invoice ukuran A4 siap simpan atau cetak ke PDF.
-    </td>
-  </tr>
-  <tr>
-    <td width="64" align="center"><img src="assets/icons/icon-security.svg" width="44" alt="Security" /></td>
-    <td>
-      <strong>Keamanan Akses, Migrasi Terenkripsi &amp; AI Opsional</strong><br />
-      Pembagian 7 peran staf toko (Owner hingga Auditor), Remote Control Internet lintas jaringan melalui reverse WebSocket tunnel terenkripsi TLS, pairing perangkat sekali pakai, autentikasi akun/PIN Owner, dan hak akses RBAC, cadangan pengaturan terenkripsi untuk pindah perangkat tanpa menyalin sesi WhatsApp, dan bantuan AI Gemini opsional menggunakan kunci pribadi Anda.
-    </td>
-  </tr>
-</table>
+- **Dual-Mode Experience:** Switch between **Pemula (Beginner)** guided mode and **Teknis (Advanced)** inspector mode directly from the header or Control Center Settings.
+- **Responsive Navigation:** Desktop collapsible grouped sidebar (`CUYARA Core`, `Personal Tools`, `Studio & Ecosystem`, `System & Docs`) with menu search; mobile header with concise bot status badge, Quick Actions trigger, icon-only Start/Stop/Reconnect bar, and floating bottom navigation (`Home`, `Bots`, `Pair`, `Log`, `Menu`).
+- **Centralized Semantic Tokens:** Status, warning, error, and info foregrounds resolve per active theme via `LIQUID_GLASS_MATERIAL_YOU_TOKENS.semanticByTheme` and CSS variables (`--lg-success-text`, `--lg-warning-text`, `--lg-error-text`, `--lg-info-text`).
+- **Safety Guardrails:** Destructive actions across 11 management views require confirmation through `ConfirmActionModal`.
 
 ---
 
-## 🖼️ Galeri Tampilan Aplikasi
+## 5. Theme System & Material You
 
-> Galeri ini menggunakan **13 screenshot PNG asli** yang diambil langsung menggunakan automated browser (headless Chromium via `playwright-cli`) dari aplikasi CUYARA Core (`v1.1.0 Build 2`) yang sedang berjalan pada preview server lokal Google AI Studio (`http://127.0.0.1:3000/`) dalam mode data kosong/dummy tanpa kredensial atau QR pairing aktif.
+Users can switch between **5 Material You dynamic tonal seed palettes** live via `MaterialYouPalettePicker` (desktop header) or `MobileQuickActionsSheet` (mobile):
 
-<div align="center">
+1. **Iris Glass** (`lavender` — default)
+2. **Nordic Sky** (`ocean`)
+3. **Mineral Moss** (`sage`)
+4. **Warm Pearl** (`terracotta`)
+5. **Studio Silver** (`slate`)
 
-| Dashboard Desktop | Dashboard Mobile |
+Theme preferences are managed by `src/core/corePreferences.ts` and applied instantaneously via `applyThemePreferencesToDocument()`:
+
+- Synchronizes `html.dark` / `html.light`, CSS `color-scheme`, `data-m3-seed`, `--lg-blur-scale`, `--md-ambient-scale`, and `<meta name="theme-color">`.
+- Persists preferences across reloads without interrupting active sessions.
+- Preserves saved Dark Mode preferences for upgrading users.
+- Recovers safely to defaults if persisted JSON is invalid or corrupted.
+
+---
+
+## 6. Light Mode & Dark Mode
+
+- **Light Mode (New Install Default):** Soft tinted tonal surfaces per Material You seed (`#EFEDF8`–`#ECEEF2` containers) paired with deep high-contrast semantic text tokens:
+  - Success: `#065F46`
+  - Warning: `#92400E`
+  - Error: `#9F1239`
+  - Info: `#6D28D9`
+- **Dark Mode:** High-contrast OLED-friendly surfaces paired with vibrant semantic foreground tokens:
+  - Success: `#34D399`
+  - Warning: `#FBBF24`
+  - Error: `#FDA4AF` (and `#FB7185` paired variants)
+  - Info: `#D8B4FE`
+
+---
+
+## 7. AMOLED Black + Purple Liquid Glass
+
+Dark Mode preserves CUYARA Core's signature **AMOLED Black + Purple Liquid Glass** identity while harmonizing with Material You seeds:
+
+- True deep dark foundations minimize glare and OLED power draw.
+- Translucent glass cards, tonal borders, and subtle blur scaling (`--lg-blur-scale`) create layered depth without hurting text contrast.
+- Legacy `Obsidian Emerald` token exports remain available for backward compatibility while active views follow Material You + Purple Liquid Glass.
+
+---
+
+## 8. Accessibility
+
+- **WCAG AA Contrast Compliance:** Automated regression tests mathematically verify `>= 4.5:1` contrast across all 5 Material You seed palettes, container surfaces, tinted badge overlays (`/10`, `/15`, `/20`), and `--md-on-surface-muted` text in both Light and Dark Modes.
+- **Keyboard & Focus Management:** `MaterialYouPalettePicker` and `GlassDropdown` restore focus to their trigger button on Escape or selection, call `event.stopPropagation()` on Escape, and dismiss cleanly on outside `pointerdown`.
+- **Semantic Controls:** `MobileQuickActionsSheet` exposes `aria-pressed` states on mode and language toggles and consistent `focus-visible` ring indicators.
+- **Dual-Theme Hover Safety:** Zero un-themed dark-only semantic text or hover hex classes remain in `src/` components (enforced by automated regression tests).
+
+---
+
+## 9. WhatsApp Runtime & Bot Management
+
+- **Engine:** `@whiskeysockets/baileys` `7.0.2` running inside an embedded Node.js `22.22.0` process (Javet `6.0.4` on Android, standalone Node.js in development).
+- **Pairing:** Supports both QR Code and 8-digit Pairing Code (recommended when WhatsApp and CUYARA Core run on the same phone).
+- **Session Persistence:** Credentials (`creds.json`, Signal keys, app-state sync, LID/PN maps) stay isolated in local runtime storage (`data/auth_info_baileys/` / per-bot dirs). **Stop Bot** pauses the socket without deleting session credentials; **Delete Session** explicitly clears pairing data.
+- **Safe Recovery:** Batched asynchronous restore writes avoid blocking the event loop on large multi-device key sets.
+
+---
+
+## 10. Remote Control Architecture
+
+CUYARA Core supports controlling the dashboard from another phone or PC across different networks while keeping the backend, WhatsApp sessions, and store data local on the host device:
+
+1. Host opens an outbound **TLS/WSS reverse WebSocket tunnel** (`RELAY_TUNNEL`) to either a **Cloudflare Workers + Durable Objects** relay or a **self-hosted relay hub** — no static IP or port-forwarding required.
+2. One-time pairing QR/code binds the remote controller with host **ECDSA P-256** cryptographic identity, proof-of-possession, short-lived HMAC session tokens, and key rotation.
+3. Access is enforced through RBAC controller scopes (**`VIEW_ONLY`**, **`OPERATOR`**, **`REMOTE_ADMIN`**), account authentication, Owner PIN checks, rate limits, and instant revocation.
+4. Relay endpoints act strictly as transport intermediaries and are not intended to store WhatsApp credentials, Owner PINs, or Gemini API keys. *(Note: TLS encrypts transport to the relay; this is not described as end-to-end encryption between controller devices.)*
+
+---
+
+## 11. Android Architecture & Native Integration
+
+- **Gradle / SDK:** `compileSdk = 36`, `targetSdk = 36`, `minSdk = 26`, `abiFilters = ["arm64-v8a"]`, Java/Kotlin + Javet `6.0.4`, FFmpegKit `8.1.9`.
+- **Bundled Web & Runtime Assets:**
+  - `android/app/src/main/assets/web/` — exact SHA-256 mirror of Vite `dist/`.
+  - `android/app/src/main/assets/bot-runtime/server-bundle.cjs` — standalone non-minified CJS server bundle for Javet.
+  - `android/app/src/main/assets/bot-runtime/build-stamp.json` — auto-generated stamp matching `android/app/build.gradle.kts` (`appPackageId`, `appVersionName`, `appVersionCode`, `bundleSizeBytes`, `bundleSha256`).
+  - `android/app/src/main/assets/project.zip` — packaged source, server, plugins, `docs/*.md`, and `dist/` reference archive (verified secret-free; documentation PNG screenshots are intentionally excluded to avoid bloating the APK).
+- **Native Bridges:** Android SAF document pickers (chunked migration archives), Bluetooth permissions & SPP printing, `AppUpdateManager` OTA SHA-256/certificate verification, `BridgeShimInjector` trusted-origin scoping, and background reliability guidance (Autostart, Notifications, Unrestricted Battery).
+
+---
+
+## 12. Security & Privacy
+
+- **Local-First Data:** WhatsApp sessions, contacts, saved media, catalogs, POS transactions, and reports remain stored locally on the host device.
+- **No Trackers or Ads:** Zero third-party advertising trackers; optional Gemini AI remains inactive unless the user supplies their own key.
+- **Server & WebView Hardening:** Fail-closed SSL/URL scheme checks, WebSocket Origin validation (anti-CSWSH), loopback/proxy spoofing defenses, SSRF validation, LAN printer DNS pinning, and sanitized logs.
+- **Fail-Closed Asset Packaging:** `scripts/bundle-project-zip.mjs` enforces `FORBIDDEN_ASSET_PATTERNS` blocking `.jks`, `.keystore`, `.p12`, `.pfx`, `.pem`, `.key`, `.pk8`, `keystore.properties`, `local.properties`, `.env`, and session directories from bundled Android assets.
+- **Upgrade Safety:** In-place APK upgrades (`1.1.0` -> `1.2.0`) preserve local app data and WhatsApp sessions without uninstalling, provided the APK is signed with the official `com.cuyara.core` release key (`SHA-256: 5C:60:50:9C:4D:B3:A5:2F:54:55:2B:06:E0:97:96:18:03:3A:05:DE:04:7D:6E:D2:E3:F4:16:37:7F:8C:52:DE`).
+
+---
+
+## 13. Installation & Setup
+
+### End-User Android Installation
+1. Download the official release APK (`CUYARA.Core.vX.Y.Z.<build>.apk`) and matching `.apk.sha256` from [GitHub Releases](https://github.com/itsmecuya/CUYARA-Core/releases/latest).
+2. Verify the APK SHA-256 digest before installing.
+3. Enable *Install unknown apps* if prompted by Android.
+4. On first launch, complete the **Background Optimization** checklist:
+   - **Autostart** (for Xiaomi/HyperOS, OPPO, Realme, Vivo devices)
+   - **Notifications** (keeps the foreground bot service visible)
+   - **Unrestricted Battery** (prevents OEM sleep modes from closing the runtime)
+5. Open **Pairing & Sesi** to link WhatsApp via **QR Code** (different phone) or **8-digit Pairing Code** (same phone).
+
+### Local Web / Node.js Setup
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+The server starts on `http://127.0.0.1:3000` (port controlled by `PORT` in `.env`).
+
+---
+
+## 14. Configuration
+
+All runtime environment variables are documented without secrets in [`.env.example`](.env.example). Key variables include:
+
+| Variable | Purpose |
+| :--- | :--- |
+| `PORT` | HTTP server port (defaults to `3000` in dev scripts) |
+| `HOST` | Network bind address |
+| `BOT_STORAGE_DIR` | Local storage directory for runtime data and sessions |
+| `CUYARA_REQUIRE_AUTH` | Enforce account authentication for dashboard access |
+| `CUYARA_ADMIN_USERNAME` / `CUYARA_ADMIN_PASSWORD` | Initial admin credentials when auth is enabled |
+| `CUYARA_REMOTE_RELAY_HUB` / `CUYARA_REMOTE_PUBLIC_ORIGIN` | Optional Remote Control relay endpoint configuration |
+| `GEMINI_API_KEY` | Optional server-side API key for Gemini AI features |
+| `TZ` | Timezone for schedulers and logs (e.g., `Asia/Jakarta`) |
+
+---
+
+## 15. Development Guide
+
+```bash
+# Start full-stack dev server (Express + Vite middleware on port 3000)
+npm run dev
+
+# Start production Node.js server directly
+npm start
+
+# Type-check without emitting build artifacts
+npm run lint
+
+# Build frontend production bundle into dist/
+npm run build
+```
+
+When bumping the app version, update the canonical source (`android/app/build.gradle.kts`) together with `src/core/releaseNotifier.ts`, `package.json`, `cuyara-welcome.json` copies, `docs/distribution/developer-hub/product.json`, `AppUpdateManager.kt` fallback, `server/pluginTrust.ts`, `server/messageFormatter.ts`, and `server/multiBotManager.ts`. **Do not** manually edit `android/app/src/main/assets/bot-runtime/build-stamp.json` — let `npm run bundle:android-assets` regenerate it.
+
+---
+
+## 16. Testing & Build Instructions
+
+```bash
+# Frontend & theme/UI regression tests
+npx tsx --test $(find src -name '*.test.ts' | sort)
+
+# Server runtime, security, signing, and bundle contract tests
+npx tsx --test $(find server -name '*.test.ts' | sort)
+
+# Type check + production frontend build + Android embedded assets sync
+npm run lint
+npm run build
+npm run bundle:android-assets
+```
+
+Note: Several server tests (`embeddedRuntime.test.ts`, `fix007RuntimeAndSigning.test.ts`, `nonIcuRegexCompat.test.ts`) verify the generated `server-bundle.cjs` artifact; run `npm run bundle:android-assets` after `npm run build` before running those checks.
+
+---
+
+## 17. Screenshots & Visual Showcase
+
+All `v1.2.0 (Build 3)` **After** screenshots were captured directly from the live running application on `http://127.0.0.1:3000/` using headless Chromium (`playwright-cli`) in a clean demo state with **zero active QR codes, phone numbers, credentials, tokens, or API keys**. All **Before** baselines are authentic `v1.1.0 (Build 2)` PNG captures preserved from `docs/distribution/assets/screenshots/`.
+
+### Before (`v1.1.0`) vs After (`v1.2.0`)
+
+| Comparison | Highlights |
+| :--- | :--- |
+| ![Dashboard Dark Before vs After](docs/assets/screenshots/comparisons/dashboard-dark-before-after.png) | **Obsidian Emerald (`v1.1.0`) → AMOLED Black + Purple Liquid Glass (`v1.2.0`):** Added Material You palette picker, theme switcher, refined glass depth, sidebar search, and consistent status metadata `Bot Utama (DISCONNECTED)`. |
+| ![Dashboard Light Before vs After](docs/assets/screenshots/comparisons/dashboard-light-before-after.png) | **Dark-Only Default (`v1.1.0`) → Accessible Light Mode Default (`v1.2.0`):** Clean Iris Glass tonal light surfaces with WCAG AA (`>= 4.5:1`) semantic foreground tokens across success, warning, error, info, and muted copy. |
+| ![Mobile Dashboard Before vs After](docs/assets/screenshots/comparisons/mobile-before-after.png) | **Mobile Responsive (`390×844`):** Replaced the cramped `Da...` 6-icon header with a clean title bar, `OFF` status badge, Quick Actions button, compact icon controls, and floating bottom navigation (`Home`, `Bots`, `Pair`, `Log`, `Menu`). |
+
+### Desktop Showcase (`v1.2.0 Build 3`)
+
+| Light Mode (Default · Iris Glass) | AMOLED Dark Mode (Purple Liquid Glass) |
 | :---: | :---: |
-| ![Dashboard CUYARA Core](assets/screenshots/dashboard-overview.png) | ![Dashboard Mobile CUYARA Core](assets/screenshots/mobile-dashboard.png) |
+| ![Dashboard Light Mode](docs/assets/screenshots/after/dashboard-light.png) | ![Dashboard Dark Mode](docs/assets/screenshots/after/dashboard-dark.png) |
 
-</div>
+| Material You 5-Seed Palette Picker | Dynamic Palette Switching (Nordic Sky) |
+| :---: | :---: |
+| ![Material You Palette Picker](docs/assets/screenshots/after/dashboard-theme-picker.png) | ![Dashboard Nordic Sky](docs/assets/screenshots/after/dashboard-material-you-ocean.png) |
 
 <details>
-<summary><strong>📸 Buka Galeri Lengkap: Pairing, Automation, Business Center, POS, Inventori, Printer, Setelan, Remote Internet, QR Maker &amp; Forward</strong></summary>
+<summary><strong>Open More v1.2.0 Views (Bot Management, Features, Pairing, Automation, Business Center, Settings, Runtime Monitor & Mobile)</strong></summary>
 
-| Pairing WhatsApp | Fitur Bot |
+| Multi-Bot Management (Dark) | Bot Features & Commands (Light) |
 | :---: | :---: |
-| ![Pairing WhatsApp](assets/screenshots/pairing-session.png) | ![Fitur Bot](assets/screenshots/bot-features.png) |
+| ![Multi-Bot Management](docs/assets/screenshots/after/bot-management.png) | ![Bot Features](docs/assets/screenshots/after/bot-features.png) |
 
-| Automation Studio | Business Center |
+| Pairing & Session (Safe Empty State) | Automation Studio (Dark) |
 | :---: | :---: |
-| ![Automation Studio](assets/screenshots/automation-studio.png) | ![Business Center](assets/screenshots/business-center.png) |
+| ![Pairing & Session](docs/assets/screenshots/after/pairing-session.png) | ![Automation Studio](docs/assets/screenshots/after/automation-studio.png) |
 
-| POS Kasir | Inventori |
+| Business Center (Light) | Control Center Settings (Light) |
 | :---: | :---: |
-| ![POS Kasir](assets/screenshots/business-pos.png) | ![Inventori](assets/screenshots/business-inventory.png) |
+| ![Business Center](docs/assets/screenshots/after/business-center.png) | ![Control Center Settings](docs/assets/screenshots/after/system-settings.png) |
 
-| Printer & Invoice | Pengaturan Sistem |
+| System Monitor & Runtime (Dark) | Background Optimization Modal |
 | :---: | :---: |
-| ![Printer](assets/screenshots/business-printer.png) | ![Pengaturan Sistem](assets/screenshots/system-settings.png) |
+| ![System Monitor & Runtime](docs/assets/screenshots/after/system-monitor-runtime.png) | ![Background Optimization Modal](docs/assets/screenshots/after/background-optimization.png) |
 
-| Remote Control Internet | QR Maker & Hosting |
-| :---: | :---: |
-| ![Remote Control Internet](assets/screenshots/remote-control-internet.png) | ![QR Maker & Hosting](assets/screenshots/qr-maker-hosting.png) |
-
-| Format Forward WhatsApp | |
-| :---: | :---: |
-| ![Format Forward WhatsApp](assets/screenshots/forward-format.png) | |
+| Mobile Light (`390×844`) | Mobile Dark (`390×844`) | Mobile Navigation Drawer |
+| :---: | :---: | :---: |
+| ![Mobile Dashboard Light](docs/assets/screenshots/after/mobile-dashboard-light.png) | ![Mobile Dashboard Dark](docs/assets/screenshots/after/mobile-dashboard-dark.png) | ![Mobile Navigation Drawer](docs/assets/screenshots/after/mobile-navigation.png) |
 
 </details>
 
----
-
-## ⚖️ Kelebihan & Kekurangan
-
-| Kelebihan | Kekurangan &amp; Batasan Jujur |
-| :--- | :--- |
-| ✅ Berjalan langsung di HP Android tanpa Termux dan tanpa sewa VPS wajib. | ⚠️ Hanya mendukung perangkat Android 64-bit (`arm64-v8a`); HP Android 32-bit lama tidak kompatibel. |
-| ✅ Menggabungkan Bot WhatsApp + POS Kasir + Stok + Laporan Laba Rugi dalam satu aplikasi. | ⚠️ Penghematan baterai bawaan merek HP (Xiaomi MIUI/HyperOS, OPPO ColorOS, Vivo Funtouch, Realme) harus dimatikan manual agar bot tidak ditutup sistem saat layar mati. |
-| ✅ Semua sesi, kontak, produk, dan catatan keuangan tersimpan lokal di perangkat Anda. | ⚠️ Pemulihan otomatis pasca-HP restart &amp; cetak Bluetooth fisik saat ini masih dalam status uji perangkat nyata (`TESTING`). |
-| ✅ Terpisah sepenuhnya dari CUYARA Lite sehingga aman dipasang berdampingan. | ⚠️ Bot bekerja menggunakan fitur resmi *Perangkat Tertaut* WhatsApp; penggunaan berlebihan seperti spam pesan berisiko melanggar ketentuan WhatsApp. |
+> **Known Minor Mobile Polish Note:** On the `390×844` mobile viewport, the `Langkah 1 · Tautkan Akun` onboarding card displays the `Buka Pairing Sekarang` button beside the text block, narrowing the paragraph column. Documented transparently from live capture review.
 
 ---
 
-## 📱 Persyaratan Perangkat & Android
+## 18. Project Structure
 
-| Komponen | Persyaratan Minimum | Rekomendasi Nyaman |
-| :--- | :--- | :--- |
-| **Sistem Operasi** | Android 8.0 Oreo (API 26) | Android 11 – Android 16 |
-| **Arsitektur CPU** | `arm64-v8a` (64-bit) | `arm64-v8a` dengan 8-core modern |
-| **RAM** | 3 GB | 4 GB ke atas (terutama jika aktifkan Business Center &amp; Media) |
-| **Ruang Kosong** | 350 MB | 1 GB+ (untuk cache media status &amp; backup data toko) |
-| **Koneksi** | WiFi / Data Seluler stabil | WiFi / 4G / 5G stabil |
-| **Izin Penting** | Notifikasi, Nonaktifkan Optimasi Baterai | + Autostart OEM (Xiaomi/OPPO/Vivo) &amp; *Perangkat Terdekat* (jika memakai printer Bluetooth) |
-
----
-
-## 📥 Cara Instalasi
-
-<div align="center">
-
-![Alur Mulai Cepat 4 Langkah](assets/banners/cuyara-core-quickstart.svg)
-
-</div>
-
-1. **Unduh APK Resmi:** Buka halaman [Releases CUYARA Core](https://github.com/itsmecuya/CUYARA-Core/releases/latest) dan unduh berkas `CUYARA.Core.vX.Y.Z.<build>.apk`.
-2. **Periksa Keaslian Berkas (Disarankan):** Bandingkan nilai SHA-256 berkas APK Anda dengan berkas `.apk.sha256` yang tersedia pada halaman rilis yang sama.
-3. **Izinkan Pemasangan Aplikasi:** Jika Android meminta konfirmasi sumber aplikasi, aktifkan izin *Pasang aplikasi tidak dikenal* untuk browser/file manager Anda.
-4. **Buka Aplikasi &amp; Lengkapi Izin Latar Belakang:** Saat pertama kali membuka **CUYARA Core**, ikuti dialog **Optimasi Latar Belakang** untuk mengaktifkan:
-   - **Mulai Otomatis (Autostart)** *(jika HP Anda Xiaomi/HyperOS, OPPO, Realme, atau Vivo)*,
-   - **Izin Notifikasi** *(wajib agar layanan bot tetap terlihat oleh sistem Android dan tidak dimatikan diam-diam)*,
-   - **Baterai Tidak Dibatasi (*No Restrictions*)** *(mencegah mode tidur Android memutus koneksi bot)*.
-5. **Tutup Dialog Sambutan:** Tekan **Lanjutkan ke Control Center** untuk masuk ke Dashboard.
-
----
-
-## 🔗 Cara Pairing WhatsApp
-
-Buka menu **Pairing &amp; Sesi** pada bilah navigasi kiri (atau tekan tombol **Buka Pairing Sekarang** di Dashboard). Anda dapat memilih salah satu dari dua metode resmi berikut:
-
-### Metode 1 — Tautkan Menggunakan QR Code
-1. Pilih tab **Login dengan QR**.
-2. Tekan tombol **Minta QR** dan tunggu beberapa detik hingga kode QR muncul di layar.
-3. Di HP utama yang berisi aplikasi WhatsApp Anda, buka **WhatsApp → Setelan / Titik Tiga → Perangkat Tertaut → Tautkan Perangkat**.
-4. Arahkan kamera ke kode QR tersebut.
-5. Jika kode QR kedaluwarsa sebelum sempat dipindai, cukup tekan **Refresh QR**.
-
-> **Tips untuk 1 HP yang Sama:** Jika Anda memasang CUYARA Core di HP yang sama dengan aplikasi WhatsApp utama Anda, gunakan **Metode 2 (Pairing Code)** karena kamera tidak bisa memindai layar HP sendiri.
-
-### Metode 2 — Tautkan Menggunakan Pairing Code (8 Digit)
-1. Pilih tab **Login dengan Pairing Code**.
-2. Masukkan nomor WhatsApp Anda dengan kode negara tanpa tanda `+` atau spasi (contoh Indonesia: `6281234567890`).
-3. Tekan tombol **Minta Pairing Code** untuk mendapatkan kode kombinasi huruf &amp; angka 8 digit.
-4. Buka **WhatsApp → Perangkat Tertaut → Tautkan Perangkat → Tautkan dengan nomor telepon sebagai gantinya**.
-5. Masukkan kode 8 digit tersebut. Setelah berhasil, status di atas layar berubah menjadi **Terhubung**.
+```text
+CUYARA-Core/
+├── android/
+│   └── app/
+│       ├── build.gradle.kts                 # Canonical package ID, versionName, versionCode
+│       └── src/main/
+│           ├── java/com/cuyara/core/        # Kotlin host, WebView, bridges, AppUpdateManager
+│           └── assets/
+│               ├── bot-runtime/             # server-bundle.cjs, build-stamp.json, welcome config
+│               ├── web/                     # Synced mirror of Vite dist/
+│               └── project.zip              # Secret-free bundled source/docs/dist archive
+├── docs/
+│   ├── assets/screenshots/
+│   │   ├── before/                          # Authentic v1.1.0 (Build 2) baseline PNGs
+│   │   ├── after/                           # Live v1.2.0 (Build 3) captured PNGs
+│   │   └── comparisons/                     # Side-by-side Before vs After composite PNGs
+│   └── distribution/                        # Developer Hub manifest, welcome config, changelog copy
+├── plugins/                                 # Bundled official plugins & template
+├── scripts/
+│   └── bundle-project-zip.mjs               # Builds server-bundle.cjs, build-stamp.json, project.zip
+├── server/                                  # Express API, Baileys runtime, business, security & tests
+├── src/
+│   ├── components/                          # React views, Liquid Glass & Material You UI components
+│   ├── core/                                # designTokens, corePreferences, releaseNotifier & tests
+│   ├── App.tsx                              # App shell, navigation & theme effect sync
+│   └── index.css                            # Tailwind v4 & Material You / Liquid Glass CSS tokens
+├── server.ts                                # Unified Express + Vite dev / static production entry
+├── package.json
+├── CHANGELOG.md
+└── README.md
+```
 
 ---
 
-## ▶️ Cara Menjalankan & Menghentikan Bot
-
-Di bagian atas layar selalu tersedia 3 tombol kendali utama:
-
-| Tombol | Fungsi &amp; Kapan Digunakan |
-| :--- | :--- |
-| **Start Bot** | Menghubungkan ulang sesi WhatsApp yang sudah ditautkan sebelumnya atau memulai proses pairing jika belum ada sesi. Aman ditekan kapan saja — tidak akan menghapus sesi Anda. |
-| **Stop Bot** | Menghentikan aktivitas bot untuk sementara secara sadar. **Sesi login WhatsApp Anda tetap disimpan**, sehingga nanti cukup tekan **Start Bot** lagi tanpa harus scan QR ulang. |
-| **Reconnect** | Menyegarkan ulang sambungan ketika terasa lambat atau macet tanpa menghapus data pairing. |
-
-> **Perhatian:** Jika ingin **melepas akun WhatsApp** dan berpindah ke nomor lain, gunakan tombol **Delete Session** di halaman **Pairing &amp; Sesi** (jangan tertukar dengan tombol *Stop Bot*).
-
----
-
-## 🖥️ Panduan Dashboard
-
-Halaman **Dashboard** menampilkan semua kondisi penting bot dalam satu pandangan:
-
-- **Pemilih Mode Pemula / Teknis:** Gunakan **Pemula** untuk tampilan ringkas yang mudah diikuti langkah demi langkah, atau aktifkan **Teknis** &amp; tombol **Inspector** bila ingin melihat metrik antrean dan status sistem lebih detail.
-- **Kartu Status Runtime &amp; Koneksi:** Menampilkan bot aktif, nomor WhatsApp yang terhubung, apakah sesi sudah tersimpan, jumlah pesan masuk/keluar, serta status izin latar belakang.
-- **Ringkasan Aktivitas Otomasi:** Penghitung cepat untuk story yang sudah dibaca, di-like, media/view-once yang tersimpan, panggilan ditolak, hingga pesan terhapus yang berhasil dicatat.
-- **Ringkasan Fitur Aktif &amp; Log Terbaru:** Menampilkan fitur apa saja yang sedang ON/OFF dan catatan aktivitas terbaru secara langsung.
-
----
-
-## ⚙️ Panduan Konfigurasi & Pengaturan
-
-| Menu | Penjelasan Sederhana |
-| :--- | :--- |
-| **Fitur &amp; Perintah** | Tempat menyalakan/mematikan **Auto Read Story**, **Auto Like Story**, **Simpan Media &amp; View Once**, **Anti-Delete**, **Anti-Edit**, **Anti-Telpon**, pengaturan privasi centang biru, hingga **Smart Auto-Reply AI Gemini**. |
-| **Blacklist &amp; Whitelist** | Atur daftar nomor yang diabaikan bot (*Blacklist*) atau nomor khusus yang diprioritaskan (*Whitelist*). |
-| **Setelan (Ikon Gerigi / Bawah Sidebar)** | Ubah bahasa antarmuka (**ID / EN**), pilih mode hemat daya/baterai, atur mode akses perintah (**SELF** hanya untuk Anda sendiri atau **PUBLIC** untuk semua orang), tentukan awalan perintah (`#menu` / opsional), serta atur nomor tujuan laporan notifikasi status bot. |
-| **Migrasi** | Ekspor atau impor konfigurasi aturan bot dalam format terenkripsi agar mudah dicadangkan atau dipindah ke perangkat lain (**tidak** ikut menyalin sesi login WhatsApp demi keamanan). |
-| **Multi-Bot WhatsApp** | Tambah dan kelola lebih dari satu profil akun WhatsApp secara terpisah dalam satu aplikasi. |
-
----
-
-## 🤖 Panduan Fitur Automation
-
-CUYARA Core menyediakan beberapa cara mengotomatiskan pekerjaan harian Anda:
-
-1. **Balas Kata Kunci, AFK &amp; Jam Toko (`Automation Studio`):**
-   - Buat balasan otomatis saat kata tertentu muncul di chat (misalnya `harga`, `alamat`, `ongkir`).
-   - Aktifkan mode **AFK** saat sedang sibuk atau jam operasional toko agar pelanggan mendapat jawaban otomatis di luar jam buka.
-2. **Alur Visual `IF` → `ELSE-IF` → `ELSE`:**
-   - Susun aturan bersyarat tanpa menulis kode, lengkap dengan batas pengulangan agar tidak terjadi balasan berantai (*anti-loop*), riwayat eksekusi, serta fitur ekspor/impor alur kerja JSON.
-3. **Alat Produktivitas Pribadi (`Personal Tools`):**
-   - **Message Scheduler (`#jadwal`):** Kirim pesan atau pengingat terjadwal sekali jalan, harian, maupun mingguan.
-   - **Reminder &amp; To-Do (`#ingat` / `#todo`):** Catat daftar tugas langsung dari chat WhatsApp tanpa API key tambahan.
-   - **Personal Vault (`#save` / `#vault`):** Simpan catatan penting secara lokal.
-4. **34 Fitur Smart Grup &amp; Plugin Manager:**
-   - Kelola grup dengan anti-link, filter kata kasar, sambutan otomatis, polling, auto-kick penanda story grup, serta pasang/kelola plugin tambahan di menu **Plugin Manager &amp; Store**.
-5. **AI Assistant (Opsional):**
-   - Anda dapat memasukkan API Key Gemini milik pribadi di pengaturan apabila ingin menggunakan Smart Auto-Reply AI atau draf alur otomasi otomatis. Seluruh draf dari AI wajib Anda tinjau sebelum diaktifkan.
-
----
-
-## 🏪 Panduan Business Center, POS & Inventori
-
-Masuk ke menu **Business Center** pada sidebar untuk mengaktifkan sistem manajemen toko lengkap:
-
-### 1. Produk, Harga Modal (HPP) &amp; Stok (`Produk &amp; Stok`)
-- Tambahkan produk beserta SKU, barcode, harga modal/HPP, harga eceran, harga grosir + jumlah minimal grosir, dan batas peringatan stok menipis.
-- Tersedia **Impor &amp; Ekspor CSV massal** untuk ratusan produk sekaligus, riwayat keluar-masuk stok, transfer stok antar cabang, dan catatan pembelian ke supplier.
-
-### 2. Kasir POS &amp; Antrean Offline (`POS Kasir`)
-- Buka **Shift Kasir** dengan saldo kas awal agar rekonsiliasi laci kas rapi.
-- Cari produk atau pindai SKU/barcode, pilih harga eceran/grosir otomatis, masukkan kode promo atau diskon manual, dan pilih metode bayar (**Tunai**, **QRIS**, **Transfer Bank**, **E-Wallet**, **Split Payment**, atau **Piutang/Kredit**).
-- Jika koneksi terganggu, aktifkan **Mode Antrean Offline** agar transaksi tetap tercatat sementara dan disinkronkan saat koneksi kembali normal (dilengkapi deteksi konflik stok).
-
-### 3. Order WhatsApp Otomatis (`WhatsApp Commerce`)
-Saat fitur WhatsApp Commerce diaktifkan di tab **Multi-Toko, WA &amp; RBAC**, pelanggan dapat berinteraksi langsung melalui chat WhatsApp menggunakan perintah praktis:
-- `#katalog` / `#produk` / `#kategori` — melihat daftar produk &amp; harga terbaru
-- `#keranjang` — menambah atau memeriksa keranjang belanja
-- `#checkout` — membuat pesanan otomatis &amp; memotong stok secara aman
-- `#cekorder` / `#pesanan` — mengecek status pengiriman/pembayaran pesanan
-- Perintah Owner/Admin: `#bisnis`, `#omzet`, `#laporanstok`
-
-### 4. Keuangan, CRM, Peran Staf &amp; Backup
-- **Order &amp; Transaksi:** Lacak status pesanan hingga selesai, catat pelunasan, atau lakukan pembatalan/refund secara aman.
-- **CRM, Promo &amp; Reseller:** Kelompokkan pelanggan, buat kupon/promo diskon, dan atur harga khusus tingkat reseller.
-- **Keuangan &amp; Laba Rugi (`Keuangan &amp; AI`):** Lihat ringkasan Omzet, HPP, Laba Kotor, Biaya Operasional, dan Laba Bersih harian, mingguan, bulanan, atau rentang tanggal khusus + ekspor CSV.
-- **Peran Staf &amp; Backup (`Multi-Toko, WA &amp; RBAC`):** Kelola multi-cabang toko, pilih peran akses aktif (`OWNER`, `ADMIN`, `MANAGER`, `CASHIER`, `INVENTORY`, `MARKETING`, `AUDITOR`), serta lakukan **Backup &amp; Restore JSON** (`MERGE` atau `REPLACE`) kapan saja.
-
----
-
-## 🖨️ Panduan Printer Thermal & Invoice A4
-
-Masuk ke **Business Center → Printer &amp; Invoice** untuk mengatur pencetakan struk belanja maupun tagihan A4:
-
-1. **Printer Bluetooth (Untuk Aplikasi Android APK):**
-   - Pasangkan terlebih dahulu printer thermal Bluetooth Anda melalui **Pengaturan Bluetooth HP Android** hingga berstatus *Paired/Terpasang*.
-   - Berikan izin **Perangkat Terdekat (*Nearby Devices*)** ketika CUYARA Core memintanya.
-   - Di menu **Printer &amp; Invoice**, tambahkan profil printer tipe **Bluetooth**, pilih perangkat dari daftar, lalu pilih lebar kertas (**58mm / 32 kolom**, **80mm / 48 kolom**, atau **Custom**).
-   - Tekan tombol **Tes Koneksi** dan **Test Print** untuk memeriksa hasil cetak.
-2. **Printer LAN / WiFi Jaringan Lokal:**
-   - Masukkan alamat IP lokal printer di jaringan WiFi yang sama (port standar `9100`), lalu simpan dan lakukan **Test Print**.
-3. **Opsi Struk &amp; Invoice A4 PDF:**
-   - Atur header/footer struk toko, aktifkan **Cetak QR Order**, potong kertas otomatis (*auto-cut*), dan pembuka laci kasir (*cash drawer*).
-   - Anda juga dapat menekan tombol **Invoice A4 / PDF** pada riwayat pesanan untuk mencetak atau menyimpan faktur berukuran A4. Cetak ulang struk otomatis menambahkan penanda `[REPRINT]` agar audit transaksi tetap rapi.
-
-> **Catatan Kejujuran Hardware:** Mesin generator struk ESC/POS, pratinjau struk, Invoice A4, dan jembatan cetak jaringan sudah terimplementasi dan diuji pada lingkungan server/simulasi, sedangkan **kompatibilitas cetak fisik di berbagai merek printer thermal Bluetooth &amp; LAN Android nyata sedang dalam tahap pengujian perangkat (`TESTING`)**.
-
----
-
-## 🔄 Panduan Koneksi & Pemulihan Otomatis
-
-Agar koneksi bot di smartphone Anda stabil sepanjang hari, pahami perilaku kondisi berikut:
-
-- **Terhubung (`CONNECTED`):** Bot aktif dan siap memproses perintah, otomasi, maupun pesan toko.
-- **Menunggu Jaringan (`NETWORK_OFFLINE` / `WAITING_NETWORK`):** Terjadi ketika data seluler atau WiFi HP mati. **Jangan hapus sesi** — aplikasi dirancang untuk mempertahankan kredensial sesi Anda saat jaringan terputus sementara.
-- **Memulihkan Sesi (`SESSION_RESTORING`):** Muncul sesaat ketika aplikasi dibuka ulang atau mencoba melanjutkan sesi sebelumnya.
-- **Putus / Perlu Tindak Lanjut (`DISCONNECTED` / `LOGGED_OUT`):** Jika Anda melepas perangkat tertaut langsung dari aplikasi WhatsApp utama, sesi dianggap keluar dan Anda perlu melakukan pairing ulang.
-
-> **Status Pengujian Jujur:** Perbaikan ketahanan sesi, penyimpanan cadangan kredensial otomatis, pemulihan pasca-jaringan putus, serta layanan latar belakang Android saat boot telah diimplementasikan dan lulus **281/281 pengujian otomatis server/kode**. Namun, **uji perangkat fisik langsung (skenario matikan/nyalakan internet dan restart HP Android) saat ini masih berstatus `BELUM DIUJI / TESTING`** hingga APK final diuji di HP fisik.
-
----
-
-## 🌐 Remote Control Internet — Beda HP, Beda Jaringan
-
-CUYARA Core kini mendukung kontrol dashboard dari HP atau komputer lain melalui internet, meskipun host dan perangkat pengendali memakai jaringan berbeda. Contoh: HP host menjalankan bot di Wi-Fi rumah, sedangkan Anda membuka dashboard dari HP lain memakai data seluler.
-
-**Yang tetap lokal:** backend utama, sesi WhatsApp, dan data aplikasi tetap berada di HP/server host. Host membuat koneksi keluar (outbound reverse WebSocket tunnel) ke relay sehingga tidak memerlukan IP publik statis atau port-forwarding. Relay bertindak sebagai penghubung jaringan, bukan tempat memindahkan seluruh backend.
-
-### Cara mengaktifkan
-1. Pada HP host, buka **Keamanan & LAN → Remote Control Internet**.
-2. Pilih transport **RELAY_TUNNEL**, aktifkan remote control, lalu tekan **Simpan & Terapkan**.
-3. Pastikan relay yang dipilih sudah dikonfigurasi: Cloudflare Workers + Durable Objects atau built-in self-hosted relay hub.
-4. Buat QR/kode pairing sekali pakai dari panel remote control.
-5. Dari HP/PC lain pada jaringan berbeda, buka tautan pairing atau pindai QR dan selesaikan autentikasi akun serta PIN Owner jika diminta.
-6. Atur hak akses perangkat remote sesuai kebutuhan: **VIEW_ONLY**, **OPERATOR**, atau **REMOTE_ADMIN**. Cabut perangkat/token yang tidak lagi digunakan.
-
-### Lapisan keamanan
-- Transport memakai HTTPS/WSS dengan TLS.
-- Pairing perangkat bersifat sekali pakai; host menggunakan identitas kriptografis ECDSA P-256, proof-of-possession, token sesi berumur pendek, dan rotasi kunci.
-- Autentikasi akun, PIN Owner, scope RBAC, rate limit, validasi tujuan koneksi, serta pencabutan sesi membatasi tindakan remote.
-- Relay tidak dimaksudkan untuk menyimpan kredensial WhatsApp, PIN Owner, atau Gemini API Key.
-- **Catatan teknis:** TLS mengenkripsi koneksi ke endpoint relay, tetapi jangan menyebutnya enkripsi end-to-end antar-HP. Relay adalah perantara transport.
-
-### Biaya dan batas relay
-Cloudflare Workers Free Plan dapat digunakan tanpa biaya sesuai kuota dan batas layanan Cloudflare yang berlaku; kuota harian dapat membatasi akses ketika terlampaui. Alternatifnya, gunakan relay hub yang Anda host sendiri. Remote control tetap bergantung pada koneksi internet host dan relay.
-
-## 🔐 Pengelolaan Sesi & Keamanan Akun
-
-- **Jaga Kerahasiaan QR &amp; Pairing Code:** Kode QR dan Pairing Code 8-digit adalah kunci masuk ke akun WhatsApp Anda. Jangan pernah mengirim tangkapan layarnya ke orang lain atau grup publik.
-- **Gunakan Mode `SELF` Saat Uji Coba:** Secara default bot menggunakan mode `SELF` agar hanya nomor Anda sendiri yang dapat memicu perintah sensitif. Aktifkan mode `PUBLIC` hanya jika memang diperlukan untuk pelanggan atau anggota grup.
-- **Periksa Perangkat Tertaut Secara Berkala:** Anda selalu memegang kendali penuh dari aplikasi WhatsApp resmi di menu *Perangkat Tertaut*.
-- **Pisahkan Nomor Bisnis Jika Perlu:** Untuk toko atau grup komunitas besar dengan volume chat sangat tinggi, sangat disarankan memakai nomor khusus operasional agar lebih tertata dan aman dari batas pengiriman wajar WhatsApp.
-
----
-
-## 🛡️ Privasi & Pengelolaan Data
-
-- **Penyimpanan Lokal di Perangkat Anda:** Sesi WhatsApp, daftar kontak terdeteksi, media status yang diunduh, katalog barang, transaksi kasir, dan laporan laba rugi disimpan di penyimpanan internal aplikasi pada HP host — **tidak dikirim ke server developer**. Saat Remote Control Internet digunakan, perintah/status melewati relay HTTPS/WSS yang Anda konfigurasi sebagai jalur transport; relay tidak dimaksudkan menyimpan kredensial WhatsApp, PIN Owner, atau Gemini API Key.
-- **Tanpa Pelacak &amp; Tanpa Iklan:** Tidak ada pelacakan analitik iklan pihak ketiga di dalam CUYARA Core.
-- **Penggunaan AI Bersifat Opsional:** Fitur AI Gemini tidak aktif secara bawaan dan hanya berjalan jika Anda memilih memasukkan API Key Anda sendiri.
-- **Cadangan Mandiri:** Anda dapat mencadangkan aturan konfigurasi lewat **Migrasi** dan mencadangkan seluruh data toko lewat fitur **Backup &amp; Restore JSON** di Business Center kapan saja.
-
----
-
-## 🛠️ Troubleshooting
-
-<details>
-<summary><strong>1. Kode QR tidak muncul atau langsung kedaluwarsa</strong></summary>
-
-- Pastikan koneksi internet HP stabil (tidak dalam mode hemat data ekstrem atau VPN yang memblokir).
-- Tekan tombol **Refresh QR** untuk meminta kode baru, atau gunakan **Metode Pairing Code 8-digit**.
-- Jika tetap gagal, tekan **Stop Bot** lalu tekan **Start Bot** kembali.
-
-</details>
-
-<details>
-<summary><strong>2. Bot sering mati sendiri saat layar HP dimatikan atau dibersihkan dari Recent Apps</strong></summary>
-
-- Buka ikon **Izin Latar** di bagian atas layar, lalu pastikan ke-3 syarat wajib berstatus hijau: **Autostart OEM aktif**, **Notifikasi aktif**, dan **Penghemat Baterai = Tidak Dibatasi**.
-- Pada HP Xiaomi/HyperOS/OPPO/Vivo/Realme, kunci (*pin/lock*) aplikasi CUYARA Core pada layar *Recent Apps* jika diperlukan.
-
-</details>
-
-<details>
-<summary><strong>3. Bot terhubung, tetapi tidak merespons chat dari orang lain</strong></summary>
-
-- Periksa pengaturan **Mode Akses Perintah** di **Setelan**: jika masih `SELF`, bot memang sengaja hanya merespons nomor pemilik saja.
-- Pastikan pengirim tidak masuk dalam daftar **Blacklist** atau pengecualian di menu fitur.
-
-</details>
-
-<details>
-<summary><strong>4. Printer Bluetooth tidak muncul saat dicari di Business Center</strong></summary>
-
-- Pastikan Bluetooth HP menyala dan printer **sudah di-pair lewat Pengaturan Bluetooth Android** sebelum membuka menu Printer di CUYARA Core.
-- Pastikan izin **Perangkat Terdekat (*Nearby Devices*)** untuk CUYARA Core sudah diizinkan di setelan aplikasi Android.
-
-</details>
-
-<details>
-<summary><strong>5. Muncul keterangan "Sesi keluar / perlu pairing ulang" setelah lama tidak aktif</strong></summary>
-
-- WhatsApp secara berkala memutuskan perangkat tertaut yang tidak aktif terlalu lama atau bila Anda menekan *Keluar* dari daftar Perangkat Tertaut di WhatsApp HP utama.
-- Lakukan pairing ulang di menu **Pairing &amp; Sesi**, sedangkan seluruh pengaturan fitur, data toko, produk, dan riwayat order Anda **tidak hilang**.
-
-</details>
-
----
-
-## ❓ FAQ
-
-**1. Apakah CUYARA Core membutuhkan Termux, PC, atau sewa VPS?**  
-Tidak. Aplikasi Android CUYARA Core sudah menyertakan seluruh mesin runtime di dalam APK sehingga berjalan langsung di HP Android Anda.
-
-**2. Apakah saya boleh menginstal CUYARA Core bersamaan dengan CUYARA Lite?**  
-Boleh. Keduanya memiliki Package ID, database, dan folder sesi WhatsApp yang benar-benar terpisah sehingga tidak saling bertabrakan.
-
-**3. Apakah aplikasi ini gratis dan apakah wajib memakai API Key AI Gemini?**  
-CUYARA Core tidak memungut biaya langganan server. Fitur AI Gemini bersifat **opsional** — seluruh fitur bot, scheduler, grup, POS kasir, inventori, dan printer tetap bisa dipakai tanpa API Key AI.
-
-**4. Bagaimana cara memindahkan data jika ganti HP?**  
-Gunakan menu **Migrasi** untuk mengekspor file pengaturan terenkripsi, dan gunakan **Backup JSON** di **Business Center → Multi-Toko, WA &amp; RBAC** untuk mencadangkan data produk/toko. Setelah pindah HP, cukup tautkan ulang akun WhatsApp Anda lewat QR atau Pairing Code.
-
-**5. Apakah remote control harus memakai Wi-Fi yang sama atau server cloud?**  
-Tidak. Perangkat pengendali dapat memakai jaringan berbeda (misalnya data seluler), sementara backend tetap berjalan di HP host. Koneksi memakai reverse tunnel melalui relay yang dikonfigurasi; bukan berarti backend utama dipindah ke cloud.  
-
-**6. Mengapa ukuran file APK cukup besar dibandingkan aplikasi catatan biasa?**  
-Karena aplikasi membundel mesin runtime bot, pemroses media/stiker, antarmuka kontrol, dan mesin toko langsung di dalam perangkat agar tidak bergantung pada internet untuk mengunduh runtime tambahan.
-
----
-
-## 📝 Ringkasan Changelog
-
-### `v1.1.0` (Kandidat Pembaruan)
-- **Remote Control Internet lintas jaringan:** Kontrol dari HP/PC lain di jaringan berbeda melalui reverse WebSocket tunnel, pairing perangkat, autentikasi, TLS, dan RBAC; backend serta sesi tetap lokal pada host.
-- **QR Maker & Forwarding:** Deteksi gambar otomatis, upload media ke hosting HTTPS, dan format forward dengan informasi pengirim/penerima yang lebih akurat.
-- **Security & Android Hardening:** Penguatan autentikasi, LAN/WebSocket scoping, SSRF, plugin trust, WebView/native bridge, validasi update APK, dan migrasi konfigurasi terenkripsi.
-- **Runtime Reliability:** Perbaikan pemulihan sesi, auto-resume, multi-bot isolation, retry, memory telemetry, dan pairing/plugin registry reliability.
-
-### `v1.0.0` (Rilis Awal CUYARA Core)
-- **Pemisahan Identitas &amp; Paket Resmi (`com.cuyara.core`):** Terpisah total dari CUYARA Lite.
-- **Antarmuka Obsidian Emerald Core:** Konsol kendali lengkap dengan Mode Pemula, Mode Teknis, dan tema responsif desktop/mobile.
-- **Otomasi WhatsApp &amp; Visual Studio:** Pairing QR &amp; Pairing Code 8-digit, Multi-Bot, Status/Media/View-Once Saver, Anti-Delete/Edit, 34 Fitur Grup, Scheduler, Vault, Forwarding, Plugin Store, serta Migrasi Terenkripsi.
-- **All-in-One Business Center:** POS Kasir + Antrean Offline, Multi-Toko, Katalog &amp; HPP + Impor CSV, WhatsApp Commerce, Laporan Laba Rugi, CRM &amp; Reseller, Kontrol 7 Peran Staf, Backup/Restore JSON.
-- **Dukungan Printer Thermal &amp; Ketahanan Sesi:** Generator struk `58mm`/`80mm`/Custom + Invoice A4 PDF (uji hardware Android sedang berlangsung) serta penguatan penyimpanan sesi &amp; alur pemulihan otomatis (uji fisik HP sedang berlangsung).
-
-Lihat catatan perubahan selengkapnya di [CHANGELOG.md](CHANGELOG.md).
-
----
-
-## 📦 Download & Update Aplikasi
-
-<div align="center">
-
-| Saluran Resmi | Tautan |
-| :--- | :--- |
-| **Halaman Rilis &amp; APK Resmi** | [**github.com/itsmecuya/CUYARA-Core/releases/latest**](https://github.com/itsmecuya/CUYARA-Core/releases/latest) |
-| **Cek Update dari Dalam Aplikasi** | Tekan tombol **Cek Update** pada bilah atas Dashboard atau buka menu **GitHub &amp; Update** |
-| **Verifikasi Keamanan Berkas** | Unduh APK bersama berkas `.apk.sha256` hanya dari repositori resmi `itsmecuya/CUYARA-Core` |
-
-</div>
-
-> **Info Ketersediaan Rilis:** Setiap pembaruan versi stabil yang lolos pipeline rilis akan diterbitkan langsung pada tab **Releases** di repositori ini. Jika rilis perdana belum tampil di halaman Releases, berarti paket APK final masih dalam tahap penyelesaian dan pengujian sebelum dipublikasikan secara resmi.
-
----
-
-## 👨🏻‍💻 Dukungan Pengembang
-
-**CUYARA Core** dikembangkan oleh **SURYA ALFARIZKY (`@ITSME.CUYA`)**.  
-Apabila aplikasi ini membantu operasional, komunitas, maupun usaha Anda sehari-hari, Anda dapat mendukung pengembangan fitur dan pemeliharaan berkelanjutan melalui platform resmi berikut:
-
-<div align="center">
-
-[![Dukung via Trakteer](https://img.shields.io/badge/Dukung%20via-Trakteer-10B981?style=for-the-badge&logo=ko-fi&logoColor=white)](https://trakteer.com/itsme.cuya)
-[![Dukung via Saweria](https://img.shields.io/badge/Dukung%20via-Saweria-06B6D4?style=for-the-badge)](https://saweria.co/halocuya)
-
-- **Trakteer:** https://trakteer.com/itsme.cuya
-- **Saweria:** https://saweria.co/halocuya
-
-</div>
+## 19. Credits & License
+
+**CUYARA Core** is developed and maintained by **SURYA ALFARIZKY (`@ITSME.CUYA`)**.
+
+- **License:** See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) in the repository root.
+- **Security Policy:** See [`SECURITY.md`](SECURITY.md).
+- **Support the Developer:**
+  - [Trakteer (`itsme.cuya`)](https://trakteer.com/itsme.cuya)
+  - [Saweria (`halocuya`)](https://saweria.co/halocuya)
+- **Official Releases:** [github.com/itsmecuya/CUYARA-Core/releases](https://github.com/itsmecuya/CUYARA-Core/releases)
