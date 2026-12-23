@@ -54,24 +54,24 @@ export function downloadTextFile(filename: string, content: string, mime = 'text
 }
 
 export const ORDER_STATUS_STYLE: Record<BusinessOrderWorkflowStatus, string> = {
-  PENDING: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
-  CONFIRMED: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300',
-  PROCESSING: 'border-sky-500/40 bg-sky-500/10 text-sky-300',
-  READY: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300',
-  SHIPPED: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300',
-  COMPLETED: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200',
-  CANCELLED: 'border-rose-500/40 bg-rose-500/10 text-rose-300',
-  REFUNDED: 'border-orange-500/40 bg-orange-500/10 text-orange-300',
+  PENDING: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  CONFIRMED: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
+  PROCESSING: 'border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300',
+  READY: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  SHIPPED: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
+  COMPLETED: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200',
+  CANCELLED: 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  REFUNDED: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-300',
 };
 
 export const PAYMENT_STATUS_STYLE: Record<BusinessPaymentStatus, string> = {
-  UNPAID: 'border-slate-600 bg-slate-800/60 text-slate-300',
-  PENDING: 'border-amber-500/40 bg-amber-500/10 text-amber-300',
-  PARTIAL: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300',
-  PAID: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300',
-  FAILED: 'border-rose-500/40 bg-rose-500/10 text-rose-300',
-  EXPIRED: 'border-slate-600 bg-slate-800/70 text-slate-400',
-  REFUNDED: 'border-orange-500/40 bg-orange-500/10 text-orange-300',
+  UNPAID: 'border-black/[0.1] bg-black/[0.04] dark:border-slate-600 dark:bg-slate-800/60 text-[var(--md-on-surface-variant)]',
+  PENDING: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  PARTIAL: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
+  PAID: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+  FAILED: 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300',
+  EXPIRED: 'border-black/[0.1] bg-black/[0.05] dark:border-slate-600 dark:bg-slate-800/70 text-[var(--md-on-surface-variant)]',
+  REFUNDED: 'border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-300',
 };
 
 export const ALLOWED_NEXT_ORDER_STATUS: Record<

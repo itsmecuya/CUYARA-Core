@@ -115,24 +115,24 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
       aria-modal="true"
       aria-labelledby="onboarding-guide-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/45 dark:bg-black/65 p-3 sm:p-6 backdrop-blur-[6px]"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92dvh] sm:max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D12] shadow-2xl"
+        className="flex max-h-[92dvh] sm:max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] lg-modal-glass"
       >
         {/* Sticky Header */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5 sm:px-6 sm:py-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2.5 min-w-0">
-            <BookOpen className="h-5 w-5 shrink-0 text-[#C084FC]" />
+            <BookOpen className="h-5 w-5 shrink-0 text-[var(--md-primary)]" />
             <div className="min-w-0">
               <h2
                 id="onboarding-guide-title"
-                className="font-display text-base sm:text-lg font-bold text-[#F8FAFC] truncate"
+                className="font-display text-base sm:text-lg font-bold text-[var(--md-on-surface)] truncate"
               >
                 {isId ? 'Panduan Cepat CUYARA Core' : 'CUYARA Core Quick Start Guide'}
               </h2>
-              <p className="text-[11px] sm:text-xs text-[#A1A1AA] truncate">
+              <p className="text-[11px] sm:text-xs text-[var(--md-on-surface-variant)] truncate">
                 {isId
                   ? 'Langkah penting dari Multi-Bot, pairing QR, hingga #DASBOR lokal.'
                   : 'Essential steps from Multi-Bot and QR pairing to local #DASBOR.'}
@@ -143,7 +143,7 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Tutup panduan"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#030303] text-[#A1A1AA] hover:text-[#F8FAFC]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -160,14 +160,14 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
               return (
                 <div
                   key={sec.title}
-                  className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3"
+                  className="flex flex-col justify-between rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-3"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-start gap-2 text-sm font-bold text-[#F8FAFC]">
-                      <Icon className="h-4 w-4 text-[#C084FC] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 text-sm font-bold text-[var(--md-on-surface)]">
+                      <Icon className="h-4 w-4 text-[var(--md-primary)] shrink-0 mt-0.5" />
                       <span className="leading-snug">{sec.title}</span>
                     </div>
-                    <p className="text-xs leading-relaxed text-[#A1A1AA]">{sec.body}</p>
+                    <p className="text-xs leading-relaxed text-[var(--md-on-surface-variant)]">{sec.body}</p>
                   </div>
                   <div>
                     <button
@@ -176,7 +176,7 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
                         onJumpToSection(sec.target);
                         onClose();
                       }}
-                      className="inline-flex min-h-[34px] items-center rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-[11px] font-semibold text-[#C084FC] hover:border-[#9333EA]/60"
+                      className="inline-flex min-h-[34px] items-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-1.5 text-[11px] font-semibold text-[var(--md-primary)] hover:border-[var(--md-primary)]/60"
                     >
                       {sec.actionLabel} →
                     </button>
@@ -188,7 +188,7 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
         </div>
 
         {/* Sticky Footer */}
-        <div className="flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-white/[0.08] bg-[#0B111C] px-4 py-3 sm:px-6 text-xs text-[#FBBF24]">
+        <div className="flex shrink-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-t border-black/[0.07] dark:border-white/[0.08] bg-[var(--md-surface-container-low)]/85 px-4 py-3 sm:px-6 text-xs text-[#B45309] dark:text-[#FBBF24]">
           <div className="flex items-start sm:items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 sm:mt-0" />
             <span className="leading-snug text-[11px] sm:text-xs">
@@ -200,7 +200,7 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto min-h-[38px] sm:min-h-[34px] shrink-0 rounded-lg bg-[#9333EA] px-4 py-1.5 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+            className="w-full sm:w-auto min-h-[38px] sm:min-h-[34px] shrink-0 rounded-full bg-[var(--md-primary)] px-5 py-1.5 font-semibold text-[var(--md-on-primary)] hover:brightness-105"
           >
             {isId ? 'Mengerti' : 'Got it'}
           </button>

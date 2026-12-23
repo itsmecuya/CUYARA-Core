@@ -72,8 +72,11 @@ import {
   type ExperienceMode,
   type TechnicalDrawerTab,
 } from './core/corePreferences';
+import { MATERIAL_YOU_SEEDS } from './core/designTokens';
 import { UI_COPY } from './core/i18n';
 import { AppMark } from './components/AppMark';
+import { MaterialYouPalettePicker } from './components/MaterialYouPalettePicker';
+import { MobileQuickActionsSheet } from './components/MobileQuickActionsSheet';
 import { SplashGate } from './components/SplashGate';
 import { AuthGate } from './components/AuthGate';
 import { AdminUsersModal } from './components/AdminUsersModal';
@@ -196,6 +199,9 @@ import {
   KeyRound,
   Globe,
   Search,
+  SlidersHorizontal,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 type NavSectionId =
@@ -339,6 +345,34 @@ export default function App() {
     logRetentionLimitRef.current = corePrefs.logRetentionLimit;
   }, [corePrefs.logRetentionLimit]);
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const seedId = corePrefs.materialYouSeed;
+    const isDark = corePrefs.themeMode === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.classList.toggle('light', !isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.documentElement.dataset.m3Seed = seedId;
+    document.documentElement.style.setProperty(
+      '--lg-blur-scale',
+      (corePrefs.glassBlurIntensity / 100).toFixed(2)
+    );
+    document.documentElement.style.setProperty(
+      '--md-ambient-scale',
+      (corePrefs.ambientLightingIntensity / 100).toFixed(2)
+    );
+    const seedMeta = MATERIAL_YOU_SEEDS.find((s) => s.id === seedId) ?? MATERIAL_YOU_SEEDS[0];
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta && seedMeta) {
+      themeMeta.setAttribute('content', isDark ? seedMeta.surfaceDim : seedMeta.surfaceDimLight);
+    }
+  }, [
+    corePrefs.themeMode,
+    corePrefs.materialYouSeed,
+    corePrefs.glassBlurIntensity,
+    corePrefs.ambientLightingIntensity,
+  ]);
+
   const [technicalDrawerOpen, setTechnicalDrawerOpen] = useState(false);
   const [technicalDrawerTab, setTechnicalDrawerTab] = useState<TechnicalDrawerTab>(
     () => loadCorePreferences().technicalDrawerDefaultTab
@@ -428,6 +462,7 @@ export default function App() {
   const [pairingMode, setPairingMode] = useState<PairingMode>('QR');
   const [pairingPhoneNumber, setPairingPhoneNumber] = useState('');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [quickActionsOpen, setQuickActionsOpen] = useState(false);
   const mobileDrawerRef = useRef<HTMLElement | null>(null);
   const [splashDismissed, setSplashDismissed] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -1967,12 +2002,72 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030303] text-[#F8FAFC] flex">
+    <div className="min-h-screen bg-transparent text-[var(--md-on-surface)] flex">
       {!splashDismissed && (
         <SplashGate ready={appReady} onComplete={() => setSplashDismissed(true)} />
       )}
 
       <AdminUsersModal open={adminUsersOpen} onClose={() => setAdminUsersOpen(false)} />
+
+      <MobileQuickActionsSheet
+        open={quickActionsOpen}
+        onClose={() => setQuickActionsOpen(false)}
+        language={lang}
+        experienceMode={corePrefs.experienceMode}
+        themeMode={corePrefs.themeMode}
+        materialYouSeed={corePrefs.materialYouSeed}
+        backgroundGuardReady={reliabilityStatus.allRequiredReady}
+        backgroundGuardLabel={copy.controls.backgroundGuard}
+        hasUpdate={Boolean(releaseStatus?.hasUpdate)}
+        latestVersion={releaseStatus?.latestVersion ?? null}
+        checkingUpdate={checkingUpdate}
+        isAdmin={authUser?.role === 'ADMIN'}
+        sessionLabel={
+          ownerSecurity?.isRemoteClient
+            ? ownerSecurity.remoteTransport === 'REMOTE_DIRECT'
+              ? 'REMOTE DIRECT'
+              : 'REMOTE TUNNEL'
+            : ownerSecurity?.isLanClient
+              ? 'LAN #DASBOR'
+              : 'LOKAL'
+        }
+        sessionKind={
+          ownerSecurity?.isRemoteClient
+            ? 'remote'
+            : ownerSecurity?.isLanClient
+              ? 'lan'
+              : 'local'
+        }
+        canLockOwner={Boolean(
+          ownerSecurity?.configured &&
+            !ownerSecurity?.isLanClient &&
+            !ownerSecurity?.isRemoteClient &&
+            !authUser
+        )}
+        authUsername={authUser?.username ?? null}
+        onChangeSeed={(seed) => handleUpdateCorePrefs({ materialYouSeed: seed })}
+        onChangeMode={(mode) => handleUpdateCorePrefs({ experienceMode: mode })}
+        onChangeThemeMode={(mode) => handleUpdateCorePrefs({ themeMode: mode })}
+        onChangeLanguage={(nextLang) => void handleUpdateConfig({ language: nextLang })}
+        onOpenInspector={() => handleOpenTechnicalDrawer()}
+        onOpenSettings={() => handleOpenSystemControlTab('settings')}
+        onOpenBackgroundGuard={() => {
+          setReliabilityStatus(reliabilityAdapter.getStatus());
+          setReliabilityOpen(true);
+        }}
+        onCheckUpdate={() => {
+          if (releaseStatus?.hasUpdate) {
+            setUpdateModalOpen(true);
+          } else {
+            void handleCheckForUpdates(true);
+            navigateToSection('github');
+          }
+        }}
+        onOpenGuide={() => setOnboardingOpen(true)}
+        onOpenAdminUsers={() => setAdminUsersOpen(true)}
+        onLockOwner={() => void handleLockLocalOwner()}
+        onLogout={() => void handleLogout()}
+      />
 
       <ConfirmActionModal
         open={Boolean(pendingRiskyAction)}
@@ -2060,20 +2155,20 @@ export default function App() {
       />
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-white/[0.08] lg-nav-glass">
-        <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-5">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-[var(--md-outline-variant)] lg-nav-glass">
+        <div className="flex h-16 items-center justify-between border-b border-[var(--md-outline-variant)] px-5">
           <div className="flex items-center gap-2.5 min-w-0">
             <AppMark
               size={28}
               pulseActive={isRunning}
               pulseTone={info.connectionState === 'CONNECTED' && !info.isMock ? 'success' : 'warning'}
             />
-            <span className="truncate font-display text-base font-extrabold tracking-tight text-[#F8FAFC]">
-              CUYARA <span className="text-[#C084FC]">Core</span>
+            <span className="truncate font-display text-base font-bold tracking-tight text-[var(--md-on-surface)]">
+              CUYARA <span className="text-[var(--md-primary)]">Core</span>
             </span>
           </div>
-          <span className="rounded-md border border-[#A855F7]/30 bg-[#9333EA]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#C084FC]">
-            {corePrefs.experienceMode === 'BEGINNER' ? 'GUIDE' : 'TECH'}
+          <span className="text-[11px] font-medium text-[var(--md-on-surface-muted)]">
+            {corePrefs.experienceMode === 'BEGINNER' ? 'Guide' : 'Tech'}
           </span>
         </div>
 
@@ -2081,7 +2176,7 @@ export default function App() {
         <div className="px-4 pt-3 pb-1">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]"
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--md-on-surface-muted)]"
               aria-hidden="true"
             />
             <input
@@ -2090,7 +2185,7 @@ export default function App() {
               onChange={(e) => setNavSearchQuery(e.target.value)}
               placeholder={lang === 'id' ? 'Cari menu…' : 'Search menu…'}
               aria-label={lang === 'id' ? 'Cari menu navigasi' : 'Search navigation menu'}
-              className="w-full min-h-[36px] rounded-xl border border-white/[0.08] bg-[#030303]/70 pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#A855F7]/65 focus:outline-none focus:ring-2 focus:ring-[#9333EA]/20"
+              className="w-full min-h-[38px] rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/85 pl-9 pr-3 text-xs text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] focus:border-[var(--md-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]/20"
             />
           </div>
         </div>
@@ -2118,7 +2213,7 @@ export default function App() {
                 : 'System & Docs';
             return (
               <div key={groupKey} className="space-y-1">
-                <p className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[#71717A]">
+                <p className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[var(--md-on-surface-muted)]">
                   {groupTitle}
                 </p>
                 {groupItems.map((item) => {
@@ -2131,14 +2226,14 @@ export default function App() {
                       type="button"
                       aria-current={active ? 'page' : undefined}
                       onClick={() => navigateToSection(item.id)}
-                      className={`flex w-full min-h-[40px] items-center gap-3 rounded-xl px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] ${
+                      className={`flex w-full min-h-[40px] items-center gap-3 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] ${
                         active
-                          ? 'bg-[#9333EA]/16 text-[#F8FAFC] border border-[#A855F7]/38 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                          : 'text-[#A1A1AA] hover:bg-white/[0.05] hover:text-[#F8FAFC] border border-transparent'
+                          ? 'm3-active-pill font-semibold'
+                          : 'text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)] border border-transparent'
                       }`}
                     >
                       <Icon
-                        className={`h-4 w-4 shrink-0 ${active ? 'text-[#C084FC]' : 'text-[#71717A]'}`}
+                        className={`h-4 w-4 shrink-0 ${active ? 'text-[var(--md-primary)]' : 'text-[var(--md-on-surface-muted)]'}`}
                         aria-hidden="true"
                       />
                       <span className="truncate">{getNavLabel(item.id)}</span>
@@ -2158,12 +2253,12 @@ export default function App() {
           })}
         </nav>
 
-        <div className="border-t border-white/[0.08] p-4 space-y-2.5">
+        <div className="border-t border-[var(--md-outline-variant)] p-4 space-y-2.5">
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => handleOpenSystemControlTab('migration')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[11px] font-medium text-[#C084FC] hover:border-[#A855F7]/50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--md-primary)] hover:border-[var(--md-outline)]"
             >
               <KeyRound className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span className="truncate">{lang === 'id' ? 'Migrasi' : 'Migrate'}</span>
@@ -2171,20 +2266,20 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleOpenSystemControlTab('settings')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-[11px] font-medium text-[#C084FC] hover:border-[#9333EA]/50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--md-primary)] hover:border-[var(--md-outline)]"
             >
               <Settings className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span className="truncate">{lang === 'id' ? 'Setelan' : 'Settings'}</span>
             </button>
           </div>
-          <div className="text-xs text-[#A1A1AA] px-1 space-y-0.5">
-            <p className="font-mono font-medium text-[#F8FAFC] truncate">
+          <div className="text-[11px] text-[var(--md-on-surface-muted)] px-1 space-y-0.5 tabular-nums">
+            <p className="font-medium text-[var(--md-on-surface-variant)] truncate">
               {installedAppInfo.packageName} · arm64-v8a
             </p>
-            <p className="font-mono text-[11px] text-[#A1A1AA] truncate">
+            <p className="truncate">
               v{installedAppInfo.versionName} (Build {installedAppInfo.versionCode})
             </p>
-            <p className="truncate text-[#71717A]">Ref: itsmecuya/CUYARA-Core</p>
+            <p className="truncate opacity-80">itsmecuya/CUYARA-Core</p>
           </div>
         </div>
       </aside>
@@ -2193,7 +2288,7 @@ export default function App() {
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#030303]/80 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/65 backdrop-blur-[6px]"
             onClick={closeMobileNav}
             aria-hidden="true"
           />
@@ -2204,9 +2299,9 @@ export default function App() {
             aria-modal="true"
             aria-label={lang === 'id' ? 'Menu navigasi' : 'Navigation menu'}
             tabIndex={-1}
-            className="relative z-10 flex h-dvh max-h-dvh w-72 max-w-[85vw] flex-col border-r border-white/[0.08] lg-modal-glass focus:outline-none"
+            className="relative z-10 flex h-dvh max-h-dvh w-72 max-w-[85vw] flex-col rounded-r-[28px] border-r border-[var(--md-outline-variant)] lg-modal-glass focus:outline-none"
           >
-            <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-5">
+            <div className="flex h-16 items-center justify-between border-b border-[var(--md-outline-variant)] px-5">
               <div className="flex items-center gap-2.5">
                 <AppMark
                   size={28}
@@ -2215,15 +2310,15 @@ export default function App() {
                     info.connectionState === 'CONNECTED' && !info.isMock ? 'success' : 'warning'
                   }
                 />
-                <span className="font-display text-base font-extrabold text-[#F8FAFC]">
-                  CUYARA <span className="text-[#C084FC]">Core</span>
+                <span className="font-display text-base font-extrabold text-[var(--md-on-surface)]">
+                  CUYARA <span className="text-[var(--md-primary)]">Core</span>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#F8FAFC]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -2231,7 +2326,7 @@ export default function App() {
             <div className="px-4 pt-3 pb-1">
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]"
+                  className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--md-on-surface-muted)]"
                   aria-hidden="true"
                 />
                 <input
@@ -2240,7 +2335,7 @@ export default function App() {
                   onChange={(e) => setNavSearchQuery(e.target.value)}
                   placeholder={lang === 'id' ? 'Cari menu…' : 'Search menu…'}
                   aria-label={lang === 'id' ? 'Cari menu navigasi' : 'Search navigation menu'}
-                  className="w-full min-h-[40px] rounded-xl border border-white/[0.08] bg-[#030303]/75 pl-8 pr-3 text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#A855F7]/65 focus:outline-none focus:ring-2 focus:ring-[#9333EA]/20"
+                  className="w-full min-h-[40px] rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/85 pl-9 pr-3 text-xs text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] focus:border-[var(--md-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]/20"
                 />
               </div>
             </div>
@@ -2267,7 +2362,7 @@ export default function App() {
                     : 'System & Docs';
                 return (
                   <div key={groupKey} className="space-y-1">
-                    <p className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[#71717A]">
+                    <p className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-[var(--md-on-surface-muted)]">
                       {groupTitle}
                     </p>
                     {groupItems.map((item) => {
@@ -2280,14 +2375,14 @@ export default function App() {
                           type="button"
                           aria-current={active ? 'page' : undefined}
                           onClick={() => navigateToSection(item.id)}
-                          className={`flex w-full min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium ${
+                          className={`flex w-full min-h-[44px] items-center gap-3 rounded-full px-3.5 py-2 text-sm font-medium ${
                             active
-                              ? 'bg-[#9333EA]/16 text-[#F8FAFC] border border-[#A855F7]/38'
-                              : 'text-[#A1A1AA] hover:bg-white/[0.05] hover:text-[#F8FAFC] border border-transparent'
+                              ? 'm3-active-pill font-semibold'
+                              : 'text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)] border border-transparent'
                           }`}
                         >
                           <Icon
-                            className={`h-4 w-4 shrink-0 ${active ? 'text-[#C084FC]' : 'text-[#71717A]'}`}
+                            className={`h-4 w-4 shrink-0 ${active ? 'text-[var(--md-primary)]' : 'text-[var(--md-on-surface-muted)]'}`}
                             aria-hidden="true"
                           />
                           <span className="truncate">{getNavLabel(item.id)}</span>
@@ -2306,14 +2401,14 @@ export default function App() {
                 );
               })}
             </nav>
-            <div className="border-t border-white/[0.08] p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] grid grid-cols-2 gap-2">
+            <div className="border-t border-[var(--md-outline-variant)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
                   handleOpenSystemControlTab('migration');
                   setMobileNavOpen(false);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs font-medium text-[#C084FC]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-2.5 py-2 text-xs font-medium text-[var(--md-primary)]"
               >
                 <KeyRound className="h-3.5 w-3.5 shrink-0" />
                 <span>{lang === 'id' ? 'Migrasi' : 'Migrate'}</span>
@@ -2324,7 +2419,7 @@ export default function App() {
                   handleOpenSystemControlTab('settings');
                   setMobileNavOpen(false);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs font-medium text-[#C084FC]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-2.5 py-2 text-xs font-medium text-[var(--md-primary)]"
               >
                 <Settings className="h-3.5 w-3.5 shrink-0" />
                 <span>{lang === 'id' ? 'Setelan' : 'Settings'}</span>
@@ -2336,24 +2431,86 @@ export default function App() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-[56px] sm:min-h-[64px] items-center justify-between gap-2 sm:gap-4 border-b border-white/[0.08] lg-nav-glass px-3 py-1.5 sm:px-8 sm:py-0">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <header className="sticky top-0 z-30 flex h-14 sm:h-16 items-center justify-between gap-3 border-b border-[var(--md-outline-variant)] lg-nav-glass px-3.5 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileNavOpen}
               aria-controls="mobile-nav-drawer"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] text-[#F8FAFC] lg:hidden active:scale-[0.96]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--md-surface-container-high)]/80 text-[var(--md-on-surface)] lg:hidden active:scale-[0.96]"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
-            <h1 className="truncate font-display text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
+            <h1 className="truncate font-display text-[17px] sm:text-lg font-bold tracking-tight text-[var(--md-on-surface)]">
               {currentNavLabel}
             </h1>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Mobile-only minimal status pill + quick controls sheet trigger */}
+          <div className="flex items-center gap-2 shrink-0 lg:hidden">
+            <button
+              type="button"
+              onClick={() =>
+                navigateToSection(
+                  info.connectionState === 'CONNECTED' && !info.isMock ? 'dashboard' : 'pairing'
+                )
+              }
+              aria-label={
+                info.connectionState === 'CONNECTED' && !info.isMock
+                  ? lang === 'id'
+                    ? 'Bot terhubung'
+                    : 'Bot connected'
+                  : lang === 'id'
+                    ? 'Buka pairing bot'
+                    : 'Open bot pairing'
+              }
+              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold whitespace-nowrap ${
+                info.connectionState === 'CONNECTED' && !info.isMock
+                  ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#34D399]'
+                  : info.connectionState === 'ERROR' || info.connectionState === 'LOGGED_OUT'
+                    ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
+                    : 'bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  info.connectionState === 'CONNECTED' && !info.isMock
+                    ? 'bg-[#10B981]'
+                    : info.connectionState === 'ERROR' || info.connectionState === 'LOGGED_OUT'
+                      ? 'bg-[#F43F5E]'
+                      : 'bg-[#F59E0B]'
+                }`}
+                aria-hidden="true"
+              />
+              <span>
+                {info.connectionState === 'CONNECTED' && !info.isMock
+                  ? 'ON'
+                  : info.connectionState === 'CONNECTING' || info.connectionState === 'RECONNECTING'
+                    ? '...'
+                    : 'OFF'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQuickActionsOpen(true)}
+              aria-label={lang === 'id' ? 'Buka kontrol cepat & tema' : 'Open quick controls & theme'}
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--md-surface-container-high)]/85 text-[var(--md-on-surface)] hover:text-[var(--md-primary)] active:scale-[0.96]"
+            >
+              <SlidersHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
+              {(releaseStatus?.hasUpdate || !reliabilityStatus.allRequiredReady) && (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--md-surface-container-high)] bg-[#F59E0B]"
+                />
+              )}
+            </button>
+          </div>
+
+          {/* Desktop restrained rounded-full header controls */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <div className="hidden xl:block">
               <BotConnectionStateBadge
                 state={info.connectionState}
@@ -2368,18 +2525,58 @@ export default function App() {
               />
             </div>
 
-            {/* Experience Mode Switcher (Beginner Guided vs Advanced) */}
+            <MaterialYouPalettePicker
+              value={corePrefs.materialYouSeed}
+              language={lang}
+              onChange={(seed) => handleUpdateCorePrefs({ materialYouSeed: seed })}
+            />
+
+            <button
+              type="button"
+              onClick={() =>
+                handleUpdateCorePrefs({
+                  themeMode: corePrefs.themeMode === 'dark' ? 'light' : 'dark',
+                })
+              }
+              aria-label={
+                corePrefs.themeMode === 'dark'
+                  ? lang === 'id'
+                    ? 'Beralih ke mode terang'
+                    : 'Switch to light mode'
+                  : lang === 'id'
+                    ? 'Beralih ke mode gelap'
+                    : 'Switch to dark mode'
+              }
+              title={
+                corePrefs.themeMode === 'dark'
+                  ? lang === 'id'
+                    ? 'Mode Terang (Porcelain Glass)'
+                    : 'Light Mode (Porcelain Glass)'
+                  : lang === 'id'
+                    ? 'Mode Gelap (Slate)'
+                    : 'Dark Mode (Slate)'
+              }
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface-variant)] hover:border-[var(--md-outline)] hover:text-[var(--md-primary)] transition-colors"
+            >
+              {corePrefs.themeMode === 'dark' ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+
+            {/* Experience Mode Switcher */}
             <div
-              className="hidden sm:inline-flex items-center rounded-lg border border-white/[0.08] bg-[#030303] p-0.5 text-[11px]"
+              className="inline-flex items-center rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/85 p-0.5 text-[11px]"
               aria-label={lang === 'id' ? 'Mode Pengalaman Control Center' : 'Control Center Mode'}
             >
               <button
                 type="button"
                 onClick={() => handleUpdateCorePrefs({ experienceMode: 'BEGINNER' })}
-                className={`rounded-md px-2 py-1 font-medium transition-colors whitespace-nowrap ${
+                className={`rounded-full px-2.5 py-1 font-medium transition-colors whitespace-nowrap ${
                   corePrefs.experienceMode === 'BEGINNER'
-                    ? 'bg-[#9333EA] text-[#F8FAFC] font-semibold'
-                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 {lang === 'id' ? 'Pemula' : 'Guided'}
@@ -2387,10 +2584,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleUpdateCorePrefs({ experienceMode: 'ADVANCED' })}
-                className={`rounded-md px-2 py-1 font-medium transition-colors whitespace-nowrap ${
+                className={`rounded-full px-2.5 py-1 font-medium transition-colors whitespace-nowrap ${
                   corePrefs.experienceMode === 'ADVANCED'
-                    ? 'bg-[#A855F7] text-[#F8FAFC] font-semibold'
-                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 {lang === 'id' ? 'Teknis' : 'Advanced'}
@@ -2403,10 +2600,10 @@ export default function App() {
               onClick={() => handleOpenTechnicalDrawer()}
               aria-label={lang === 'id' ? 'Buka Technical Inspector Drawer' : 'Open Technical Inspector Drawer'}
               title={lang === 'id' ? 'Inspector Teknis Core' : 'Core Technical Inspector'}
-              className="inline-flex h-9 w-9 md:h-auto md:w-auto md:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-[#A855F7]/40 bg-[#A855F7]/12 md:px-2.5 md:py-1.5 text-xs font-medium text-[#C084FC] hover:bg-[#A855F7]/20 whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full border border-[var(--md-outline)] bg-[var(--md-secondary-container)] px-3 py-1.5 text-xs font-medium text-[var(--md-on-secondary-container)] hover:brightness-110 whitespace-nowrap"
             >
-              <Activity className="h-4 w-4 md:h-3.5 md:w-3.5" aria-hidden="true" />
-              <span className="hidden md:inline">{lang === 'id' ? 'Inspector' : 'Inspector'}</span>
+              <Activity className="h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
+              <span>Inspector</span>
             </button>
 
             {/* Quick Settings Trigger */}
@@ -2414,23 +2611,25 @@ export default function App() {
               type="button"
               onClick={() => handleOpenSystemControlTab('settings')}
               aria-label={lang === 'id' ? 'Pengaturan Control Center' : 'Control Center Settings'}
-              title={lang === 'id' ? 'Pengaturan & Migrasi' : 'Settings & Migration'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] text-[#A1A1AA] hover:border-[#9333EA]/50 hover:text-[#C084FC]"
+              title={lang === 'id' ? 'Pengaturan & Blur' : 'Settings & Blur'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface-variant)] hover:border-[var(--md-outline)] hover:text-[var(--md-primary)]"
             >
               <Settings className="h-4 w-4" aria-hidden="true" />
             </button>
 
             {/* Global Language Toggle (id / en) */}
             <div
-              className="inline-flex items-center gap-0.5 sm:gap-1 rounded-lg border border-white/[0.08] bg-[#030303] p-0.5 sm:p-1 text-[11px] sm:text-xs"
+              className="inline-flex items-center gap-0.5 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/85 p-0.5 text-xs"
               aria-label={copy.controls.languageLabel}
             >
-              <Languages className="hidden sm:block ml-1 h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
+              <Languages className="ml-1.5 h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
               <button
                 type="button"
                 onClick={() => void handleUpdateConfig({ language: 'id' })}
-                className={`rounded px-1.5 sm:px-2 py-1 sm:py-0.5 font-mono font-semibold ${
-                  lang === 'id' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                  lang === 'id'
+                    ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 ID
@@ -2438,8 +2637,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => void handleUpdateConfig({ language: 'en' })}
-                className={`rounded px-1.5 sm:px-2 py-1 sm:py-0.5 font-mono font-semibold ${
-                  lang === 'en' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                  lang === 'en'
+                    ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)]'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 EN
@@ -2454,14 +2655,13 @@ export default function App() {
               }}
               aria-label={copy.controls.backgroundGuard}
               title={copy.controls.backgroundGuard}
-              className={`inline-flex h-9 w-9 sm:h-auto sm:w-auto sm:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border sm:px-2.5 sm:py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
                 reliabilityStatus.allRequiredReady
-                  ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC] hover:border-[#9333EA]'
-                  : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#FBBF24] hover:bg-[#F59E0B]/25'
+                  ? 'border-[#10B981]/35 bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]'
+                  : 'border-[#F59E0B]/55 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
               }`}
             >
-              <ShieldCheck className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">{copy.controls.backgroundGuard}</span>
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             </button>
 
             <button
@@ -2488,29 +2688,29 @@ export default function App() {
                   ? copy.controls.checkingUpdate
                   : `${copy.controls.checkUpdate} · itsmecuya/CUYARA-Core`
               }
-              className={`cuyara-btn-interactive relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-all ${
+              className={`cuyara-btn-interactive relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all ${
                 releaseStatus?.hasUpdate
-                  ? 'border-[#F59E0B]/75 bg-[#F59E0B]/15 text-[#FBBF24] hover:bg-[#F59E0B]/25'
-                  : 'border-white/[0.08] bg-[#13121A] text-[#F8FAFC] hover:border-[#9333EA]/60'
+                  ? 'border-[#F59E0B]/75 bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface)] hover:border-[var(--md-outline)]'
               }`}
             >
               <BellRing
                 className={`h-4 w-4 ${
                   checkingUpdate
-                    ? 'animate-pulse text-[#C084FC]'
+                    ? 'animate-pulse text-[var(--md-primary)]'
                     : releaseStatus?.hasUpdate
-                    ? 'text-[#FBBF24]'
-                    : 'text-[#C084FC]'
+                    ? 'text-[#B45309] dark:text-[#FBBF24]'
+                    : 'text-[var(--md-primary)]'
                 }`}
                 aria-hidden="true"
               />
               {releaseStatus?.hasUpdate && (
                 <span
                   aria-hidden="true"
-                  className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center"
+                  className="absolute -right-0.5 -top-0.5 flex h-3 w-3 items-center justify-center"
                 >
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F59E0B] opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-[#0D0D12] bg-[#F43F5E]" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-[var(--md-surface-container)] bg-[#F43F5E]" />
                 </span>
               )}
             </button>
@@ -2520,10 +2720,9 @@ export default function App() {
               onClick={() => setOnboardingOpen(true)}
               aria-label="Panduan Cepat Pengguna Baru"
               title="Panduan Cepat"
-              className="inline-flex h-9 w-9 md:h-auto md:w-auto md:min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] md:px-2.5 md:py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/60 whitespace-nowrap"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-primary)] hover:border-[var(--md-outline)]"
             >
-              <BookOpen className="h-4 w-4 md:h-3.5 md:w-3.5 text-[#C084FC]" aria-hidden="true" />
-              <span className="hidden md:inline">{lang === 'id' ? 'Panduan' : 'Guide'}</span>
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
             </button>
 
             {authUser?.role === 'ADMIN' && (
@@ -2532,45 +2731,34 @@ export default function App() {
                 onClick={() => setAdminUsersOpen(true)}
                 aria-label="Kelola Akun Pengguna"
                 title="Kelola Akun Teman"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/15 px-2.5 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#9333EA]/25 whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--md-outline)] bg-[var(--md-secondary-container)] px-3 py-1.5 text-xs font-semibold text-[var(--md-on-secondary-container)] hover:brightness-110 whitespace-nowrap"
               >
-                <Users className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
-                <span className="hidden sm:inline">{lang === 'id' ? 'Akun' : 'Users'}</span>
+                <Users className="h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
+                <span>{lang === 'id' ? 'Akun' : 'Users'}</span>
               </button>
             )}
 
             {ownerSecurity?.isRemoteClient ? (
               <span
                 title={`Sesi Remote Internet (${ownerSecurity.remoteTransport || 'REMOTE_TUNNEL'})${ownerSecurity.remoteDeviceName ? ` · ${ownerSecurity.remoteDeviceName}` : ''}${ownerSecurity.remoteScope ? ` · ${ownerSecurity.remoteScope}` : ''}`}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#C084FC] whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--md-outline)] bg-[var(--md-secondary-container)] px-3 py-1.5 text-[11px] font-semibold text-[var(--md-primary)] whitespace-nowrap"
               >
                 <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">
+                <span>
                   {ownerSecurity.remoteTransport === 'REMOTE_DIRECT'
                     ? 'REMOTE DIRECT'
                     : 'REMOTE TUNNEL'}
-                  {ownerSecurity.remoteScope ? ` · ${ownerSecurity.remoteScope}` : ''}
                 </span>
               </span>
             ) : ownerSecurity?.isLanClient ? (
               <span
                 title={`Sesi Local Web Dashboard (#DASBOR)${ownerSecurity.lanTokenLabel ? ` · ${ownerSecurity.lanTokenLabel}` : ''}`}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#C084FC] whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--md-outline)] bg-[var(--md-secondary-container)] px-3 py-1.5 text-[11px] font-semibold text-[var(--md-primary)] whitespace-nowrap"
               >
                 <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">LAN #DASBOR</span>
+                <span>LAN</span>
               </span>
-            ) : (
-              !isMock &&
-              ownerSecurity && (
-                <span
-                  title="Sesi Host Lokal (127.0.0.1)"
-                  className="hidden md:inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[11px] font-mono font-semibold text-[#A1A1AA] whitespace-nowrap"
-                >
-                  LOKAL
-                </span>
-              )
-            )}
+            ) : null}
 
             {ownerSecurity?.configured &&
               !ownerSecurity?.isLanClient &&
@@ -2581,10 +2769,9 @@ export default function App() {
                   onClick={() => void handleLockLocalOwner()}
                   aria-label="Kunci aplikasi CUYARA Core"
                   title="Kunci Aplikasi (PIN Owner Lokal)"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs font-medium text-[#A1A1AA] hover:border-[#F59E0B]/60 hover:text-[#FBBF24] whitespace-nowrap"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface-variant)] hover:border-[#F59E0B]/60 hover:text-[#92400E] dark:hover:text-[#FBBF24]"
                 >
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden lg:inline">{lang === 'id' ? 'Kunci' : 'Lock'}</span>
+                  <Lock className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
 
@@ -2594,50 +2781,47 @@ export default function App() {
                 onClick={() => void handleLogout()}
                 aria-label={`Keluar dari ${authUser.username}`}
                 title={`Masuk sebagai @${authUser.username} · Klik untuk Keluar`}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs font-medium text-[#A1A1AA] hover:border-[#F43F5E]/60 hover:text-[#FB7185] whitespace-nowrap"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 px-3 py-1.5 text-xs font-medium text-[var(--md-on-surface-variant)] hover:border-[#F43F5E]/60 hover:text-[#9F1239] dark:hover:text-[#FB7185] whitespace-nowrap"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden lg:inline font-mono">@{authUser.username}</span>
+                <span className="font-mono">@{authUser.username}</span>
               </button>
             )}
-
           </div>
         </header>
 
-        {/* Global Quick Bot Runtime Control Strip */}
-        <div className="border-b border-white/[0.08] bg-[#030303]/95 px-4 py-4 sm:px-8 sm:py-3">
-          <div className="mx-auto flex max-w-7xl flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <div className="flex flex-col gap-2 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2">
+        {/* Compact Global Quick Bot Runtime Control Strip (1-row slim on mobile, full on desktop) */}
+        <div className="border-b border-[var(--md-outline-variant)] bg-[var(--md-surface)]/75 px-3.5 py-2 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 text-xs">
               {!info.isMock && botsSnapshot && botsSnapshot.bots.length > 0 && (
-                <>
-                  <label className="inline-flex w-full sm:w-auto items-center gap-2 text-[#A1A1AA]">
-                    <Bot className="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0 text-[#C084FC]" aria-hidden="true" />
-                    <select
-                      aria-label="Pilih Bot Aktif"
-                      value={activeBotId}
-                      onChange={(e) => void handleSelectActiveBot(e.target.value)}
-                      className="flex-1 sm:flex-none rounded-lg sm:rounded-md border border-white/[0.08] bg-[#0D0D12] px-3 py-2 sm:px-2 sm:py-1 font-mono text-xs sm:text-[11px] font-semibold text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
-                    >
-                      {botsSnapshot.bots.map((b) => (
-                        <option key={b.id} value={b.id}>
-                          {b.label} ({b.info.connectedPhone ? b.info.connectedPhone : b.info.connectionState})
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <span className="hidden sm:inline text-white/[0.14]">|</span>
-                </>
+                <label className="inline-flex min-w-0 max-w-[220px] sm:max-w-none items-center gap-1.5 text-[var(--md-on-surface-variant)]">
+                  <Bot className="h-3.5 w-3.5 shrink-0 text-[var(--md-primary)]" aria-hidden="true" />
+                  <select
+                    aria-label="Pilih Bot Aktif"
+                    value={activeBotId}
+                    onChange={(e) => void handleSelectActiveBot(e.target.value)}
+                    className="min-w-0 truncate rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container)] px-3 py-1.5 sm:py-1 text-xs font-semibold text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
+                  >
+                    {botsSnapshot.bots.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.label} ({b.info.connectedPhone ? b.info.connectedPhone : b.info.connectionState})
+                      </option>
+                    ))}
+                  </select>
+                </label>
               )}
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-lg border border-white/[0.056] bg-[#0D0D12]/70 px-3 py-2 sm:contents sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
-                <span className="text-[#A1A1AA]">
+
+              <div className="hidden md:flex items-center gap-3 min-w-0">
+                <span className="truncate text-[var(--md-on-surface-variant)]">
                   {copy.dashboard.connectedNumberLabel}:{' '}
-                  <strong className="font-mono text-[#F8FAFC]">
+                  <strong className="font-mono text-[var(--md-on-surface)]">
                     {info.connectedPhone
                       ? formatPhoneWithSensor(info.connectedPhone, config.sensorNomor)
                       : copy.dashboard.notConnected}
                   </strong>
                 </span>
-                <span className="hidden sm:inline text-white/[0.14]">|</span>
+                <span className="text-black/15 dark:text-white/15">•</span>
                 {(() => {
                   const authDisplay = resolveAuthSessionDisplay({
                     info,
@@ -2645,24 +2829,35 @@ export default function App() {
                     language: lang,
                   });
                   return (
-                    <span className="text-[#A1A1AA]">
+                    <span className="truncate text-[var(--md-on-surface-variant)]">
                       {copy.dashboard.sessionStatusLabel}:{' '}
                       <strong className={authDisplay.toneClass}>{authDisplay.label}</strong>
                     </span>
                   );
                 })()}
               </div>
+
+              {/* Compact mobile phone number summary when no multi-bot select is shown */}
+              {(!(!info.isMock && botsSnapshot && botsSnapshot.bots.length > 0)) && (
+                <span className="md:hidden truncate font-mono text-xs font-medium text-[var(--md-on-surface-variant)]">
+                  {info.connectedPhone
+                    ? formatPhoneWithSensor(info.connectedPhone, config.sensorNomor)
+                    : copy.dashboard.notConnected}
+                </span>
+              )}
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 disabled={isStartBotButtonDisabled(info, busy)}
                 onClick={() => void handleStart()}
-                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-[#9333EA]/40 bg-[#9333EA]/12 px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#C084FC] hover:border-[#9333EA] hover:bg-[#9333EA]/20 disabled:opacity-45"
+                aria-label={copy.controls.start}
+                title={copy.controls.start}
+                className="inline-flex h-9 w-9 sm:h-auto sm:w-auto sm:min-h-[32px] items-center justify-center gap-1.5 rounded-full bg-[var(--md-primary-container)] sm:px-3.5 sm:py-1 text-xs font-semibold text-[var(--md-on-primary-container)] hover:brightness-110 disabled:opacity-40"
               >
-                <Play className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#C084FC]" aria-hidden="true" />
-                <span>{copy.controls.start}</span>
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">{copy.controls.start}</span>
               </button>
 
               <button
@@ -2673,32 +2868,37 @@ export default function App() {
                     info.unifiedConnectionState !== 'SESSION_RESTORING')
                 }
                 onClick={requestStopWithConfirmation}
-                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#F8FAFC] hover:border-[#F43F5E]/60 disabled:opacity-45"
+                aria-label={copy.controls.stop}
+                title={copy.controls.stop}
+                className="inline-flex h-9 w-9 sm:h-auto sm:w-auto sm:min-h-[32px] items-center justify-center gap-1.5 rounded-full bg-[var(--md-surface-container-high)] sm:px-3.5 sm:py-1 text-xs font-medium text-[var(--md-on-surface)] hover:bg-[#F43F5E]/20 hover:text-[#9F1239] dark:hover:text-[#FB7185] disabled:opacity-40"
               >
-                <Square className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#FB7185]" aria-hidden="true" />
-                <span>{copy.controls.stop}</span>
+                <Square className="h-3.5 w-3.5 text-[#BE123C] dark:text-[#FB7185]" aria-hidden="true" />
+                <span className="hidden sm:inline">{copy.controls.stop}</span>
               </button>
 
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => void handleReconnect()}
-                className="inline-flex min-h-[38px] sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg sm:rounded-md border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 sm:py-1 text-xs font-medium text-[#F8FAFC] hover:border-[#A855F7]/60 disabled:opacity-45"
+                aria-label={copy.controls.reconnect}
+                title={copy.controls.reconnect}
+                className="inline-flex h-9 w-9 sm:h-auto sm:w-auto sm:min-h-[32px] items-center justify-center gap-1.5 rounded-full bg-[var(--md-surface-container-high)] sm:px-3.5 sm:py-1 text-xs font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-secondary-container)] hover:text-[var(--md-on-secondary-container)] disabled:opacity-40"
               >
-                <RotateCw className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#C084FC]" aria-hidden="true" />
-                <span>{copy.controls.reconnect}</span>
+                <RotateCw className="h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
+                <span className="hidden sm:inline">{copy.controls.reconnect}</span>
               </button>
             </div>
           </div>
+
           {actionFeedback && (
             <div
               role="alert"
-              className={`mx-auto mt-2.5 flex max-w-7xl items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs ${
+              className={`mx-auto mt-2 flex max-w-7xl items-center justify-between gap-2 rounded-2xl border px-3.5 py-2 text-xs ${
                 actionFeedback.tone === 'error'
-                  ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
+                  ? 'border-[#F43F5E]/40 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]'
                   : actionFeedback.tone === 'success'
-                    ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
-                    : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                    ? 'border-[#10B981]/40 bg-[#10B981]/12 text-[#047857] dark:text-[#34D399]'
+                    : 'border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
               }`}
             >
               <span className="min-w-0 break-words">{actionFeedback.message}</span>
@@ -2706,7 +2906,7 @@ export default function App() {
                 type="button"
                 onClick={() => setActionFeedback(null)}
                 aria-label="Tutup pesan"
-                className="shrink-0 rounded p-0.5 hover:bg-white/10"
+                className="shrink-0 rounded-full p-1 hover:bg-black/[0.07] dark:hover:bg-white/10"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -2721,7 +2921,7 @@ export default function App() {
             aria-live="polite"
             className="border-b border-[#F59E0B]/45 bg-[#F59E0B]/12 px-4 py-2.5 sm:px-8"
           >
-            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 text-xs text-[#FBBF24]">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
               <div className="flex items-center gap-2 min-w-0">
                 <BellRing className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="font-medium leading-snug">
@@ -2733,7 +2933,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setUpdateModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#F59E0B]/60 bg-[#030303]/70 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FBBF24] hover:bg-[#F59E0B]/20 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#F59E0B]/50 bg-[var(--md-surface-dim)]/60 px-3.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/15 whitespace-nowrap"
               >
                 <span>{lang === 'id' ? 'Download Update' : 'Download Update'}</span>
               </button>
@@ -2783,8 +2983,8 @@ export default function App() {
                 aria-live="polite"
                 className={`border-b px-4 py-2 sm:px-8 ${
                   isTransitional
-                    ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
-                    : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
+                    ? 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
+                    : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
                 }`}
               >
                 <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs">
@@ -2793,7 +2993,7 @@ export default function App() {
                     <div className="min-w-0 space-y-0.5">
                       <p className="font-medium leading-snug">{bannerMsg}</p>
                       {diag && !isTransitional && (
-                        <p className="font-mono text-[10px] opacity-85">
+                        <p className="font-mono text-[11px] opacity-85">
                           [{diag.localTime}] {reliabilitySnap.lifecycleState} · {diag.category}
                           {diag.httpStatus !== null ? ` · HTTP ${diag.httpStatus}` : ''}
                           {diag.correlationId ? ` · id:${diag.correlationId}` : ''}
@@ -2806,7 +3006,7 @@ export default function App() {
                       type="button"
                       disabled={retryingBackend}
                       onClick={() => void handleRetryBackendConnection()}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-current/45 bg-[#030303]/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#13121A] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-current/35 bg-[var(--md-surface-dim)]/65 px-3 py-1 text-xs font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] disabled:opacity-50"
                     >
                       <RotateCw
                         className={`h-3 w-3 ${retryingBackend ? 'animate-spin' : ''}`}
@@ -2826,7 +3026,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleRestartLocalRuntime}
-                        className="rounded-md border border-current/45 bg-[#030303]/70 px-2.5 py-1 font-mono text-[11px] font-semibold"
+                        className="rounded-full border border-current/35 bg-[var(--md-surface-dim)]/65 px-3 py-1 text-xs font-semibold"
                       >
                         Restart Runtime Lokal
                       </button>
@@ -2834,7 +3034,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleOpenSystemControlTab('recovery')}
-                        className="rounded-md border border-current/45 bg-[#030303]/70 px-2.5 py-1 font-mono text-[11px] font-semibold"
+                        className="rounded-full border border-current/35 bg-[var(--md-surface-dim)]/65 px-3 py-1 text-xs font-semibold"
                       >
                         {lang === 'id' ? 'Pusat Pemulihan' : 'Recovery Center'}
                       </button>
@@ -3255,10 +3455,10 @@ export default function App() {
           </ErrorBoundary>
         </main>
 
-        {/* Mobile One-Handed Bottom Navigation Dock */}
+        {/* Floating Android Material You × Liquid Glass Bottom Pill Dock */}
         <nav
           aria-label="Quick Mobile Navigation"
-          className="fixed bottom-0 inset-x-0 z-30 grid grid-cols-5 items-center border-t border-white/[0.08] lg-nav-glass pb-safe lg:hidden"
+          className="fixed inset-x-3 bottom-[calc(0.65rem+env(safe-area-inset-bottom,0px))] z-30 mx-auto grid max-w-md grid-cols-5 items-center rounded-full border border-[var(--md-outline-variant)] lg-nav-glass px-1.5 py-1 shadow-[0_14px_40px_rgba(0,0,0,0.48)] lg:hidden"
         >
           {(
             [
@@ -3276,13 +3476,15 @@ export default function App() {
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => navigateToSection(dockItem.id)}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium transition-colors ${
-                  active ? 'text-[#C084FC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                className={`flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] font-medium transition-colors ${
+                  active
+                    ? 'text-[var(--md-on-secondary-container)] font-semibold'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 <span
-                  className={`flex h-7 w-10 items-center justify-center rounded-lg transition-colors ${
-                    active ? 'bg-[#9333EA]/20 border border-[#A855F7]/35' : 'border border-transparent'
+                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
+                    active ? 'm3-active-pill text-[var(--md-primary)]' : 'border border-transparent'
                   }`}
                 >
                   <DockIcon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -3305,14 +3507,16 @@ export default function App() {
                 aria-expanded={mobileNavOpen}
                 aria-controls="mobile-nav-drawer"
                 aria-label={lang === 'id' ? 'Buka semua menu' : 'Open all menus'}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[10px] font-medium transition-colors ${
-                  isDrawerSectionActive ? 'text-[#C084FC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                className={`flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] font-medium transition-colors ${
+                  isDrawerSectionActive
+                    ? 'text-[var(--md-on-secondary-container)] font-semibold'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 <span
-                  className={`flex h-7 w-10 items-center justify-center rounded-lg transition-colors ${
+                  className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
                     isDrawerSectionActive
-                      ? 'bg-[#9333EA]/20 border border-[#A855F7]/35'
+                      ? 'm3-active-pill text-[var(--md-primary)]'
                       : 'border border-transparent'
                   }`}
                 >

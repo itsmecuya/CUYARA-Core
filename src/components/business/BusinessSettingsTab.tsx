@@ -230,7 +230,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-3">
         <div className="flex flex-wrap gap-1.5">
           {(
             [
@@ -245,8 +245,8 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
               onClick={() => setSubTab(t.id)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
                 subTab === t.id
-                  ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
-                  : 'border-white/[0.08] bg-[#13121A] text-slate-300'
+                  ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                  : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]'
               }`}
             >
               {t.label}
@@ -259,7 +259,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
             value={restoreMode}
             onChange={(e) => setRestoreMode(e.target.value as 'REPLACE' | 'MERGE')}
             disabled={!canManageSettings || busy}
-            className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-slate-200 disabled:opacity-40"
+            className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)] disabled:opacity-40"
             title="Mode Restore Backup"
           >
             <option value="MERGE">Restore Mode: MERGE</option>
@@ -267,11 +267,11 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
           </select>
 
           <label
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 ${
-              !canManageSettings || busy ? 'pointer-events-none opacity-40' : 'hover:border-[#9333EA]'
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs text-[var(--md-on-surface)] ${
+              !canManageSettings || busy ? 'pointer-events-none opacity-40' : 'hover:border-[var(--md-primary)]'
             }`}
           >
-            <Upload className="h-3.5 w-3.5 text-[#C084FC]" /> Import / Restore JSON
+            <Upload className="h-3.5 w-3.5 text-[var(--md-primary)]" /> Import / Restore JSON
             <input
               type="file"
               accept="application/json,.json"
@@ -318,15 +318,15 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
               );
               onNotify('Backup JSON Business Center diunduh.');
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs text-[var(--md-on-surface)] disabled:opacity-40"
           >
-            <Download className="h-3.5 w-3.5 text-[#A855F7]" /> Export Backup JSON
+            <Download className="h-3.5 w-3.5 text-[var(--md-primary)]" /> Export Backup JSON
           </button>
         </div>
       </div>
 
       {recoveryWarnings.length > 0 && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200">
+        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
           <div className="mb-1 flex items-center gap-1.5 font-semibold">
             <AlertTriangle className="h-4 w-4 text-amber-400" />
             Catatan Pemulihan Penyimpanan Otomatis (WAL / Backup):
@@ -340,14 +340,14 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
       )}
 
       {restoreReport && (
-        <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+        <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3 text-xs text-emerald-800 dark:text-emerald-200">
           <div className="font-semibold">
             Laporan Restore ({restoreReport.mode}): {restoreReport.restoredStores} toko ·{' '}
             {restoreReport.restoredProducts} produk · {restoreReport.restoredOrders} order ·{' '}
             {restoreReport.restoredTransactions} transaksi · {restoreReport.restoredPrinters} printer
           </div>
           {restoreReport.warnings.length > 0 && (
-            <div className="mt-1 text-amber-200">
+            <div className="mt-1 text-amber-800 dark:text-amber-200">
               Peringatan: {restoreReport.warnings.join(' | ')}
             </div>
           )}
@@ -359,10 +359,10 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
           {/* Edit Active Store */}
           <form
             onSubmit={handleSaveStore}
-            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-7"
+            className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-7"
           >
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Store className="h-4 w-4 text-[#C084FC]" />
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+              <Store className="h-4 w-4 text-[var(--md-primary)]" />
               Pengaturan Toko Aktif ({activeStore?.code})
             </h3>
             <div className="grid grid-cols-2 gap-2">
@@ -372,47 +372,47 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nama toko"
-                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={tagline}
                 onChange={(e) => setTagline(e.target.value)}
                 placeholder="Tagline"
-                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
                 placeholder="No WA toko"
-                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={openHours}
                 onChange={(e) => setOpenHours(e.target.value)}
                 placeholder="Jam buka"
-                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Alamat toko"
-                className="col-span-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="col-span-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={adminPhonesRaw}
                 onChange={(e) => setAdminPhonesRaw(e.target.value)}
                 placeholder="No Admin Toko (pisahkan koma: 62812..., 62813...)"
-                className="col-span-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="col-span-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <select
                 value={assignedBotMode}
                 onChange={(e) => setAssignedBotMode(e.target.value as BotAssignmentScope)}
-                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               >
                 <option value="GLOBAL">Semua Bot WhatsApp (GLOBAL)</option>
                 <option value="SPECIFIC">Bot Tertentu (SPECIFIC)</option>
@@ -421,7 +421,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 value={assignedBotId}
                 onChange={(e) => setAssignedBotId(e.target.value)}
                 disabled={assignedBotMode === 'GLOBAL'}
-                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white disabled:opacity-40"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] disabled:opacity-40"
               >
                 {(botsSnapshot?.bots || [{ id: 'default', label: 'Default Bot' }]).map((b) => (
                   <option key={b.id} value={b.id}>
@@ -430,24 +430,24 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 ))}
               </select>
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">Pajak (%)</label>
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">Pajak (%)</label>
                 <input
                   type="number"
                   min={0}
                   max={50}
                   value={taxRatePercent}
                   onChange={(e) => setTaxRatePercent(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs text-[var(--md-on-surface)]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">Ongkir Default (Rp)</label>
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">Ongkir Default (Rp)</label>
                 <input
                   type="number"
                   min={0}
                   value={defaultShipping}
                   onChange={(e) => setDefaultShipping(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs text-[var(--md-on-surface)]"
                 />
               </div>
               <input
@@ -455,11 +455,11 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 value={receiptFooter}
                 onChange={(e) => setReceiptFooter(e.target.value)}
                 placeholder="Footer struk belanja"
-                className="col-span-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="col-span-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-slate-300">
+            <label className="flex items-center gap-2 text-xs text-[var(--md-on-surface-variant)]">
               <input
                 type="checkbox"
                 checked={allowNegativeStock}
@@ -469,7 +469,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
             </label>
 
             <div className="flex items-center justify-between gap-2">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-300">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs text-[var(--md-on-surface-variant)]">
                 <Upload className="h-3.5 w-3.5" /> Upload Logo Toko
                 <input
                   type="file"
@@ -493,7 +493,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
               <button
                 type="submit"
                 disabled={busy || !canManageStore}
-                className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
+                className="rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-surface-dim)] disabled:opacity-40"
               >
                 Simpan Pengaturan Toko
               </button>
@@ -504,10 +504,10 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
           <div className="space-y-4 lg:col-span-5">
             <form
               onSubmit={handleCreateStore}
-              className="space-y-2.5 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
+              className="space-y-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4"
             >
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Plus className="h-4 w-4 text-[#A855F7]" />
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+                <Plus className="h-4 w-4 text-[var(--md-primary)]" />
                 Tambah Cabang / Toko Baru
               </h3>
               <input
@@ -516,38 +516,38 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 value={newStoreName}
                 onChange={(e) => setNewStoreName(e.target.value)}
                 placeholder="Nama cabang baru *"
-                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={newStoreCode}
                 onChange={(e) => setNewStoreCode(e.target.value.toUpperCase())}
                 placeholder="Kode cabang (opsional, mis. BDG-02)"
-                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
               <button
                 type="submit"
                 disabled={busy || !canManageStore}
-                className="w-full rounded-lg bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
+                className="w-full rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-surface-dim)] disabled:opacity-40"
               >
                 Buat Cabang Baru
               </button>
             </form>
 
-            <div className="space-y-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-              <h4 className="text-xs font-semibold text-slate-300">
+            <div className="space-y-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+              <h4 className="text-xs font-semibold text-[var(--md-on-surface-variant)]">
                 Daftar Toko ({snapshot.stores.length})
               </h4>
               {snapshot.stores.map((st) => (
                 <div
                   key={st.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-2.5 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-2.5 text-xs"
                 >
                   <div>
-                    <div className="font-semibold text-white">
-                      {st.name} <span className="text-slate-400">({st.code})</span>
+                    <div className="font-semibold text-[var(--md-on-surface)]">
+                      {st.name} <span className="text-[var(--md-on-surface-variant)]">({st.code})</span>
                     </div>
-                    <div className="text-[11px] text-slate-400">Status: {st.status}</div>
+                    <div className="text-[11px] text-[var(--md-on-surface-variant)]">Status: {st.status}</div>
                   </div>
                   <div className="flex gap-1.5">
                     {st.id !== snapshot.activeStoreId && st.status === 'ACTIVE' && (
@@ -558,7 +558,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                           onSnapshotUpdated(snap);
                           onNotify(`Beralih ke toko ${st.name}`);
                         }}
-                        className="rounded border border-[#9333EA]/40 bg-[#9333EA]/10 px-2 py-1 text-[11px] text-[#C084FC]"
+                        className="rounded border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-2 py-1 text-[11px] text-[var(--md-primary)]"
                       >
                         Aktifkan
                       </button>
@@ -592,7 +592,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                             },
                           })
                         }
-                        className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[11px] text-slate-300"
+                        className="inline-flex items-center gap-1 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-on-surface-variant)]"
                       >
                         <Archive className="h-3 w-3" />
                         {st.status === 'ACTIVE' ? 'Arsipkan' : 'Pulihkan'}
@@ -608,9 +608,9 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
 
       {subTab === 'whatsapp' && activeStore && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <MessageSquare className="h-4 w-4 text-[#C084FC]" />
+          <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+              <MessageSquare className="h-4 w-4 text-[var(--md-primary)]" />
               Otomasi & Notifikasi WhatsApp Commerce
             </h3>
             {(
@@ -625,7 +625,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
             ).map(([key, label]) => (
               <label
                 key={key}
-                className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2.5 text-xs text-slate-200"
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-2.5 text-xs text-[var(--md-on-surface)]"
               >
                 <span>{label}</span>
                 <input
@@ -638,12 +638,12 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
             ))}
           </div>
 
-          <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-            <h3 className="text-sm font-semibold text-white">Referensi Perintah Bot WhatsApp</h3>
+          <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+            <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">Referensi Perintah Bot WhatsApp</h3>
             <div className="space-y-2 text-xs">
-              <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
-                <div className="mb-1 font-semibold text-[#C084FC]">Perintah Pelanggan</div>
-                <div className="space-y-1 font-mono text-[11px] text-slate-300">
+              <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
+                <div className="mb-1 font-semibold text-[var(--md-primary)]">Perintah Pelanggan</div>
+                <div className="space-y-1 font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                   <div>#katalog [kategori] — Lihat daftar kategori & produk</div>
                   <div>#produk &lt;SKU/nama&gt; — Detail produk + varian</div>
                   <div>#keranjang add &lt;SKU&gt; [qty] — Tambah ke keranjang WA</div>
@@ -654,11 +654,11 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                   <div>#stoppromo / #mulaipromo — Kendali opt-out/opt-in</div>
                 </div>
               </div>
-              <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
-                <div className="mb-1 font-semibold text-cyan-300">
+              <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
+                <div className="mb-1 font-semibold text-cyan-700 dark:text-cyan-300">
                   Perintah Khusus Owner / Admin Toko
                 </div>
-                <div className="space-y-1 font-mono text-[11px] text-slate-300">
+                <div className="space-y-1 font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                   <div>#bisnis — Ringkasan omzet, HPP, & laba hari ini</div>
                   <div>#omzet [hari|minggu|bulan] — Laporan pendapatan cepat</div>
                   <div>#laporanstok — Daftar produk stok menipis</div>
@@ -675,20 +675,20 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Active Role Switcher & Staff CRUD */}
-            <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-5">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Shield className="h-4 w-4 text-[#C084FC]" />
+            <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-5">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+                <Shield className="h-4 w-4 text-[var(--md-primary)]" />
                 Peran Aktif & Daftar Staf RBAC
               </h3>
 
-              <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
-                <label className="mb-1 block text-[11px] text-slate-400">
+              <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">
                   Mode Peran Akses Saat Ini (Divalidasi Backend x-business-role)
                 </label>
                 <select
                   value={activeRole}
                   onChange={(e) => onChangeRole(e.target.value as BusinessRole)}
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs font-semibold text-[#C084FC]"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs font-semibold text-[var(--md-primary)]"
                 >
                   {ALL_BUSINESS_ROLES.map((r) => (
                     <option key={r} value={r}>
@@ -698,15 +698,15 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 </select>
               </div>
 
-              <form onSubmit={handleAddStaff} className="space-y-2 border-t border-white/[0.08] pt-3">
-                <div className="text-xs font-semibold text-slate-300">Tambah Staf Toko</div>
+              <form onSubmit={handleAddStaff} className="space-y-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
+                <div className="text-xs font-semibold text-[var(--md-on-surface-variant)]">Tambah Staf Toko</div>
                 <input
                   type="text"
                   required
                   value={staffName}
                   onChange={(e) => setStaffName(e.target.value)}
                   placeholder="Nama staf *"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                 />
                 <div className="grid grid-cols-2 gap-2">
                   <input
@@ -714,12 +714,12 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                     value={staffPhone}
                     onChange={(e) => setStaffPhone(e.target.value)}
                     placeholder="No WA staf (opsional)"
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                   />
                   <select
                     value={staffRole}
                     onChange={(e) => setStaffRole(e.target.value as BusinessRole)}
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                   >
                     {ALL_BUSINESS_ROLES.map((r) => (
                       <option key={r} value={r}>
@@ -731,7 +731,7 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 <button
                   type="submit"
                   disabled={busy || !canManageSettings}
-                  className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
+                  className="w-full rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-surface-dim)] disabled:opacity-40"
                 >
                   Simpan Staf
                 </button>
@@ -741,11 +741,11 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 {snapshot.staff.map((st) => (
                   <div
                     key={st.id}
-                    className="flex items-center justify-between rounded border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs"
+                    className="flex items-center justify-between rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1.5 text-xs"
                   >
                     <div>
-                      <span className="font-semibold text-white">{st.name}</span>{' '}
-                      <span className="text-cyan-300">[{st.role}]</span>
+                      <span className="font-semibold text-[var(--md-on-surface)]">{st.name}</span>{' '}
+                      <span className="text-cyan-700 dark:text-cyan-300">[{st.role}]</span>
                     </div>
                     {st.id !== 'staff_owner' && canManageSettings && (
                       <button
@@ -777,16 +777,16 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
 
             {/* Role Matrix & Audit Log */}
             <div className="space-y-4 lg:col-span-7">
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-                <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-white">
-                  <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
+              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+                <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+                  <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)]" />
                   Izin Peran Aktif: {activeRole}
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {BUSINESS_ROLE_PERMISSIONS[activeRole].map((perm) => (
                     <span
                       key={perm}
-                      className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300"
+                      className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-700 dark:text-emerald-300"
                     >
                       {perm}
                     </span>
@@ -794,13 +794,13 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-                <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
-                  <Lock className="h-4 w-4 text-[#A855F7]" />
+              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+                <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+                  <Lock className="h-4 w-4 text-[var(--md-primary)]" />
                   Audit Log Bisnis ({snapshot.auditLogs.length})
                 </h4>
                 {!canReadAudit ? (
-                  <div className="text-xs text-rose-300">
+                  <div className="text-xs text-rose-700 dark:text-rose-300">
                     Audit log hanya dapat dilihat oleh peran OWNER, ADMIN, atau AUDITOR.
                   </div>
                 ) : (
@@ -808,17 +808,17 @@ export const BusinessSettingsTab: React.FC<BusinessSettingsTabProps> = ({
                     {snapshot.auditLogs.slice(0, 40).map((log) => (
                       <div
                         key={log.id}
-                        className="rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
+                        className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-2 text-xs"
                       >
-                        <div className="flex justify-between font-semibold text-white">
+                        <div className="flex justify-between font-semibold text-[var(--md-on-surface)]">
                           <span>
                             {log.action} · {log.entityType}
                           </span>
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-[var(--md-on-surface-variant)]">
                             {log.actor} ({log.role}) · {formatDateTimeId(log.createdAtMs)}
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-300">{log.detail}</div>
+                        <div className="text-[11px] text-[var(--md-on-surface-variant)]">{log.detail}</div>
                       </div>
                     ))}
                   </div>

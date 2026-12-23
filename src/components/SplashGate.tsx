@@ -45,7 +45,7 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
               : { opacity: 0, scale: 1.03 }
           }
           transition={{ duration: prefersReducedMotion ? 0.06 : 0.36, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#030303] cuyara-control-grid px-6"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[var(--md-surface-dim)] px-6"
           role="status"
           aria-label="Initializing CUYARA Core bridge"
         >
@@ -56,7 +56,7 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
                 initial={{ opacity: 0.55, scale: 0.5 }}
                 animate={{ opacity: 0, scale: 2.3 }}
                 transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], repeat: Infinity, repeatDelay: 0.25 }}
-                className="pointer-events-none absolute h-44 w-44 rounded-full border border-[#9333EA]/45"
+                className="pointer-events-none absolute h-44 w-44 rounded-full border border-[var(--md-primary)]/45"
               />
               <motion.div
                 aria-hidden="true"
@@ -69,7 +69,7 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
                   repeat: Infinity,
                   repeatDelay: 0.25,
                 }}
-                className="pointer-events-none absolute h-44 w-44 rounded-full border border-[#A855F7]/40"
+                className="pointer-events-none absolute h-44 w-44 rounded-full border border-[var(--md-primary)]/40"
               />
             </>
           )}
@@ -83,7 +83,7 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
                 : { opacity: [0.14, 0.28, 0.18], scale: [0.85, 1.15, 1.05] }
             }
             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute h-96 w-96 rounded-full bg-[#9333EA]/20 blur-3xl"
+            className="pointer-events-none absolute h-96 w-96 rounded-full bg-[var(--md-primary-container)]/20 blur-3xl"
           />
 
           <motion.div
@@ -96,7 +96,7 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
               initial={prefersReducedMotion ? undefined : { rotate: -8 }}
               animate={prefersReducedMotion ? undefined : { rotate: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative rounded-2xl p-1 ring-1 ring-[#9333EA]/45 shadow-[0_0_50px_rgba(147,51,234,0.28)]"
+              className="relative rounded-2xl p-1"
             >
               <AppMark size={96} glow className="rounded-2xl" />
             </motion.div>
@@ -105,16 +105,16 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, delay: prefersReducedMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 font-display text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl"
+              className="mt-6 font-display text-3xl font-extrabold tracking-tight text-[var(--md-on-surface)] sm:text-4xl"
             >
-              CUYARA <span className="text-[#C084FC]">Core</span>
+              CUYARA <span className="text-[var(--md-primary)]">Core</span>
             </motion.h1>
 
             <motion.p
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, delay: prefersReducedMotion ? 0 : 0.34, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-1.5 text-xs font-medium tracking-wide text-[#A1A1AA]"
+              className="mt-1.5 text-xs font-medium tracking-wide text-[var(--md-on-surface-variant)]"
             >
               com.cuyara.core · @ITSME.CUYA
             </motion.p>
@@ -125,9 +125,9 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
               transition={{ delay: prefersReducedMotion ? 0 : 0.4 }}
               className="mt-7 flex flex-col items-center gap-2.5"
             >
-              <div className="h-1.5 w-48 overflow-hidden rounded-full border border-white/[0.08] bg-[#0D0D12]">
+              <div className="h-1.5 w-48 overflow-hidden rounded-full bg-black/[0.07] dark:bg-white/[0.1]">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-[#7E22CE] via-[#9333EA] to-[#C084FC]"
+                  className="h-full rounded-full bg-gradient-to-r from-[var(--md-primary)] to-[var(--md-tertiary)]"
                   initial={{ width: prefersReducedMotion ? '100%' : '0%' }}
                   animate={{ width: '100%' }}
                   transition={{
@@ -137,8 +137,8 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
                   }}
                 />
               </div>
-              <span className="font-mono text-[11px] text-[#A1A1AA]">
-                Memuat antarmuka bridge CUYARA Core…
+              <span className="text-xs text-[var(--md-on-surface-variant)]">
+                Memuat antarmuka CUYARA Core…
               </span>
             </motion.div>
           </motion.div>
@@ -146,7 +146,7 @@ export const SplashGate: React.FC<SplashGateProps> = ({ ready, onComplete }) => 
           <button
             type="button"
             onClick={() => setExiting(true)}
-            className="absolute bottom-6 right-6 rounded-lg border border-white/[0.08] bg-[#0D0D12]/95 px-3.5 py-1.5 text-xs font-medium text-[#A1A1AA] hover:border-[#9333EA]/60 hover:text-[#F8FAFC]"
+            className="absolute bottom-6 right-6 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)]/95 px-3.5 py-1.5 text-xs font-medium text-[var(--md-on-surface-variant)] hover:border-[var(--md-primary)]/60 hover:text-[var(--md-on-surface)]"
           >
             Lewati Intro
           </button>

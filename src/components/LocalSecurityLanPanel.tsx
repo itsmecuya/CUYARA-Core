@@ -592,8 +592,8 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
         <div
           className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
             errorMsg
-              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
-              : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+              : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
           }`}
         >
           {errorMsg ? (
@@ -607,15 +607,15 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Local Owner Security Card */}
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-[#C084FC]" />
+              <ShieldCheck className="h-5 w-5 text-[var(--md-primary)]" />
               <div>
-                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+                <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
                   Keamanan Owner Lokal
                 </h3>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   {ownerStatus?.storageMode === 'KEYSTORE_FAILED' || ownerStatus?.keystoreAvailable === false
                     ? 'Android Keystore gagal — penyimpanan rahasia diblokir secara aman'
                     : ownerStatus?.keystoreBacked
@@ -632,7 +632,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => void handleLockApp()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#FBBF24] hover:bg-[#FBBF24]/20"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FBBF24]/20"
                 >
                   <Lock className="h-3.5 w-3.5" />
                   <span>Kunci Aplikasi</span>
@@ -642,7 +642,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 type="button"
                 onClick={() => void loadPanels()}
                 aria-label="Segarkan keamanan lokal"
-                className="rounded-lg border border-white/[0.08] bg-[#030303] p-1.5 text-[#A1A1AA] hover:text-[#F8FAFC]"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1.5 text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
               </button>
@@ -652,7 +652,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
           {ownerStatus &&
             (ownerStatus.storageMode === 'KEYSTORE_FAILED' || ownerStatus.keystoreAvailable === false) && (
               <div className="rounded-xl border border-[#F43F5E]/50 bg-[#F43F5E]/10 p-3 text-xs space-y-1">
-                <p className="font-semibold text-[#FB7185] flex items-center gap-1.5">
+                <p className="font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-1.5">
                   <ShieldAlert className="h-4 w-4 shrink-0" />
                   <span>
                     Kegagalan Android Keystore
@@ -661,7 +661,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       : ''}
                   </span>
                 </p>
-                <p className="text-[#A1A1AA] leading-relaxed">
+                <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                   {ownerStatus.keystoreWarning ||
                     'Android Keystore gagal membuka master key. Sistem menolak fallback ke file plaintext dan memblokir perubahan rahasia.'}
                 </p>
@@ -672,37 +672,37 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
             ownerStatus.storageMode === 'LOCAL_KEY_FILE' &&
             ownerStatus.keystoreWarning && (
               <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1">
-                <p className="font-semibold text-[#FBBF24] flex items-center gap-1.5">
+                <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>Mode Master Key File Lokal</span>
                 </p>
-                <p className="text-[#A1A1AA] leading-relaxed">{ownerStatus.keystoreWarning}</p>
+                <p className="text-[var(--md-on-surface-variant)] leading-relaxed">{ownerStatus.keystoreWarning}</p>
               </div>
             )}
 
           {ownerStatus && (
             <div className="grid grid-cols-3 gap-2 text-xs">
-              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                <p className="text-[10px] uppercase text-[#A1A1AA]">Status PIN</p>
+              <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Status PIN</p>
                 <p
                   className={`mt-0.5 font-semibold ${
-                    ownerStatus.configured ? 'text-[#C084FC]' : 'text-[#FBBF24]'
+                    ownerStatus.configured ? 'text-[var(--md-primary)]' : 'text-[#B45309] dark:text-[#FBBF24]'
                   }`}
                 >
                   {ownerStatus.configured ? 'AKTIF' : 'BELUM DIATUR'}
                 </p>
               </div>
-              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                <p className="text-[10px] uppercase text-[#A1A1AA]">Kode Pemulihan</p>
-                <p className="mt-0.5 font-mono font-semibold text-[#F8FAFC]">
+              <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Kode Pemulihan</p>
+                <p className="mt-0.5 font-mono font-semibold text-[var(--md-on-surface)]">
                   {ownerStatus.remainingRecoveryCodes} tersisa
                 </p>
               </div>
-              <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                <p className="text-[10px] uppercase text-[#A1A1AA]">Izin Sensitif</p>
+              <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Izin Sensitif</p>
                 <p
                   className={`mt-0.5 font-semibold ${
-                    ownerStatus.reauthValid ? 'text-[#C084FC]' : 'text-[#A1A1AA]'
+                    ownerStatus.reauthValid ? 'text-[var(--md-primary)]' : 'text-[var(--md-on-surface-variant)]'
                   }`}
                 >
                   {ownerStatus.reauthValid ? 'TERVERIFIKASI' : 'PERLU PIN'}
@@ -712,9 +712,9 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
           )}
 
           {newRecoveryCodes && (
-            <div className="rounded-xl border border-[#A855F7]/45 bg-[#A855F7]/10 p-3.5 space-y-2.5 text-xs">
+            <div className="rounded-xl border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 p-3.5 space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-[#C084FC]">
+                <span className="font-semibold text-[var(--md-primary)]">
                   Simpan 6 Kode Pemulihan (Sekali Tampil)
                 </span>
                 <button
@@ -725,17 +725,17 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       'Kode pemulihan'
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded border border-[#A855F7]/40 bg-[#030303] px-2 py-1 text-[11px] text-[#C084FC]"
+                  className="inline-flex items-center gap-1 rounded border border-[var(--md-primary)]/40 bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-primary)]"
                 >
                   <Copy className="h-3 w-3" />
                   <span>Salin</span>
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px] text-[#F8FAFC]">
+              <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px] text-[var(--md-on-surface)]">
                 {newRecoveryCodes.map((code) => (
                   <div
                     key={code}
-                    className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-center"
+                    className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1.5 text-center"
                   >
                     {code}
                   </div>
@@ -744,7 +744,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setNewRecoveryCodes(null)}
-                className="text-[11px] text-[#A1A1AA] underline hover:text-[#F8FAFC]"
+                className="text-[11px] text-[var(--md-on-surface-variant)] underline hover:text-[var(--md-on-surface)]"
               >
                 Tutup (saya sudah menyimpannya)
               </button>
@@ -753,12 +753,12 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
 
           {!ownerStatus?.configured ? (
             ownerStatus?.isLanClient || ownerStatus?.isRemoteClient ? (
-              <div className="rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3 text-xs text-[#FBBF24]">
+              <div className="rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24]">
                 Setup awal PIN Owner hanya dapat dilakukan langsung di HP host (127.0.0.1).
               </div>
             ) : (
               <form onSubmit={(e) => void handleSetupPin(e)} className="space-y-2.5 text-xs">
-                <p className="text-[#A1A1AA]">
+                <p className="text-[var(--md-on-surface-variant)]">
                   Atur PIN atau kata sandi Owner lokal agar pengaturan sensitif dan akses dashboard terlindungi.
                 </p>
                 <input
@@ -766,7 +766,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   value={setupName}
                   onChange={(e) => setSetupName(e.target.value)}
                   placeholder="Nama Owner"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                 />
                 <div className="grid gap-2 sm:grid-cols-2">
                   <input
@@ -776,7 +776,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     value={setupPin}
                     onChange={(e) => setSetupPin(e.target.value)}
                     placeholder="PIN / Sandi (min. 6)"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   />
                   <input
                     type="password"
@@ -785,13 +785,13 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     value={setupConfirmPin}
                     onChange={(e) => setSetupConfirmPin(e.target.value)}
                     placeholder="Ulangi PIN / Sandi"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                  className="w-full rounded-lg bg-[var(--md-primary-container)] px-4 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                 >
                   Aktifkan PIN Owner Lokal
                 </button>
@@ -801,10 +801,10 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
             <div className="space-y-4 text-xs">
               <form
                 onSubmit={(e) => void handleChangePin(e)}
-                className="space-y-2 border-t border-white/[0.08] pt-3"
+                className="space-y-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-3"
               >
-                <p className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-                  <KeyRound className="h-3.5 w-3.5 text-[#C084FC]" />
+                <p className="font-semibold text-[var(--md-on-surface)] flex items-center gap-1.5">
+                  <KeyRound className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                   <span>Ganti PIN / Kata Sandi Owner</span>
                 </p>
                 <input
@@ -813,7 +813,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   value={currentPin}
                   onChange={(e) => setCurrentPin(e.target.value)}
                   placeholder="PIN / Sandi saat ini"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                 />
                 <div className="grid gap-2 sm:grid-cols-2">
                   <input
@@ -823,7 +823,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     value={newPin}
                     onChange={(e) => setNewPin(e.target.value)}
                     placeholder="PIN baru (min. 6)"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   />
                   <input
                     type="password"
@@ -832,13 +832,13 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     value={confirmNewPin}
                     onChange={(e) => setConfirmNewPin(e.target.value)}
                     placeholder="Ulangi PIN baru"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="rounded-lg bg-[#9333EA] px-3.5 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                  className="rounded-lg bg-[var(--md-primary-container)] px-3.5 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                 >
                   Simpan PIN Baru
                 </button>
@@ -846,11 +846,11 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
 
               <form
                 onSubmit={(e) => void handleRegenerateCodes(e)}
-                className="space-y-2 border-t border-white/[0.08] pt-3"
+                className="space-y-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-3"
               >
-                <p className="font-semibold text-[#F8FAFC]">Buat Ulang 6 Kode Pemulihan</p>
-                <p className="text-[11px] text-[#A1A1AA]">
-                  Jika lupa PIN, Anda juga bisa mengirim <code className="font-mono text-[#C084FC]">#pinreset</code> dari WhatsApp Owner (OTP 5 menit, hanya berlaku di HP host).
+                <p className="font-semibold text-[var(--md-on-surface)]">Buat Ulang 6 Kode Pemulihan</p>
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
+                  Jika lupa PIN, Anda juga bisa mengirim <code className="font-mono text-[var(--md-primary)]">#pinreset</code> dari WhatsApp Owner (OTP 5 menit, hanya berlaku di HP host).
                 </p>
                 <div className="flex gap-2">
                   <input
@@ -859,12 +859,12 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     value={regenPin}
                     onChange={(e) => setRegenPin(e.target.value)}
                     placeholder="Konfirmasi PIN Owner"
-                    className="flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   />
                   <button
                     type="submit"
                     disabled={busy}
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-semibold text-[#C084FC] hover:border-[#9333EA]"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-semibold text-[var(--md-primary)] hover:border-[var(--md-primary)]"
                   >
                     Regenerate
                   </button>
@@ -875,19 +875,19 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
         </section>
 
         {/* Local Web Dashboard (#DASBOR) LAN Card */}
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
             <div className="flex items-center gap-2">
               {lanStatus?.running ? (
-                <Wifi className="h-5 w-5 text-[#C084FC]" />
+                <Wifi className="h-5 w-5 text-[var(--md-primary)]" />
               ) : (
-                <WifiOff className="h-5 w-5 text-[#A1A1AA]" />
+                <WifiOff className="h-5 w-5 text-[var(--md-on-surface-variant)]" />
               )}
               <div>
-                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
-                  Local Web Dashboard (<code className="font-mono text-[#C084FC]">#DASBOR</code>)
+                <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
+                  Local Web Dashboard (<code className="font-mono text-[var(--md-primary)]">#DASBOR</code>)
                 </h3>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   Khusus Wi-Fi / LAN privat · Internet publik diblokir otomatis
                 </p>
               </div>
@@ -899,8 +899,8 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 onClick={() => void handleToggleLan(!lanStatus.running)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                   lanStatus.running
-                    ? 'border border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
-                    : 'bg-[#A855F7] text-[#030303]'
+                    ? 'border border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                    : 'bg-[var(--md-primary-container)] text-[var(--md-surface-dim)]'
                 }`}
               >
                 <Power className="h-3.5 w-3.5" />
@@ -910,50 +910,50 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
           </div>
 
           {!lanStatus ? (
-            <p className="text-xs text-[#A1A1AA]">
+            <p className="text-xs text-[var(--md-on-surface-variant)]">
               Status Local Web Dashboard tidak tersedia pada mode ini.
             </p>
           ) : (
             <div className="space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                  <p className="text-[10px] uppercase text-[#A1A1AA]">Status Listener</p>
+                <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                  <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Status Listener</p>
                   <p
                     className={`mt-0.5 font-mono font-semibold ${
-                      lanStatus.running ? 'text-[#C084FC]' : 'text-[#A1A1AA]'
+                      lanStatus.running ? 'text-[var(--md-primary)]' : 'text-[var(--md-on-surface-variant)]'
                     }`}
                   >
                     {lanStatus.running ? `ONLINE :${lanStatus.port}` : 'NONAKTIF'}
                   </p>
                 </div>
-                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                  <p className="text-[10px] uppercase text-[#A1A1AA]">IP LAN Terdeteksi</p>
-                  <p className="mt-0.5 font-mono text-[#F8FAFC] truncate">
+                <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                  <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">IP LAN Terdeteksi</p>
+                  <p className="mt-0.5 font-mono text-[var(--md-on-surface)] truncate">
                     {lanStatus.lanIps.length > 0 ? lanStatus.lanIps.join(', ') : '127.0.0.1'}
                   </p>
                 </div>
               </div>
 
               {issuedUrl && (
-                <div className="rounded-xl border border-[#9333EA]/45 bg-[#9333EA]/10 p-3 space-y-2">
+                <div className="rounded-xl border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 p-3 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#F8FAFC]">
+                    <span className="font-semibold text-[var(--md-on-surface)]">
                       URL Akses LAN (Sekali Tampil)
                     </span>
                     <button
                       type="button"
                       onClick={() => void copyText(issuedUrl, 'URL dashboard LAN')}
-                      className="inline-flex items-center gap-1 rounded border border-[#9333EA]/50 bg-[#030303] px-2 py-1 text-[11px] text-[#C084FC]"
+                      className="inline-flex items-center gap-1 rounded border border-[var(--md-primary)]/50 bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-primary)]"
                     >
                       <Copy className="h-3 w-3" />
                       <span>Salin URL</span>
                     </button>
                   </div>
-                  <p className="break-all rounded bg-[#030303] p-2 font-mono text-[11px] text-[#C084FC]">
+                  <p className="break-all rounded bg-[var(--md-surface-dim)] p-2 font-mono text-[11px] text-[var(--md-primary)]">
                     {issuedUrl}
                   </p>
                   {issuedExpiresAt && (
-                    <p className="text-[10px] text-[#A1A1AA]">
+                    <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                       Berlaku hingga: {formatIndonesianDateTime(issuedExpiresAt)}
                     </p>
                   )}
@@ -961,9 +961,9 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
               )}
 
               <form onSubmit={(e) => void handleIssueLanToken(e)} className="space-y-2">
-                <p className="font-semibold text-[#F8FAFC]">
+                <p className="font-semibold text-[var(--md-on-surface)]">
                   Terbitkan Token Akses LAN Baru (atau ketik{' '}
-                  <code className="font-mono text-[#C084FC]">#DASBOR</code> di WA)
+                  <code className="font-mono text-[var(--md-primary)]">#DASBOR</code> di WA)
                 </p>
                 <div className="grid gap-2 sm:grid-cols-12">
                   <input
@@ -971,12 +971,12 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     value={tokenLabel}
                     onChange={(e) => setTokenLabel(e.target.value)}
                     placeholder="Label (mis. Laptop Rumah)"
-                    className="sm:col-span-5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="sm:col-span-5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   />
                   <select
                     value={tokenScope}
                     onChange={(e) => setTokenScope(e.target.value as LanPermissionScope)}
-                    className="sm:col-span-3 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-2 font-mono text-[11px] text-[#C084FC]"
+                    className="sm:col-span-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-2 font-mono text-[11px] text-[var(--md-primary)]"
                   >
                     <option value="READ_ONLY">READ_ONLY</option>
                     <option value="OPERATOR">OPERATOR</option>
@@ -985,7 +985,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   <select
                     value={ttlMinutes}
                     onChange={(e) => setTtlMinutes(Number(e.target.value))}
-                    className="sm:col-span-2 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-2 text-[#F8FAFC]"
+                    className="sm:col-span-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-2 text-[var(--md-on-surface)]"
                   >
                     <option value={15}>15m</option>
                     <option value={60}>1j</option>
@@ -996,16 +996,16 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="sm:col-span-2 rounded-lg bg-[#9333EA] px-3 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                    className="sm:col-span-2 rounded-lg bg-[var(--md-primary-container)] px-3 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                   >
                     Buat URL
                   </button>
                 </div>
               </form>
 
-              <div className="space-y-2 border-t border-white/[0.08] pt-3">
+              <div className="space-y-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#F8FAFC]">
+                  <span className="font-semibold text-[var(--md-on-surface)]">
                     Token Aktif ({lanStatus.activeTokenCount})
                   </span>
                   {lanStatus.activeTokenCount > 0 && (
@@ -1013,15 +1013,15 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleRevokeAll()}
-                      className="text-[11px] font-semibold text-[#FB7185] hover:underline"
+                      className="text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:underline"
                     >
                       Cabut Semua
                     </button>
                   )}
                 </div>
-                <div className="max-h-44 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
+                <div className="max-h-44 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
                   {lanStatus.tokens.length === 0 ? (
-                    <p className="p-3 text-[#A1A1AA]">Belum ada token dashboard LAN.</p>
+                    <p className="p-3 text-[var(--md-on-surface-variant)]">Belum ada token dashboard LAN.</p>
                   ) : (
                     lanStatus.tokens.map((t) => (
                       <div
@@ -1030,13 +1030,13 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <p className="font-semibold text-[#F8FAFC] truncate">{t.label}</p>
-                            <span className="rounded bg-[#13121A] px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
+                            <p className="font-semibold text-[var(--md-on-surface)] truncate">{t.label}</p>
+                            <span className="rounded bg-[var(--md-surface-container-high)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)]">
                               {t.scope ?? 'OPERATOR'}
                             </span>
-                            <span className="font-mono text-[#A1A1AA]">({t.tokenPreview})</span>
+                            <span className="font-mono text-[var(--md-on-surface-variant)]">({t.tokenPreview})</span>
                           </div>
-                          <p className="text-[10px] text-[#A1A1AA]">
+                          <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                             {t.active
                               ? `Aktif s/d ${formatIndonesianTimeOnly(t.expiresAtMs)}`
                               : t.revoked
@@ -1051,7 +1051,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                             disabled={busy}
                             onClick={() => void handleRevokeToken(t.id)}
                             title="Cabut token ini"
-                            className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-1 text-[10px] text-[#FB7185] hover:bg-[#FB7185]/10"
+                            className="inline-flex items-center gap-1 rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
                           >
                             <Trash2 className="h-3 w-3" />
                             <span>Cabut</span>
@@ -1064,8 +1064,8 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
               </div>
 
               {/* Device Pairing Challenge Generator */}
-              <div className="space-y-2 border-t border-white/[0.08] pt-3">
-                <p className="font-semibold text-[#F8FAFC]">
+              <div className="space-y-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
+                <p className="font-semibold text-[var(--md-on-surface)]">
                   Device Pairing Challenge (Kode 6 Karakter · TTL 10 Menit)
                 </p>
                 <div className="grid gap-2 sm:grid-cols-12">
@@ -1074,12 +1074,12 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     value={pairingLabel}
                     onChange={(e) => setPairingLabel(e.target.value)}
                     placeholder="Nama perangkat LAN"
-                    className="sm:col-span-5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-[#F8FAFC]"
+                    className="sm:col-span-5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-[var(--md-on-surface)]"
                   />
                   <select
                     value={pairingScope}
                     onChange={(e) => setPairingScope(e.target.value as LanPermissionScope)}
-                    className="sm:col-span-4 rounded-lg border border-white/[0.08] bg-[#030303] px-2 py-1.5 font-mono text-[11px] text-[#C084FC]"
+                    className="sm:col-span-4 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1.5 font-mono text-[11px] text-[var(--md-primary)]"
                   >
                     <option value="READ_ONLY">READ_ONLY</option>
                     <option value="OPERATOR">OPERATOR</option>
@@ -1089,26 +1089,26 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={() => void handleCreatePairing()}
-                    className="sm:col-span-3 rounded-lg border border-[#A855F7]/50 bg-[#A855F7]/15 px-3 py-1.5 font-semibold text-[#C084FC] hover:bg-[#A855F7]/25"
+                    className="sm:col-span-3 rounded-lg border border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 px-3 py-1.5 font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/25"
                   >
                     Buat Kode Pair
                   </button>
                 </div>
                 {(lanStatus.pairings?.length ?? 0) > 0 && (
-                  <div className="max-h-36 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
+                  <div className="max-h-36 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
                     {(lanStatus.pairings ?? []).slice(0, 8).map((p) => (
                       <div key={p.pairingId} className="flex items-center justify-between gap-2 p-2 text-[11px]">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-bold tracking-wider text-[#C084FC]">
+                            <span className="font-mono font-bold tracking-wider text-[var(--md-primary)]">
                               {p.pairingCode}
                             </span>
-                            <span className="truncate text-[#F8FAFC]">{p.deviceLabel}</span>
-                            <span className="rounded bg-[#13121A] px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
+                            <span className="truncate text-[var(--md-on-surface)]">{p.deviceLabel}</span>
+                            <span className="rounded bg-[var(--md-surface-container-high)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)]">
                               {p.scope}
                             </span>
                           </div>
-                          <p className="text-[10px] text-[#A1A1AA]">
+                          <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                             Status: {p.status}
                             {p.clientIp ? ` · IP: ${p.clientIp}` : ''}
                           </p>
@@ -1118,7 +1118,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                             <button
                               type="button"
                               onClick={() => void copyText(p.pairingCode, 'Kode pairing LAN')}
-                              className="rounded border border-white/[0.08] px-2 py-0.5 text-[10px] text-[#C084FC]"
+                              className="rounded border border-black/[0.08] dark:border-white/[0.08] px-2 py-0.5 text-[11px] text-[var(--md-primary)]"
                             >
                               Salin
                             </button>
@@ -1128,7 +1128,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                               type="button"
                               disabled={busy}
                               onClick={() => void handleRevokePairing(p.pairingId)}
-                              className="rounded border border-[#FB7185]/40 px-2 py-0.5 text-[10px] text-[#FB7185]"
+                              className="rounded border border-[#FB7185]/40 px-2 py-0.5 text-[11px] text-[#BE123C] dark:text-[#FB7185]"
                             >
                               Cabut
                             </button>
@@ -1141,31 +1141,31 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
               </div>
 
               {/* Remote LAN Audit Log */}
-              <div className="space-y-2 border-t border-white/[0.08] pt-3">
-                <span className="font-semibold text-[#F8FAFC]">
+              <div className="space-y-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
+                <span className="font-semibold text-[var(--md-on-surface)]">
                   Audit Log Perintah Remote LAN ({lanStatus.auditLogs?.length ?? 0})
                 </span>
-                <div className="max-h-36 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
+                <div className="max-h-36 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
                   {!lanStatus.auditLogs || lanStatus.auditLogs.length === 0 ? (
-                    <p className="p-2.5 text-[11px] text-[#A1A1AA]">
+                    <p className="p-2.5 text-[11px] text-[var(--md-on-surface-variant)]">
                       Belum ada aktivitas remote LAN tercatat pada sesi ini.
                     </p>
                   ) : (
                     lanStatus.auditLogs.slice(0, 20).map((a) => (
-                      <div key={a.id} className="flex items-center justify-between gap-2 p-2 text-[10px]">
+                      <div key={a.id} className="flex items-center justify-between gap-2 p-2 text-[11px]">
                         <div className="min-w-0">
-                          <p className="font-mono text-[#F8FAFC] truncate">
+                          <p className="font-mono text-[var(--md-on-surface)] truncate">
                             [{a.method}] {a.path}
                           </p>
-                          <p className="text-[#A1A1AA] truncate">
+                          <p className="text-[var(--md-on-surface-variant)] truncate">
                             {a.tokenLabel} ({a.scope}) · {a.clientIp} · {a.detail}
                           </p>
                         </div>
                         <span
                           className={`shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${
                             a.allowed
-                              ? 'bg-[#9333EA]/15 text-[#C084FC]'
-                              : 'bg-[#F43F5E]/15 text-[#FB7185]'
+                              ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                              : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
                           }`}
                         >
                           {a.statusCode}
@@ -1180,17 +1180,17 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
         </section>
 
         {/* Remote Control Cross-Network Internet Panel */}
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-12 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-12 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#A855F7]/40 bg-[#A855F7]/12 text-[#C084FC]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]">
                 <Globe className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+                <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
                   Remote Control Internet (Lintas Jaringan · Rp0 Tunnel)
                 </h3>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   Kendalikan HP host dari jaringan seluler/PC eksternal tanpa port-forwarding atau IP statis
                 </p>
               </div>
@@ -1200,12 +1200,12 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold ${
                     remoteStatus.tunnel.connected && remoteStatus.tunnel.state === 'CONNECTED'
-                      ? 'border-[#9333EA]/45 bg-[#9333EA]/12 text-[#C084FC]'
+                      ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 text-[var(--md-primary)]'
                       : remoteStatus.tunnel.state === 'ERROR' || remoteStatus.config.authStatus === 'ERROR'
-                        ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#FB7185]'
+                        ? 'border-[#F43F5E]/45 bg-[#F43F5E]/12 text-[#BE123C] dark:text-[#FB7185]'
                         : remoteStatus.config.enabled
-                          ? 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#FBBF24]'
-                          : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
+                          ? 'border-[#F59E0B]/45 bg-[#F59E0B]/12 text-[#B45309] dark:text-[#FBBF24]'
+                          : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
                   }`}
                 >
                   <span>
@@ -1216,7 +1216,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   type="button"
                   disabled={busy || !remoteStatus.config.enabled || remoteStatus.config.mode !== 'RELAY_TUNNEL'}
                   onClick={() => void handleReconnectRemoteTunnel()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/12 px-2.5 py-1 text-[11px] font-semibold text-[#C084FC] hover:bg-[#A855F7]/20 disabled:opacity-45"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 px-2.5 py-1 text-[11px] font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/20 disabled:opacity-45"
                 >
                   <RotateCw className="h-3.5 w-3.5" />
                   <span>Reconnect Tunnel</span>
@@ -1226,8 +1226,8 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
           </div>
 
           {!remoteStatus ? (
-            <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-4 text-xs text-[#A1A1AA]">
-              Panel manajemen Remote Control hanya dapat diakses dari sesi admin / host yang memiliki izin <code className="font-mono text-[#C084FC]">REMOTE_ADMIN</code>.
+            <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 text-xs text-[var(--md-on-surface-variant)]">
+              Panel manajemen Remote Control hanya dapat diakses dari sesi admin / host yang memiliki izin <code className="font-mono text-[var(--md-primary)]">REMOTE_ADMIN</code>.
             </div>
           ) : (
             <div className="grid gap-6 lg:grid-cols-12 text-xs">
@@ -1235,21 +1235,21 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
               <div className="lg:col-span-6 space-y-4">
                 {/* Access Layer Separation: Lokal vs LAN vs Remote */}
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] font-semibold text-[#C084FC]">LOKAL HOST</p>
-                    <p className="mt-0.5 text-[10px] text-[#A1A1AA]">
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] font-semibold text-[var(--md-primary)]">LOKAL HOST</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--md-on-surface-variant)]">
                       Kontrol penuh HP utama (API Key &amp; PIN)
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] font-semibold text-[#C084FC]">LAN #DASBOR</p>
-                    <p className="mt-0.5 text-[10px] text-[#A1A1AA]">
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] font-semibold text-[var(--md-primary)]">LAN #DASBOR</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--md-on-surface-variant)]">
                       {lanStatus?.running ? `Aktif · Port ${lanStatus.port}` : 'Nonaktif (Wi-Fi lokal)'}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] font-semibold text-[#FBBF24]">REMOTE INTERNET</p>
-                    <p className="mt-0.5 text-[10px] text-[#A1A1AA] truncate">
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">REMOTE INTERNET</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--md-on-surface-variant)] truncate">
                       {remoteStatus.config.enabled
                         ? `${remoteStatus.config.hostId} (${remoteStatus.config.mode})`
                         : 'Nonaktif'}
@@ -1258,14 +1258,14 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] uppercase text-[#A1A1AA]">Relay URL</p>
-                    <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#C084FC]">
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Relay URL</p>
+                    <p className="mt-0.5 font-mono text-[11px] font-semibold text-[var(--md-primary)]">
                       {remoteStatus.config.relayUrlMode === 'LOCAL_STAGING_OVERRIDE'
                         ? 'staging-lokal'
                         : 'otomatis / terkunci'}
                     </p>
-                    <p className="mt-0.5 text-[10px] text-[#71717A] truncate">
+                    <p className="mt-0.5 text-[11px] text-[var(--md-on-surface-muted)] truncate">
                       {isRemoteBrowserClient()
                         ? 'Dikelola Host Android'
                         : remoteStatus.config.relayUrlMode === 'LOCAL_STAGING_OVERRIDE'
@@ -1273,24 +1273,24 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                           : 'Worker Outbound Kanonis'}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] uppercase text-[#A1A1AA]">Browser Proxy</p>
-                    <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#C084FC]">
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Browser Proxy</p>
+                    <p className="mt-0.5 font-mono text-[11px] font-semibold text-[var(--md-primary)]">
                       otomatis / terkunci
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-[#71717A] truncate">
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--md-on-surface-muted)] truncate">
                       {remoteStatus.config.publicOriginUrl || CANONICAL_REMOTE_PROXY_ORIGIN}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] uppercase text-[#A1A1AA]">Authentication</p>
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Authentication</p>
                     <p
                       className={`mt-0.5 font-mono text-[11px] font-semibold ${
                         remoteStatus.config.authStatus === 'SECURE'
-                          ? 'text-[#C084FC]'
+                          ? 'text-[var(--md-primary)]'
                           : remoteStatus.config.authStatus === 'ERROR'
-                            ? 'text-[#FB7185]'
-                            : 'text-[#FBBF24]'
+                            ? 'text-[#BE123C] dark:text-[#FB7185]'
+                            : 'text-[#B45309] dark:text-[#FBBF24]'
                       }`}
                     >
                       {remoteStatus.config.authStatus === 'SECURE'
@@ -1299,40 +1299,40 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                           ? 'error'
                           : 'provisioning required'}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-[#71717A] truncate">
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--md-on-surface-muted)] truncate">
                       {remoteStatus.config.credentialFingerprint
                         ? `v${remoteStatus.config.credentialVersion ?? 1} · ${remoteStatus.config.credentialFingerprint.slice(0, 12)}`
                         : 'ECDSA Per-Instalasi'}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] uppercase text-[#A1A1AA]">Host Tunnel</p>
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Host Tunnel</p>
                     <p
                       className={`mt-0.5 font-mono font-semibold ${
                         remoteStatus.tunnel.connected
-                          ? 'text-[#C084FC]'
+                          ? 'text-[var(--md-primary)]'
                           : remoteStatus.tunnel.state === 'ERROR'
-                            ? 'text-[#FB7185]'
-                            : 'text-[#FBBF24]'
+                            ? 'text-[#BE123C] dark:text-[#FB7185]'
+                            : 'text-[#B45309] dark:text-[#FBBF24]'
                       }`}
                     >
                       {remoteStatus.tunnel.connected ? 'connected' : 'disconnected'}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-[#71717A]">
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--md-on-surface-muted)]">
                       {remoteStatus.tunnel.state}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] uppercase text-[#A1A1AA]">Last Connection</p>
-                    <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#F8FAFC] truncate">
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Last Connection</p>
+                    <p className="mt-0.5 font-mono text-[11px] font-semibold text-[var(--md-on-surface)] truncate">
                       {remoteStatus.tunnel.lastConnectedAtMs
                         ? formatIndonesianDateTime(remoteStatus.tunnel.lastConnectedAtMs)
                         : 'Belum terhubung'}
                     </p>
                   </div>
-                  <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
-                    <p className="text-[10px] uppercase text-[#A1A1AA]">Latensi &amp; Perangkat</p>
-                    <p className="mt-0.5 font-mono font-semibold text-[#C084FC]">
+                  <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
+                    <p className="text-[11px] uppercase text-[var(--md-on-surface-variant)]">Latensi &amp; Perangkat</p>
+                    <p className="mt-0.5 font-mono font-semibold text-[var(--md-primary)]">
                       {remoteStatus.tunnel.latencyMs !== null ? `${remoteStatus.tunnel.latencyMs} ms` : '—'} ·{' '}
                       {remoteStatus.onlineDeviceCount}/{remoteStatus.activeDeviceCount}
                     </p>
@@ -1340,25 +1340,25 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 </div>
 
                 {/* Secret-free Connection Diagnostics */}
-                <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-[11px] text-[#A1A1AA] space-y-1.5">
+                <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-[11px] text-[var(--md-on-surface-variant)] space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span>
                       Diagnostik Koneksi:{' '}
-                      <strong className="text-[#F8FAFC]">{remoteStatus.config.hostLabel}</strong>{' '}
-                      (<code className="font-mono text-[#C084FC]">{remoteStatus.config.hostId}</code>)
+                      <strong className="text-[var(--md-on-surface)]">{remoteStatus.config.hostLabel}</strong>{' '}
+                      (<code className="font-mono text-[var(--md-primary)]">{remoteStatus.config.hostId}</code>)
                     </span>
-                    <span className="font-mono text-[10px] text-[#71717A]">
+                    <span className="font-mono text-[11px] text-[var(--md-on-surface-muted)]">
                       Tanpa Secret Manual · Keystore ECDSA
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
                     <span>
                       Reconnect:{' '}
-                      <strong className="text-[#F8FAFC]">{remoteStatus.tunnel.reconnectCount}x</strong>
+                      <strong className="text-[var(--md-on-surface)]">{remoteStatus.tunnel.reconnectCount}x</strong>
                     </span>
                     <span>
                       Ping terakhir:{' '}
-                      <strong className="text-[#F8FAFC]">
+                      <strong className="text-[var(--md-on-surface)]">
                         {remoteStatus.tunnel.lastPingMs
                           ? formatIndonesianTimeOnly(remoteStatus.tunnel.lastPingMs)
                           : '—'}
@@ -1367,7 +1367,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     {remoteStatus.config.tokenExpiresAtMs && (
                       <span>
                         Token sesi berlaku s/d:{' '}
-                        <strong className="text-[#C084FC]">
+                        <strong className="text-[var(--md-primary)]">
                           {formatIndonesianTimeOnly(remoteStatus.config.tokenExpiresAtMs)}
                         </strong>
                       </span>
@@ -1383,10 +1383,10 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   </div>
                   {remoteStatus.config.authStatusReason && (
                     <p
-                      className={`text-[10px] ${
+                      className={`text-[11px] ${
                         remoteStatus.config.authStatus === 'ERROR'
                           ? 'text-[#FCA5A5]'
-                          : 'text-[#FBBF24]'
+                          : 'text-[#B45309] dark:text-[#FBBF24]'
                       }`}
                     >
                       {remoteStatus.config.authStatusReason}
@@ -1394,7 +1394,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                   )}
                   {remoteStatus.tunnel.state === 'RECONNECTING' &&
                     remoteStatus.tunnel.nextRetryDelayMs !== null && (
-                      <p className="text-[10px] text-[#FBBF24] font-medium">
+                      <p className="text-[11px] text-[#B45309] dark:text-[#FBBF24] font-medium">
                         Menjadwalkan reconnect otomatis dalam ~
                         {Math.max(1, Math.round(remoteStatus.tunnel.nextRetryDelayMs / 1000))} detik…
                       </p>
@@ -1402,9 +1402,9 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 </div>
 
                 {remoteStatus.tunnel.remoteDashboardUrl && (
-                  <div className="rounded-xl border border-[#9333EA]/40 bg-[#9333EA]/10 p-3 space-y-1.5">
+                  <div className="rounded-xl border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 p-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-[#C084FC]">
+                      <span className="font-semibold text-[var(--md-primary)]">
                         URL Dashboard Remote (Browser via Proxy Vercel)
                       </span>
                       <button
@@ -1415,110 +1415,110 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                             'URL Dashboard Remote'
                           )
                         }
-                        className="inline-flex items-center gap-1 rounded border border-[#9333EA]/45 bg-[#030303] px-2 py-1 text-[11px] text-[#C084FC]"
+                        className="inline-flex items-center gap-1 rounded border border-[var(--md-primary)]/45 bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-primary)]"
                       >
                         <Copy className="h-3 w-3" />
                         <span>Salin URL</span>
                       </button>
                     </div>
-                    <p className="break-all font-mono text-[11px] text-[#F8FAFC]">
+                    <p className="break-all font-mono text-[11px] text-[var(--md-on-surface)]">
                       {remoteStatus.tunnel.remoteDashboardUrl}
                     </p>
                   </div>
                 )}
 
                 {remoteStatus.tunnel.lastError && (
-                  <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-2.5 text-[11px] text-[#FB7185] space-y-1">
+                  <div className="rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-2.5 text-[11px] text-[#BE123C] dark:text-[#FB7185] space-y-1">
                     <p>Diagnostik gangguan terakhir: {remoteStatus.tunnel.lastError}</p>
                     {getTunnelTroubleshootingHint(remoteStatus.tunnel.lastError) && (
-                      <p className="text-[10px] text-[#FCA5A5]">
+                      <p className="text-[11px] text-[#FCA5A5]">
                         {getTunnelTroubleshootingHint(remoteStatus.tunnel.lastError)}
                       </p>
                     )}
                   </div>
                 )}
 
-                <form onSubmit={(e) => void handleSaveRemoteRelay(e)} className="space-y-3 rounded-xl border border-white/[0.08] bg-[#030303] p-4">
+                <form onSubmit={(e) => void handleSaveRemoteRelay(e)} className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-[#F8FAFC]">Aktivasi Remote Control Otomatis</span>
-                    <label className="inline-flex items-center gap-2 cursor-pointer text-[#F8FAFC]">
+                    <span className="font-semibold text-[var(--md-on-surface)]">Aktivasi Remote Control Otomatis</span>
+                    <label className="inline-flex items-center gap-2 cursor-pointer text-[var(--md-on-surface)]">
                       <input
                         type="checkbox"
                         checked={remoteEnabled}
                         onChange={(e) => setRemoteEnabled(e.target.checked)}
-                        className="accent-[#9333EA]"
+                        className="accent-[var(--md-primary)]"
                       />
                       <span>Aktifkan Remote Control</span>
                     </label>
                   </div>
 
-                  <p className="text-[11px] text-[#A1A1AA] leading-relaxed">
+                  <p className="text-[11px] text-[var(--md-on-surface-variant)] leading-relaxed">
                     Cukup aktifkan sakelar di atas lalu simpan. Relay Cloudflare &amp; Browser Proxy Vercel sudah terkonfigurasi otomatis dengan identitas kriptografis per instalasi (tanpa input Relay Secret manual).
                   </p>
 
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     <div>
-                      <label className="block text-[11px] text-[#A1A1AA] mb-1">Nama Perangkat Host</label>
+                      <label className="block text-[11px] text-[var(--md-on-surface-variant)] mb-1">Nama Perangkat Host</label>
                       <input
                         type="text"
                         value={hostLabelInput}
                         onChange={(e) => setHostLabelInput(e.target.value)}
                         placeholder="HP Server CUYARA"
-                        className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 text-[#F8FAFC]"
+                        className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-2 text-[var(--md-on-surface)]"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-[#A1A1AA] mb-1">Host ID Unik</label>
+                      <label className="block text-[11px] text-[var(--md-on-surface-variant)] mb-1">Host ID Unik</label>
                       <input
                         type="text"
                         value={hostIdInput}
                         onChange={(e) => setHostIdInput(e.target.value)}
                         placeholder="cuyara-..."
-                        className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 font-mono text-[#F8FAFC]"
+                        className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-2 font-mono text-[var(--md-on-surface)]"
                       />
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#A1A1AA]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--md-on-surface-variant)]">
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={autoReconnectRelay}
                         onChange={(e) => setAutoReconnectRelay(e.target.checked)}
-                        className="accent-[#9333EA]"
+                        className="accent-[var(--md-primary)]"
                       />
                       <span>Auto-Reconnect Backoff</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowAdvancedRemote((v) => !v)}
-                      className="text-[11px] text-[#C084FC] hover:underline"
+                      className="text-[11px] text-[var(--md-primary)] hover:underline"
                     >
                       {showAdvancedRemote ? 'Tutup Opsi Developer' : 'Opsi Developer / Staging Lokal'}
                     </button>
                   </div>
 
                   {showAdvancedRemote && (
-                    <div className="space-y-2.5 rounded-lg border border-white/[0.08] bg-[#0D0D12] p-3 text-[11px]">
+                    <div className="space-y-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-3 text-[11px]">
                       <div className="grid gap-2.5 sm:grid-cols-2">
                         <div>
-                          <label className="block text-[#A1A1AA] mb-1">Mode Transport</label>
+                          <label className="block text-[var(--md-on-surface-variant)] mb-1">Mode Transport</label>
                           <select
                             value={remoteMode}
                             onChange={(e) => setRemoteMode(e.target.value as RemoteTransportMode)}
-                            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[#C084FC]"
+                            className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 font-mono text-[var(--md-primary)]"
                           >
                             <option value="RELAY_TUNNEL">RELAY_TUNNEL (Kanonis Worker)</option>
                             <option value="DIRECT_ORIGIN">DIRECT_ORIGIN (Domain Sendiri)</option>
                           </select>
                         </div>
                         <div className="flex items-end pb-1">
-                          <label className="inline-flex items-center gap-1.5 cursor-pointer text-[#A1A1AA]">
+                          <label className="inline-flex items-center gap-1.5 cursor-pointer text-[var(--md-on-surface-variant)]">
                             <input
                               type="checkbox"
                               checked={allowLocalRelay}
                               onChange={(e) => setAllowLocalRelay(e.target.checked)}
-                              className="accent-[#A855F7]"
+                              className="accent-[var(--md-primary)]"
                             />
                             <span>Mode Relay Lokal / Staging</span>
                           </label>
@@ -1526,25 +1526,25 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       </div>
                       {allowLocalRelay && !isRemoteBrowserClient() && (
                         <div>
-                          <label className="block text-[#A1A1AA] mb-1">Override URL Relay Staging (Lokal)</label>
+                          <label className="block text-[var(--md-on-surface-variant)] mb-1">Override URL Relay Staging (Lokal)</label>
                           <input
                             type="url"
                             value={relayUrl}
                             onChange={(e) => setRelayUrl(e.target.value)}
                             placeholder="http://127.0.0.1:8787"
-                            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[#F8FAFC]"
+                            className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 font-mono text-[var(--md-on-surface)]"
                           />
                         </div>
                       )}
                       {remoteMode === 'DIRECT_ORIGIN' && (
                         <div>
-                          <label className="block text-[#A1A1AA] mb-1">Domain HTTPS Sendiri (DIRECT_ORIGIN)</label>
+                          <label className="block text-[var(--md-on-surface-variant)] mb-1">Domain HTTPS Sendiri (DIRECT_ORIGIN)</label>
                           <input
                             type="url"
                             value={publicOriginUrl}
                             onChange={(e) => setPublicOriginUrl(e.target.value)}
                             placeholder="https://bot.domainanda.com"
-                            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[#F8FAFC]"
+                            className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 font-mono text-[var(--md-on-surface)]"
                           />
                         </div>
                       )}
@@ -1555,7 +1555,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     <button
                       type="submit"
                       disabled={busy}
-                      className="rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                      className="rounded-lg bg-[var(--md-primary-container)] px-4 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                     >
                       Simpan &amp; Terapkan
                     </button>
@@ -1563,7 +1563,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleRotateHostCredentials()}
-                      className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-semibold text-[#C084FC] hover:border-[#A855F7]/50 disabled:opacity-45"
+                      className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 font-semibold text-[var(--md-primary)] hover:border-[var(--md-primary)]/50 disabled:opacity-45"
                     >
                       Rotasi Kredensial Host
                     </button>
@@ -1571,26 +1571,26 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 </form>
 
                 {/* Collapsible How It Works Guide */}
-                <div className="rounded-xl border border-white/[0.08] bg-[#030303] overflow-hidden">
+                <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setShowRelayGuide((v) => !v)}
-                    className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold text-[#F8FAFC] hover:bg-[#13121A]/50"
+                    className="flex w-full items-center justify-between px-4 py-3 text-left font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]/50"
                   >
                     <span>Alur Otomatis Remote Control (4 Langkah Mudah)</span>
                     {showRelayGuide ? (
-                      <ChevronUp className="h-4 w-4 text-[#A1A1AA]" />
+                      <ChevronUp className="h-4 w-4 text-[var(--md-on-surface-variant)]" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-[#A1A1AA]" />
+                      <ChevronDown className="h-4 w-4 text-[var(--md-on-surface-variant)]" />
                     )}
                   </button>
                   {showRelayGuide && (
-                    <div className="border-t border-white/[0.08] p-4 space-y-2 text-[11px] text-[#A1A1AA] leading-relaxed">
-                      <p>1. Buka tab <strong className="text-[#F8FAFC]">Remote Control</strong> dan centang <strong className="text-[#F8FAFC]">Aktifkan Remote Control</strong>, lalu tekan <strong className="text-[#F8FAFC]">Simpan &amp; Terapkan</strong>.</p>
+                    <div className="border-t border-black/[0.08] dark:border-white/[0.08] p-4 space-y-2 text-[11px] text-[var(--md-on-surface-variant)] leading-relaxed">
+                      <p>1. Buka tab <strong className="text-[var(--md-on-surface)]">Remote Control</strong> dan centang <strong className="text-[var(--md-on-surface)]">Aktifkan Remote Control</strong>, lalu tekan <strong className="text-[var(--md-on-surface)]">Simpan &amp; Terapkan</strong>.</p>
                       <p>2. Perangkat HP Host otomatis memprovisikan kredensial ECDSA per-instalasi &amp; token sesi berumur pendek ke Relay Worker tanpa input secret manual.</p>
-                      <p>3. Buat kode/QR di panel <strong className="text-[#F8FAFC]">Pairing Perangkat Remote</strong> di kanan.</p>
+                      <p>3. Buat kode/QR di panel <strong className="text-[var(--md-on-surface)]">Pairing Perangkat Remote</strong> di kanan.</p>
                       <p>
-                        4. Buka URL Dashboard via Proxy Vercel <code className="font-mono text-[#C084FC]">{CANONICAL_REMOTE_PROXY_ORIGIN}/remote/&#123;hostId&#125;/</code> di perangkat lain dan klaim kode pairing.
+                        4. Buka URL Dashboard via Proxy Vercel <code className="font-mono text-[var(--md-primary)]">{CANONICAL_REMOTE_PROXY_ORIGIN}/remote/&#123;hostId&#125;/</code> di perangkat lain dan klaim kode pairing.
                       </p>
                     </div>
                   )}
@@ -1599,10 +1599,10 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
 
               {/* Right Column: Pairing QR & Trusted Devices */}
               <div className="lg:col-span-6 space-y-4">
-                <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
+                <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-                      <QrCode className="h-4 w-4 text-[#C084FC]" />
+                    <span className="font-semibold text-[var(--md-on-surface)] flex items-center gap-1.5">
+                      <QrCode className="h-4 w-4 text-[var(--md-primary)]" />
                       <span>Pairing Perangkat Remote (QR + Kode 8 Karakter)</span>
                     </span>
                   </div>
@@ -1612,12 +1612,12 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       value={remotePairingLabel}
                       onChange={(e) => setRemotePairingLabel(e.target.value)}
                       placeholder="Label perangkat (HP B / PC)"
-                      className="sm:col-span-5 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 text-[#F8FAFC]"
+                      className="sm:col-span-5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-2 text-[var(--md-on-surface)]"
                     />
                     <select
                       value={remotePairingScope}
                       onChange={(e) => setRemotePairingScope(e.target.value as RemotePermissionScope)}
-                      className="sm:col-span-3 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2 py-2 font-mono text-[11px] text-[#C084FC]"
+                      className="sm:col-span-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-2 font-mono text-[11px] text-[var(--md-primary)]"
                     >
                       <option value="VIEW_ONLY">VIEW_ONLY</option>
                       <option value="OPERATOR">OPERATOR</option>
@@ -1626,7 +1626,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                     <select
                       value={remotePairingTtlMinutes}
                       onChange={(e) => setRemotePairingTtlMinutes(Number(e.target.value))}
-                      className="sm:col-span-2 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2 py-2 text-[#F8FAFC]"
+                      className="sm:col-span-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-2 text-[var(--md-on-surface)]"
                     >
                       <option value={5}>5m</option>
                       <option value={10}>10m</option>
@@ -1636,14 +1636,14 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => void handleCreateRemotePairing()}
-                      className="sm:col-span-2 rounded-lg bg-[#9333EA] px-2.5 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                      className="sm:col-span-2 rounded-lg bg-[var(--md-primary-container)] px-2.5 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                     >
                       Buat QR
                     </button>
                   </div>
 
                   {remoteStatus.pairings.length > 0 && (
-                    <div className="max-h-60 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#0D0D12]">
+                    <div className="max-h-60 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)]">
                       {remoteStatus.pairings.slice(0, 6).map((p) => (
                         <div key={p.pairingId} className="flex flex-wrap items-center justify-between gap-3 p-3">
                           <div className="flex items-center gap-3 min-w-0">
@@ -1651,20 +1651,20 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                               <img
                                 src={p.qrDataUrl}
                                 alt={`QR pairing ${p.pairingCode}`}
-                                className="h-16 w-16 rounded border border-white/[0.08] bg-white p-0.5 shrink-0"
+                                className="h-16 w-16 rounded border border-black/[0.08] dark:border-white/[0.08] bg-white p-0.5 shrink-0"
                               />
                             )}
                             <div className="min-w-0 space-y-0.5">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-mono font-bold text-[#C084FC] tracking-wider">
+                                <span className="font-mono font-bold text-[var(--md-primary)] tracking-wider">
                                   {p.pairingCode}
                                 </span>
-                                <span className="truncate font-semibold text-[#F8FAFC]">{p.deviceLabel}</span>
-                                <span className="rounded bg-[#13121A] px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
+                                <span className="truncate font-semibold text-[var(--md-on-surface)]">{p.deviceLabel}</span>
+                                <span className="rounded bg-[var(--md-surface-container-high)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)]">
                                   {p.scope}
                                 </span>
                               </div>
-                              <p className="text-[10px] text-[#A1A1AA]">
+                              <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                                 Status: {formatRemotePairingStatusLabel(p.status)} · Berakhir {formatIndonesianTimeOnly(p.expiresAtMs)}
                               </p>
                             </div>
@@ -1679,7 +1679,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                                     p.claimUrl ? 'Tautan pairing remote' : 'Kode pairing remote'
                                   )
                                 }
-                                className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[10px] text-[#C084FC]"
+                                className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-primary)]"
                               >
                                 Salin Link
                               </button>
@@ -1689,7 +1689,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void handleRevokeRemotePairing(p.pairingId)}
-                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[10px] text-[#FB7185]"
+                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]"
                               >
                                 Cabut
                               </button>
@@ -1702,27 +1702,27 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 </div>
 
                 {rotatedTokenPreview && (
-                  <div className="rounded-xl border border-[#9333EA]/45 bg-[#9333EA]/10 p-3 space-y-1.5">
+                  <div className="rounded-xl border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 p-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-[#C084FC]">Token Baru Hasil Rotasi (Sekali Tampil)</span>
+                      <span className="font-semibold text-[var(--md-primary)]">Token Baru Hasil Rotasi (Sekali Tampil)</span>
                       <button
                         type="button"
                         onClick={() => void copyText(rotatedTokenPreview, 'Token remote baru')}
-                        className="inline-flex items-center gap-1 rounded border border-[#9333EA]/50 bg-[#030303] px-2 py-1 text-[11px] text-[#C084FC]"
+                        className="inline-flex items-center gap-1 rounded border border-[var(--md-primary)]/50 bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-primary)]"
                       >
                         <Copy className="h-3 w-3" />
                         <span>Salin Token</span>
                       </button>
                     </div>
-                    <p className="break-all font-mono text-[11px] text-[#F8FAFC]">{rotatedTokenPreview}</p>
+                    <p className="break-all font-mono text-[11px] text-[var(--md-on-surface)]">{rotatedTokenPreview}</p>
                   </div>
                 )}
 
                 {/* Trusted Devices Registry */}
-                <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2.5">
+                <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-                      <Smartphone className="h-4 w-4 text-[#C084FC]" />
+                    <span className="font-semibold text-[var(--md-on-surface)] flex items-center gap-1.5">
+                      <Smartphone className="h-4 w-4 text-[var(--md-primary)]" />
                       <span>Perangkat Remote Terpercaya ({remoteStatus.activeDeviceCount} aktif)</span>
                     </span>
                     {remoteStatus.activeDeviceCount > 0 && (
@@ -1730,41 +1730,41 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                         type="button"
                         disabled={busy}
                         onClick={() => void handleRevokeAllRemoteDevices()}
-                        className="text-[11px] font-semibold text-[#FB7185] hover:underline"
+                        className="text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:underline"
                       >
                         Cabut Semua
                       </button>
                     )}
                   </div>
-                  <div className="max-h-52 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#0D0D12]">
+                  <div className="max-h-52 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)]">
                     {remoteStatus.devices.length === 0 ? (
-                      <p className="p-3 text-[#A1A1AA]">Belum ada perangkat remote terhubung.</p>
+                      <p className="p-3 text-[var(--md-on-surface-variant)]">Belum ada perangkat remote terhubung.</p>
                     ) : (
                       remoteStatus.devices.map((d) => (
                         <div key={d.deviceId} className="flex flex-wrap items-center justify-between gap-2 p-2.5 text-[11px]">
                           <div className="min-w-0 space-y-0.5">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-semibold text-[#F8FAFC] truncate">{d.deviceName}</span>
+                              <span className="font-semibold text-[var(--md-on-surface)] truncate">{d.deviceName}</span>
                               <span
-                                className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
                                   d.online
-                                    ? 'bg-[#9333EA]/15 text-[#C084FC]'
+                                    ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                                     : d.active
-                                      ? 'bg-[#A855F7]/15 text-[#C084FC]'
-                                      : 'bg-[#F43F5E]/15 text-[#FB7185]'
+                                      ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                                      : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
                                 }`}
                               >
                                 {d.online ? `ONLINE (${d.activeWsCount} WS)` : d.active ? 'TERDAFTAR' : d.revoked ? 'DICABUT' : 'KEDALUWARSA'}
                               </span>
-                              <span className="rounded bg-[#13121A] px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
+                              <span className="rounded bg-[var(--md-surface-container-high)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)]">
                                 {d.scope}
                               </span>
                             </div>
-                            <p className="text-[10px] text-[#A1A1AA] truncate">
+                            <p className="text-[11px] text-[var(--md-on-surface-variant)] truncate">
                               {d.platform} · {d.browserHint} · {d.tokenPreview} v{d.tokenVersion}
                               {d.lastIpHint ? ` · ${d.lastIpHint}` : ''}
                             </p>
-                            <p className="text-[10px] text-[#71717A] truncate">
+                            <p className="text-[11px] text-[var(--md-on-surface-muted)] truncate">
                               Terlihat: {d.lastSeenAtMs ? formatIndonesianDateTime(d.lastSeenAtMs) : '—'} · Kedaluwarsa:{' '}
                               {formatIndonesianDateTime(d.expiresAtMs)}
                             </p>
@@ -1775,7 +1775,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void handleRotateRemoteDeviceToken(d.deviceId)}
-                                className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[10px] text-[#C084FC] hover:border-[#A855F7]/50"
+                                className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-primary)] hover:border-[var(--md-primary)]/50"
                               >
                                 Putar Token
                               </button>
@@ -1783,7 +1783,7 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => void handleRevokeRemoteDevice(d.deviceId)}
-                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[10px] text-[#FB7185] hover:bg-[#FB7185]/10"
+                                className="rounded border border-[#FB7185]/40 px-2 py-1 text-[11px] text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/10"
                               >
                                 Cabut
                               </button>
@@ -1796,29 +1796,29 @@ export const LocalSecurityLanPanel: React.FC<LocalSecurityLanPanelProps> = ({
                 </div>
 
                 {/* Remote Audit Log */}
-                <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2">
-                  <span className="font-semibold text-[#F8FAFC]">
+                <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-2">
+                  <span className="font-semibold text-[var(--md-on-surface)]">
                     Audit Log Akses Remote ({remoteStatus.auditLogs.length})
                   </span>
-                  <div className="max-h-36 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#0D0D12]">
+                  <div className="max-h-36 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)]">
                     {remoteStatus.auditLogs.length === 0 ? (
-                      <p className="p-2.5 text-[11px] text-[#A1A1AA]">Belum ada aktivitas remote internet tercatat.</p>
+                      <p className="p-2.5 text-[11px] text-[var(--md-on-surface-variant)]">Belum ada aktivitas remote internet tercatat.</p>
                     ) : (
                       remoteStatus.auditLogs.slice(0, 20).map((a) => (
-                        <div key={a.id} className="flex items-center justify-between gap-2 p-2 text-[10px]">
+                        <div key={a.id} className="flex items-center justify-between gap-2 p-2 text-[11px]">
                           <div className="min-w-0">
-                            <p className="font-mono text-[#F8FAFC] truncate">
+                            <p className="font-mono text-[var(--md-on-surface)] truncate">
                               [{a.method}] {a.path}
                             </p>
-                            <p className="text-[#A1A1AA] truncate">
+                            <p className="text-[var(--md-on-surface-variant)] truncate">
                               {a.deviceName} ({a.scope} · {a.transport}) · {a.detail}
                             </p>
                           </div>
                           <span
                             className={`shrink-0 rounded px-1.5 py-0.5 font-mono font-semibold ${
                               a.allowed
-                                ? 'bg-[#9333EA]/15 text-[#C084FC]'
-                                : 'bg-[#F43F5E]/15 text-[#FB7185]'
+                                ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                                : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]'
                             }`}
                           >
                             {a.statusCode}

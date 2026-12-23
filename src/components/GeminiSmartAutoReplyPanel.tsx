@@ -275,23 +275,23 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
   const activeToneMeta = TONE_OPTIONS.find((t) => t.id === tone) ?? TONE_OPTIONS[0];
 
   return (
-    <div className="bg-[#0D0D12] border border-[#9333EA]/25 rounded-2xl p-4 sm:p-5 space-y-5">
+    <div className="bg-[var(--md-surface-container)] border border-[var(--md-primary)]/25 rounded-2xl p-4 sm:p-5 space-y-5">
       {/* Header + Master Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#9333EA]/25 to-[#C084FC]/20 border border-[#9333EA]/40 flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5 text-[#C084FC]" />
+          <div className="w-10 h-10 rounded-xl bg-[var(--md-secondary-container)] flex items-center justify-center shrink-0">
+            <Sparkles className="w-5 h-5 text-[var(--md-primary)]" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm sm:text-base font-bold text-white">
+              <h3 className="text-sm sm:text-base font-bold text-[var(--md-on-surface)]">
                 Smart Auto-Reply AI (Gemini)
               </h3>
               <span
-                className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border ${
+                className={`text-[11px] font-semibold px-2 py-0.5 rounded-md border ${
                   enabled
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                    : 'bg-zinc-800/80 text-zinc-400 border-zinc-700'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                    : 'bg-black/[0.05] dark:bg-zinc-800/80 text-[var(--md-on-surface-variant)] border-black/[0.08] dark:border-zinc-700'
                 }`}
               >
                 {enabled ? (lang === 'id' ? 'AKTIF' : 'ACTIVE') : (lang === 'id' ? 'NONAKTIF' : 'OFF')}
@@ -312,8 +312,8 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
           aria-pressed={enabled}
           className={`self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer border shrink-0 ${
             enabled
-              ? 'bg-[#9333EA] text-[#F8FAFC] border-[#9333EA] hover:bg-[#A855F7]'
-              : 'bg-[#13121A] text-[#F8FAFC] border-white/[0.08] hover:border-[#9333EA]/60'
+              ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)] border-[var(--md-primary)] hover:brightness-110'
+              : 'bg-[var(--md-surface-container-high)] text-[var(--md-on-surface)] border-black/[0.08] dark:border-white/[0.08] hover:border-[var(--md-primary)]/60'
           } disabled:opacity-50`}
         >
           <span
@@ -334,8 +334,8 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
         <div
           className={`flex items-center gap-2 text-xs px-3 py-2 rounded-xl border ${
             feedback.type === 'ok'
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-              : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+              : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
           }`}
         >
           {feedback.type === 'ok' ? (
@@ -348,13 +348,13 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
       )}
 
       {snapshot && (
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] px-3 py-2 rounded-xl bg-[#030303] border border-zinc-800">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-zinc-300">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] px-3 py-2 rounded-xl bg-[var(--md-surface-dim)] border border-zinc-800">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[var(--md-on-surface-variant)]">
             <span
-              className={`px-2 py-0.5 rounded border text-[10px] font-semibold ${
+              className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${
                 snapshot.apiConfigured && snapshot.apiStatus !== 'invalid_key'
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                  : 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                  : 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
               }`}
             >
               {snapshot.apiStatus === 'invalid_key'
@@ -390,7 +390,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
             <button
               type="button"
               onClick={onOpenAiSettings}
-              className="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#C084FC]/45 bg-[#C084FC]/10 text-[#C084FC] hover:bg-[#C084FC]/20 font-semibold cursor-pointer shrink-0"
+              className="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary)]/10 text-[var(--md-primary)] hover:bg-[var(--md-primary)]/20 font-semibold cursor-pointer shrink-0"
             >
               <KeyRound className="w-3 h-3" />
               {lang === 'id' ? 'Atur Gemini API Key' : 'Configure Gemini Key'}
@@ -403,8 +403,8 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
         <div
           className={`flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 text-xs px-3 py-2.5 rounded-xl border ${
             snapshot.apiStatus === 'invalid_key' || snapshot.lastStage === 'failed'
-              ? 'bg-rose-500/10 border-rose-500/30 text-rose-200'
-              : 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+              ? 'bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-200'
+              : 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-200'
           }`}
         >
           <div className="flex items-start gap-2">
@@ -424,8 +424,8 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
       <form onSubmit={(e) => void handleSaveSettings(e)} className="space-y-4">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#C084FC]" />
+            <label className="text-xs font-semibold text-[var(--md-on-surface)] flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--md-primary)]" />
               {lang === 'id' ? 'Tone / Kepribadian Balasan Bot' : 'Bot Reply Tone / Personality'}
             </label>
             {snapshot && snapshot.replyCount > 0 && (
@@ -445,8 +445,8 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
                   onClick={() => setTone(opt.id)}
                   className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${
                     selected
-                      ? 'bg-[#9333EA]/15 border-[#9333EA] text-[#F8FAFC] shadow-[0_0_16px_rgba(147,51,234,0.18)]'
-                      : 'bg-[#030303] border-zinc-800 text-zinc-300 hover:border-zinc-700'
+                      ? 'bg-[var(--md-primary-container)]/15 border-[var(--md-primary)] text-[var(--md-on-surface)] shadow-[0_0_16px_rgba(147,51,234,0.18)]'
+                      : 'bg-[var(--md-surface-dim)] border-zinc-800 text-[var(--md-on-surface-variant)] hover:border-zinc-700'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -454,7 +454,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
                       {lang === 'id' ? opt.labelId : opt.labelEn}
                     </span>
                     {selected && (
-                      <span className="text-[10px] font-semibold text-[#C084FC]">
+                      <span className="text-[11px] font-semibold text-[var(--md-primary)]">
                         {lang === 'id' ? 'Dipilih' : 'Active'}
                       </span>
                     )}
@@ -480,7 +480,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
             <select
               value={scope}
               onChange={(e) => setScope(e.target.value as GeminiReplyScope)}
-              className="w-full bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-[#9333EA]"
+              className="w-full bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] focus:outline-none focus:border-[var(--md-primary)]"
             >
               <option value="private">{lang === 'id' ? 'Chat Pribadi' : 'Private Only'}</option>
               <option value="all">{lang === 'id' ? 'Semua Chat' : 'All Chats'}</option>
@@ -495,7 +495,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
             <select
               value={replyLang}
               onChange={(e) => setReplyLang(e.target.value as GeminiReplyLanguage)}
-              className="w-full bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-[#9333EA]"
+              className="w-full bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] focus:outline-none focus:border-[var(--md-primary)]"
             >
               <option value="auto">{lang === 'id' ? 'Otomatis' : 'Auto Detect'}</option>
               <option value="id">Indonesia</option>
@@ -513,7 +513,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
               max={3600}
               value={cooldownSec}
               onChange={(e) => setCooldownSec(Math.max(0, Number(e.target.value) || 0))}
-              className="w-full bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-[#9333EA]"
+              className="w-full bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] focus:outline-none focus:border-[var(--md-primary)]"
             />
           </label>
 
@@ -529,7 +529,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
               onChange={(e) =>
                 setMaxSentences(Math.max(1, Math.min(6, Number(e.target.value) || 3)))
               }
-              className="w-full bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-[#9333EA]"
+              className="w-full bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] focus:outline-none focus:border-[var(--md-primary)]"
             />
           </label>
         </div>
@@ -552,7 +552,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
                   ? 'Contoh: Panggil pengguna dengan "Kak", gunakan sapaan khas toko kami, hindari istilah teknis.'
                   : 'Example: Always greet politely and keep answers easy to understand.'
               }
-              className="w-full bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[#9333EA] resize-y"
+              className="w-full bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] placeholder:text-zinc-600 focus:outline-none focus:border-[var(--md-primary)] resize-y"
             />
           </label>
 
@@ -572,7 +572,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
                   ? 'Contoh: Jam buka 08:00–21:00 WIB. Pengiriman via JNE/GoSend. Promo minggu ini gratis ongkir min. Rp100rb.'
                   : 'Example: Open 09:00–18:00. Support inquiries are answered within 1 hour.'
               }
-              className="w-full bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[#9333EA] resize-y"
+              className="w-full bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] placeholder:text-zinc-600 focus:outline-none focus:border-[var(--md-primary)] resize-y"
             />
           </label>
         </div>
@@ -589,29 +589,29 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
             value={excludedNumbersText}
             onChange={(e) => setExcludedNumbersText(e.target.value)}
             placeholder="6281234567890, 085712345678"
-            className="w-full bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 font-mono text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[#9333EA]"
+            className="w-full bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] placeholder:text-zinc-600 focus:outline-none focus:border-[var(--md-primary)]"
           />
         </label>
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
           <div className="flex flex-wrap items-center gap-4">
-            <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none">
+            <label className="inline-flex items-center gap-2 text-xs text-[var(--md-on-surface-variant)] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={includeSenderName}
                 onChange={(e) => setIncludeSenderName(e.target.checked)}
-                className="accent-[#9333EA] w-4 h-4 rounded"
+                className="accent-[var(--md-primary)] w-4 h-4 rounded"
               />
               {lang === 'id'
                 ? 'Izinkan AI menyapa nama pengirim'
                 : 'Allow AI to greet sender by name'}
             </label>
-            <label className="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none">
+            <label className="inline-flex items-center gap-2 text-xs text-[var(--md-on-surface-variant)] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={skipOwner}
                 onChange={(e) => setSkipOwner(e.target.checked)}
-                className="accent-[#9333EA] w-4 h-4 rounded"
+                className="accent-[var(--md-primary)] w-4 h-4 rounded"
               />
               {lang === 'id' ? 'Abaikan pesan Owner' : 'Skip Owner messages'}
             </label>
@@ -621,7 +621,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
             <button
               type="button"
               onClick={() => void handleClearContext()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-black/[0.04] dark:bg-zinc-900 border border-black/[0.08] dark:border-zinc-800 text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:border-black/[0.14] dark:hover:border-zinc-700 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               {lang === 'id' ? 'Reset Konteks' : 'Clear Context'}
@@ -629,7 +629,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
             <button
               type="submit"
               disabled={saving || loading}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#9333EA] text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--md-primary-container)] text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50 cursor-pointer"
             >
               {saving ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -645,8 +645,8 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
       {/* Interactive Test / Sandbox */}
       <div className="border-t border-zinc-800/80 pt-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
-            <MessageSquare className="w-3.5 h-3.5 text-[#C084FC]" />
+          <span className="text-xs font-semibold text-[var(--md-on-surface)] flex items-center gap-1.5">
+            <MessageSquare className="w-3.5 h-3.5 text-[var(--md-primary)]" />
             {lang === 'id' ? 'Simulasi Balasan Kontekstual Gemini' : 'Test Gemini Contextual Reply'}
           </span>
           <label className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400 cursor-pointer">
@@ -654,14 +654,14 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
               type="checkbox"
               checked={testIsGroup}
               onChange={(e) => setTestIsGroup(e.target.checked)}
-              className="accent-[#9333EA]"
+              className="accent-[var(--md-primary)]"
             />
             {lang === 'id' ? 'Simulasi Grup' : 'Group Chat'}
           </label>
         </div>
 
         {previewTurns.length > 0 && (
-          <div className="bg-[#030303] border border-zinc-800/80 rounded-xl p-3 space-y-2 max-h-56 overflow-y-auto">
+          <div className="bg-[var(--md-surface-dim)] border border-zinc-800/80 rounded-xl p-3 space-y-2 max-h-56 overflow-y-auto">
             {previewTurns.map((turn, idx) => (
               <div
                 key={idx}
@@ -669,15 +669,15 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
                   turn.role === 'bot' ? 'items-end' : 'items-start'
                 }`}
               >
-                <span className="text-[10px] text-zinc-500 mb-0.5 px-1">
+                <span className="text-[11px] text-zinc-500 mb-0.5 px-1">
                   {turn.sender}
                   {turn.tone ? ` · ${turn.tone}` : ''}
                 </span>
                 <div
                   className={`max-w-[88%] rounded-xl px-3 py-2 text-xs leading-relaxed whitespace-pre-wrap ${
                     turn.role === 'bot'
-                      ? 'bg-[#9333EA]/20 border border-[#9333EA]/40 text-[#F8FAFC]'
-                      : 'bg-zinc-900 border border-zinc-800 text-zinc-200'
+                      ? 'bg-[var(--md-primary-container)]/20 border border-[var(--md-primary)]/40 text-[var(--md-on-surface)]'
+                      : 'bg-black/[0.04] dark:bg-zinc-900 border border-black/[0.08] dark:border-zinc-800 text-[var(--md-on-surface)]'
                   }`}
                 >
                   {turn.text}
@@ -688,7 +688,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
         )}
 
         {testError && (
-          <div className="flex items-start gap-2 text-xs px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300">
+          <div className="flex items-start gap-2 text-xs px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{testError}</span>
           </div>
@@ -700,7 +700,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
             value={testSender}
             onChange={(e) => setTestSender(e.target.value)}
             placeholder={lang === 'id' ? 'Nama pengirim' : 'Sender name'}
-            className="sm:w-36 bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[#9333EA]"
+            className="sm:w-36 bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] placeholder:text-zinc-600 focus:outline-none focus:border-[var(--md-primary)]"
           />
           <input
             type="text"
@@ -711,7 +711,7 @@ export const GeminiSmartAutoReplyPanel: React.FC<GeminiSmartAutoReplyPanelProps>
                 ? 'Ketik contoh pesan masuk (mis: Halo kak, masih buka hari ini?)'
                 : 'Type sample incoming message...'
             }
-            className="flex-1 bg-[#030303] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-[#9333EA]"
+            className="flex-1 bg-[var(--md-surface-dim)] border border-zinc-800 rounded-xl px-3 py-2 text-xs text-[var(--md-on-surface)] placeholder:text-zinc-600 focus:outline-none focus:border-[var(--md-primary)]"
           />
           <button
             type="submit"

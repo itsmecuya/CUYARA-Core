@@ -95,9 +95,99 @@ export const LIQUID_GLASS_TOKENS = {
   },
 } as const;
 
+export type MaterialYouSeedId = 'lavender' | 'ocean' | 'sage' | 'peach' | 'monochrome';
+
+export interface MaterialYouSeedDefinition {
+  id: MaterialYouSeedId;
+  labelId: string;
+  labelEn: string;
+  primarySwatch: string;
+  containerSwatch: string;
+  tertiarySwatch: string;
+  surfaceDim: string;
+  surfaceDimLight: string;
+}
+
+export const MATERIAL_YOU_SEEDS: readonly MaterialYouSeedDefinition[] = [
+  {
+    id: 'lavender',
+    labelId: 'Iris Glass',
+    labelEn: 'Iris Glass',
+    primarySwatch: '#7C5CE6',
+    containerSwatch: '#E8E2FF',
+    tertiarySwatch: '#E7B8CC',
+    surfaceDim: '#121216',
+    surfaceDimLight: '#F4F3FA',
+  },
+  {
+    id: 'ocean',
+    labelId: 'Nordic Sky',
+    labelEn: 'Nordic Sky',
+    primarySwatch: '#2563EB',
+    containerSwatch: '#DCEBFF',
+    tertiarySwatch: '#C4B8DE',
+    surfaceDim: '#12151A',
+    surfaceDimLight: '#F2F6FC',
+  },
+  {
+    id: 'sage',
+    labelId: 'Mineral Moss',
+    labelEn: 'Mineral Moss',
+    primarySwatch: '#1B6E4A',
+    containerSwatch: '#D7F0E4',
+    tertiarySwatch: '#A7C4D2',
+    surfaceDim: '#121614',
+    surfaceDimLight: '#F1F7F4',
+  },
+  {
+    id: 'peach',
+    labelId: 'Warm Pearl',
+    labelEn: 'Warm Pearl',
+    primarySwatch: '#C2552B',
+    containerSwatch: '#FCE5DA',
+    tertiarySwatch: '#D1C39B',
+    surfaceDim: '#161413',
+    surfaceDimLight: '#FAF4F0',
+  },
+  {
+    id: 'monochrome',
+    labelId: 'Studio Silver',
+    labelEn: 'Studio Silver',
+    primarySwatch: '#272932',
+    containerSwatch: '#E6E7EC',
+    tertiarySwatch: '#B3B4BC',
+    surfaceDim: '#131315',
+    surfaceDimLight: '#F4F5F7',
+  },
+] as const;
+
+export const LIQUID_GLASS_MATERIAL_YOU_TOKENS = {
+  themeName: 'Liquid Glass × Material You',
+  themeId: 'liquid-glass-material-you',
+  defaultSeed: 'lavender' as MaterialYouSeedId,
+  productName: 'CUYARA Core',
+  packageId: 'com.cuyara.core',
+  seeds: MATERIAL_YOU_SEEDS,
+  semantic: {
+    success: '#10B981',
+    successText: '#34D399',
+    warning: '#F59E0B',
+    warningText: '#FBBF24',
+    error: '#F43F5E',
+    errorText: '#FB7185',
+  },
+  shape: {
+    small: '12px',
+    medium: '16px',
+    large: '24px',
+    extraLarge: '28px',
+    full: '9999px',
+  },
+} as const;
+
 /**
  * Legacy token export retained strictly for backwards compatibility with baseline tests.
- * New UI surfaces should reference LIQUID_GLASS_TOKENS and CSS custom properties (--lg-*).
+ * New UI surfaces should reference LIQUID_GLASS_MATERIAL_YOU_TOKENS and CSS custom properties (--md-* / --lg-*).
  */
 export const OBSIDIAN_EMERALD_TOKENS = {
   themeName: 'Obsidian Emerald Core',
@@ -158,22 +248,22 @@ export const CORE_TONE_CLASSES: Record<
   }
 > = {
   neutral: {
-    surface: 'bg-[#13121A]/85',
-    border: 'border-white/[0.08]',
-    text: 'text-[#A1A1AA]',
-    icon: 'text-[#A1A1AA]',
+    surface: 'bg-[var(--md-surface-container-high)]/85',
+    border: 'border-[var(--md-outline-variant)]',
+    text: 'text-[var(--md-on-surface-variant)]',
+    icon: 'text-[var(--md-on-surface-variant)]',
   },
   purple: {
-    surface: 'bg-[#9333EA]/12',
-    border: 'border-[#A855F7]/35',
-    text: 'text-[#C084FC]',
-    icon: 'text-[#A855F7]',
+    surface: 'bg-[var(--md-secondary-container)]',
+    border: 'border-[var(--md-outline)]',
+    text: 'text-[var(--md-on-secondary-container)]',
+    icon: 'text-[var(--md-primary)]',
   },
   lavender: {
-    surface: 'bg-[#A855F7]/12',
-    border: 'border-[#C084FC]/30',
-    text: 'text-[#C084FC]',
-    icon: 'text-[#C084FC]',
+    surface: 'bg-[var(--md-secondary-container)]',
+    border: 'border-[var(--md-outline)]',
+    text: 'text-[var(--md-primary)]',
+    icon: 'text-[var(--md-primary)]',
   },
   emerald: {
     surface: 'bg-[#10B981]/10',
@@ -182,10 +272,10 @@ export const CORE_TONE_CLASSES: Record<
     icon: 'text-[#10B981]',
   },
   cyan: {
-    surface: 'bg-[#A855F7]/12',
-    border: 'border-[#A855F7]/32',
-    text: 'text-[#C084FC]',
-    icon: 'text-[#A855F7]',
+    surface: 'bg-[var(--md-secondary-container)]',
+    border: 'border-[var(--md-outline)]',
+    text: 'text-[var(--md-primary)]',
+    icon: 'text-[var(--md-primary)]',
   },
   warning: {
     surface: 'bg-[#F59E0B]/10',

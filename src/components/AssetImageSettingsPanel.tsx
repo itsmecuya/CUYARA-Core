@@ -358,13 +358,13 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
         <div className="space-y-1">
-          <h3 className="flex items-center gap-2 font-display text-base font-bold text-[#F8FAFC]">
-            <ImageIcon className="h-4 w-4 text-[#C084FC]" />
+          <h3 className="flex items-center gap-2 font-display text-base font-bold text-[var(--md-on-surface)]">
+            <ImageIcon className="h-4 w-4 text-[var(--md-primary)]" />
             {isId ? 'Aset Gambar, Thumbnail & QRIS' : 'Image Assets, Thumbnails & QRIS'}
           </h3>
-          <p className="text-xs text-[#A1A1AA]">
+          <p className="text-xs text-[var(--md-on-surface-variant)]">
             {isId
               ? 'Kelola URL HTTPS terpusat untuk banner #menu, thumbnail kategori, dan QRIS donasi asli (@ITSME.CUYA) melalui hosting cdn.zass.in.'
               : 'Manage centralized HTTPS URLs for menu banners, category thumbnails, and authentic donation QRIS.'}
@@ -375,7 +375,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
             type="button"
             onClick={() => void handleRestoreAllMenuDefaults()}
             disabled={loading || busyKey === '__restore_all__'}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#9333EA]/20 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/20 disabled:opacity-50"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {isId ? 'Pulihkan Semua Default Aset' : 'Restore All Menu Defaults'}
@@ -384,7 +384,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
             type="button"
             onClick={() => void loadSnapshot()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#13121A] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/50 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/50 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             {isId ? 'Muat Ulang' : 'Reload'}
@@ -396,8 +396,8 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
         <div
           className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs ${
             feedback.tone === 'ok'
-              ? 'border-[#9333EA]/40 bg-[#9333EA]/10 text-[#C084FC]'
-              : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#FDA4AF]'
+              ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+              : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
           }`}
         >
           {feedback.tone === 'ok' ? (
@@ -410,7 +410,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
       )}
 
       {loading && !snapshot ? (
-        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 text-xs text-[#A1A1AA]">
+        <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 text-xs text-[var(--md-on-surface-variant)]">
           {isId ? 'Memuat daftar aset gambar...' : 'Loading asset list...'}
         </div>
       ) : (
@@ -428,20 +428,20 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
             const showPreview = Boolean(previewSrc) && !brokenPreviewKeys[item.key];
             const statusTone =
               item.lastCheckStatus === 'REACHABLE'
-                ? 'border-[#9333EA]/40 bg-[#9333EA]/10 text-[#C084FC]'
+                ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                 : item.lastCheckStatus === 'UNREACHABLE'
-                  ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#FDA4AF]'
+                  ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
                   : item.hasLocalFallback
-                    ? 'border-[#A855F7]/40 bg-[#A855F7]/10 text-[#C084FC]'
-                    : 'border-white/[0.14] bg-[#13121A] text-[#A1A1AA]';
+                    ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                    : 'border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]';
 
             return (
               <article
                 key={item.key}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4"
               >
                 <div className="flex items-start gap-3">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.08] bg-[#030303]">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
                     {showPreview ? (
                       <img
                         src={previewSrc}
@@ -450,20 +450,20 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                         onError={() => setBrokenPreviewKeys((prev) => ({ ...prev, [item.key]: true }))}
                       />
                     ) : (
-                      <ImageIcon className="h-5 w-5 text-[#71717A]" />
+                      <ImageIcon className="h-5 w-5 text-[var(--md-on-surface-muted)]" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="truncate text-sm font-semibold text-[#F8FAFC]">{item.label}</h4>
+                      <h4 className="truncate text-sm font-semibold text-[var(--md-on-surface)]">{item.label}</h4>
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`rounded-md border px-1.5 py-0.5 font-mono text-[10px] ${
+                          className={`rounded-md border px-1.5 py-0.5 font-mono text-[11px] ${
                             item.source === 'CUSTOM' || item.source === 'ENV'
-                              ? 'border-[#9333EA]/40 bg-[#9333EA]/10 text-[#C084FC]'
+                              ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                               : item.source === 'LOCAL_FALLBACK'
-                                ? 'border-[#A855F7]/40 bg-[#A855F7]/10 text-[#C084FC]'
-                                : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#FDA4AF]'
+                                ? 'border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                                : 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
                           }`}
                         >
                           {item.source === 'CUSTOM' || item.source === 'ENV'
@@ -472,15 +472,15 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                               ? 'DEFAULT LOCAL'
                               : 'NOT CONFIGURED'}
                         </span>
-                        <span className={`rounded-md border px-1.5 py-0.5 font-mono text-[10px] ${statusTone}`}>
+                        <span className={`rounded-md border px-1.5 py-0.5 font-mono text-[11px] ${statusTone}`}>
                           {item.lastCheckStatus}
                         </span>
                       </div>
                     </div>
-                    <p className="font-mono text-[10px] text-[#C084FC]">{item.key}</p>
-                    <p className="text-[11px] text-[#A1A1AA]">{item.description}</p>
+                    <p className="font-mono text-[11px] text-[var(--md-primary)]">{item.key}</p>
+                    <p className="text-[11px] text-[var(--md-on-surface-variant)]">{item.description}</p>
                     {item.hasLocalFallback && !item.url && item.defaultUrl && (
-                      <p className="font-mono text-[10px] text-[#71717A]">
+                      <p className="font-mono text-[11px] text-[var(--md-on-surface-muted)]">
                         {isId ? 'Default lokal aktif:' : 'Active local default:'} {item.defaultUrl}
                       </p>
                     )}
@@ -497,10 +497,10 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                         ? `Default lokal (${item.defaultUrl}) · atau https://cdn.zass.in/...`
                         : 'https://cdn.zass.in/...'
                     }
-                    className="w-full rounded-lg border border-white/[0.14] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#9333EA] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                   {item.lastCheckError && (
-                    <p className="flex items-center gap-1 text-[11px] text-[#FDA4AF]">
+                    <p className="flex items-center gap-1 text-[11px] text-[#BE123C] dark:text-[#FDA4AF]">
                       <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
                       {item.lastCheckError}
                     </p>
@@ -510,7 +510,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                       type="button"
                       disabled={busy}
                       onClick={() => void handleSave(item.key)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#9333EA] px-2.5 py-1.5 text-[11px] font-semibold text-[#030303] hover:bg-[#A855F7] disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--md-primary-container)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--md-surface-dim)] hover:brightness-110 disabled:opacity-50"
                     >
                       <Save className="h-3 w-3" />
                       {isId ? 'Simpan' : 'Save'}
@@ -519,7 +519,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                       type="button"
                       disabled={busy}
                       onClick={() => void handleTest(item.key)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/[0.14] bg-[#13121A] px-2.5 py-1.5 text-[11px] font-medium text-[#F8FAFC] hover:border-[#C084FC]/50 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/50 disabled:opacity-50"
                     >
                       <CheckCircle2 className="h-3 w-3" />
                       {isId ? 'Test URL' : 'Test URL'}
@@ -528,7 +528,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                       type="button"
                       disabled={busy}
                       onClick={() => fileInputRefs.current[item.key]?.click()}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/[0.14] bg-[#13121A] px-2.5 py-1.5 text-[11px] font-medium text-[#F8FAFC] hover:border-[#9333EA]/50 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/50 disabled:opacity-50"
                     >
                       <Upload className="h-3 w-3" />
                       {isId ? 'Upload' : 'Upload'}
@@ -538,7 +538,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                         type="button"
                         disabled={busy}
                         onClick={() => void handleUploadDefaultToCdn(item.key)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#C084FC]/40 bg-[#A855F7]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#C084FC] hover:bg-[#A855F7]/20 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-2.5 py-1.5 text-[11px] font-medium text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/20 disabled:opacity-50"
                       >
                         <Upload className="h-3 w-3" />
                         {isId ? 'Upload ke CDN' : 'Upload Default'}
@@ -561,7 +561,7 @@ export function AssetImageSettingsPanel({ isId }: { isId: boolean }) {
                       type="button"
                       disabled={busy}
                       onClick={() => void handleReset(item.key)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/[0.14] bg-[#13121A] px-2.5 py-1.5 text-[11px] font-medium text-[#A1A1AA] hover:text-[#F8FAFC] disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-container-high)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] disabled:opacity-50"
                     >
                       <RotateCcw className="h-3 w-3" />
                       {isId ? 'Reset' : 'Reset'}

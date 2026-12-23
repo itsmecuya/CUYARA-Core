@@ -111,7 +111,7 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#030303]/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[var(--md-surface-dim)]/75 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={isId ? 'Drawer Teknis Lanjutan' : 'Advanced Technical Drawer'}
@@ -119,14 +119,14 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-xl flex-col border-l border-white/[0.08] lg-modal-glass"
+        className="flex h-full w-full max-w-xl flex-col border-l border-black/[0.08] dark:border-white/[0.08] lg-modal-glass"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] bg-[#0D0D12] px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-5 py-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <Activity className="h-4 w-4 text-[#A855F7] shrink-0" aria-hidden="true" />
-              <h2 className="font-display text-base font-bold text-[#F8FAFC]">
+              <Activity className="h-4 w-4 text-[var(--md-primary)] shrink-0" aria-hidden="true" />
+              <h2 className="font-display text-base font-bold text-[var(--md-on-surface)]">
                 {isId ? 'Inspector Teknis Core' : 'Core Technical Inspector'}
               </h2>
               <CoreStatusTag
@@ -134,7 +134,7 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                 label={reliabilitySnap.lifecycleState}
               />
             </div>
-            <p className="mt-1 text-xs text-[#A1A1AA]">
+            <p className="mt-1 text-xs text-[var(--md-on-surface-variant)]">
               {isId
                 ? 'Telemetri runtime nyata tersanitasi — tanpa kredensial, token, atau sesi pairing.'
                 : 'Sanitized live runtime telemetry — zero credentials, tokens, or pairing keys.'}
@@ -144,26 +144,26 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label={isId ? 'Tutup Drawer Teknis' : 'Close Technical Drawer'}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#030303] text-[#A1A1AA] hover:border-white/[0.14] hover:text-[#F8FAFC]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)] hover:border-black/[0.14] dark:hover:border-white/[0.14] hover:text-[var(--md-on-surface)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Experience Mode Quick Switch + Tab Bar */}
-        <div className="border-b border-white/[0.08] bg-[#0D0D12]/70 px-5 py-3 space-y-3">
+        <div className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)]/70 px-5 py-3 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs text-[#A1A1AA]">
+            <span className="text-xs text-[var(--md-on-surface-variant)]">
               {isId ? 'Mode Antarmuka Utama:' : 'Primary Interface Mode:'}
             </span>
-            <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#030303] p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => onChangeExperienceMode('BEGINNER')}
                 className={`rounded-md px-2.5 py-1 font-medium whitespace-nowrap ${
                   experienceMode === 'BEGINNER'
-                    ? 'bg-[#9333EA] text-[#F8FAFC]'
-                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 {isId ? 'Terpandu (Pemula)' : 'Beginner Guided'}
@@ -173,8 +173,8 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                 onClick={() => onChangeExperienceMode('ADVANCED')}
                 className={`rounded-md px-2.5 py-1 font-medium whitespace-nowrap ${
                   experienceMode === 'ADVANCED'
-                    ? 'bg-[#A855F7] text-[#F8FAFC]'
-                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 {isId ? 'Teknis Lanjutan' : 'Advanced'}
@@ -193,8 +193,8 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? 'border-[#A855F7]/50 bg-[#A855F7]/15 text-[#C084FC]'
-                      : 'border-transparent bg-transparent text-[#A1A1AA] hover:bg-[#13121A] hover:text-[#F8FAFC]'
+                      ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                      : 'border-transparent bg-transparent text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -234,17 +234,17 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                 />
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-2.5">
-                <p className="font-semibold text-[#F8FAFC]">
+              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 space-y-2.5">
+                <p className="font-semibold text-[var(--md-on-surface)]">
                   {isId ? 'Antrean Proses Aktif (Queue & Thermal)' : 'Active Process Queues & Thermal'}
                 </p>
                 {systemMonitor ? (
-                  <div className="grid grid-cols-2 gap-2 font-mono text-[11px] text-[#E4E4E7] tabular-nums">
+                  <div className="grid grid-cols-2 gap-2 font-mono text-[11px] text-[var(--md-on-surface)] tabular-nums">
                     <div>Story Queue: {systemMonitor.performance?.queues.story.pending ?? 0}</div>
                     <div>Media Queue: {systemMonitor.performance?.queues.media.pending ?? 0}</div>
                     <div>Background Tasks: {systemMonitor.performance?.queues.background.pending ?? 0}</div>
                     <div>AI Queue: {systemMonitor.performance?.queues.aiReply.pending ?? 0}</div>
-                    <div className="col-span-2 text-[#A1A1AA]">
+                    <div className="col-span-2 text-[var(--md-on-surface-variant)]">
                       Thermal: {systemMonitor.powerThermal?.thermalState ?? 'NORMAL'} · Active Workers:{' '}
                       {(systemMonitor.performance?.queues.story.active ?? 0) +
                         (systemMonitor.performance?.queues.media.active ?? 0) +
@@ -253,7 +253,7 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[#A1A1AA]">
+                  <p className="text-[var(--md-on-surface-variant)]">
                     {isId
                       ? 'Snapshot monitor sistem belum diterima. Ketuk Segarkan Data di bawah.'
                       : 'System monitor snapshot not yet loaded.'}
@@ -311,36 +311,36 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                 />
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-2">
-                <p className="font-semibold text-[#F8FAFC]">
+              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 space-y-2">
+                <p className="font-semibold text-[var(--md-on-surface)]">
                   {isId ? 'Detail Sesi Akun Aktif (Tersanitasi)' : 'Active Account Telemetry'}
                 </p>
                 <dl className="space-y-1.5 font-mono text-[11px]">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Bot Profile ID:</dt>
-                    <dd className="text-[#F8FAFC]">{botInfo.botId ?? 'default'}</dd>
+                    <dt className="text-[var(--md-on-surface-variant)]">Bot Profile ID:</dt>
+                    <dd className="text-[var(--md-on-surface)]">{botInfo.botId ?? 'default'}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Transport Mode:</dt>
-                    <dd className="text-[#E4E4E7]">
+                    <dt className="text-[var(--md-on-surface-variant)]">Transport Mode:</dt>
+                    <dd className="text-[var(--md-on-surface)]">
                       {isMockMode ? 'Web Preview Mock' : 'Baileys Real Socket'}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Detailed State:</dt>
-                    <dd className="text-[#C084FC]">{botInfo.detailedState ?? botInfo.connectionState}</dd>
+                    <dt className="text-[var(--md-on-surface-variant)]">Detailed State:</dt>
+                    <dd className="text-[var(--md-primary)]">{botInfo.detailedState ?? botInfo.connectionState}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Session Present:</dt>
-                    <dd className="text-[#F8FAFC]">
+                    <dt className="text-[var(--md-on-surface-variant)]">Session Present:</dt>
+                    <dd className="text-[var(--md-on-surface)]">
                       {hasPersistedBotSession(botInfo)
                         ? `Yes (${botInfo.authSessionStatus ?? botInfo.sessionState ?? 'VALID'} · Isolated Core)`
                         : 'No'}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Network Online:</dt>
-                    <dd className="text-[#F8FAFC]">
+                    <dt className="text-[var(--md-on-surface-variant)]">Network Online:</dt>
+                    <dd className="text-[var(--md-on-surface)]">
                       {botInfo.networkOnline === false
                         ? 'false (OFFLINE)'
                         : botInfo.networkOnline === true
@@ -349,8 +349,8 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Recovery Backoff:</dt>
-                    <dd className="text-[#E4E4E7]">
+                    <dt className="text-[var(--md-on-surface-variant)]">Recovery Backoff:</dt>
+                    <dd className="text-[var(--md-on-surface)]">
                       {typeof botInfo.currentRetryDelayMs === 'number'
                         ? `${Math.round(botInfo.currentRetryDelayMs / 1000)}s`
                         : '-'}
@@ -358,8 +358,8 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Last Reconnect Reason:</dt>
-                    <dd className="text-[#E4E4E7] text-right">{botInfo.lastReconnectReason || '-'}</dd>
+                    <dt className="text-[var(--md-on-surface-variant)]">Last Reconnect Reason:</dt>
+                    <dd className="text-[var(--md-on-surface)] text-right">{botInfo.lastReconnectReason || '-'}</dd>
                   </div>
                 </dl>
               </div>
@@ -382,32 +382,32 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                 />
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-2.5">
-                <p className="font-semibold text-[#F8FAFC]">OpenPluginHost Registry</p>
+              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 space-y-2.5">
+                <p className="font-semibold text-[var(--md-on-surface)]">OpenPluginHost Registry</p>
                 {plugins.length === 0 ? (
-                  <p className="text-[#A1A1AA]">
+                  <p className="text-[var(--md-on-surface-variant)]">
                     {isId ? 'Tidak ada plugin terdaftar saat ini.' : 'No plugins registered.'}
                   </p>
                 ) : (
-                  <ul className="divide-y divide-white/[0.08]">
+                  <ul className="divide-y divide-black/[0.08] dark:divide-white/[0.08]">
                     {plugins.map((plugin) => (
                       <li key={plugin.id} className="py-2 flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="font-medium text-[#F8FAFC] truncate">{plugin.name}</p>
-                          <p className="font-mono text-[11px] text-[#71717A]">
+                          <p className="font-medium text-[var(--md-on-surface)] truncate">{plugin.name}</p>
+                          <p className="font-mono text-[11px] text-[var(--md-on-surface-muted)]">
                             {plugin.id} · v{plugin.version}
                           </p>
                           {plugin.lastError ? (
-                            <p className="mt-1 text-[11px] text-[#FB7185]">{plugin.lastError}</p>
+                            <p className="mt-1 text-[11px] text-[#BE123C] dark:text-[#FB7185]">{plugin.lastError}</p>
                           ) : null}
                         </div>
                         <span
                           className={`font-mono text-[11px] shrink-0 ${
                             plugin.lastError
-                              ? 'text-[#FB7185]'
+                              ? 'text-[#BE123C] dark:text-[#FB7185]'
                               : plugin.enabled
-                                ? 'text-[#C084FC]'
-                                : 'text-[#71717A]'
+                                ? 'text-[var(--md-primary)]'
+                                : 'text-[var(--md-on-surface-muted)]'
                           }`}
                         >
                           {plugin.lastError ? 'ERROR' : plugin.enabled ? 'ENABLED' : 'DISABLED'}
@@ -450,18 +450,18 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                 />
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-2">
-                <p className="font-semibold text-[#F8FAFC]">
+              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 space-y-2">
+                <p className="font-semibold text-[var(--md-on-surface)]">
                   __CuyaraCoreSystemBridge Status (Sanitized)
                 </p>
                 <dl className="space-y-1.5 font-mono text-[11px]">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Package Target:</dt>
-                    <dd className="text-[#C084FC]">com.cuyara.core</dd>
+                    <dt className="text-[var(--md-on-surface-variant)]">Package Target:</dt>
+                    <dd className="text-[var(--md-primary)]">com.cuyara.core</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Loopback Port:</dt>
-                    <dd className="text-[#F8FAFC]">
+                    <dt className="text-[var(--md-on-surface-variant)]">Loopback Port:</dt>
+                    <dd className="text-[var(--md-on-surface)]">
                       {localRuntimeStatus?.port ??
                         (isMockMode
                           ? 'Mock Preview'
@@ -471,8 +471,8 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Server Running:</dt>
-                    <dd className="text-[#F8FAFC]">
+                    <dt className="text-[var(--md-on-surface-variant)]">Server Running:</dt>
+                    <dd className="text-[var(--md-on-surface)]">
                       {localRuntimeStatus
                         ? String(localRuntimeStatus.state === 'LISTENING')
                         : isMockMode
@@ -481,8 +481,8 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#A1A1AA]">Storage Isolation:</dt>
-                    <dd className="text-[#C084FC]">core_bot / core_data / core_downloads</dd>
+                    <dt className="text-[var(--md-on-surface-variant)]">Storage Isolation:</dt>
+                    <dd className="text-[var(--md-primary)]">core_bot / core_data / core_downloads</dd>
                   </div>
                 </dl>
               </div>
@@ -491,26 +491,26 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
 
           {activeTab === 'reliability' && (
             <div className="space-y-4">
-              <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-2">
-                <p className="font-semibold text-[#F8FAFC]">
+              <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 space-y-2">
+                <p className="font-semibold text-[var(--md-on-surface)]">
                   {isId ? 'Jejak Diagnostik Request (Terbaru)' : 'Recent Request Diagnostics'}
                 </p>
                 {reliabilitySnap.diagnostics.length === 0 ? (
-                  <p className="text-[#A1A1AA]">
+                  <p className="text-[var(--md-on-surface-variant)]">
                     {isId ? 'Belum ada catatan kegagalan API pada sesi ini.' : 'No recent API failure traces.'}
                   </p>
                 ) : (
-                  <ul className="divide-y divide-white/[0.08]">
+                  <ul className="divide-y divide-black/[0.08] dark:divide-white/[0.08]">
                     {reliabilitySnap.diagnostics.slice(0, 12).map((d) => (
                       <li key={d.id} className="py-2 space-y-1">
                         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                           <span className={d.lifecycleState === 'READY' ? 'text-[#34D399]' : 'text-[#FB7185]'}>
                             {d.domain} {d.endpoint}
                           </span>
-                          <span className="text-[#71717A]">{d.localTime}</span>
+                          <span className="text-[var(--md-on-surface-muted)]">{d.localTime}</span>
                         </div>
-                        <p className="text-[11px] text-[#E4E4E7]">{d.message}</p>
-                        <p className="font-mono text-[10px] text-[#71717A]">
+                        <p className="text-[11px] text-[var(--md-on-surface)]">{d.message}</p>
+                        <p className="font-mono text-[11px] text-[var(--md-on-surface-muted)]">
                           id:{d.correlationId} · {d.category}
                           {d.httpStatus ? ` · HTTP ${d.httpStatus}` : ''}
                         </p>
@@ -524,8 +524,8 @@ export const TechnicalDrawer: React.FC<TechnicalDrawerProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0D0D12] px-5 py-3">
-          <span className="font-mono text-[11px] text-[#71717A]">
+        <div className="flex items-center justify-between gap-3 border-t border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-5 py-3">
+          <span className="font-mono text-[11px] text-[var(--md-on-surface-muted)]">
             CUYARA Core · Obsidian Emerald
           </span>
           <div className="flex items-center gap-2">

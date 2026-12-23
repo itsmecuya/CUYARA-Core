@@ -569,34 +569,34 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
       return 'border-[#10B981]/45 bg-[#10B981]/10 text-[#34D399]';
     }
     if (status === 'ERROR') {
-      return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]';
+      return 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]';
     }
     if (status === 'INCOMPATIBLE') {
-      return 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#FBBF24]';
+      return 'border-[#F59E0B]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]';
     }
-    return 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]';
+    return 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]';
   };
 
   const getTrustBadge = (trustLevel?: PluginRuntimeRecord['trustLevel']) => {
     if (trustLevel === 'BUILTIN' || trustLevel === 'BUNDLED_VERIFIED' || trustLevel === 'STORE_CATALOG_VERIFIED') {
-      return 'border-[#10B981]/40 bg-[#10B981]/10 text-[#34D399]';
+      return 'border-[#10B981]/40 bg-[#10B981]/10 text-[#047857] dark:text-[#34D399]';
     }
     if (trustLevel === 'OWNER_APPROVED') {
-      return 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]';
+      return 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]';
     }
     if (trustLevel === 'UNTRUSTED') {
-      return 'border-[#F43F5E]/45 bg-[#F43F5E]/15 text-[#FB7185]';
+      return 'border-[#F43F5E]/45 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185]';
     }
-    return 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]';
+    return 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]';
   };
 
   if (isMock) {
     return (
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6">
-        <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6">
+        <h2 className="font-display text-lg font-bold text-[var(--md-on-surface)]">
           {language === 'id' ? 'Plugin Ecosystem (Backend Diperlukan)' : 'Plugin Ecosystem (Backend Required)'}
         </h2>
-        <p className="mt-2 text-sm text-[#A1A1AA]">
+        <p className="mt-2 text-sm text-[var(--md-on-surface-variant)]">
           {language === 'id'
             ? 'Plugin Manager, folder plugins/, dan Developer Center berjalan langsung di server Node.js/Android host. Buka tanpa ?mock=1 untuk mengelola plugin nyata.'
             : 'Plugin Manager, plugins/ host, and Developer Center run on the Node.js/Android backend. Open without ?mock=1 to manage live plugins.'}
@@ -608,28 +608,28 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Tabs */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <Blocks className="h-5 w-5 text-[#C084FC]" aria-hidden="true" />
-              <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
+              <Blocks className="h-5 w-5 text-[var(--md-primary)]" aria-hidden="true" />
+              <h2 className="font-display text-xl font-extrabold text-[var(--md-on-surface)]">
                 {language === 'id' ? 'Plugin Ecosystem & Developer Center' : 'Plugin Ecosystem & Developer Center'}
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#A1A1AA]">
+            <p className="mt-1 text-xs text-[var(--md-on-surface-variant)]">
               {language === 'id'
                 ? 'Semua plugin terintegrasi dengan ConfigManager, Command Router (#perintah), dan folder terbuka plugins/.'
                 : 'All plugins share ConfigManager, Command Router, and open plugins/ folder discovery.'}
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap rounded-lg border border-white/[0.08] bg-[#030303] p-1">
+          <div className="inline-flex flex-wrap rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1">
             <button
               type="button"
               onClick={() => setTab('manager')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                tab === 'manager' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                tab === 'manager' ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]' : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -639,7 +639,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
               type="button"
               onClick={() => setTab('catalog')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                tab === 'catalog' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                tab === 'catalog' ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]' : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
               }`}
             >
               <Store className="h-3.5 w-3.5" />
@@ -649,7 +649,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
               type="button"
               onClick={() => setTab('store')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                tab === 'store' ? 'bg-[#9333EA] text-[#F8FAFC]' : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                tab === 'store' ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]' : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
               }`}
             >
               <Code2 className="h-3.5 w-3.5" />
@@ -659,7 +659,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
         </div>
 
         {userRole !== 'ADMIN' && (
-          <div className="mt-4 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#FBBF24]">
+          <div className="mt-4 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
             {language === 'id'
               ? 'Mode Baca: Instalasi, toggle, dan pengeditan kode plugin server-wide hanya tersedia untuk Owner (Admin Utama). Anda tetap dapat mengelola Auto-Responder, Scheduler, Automation Studio, Store, dan AI di bot Anda sendiri.'
               : 'Read-only view: Server-wide plugin installation, toggles, and custom code editing require Owner (Admin) role. You can still manage your own bot Auto-Responder, Scheduler, Automation, Store, and AI.'}
@@ -668,29 +668,29 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
         {/* Summary Strip */}
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">CUYARA Core</p>
-            <p className="mt-0.5 font-mono text-base font-bold text-[#F8FAFC] tabular-nums">
+          <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2.5">
+            <p className="text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]">CUYARA Core</p>
+            <p className="mt-0.5 text-base font-bold text-[var(--md-on-surface)] tabular-nums">
               v{snapshot?.coreVersion ?? '1.0.0'}
             </p>
           </div>
-          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+          <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2.5">
+            <p className="text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]">
               {language === 'id' ? 'Plugin Aktif' : 'Active Plugins'}
             </p>
-            <p className="mt-0.5 font-mono text-base font-bold text-[#C084FC] tabular-nums">
+            <p className="mt-0.5 text-base font-bold text-[var(--md-primary)] tabular-nums">
               {counts.active} / {counts.total}
             </p>
           </div>
-          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">Disabled</p>
-            <p className="mt-0.5 font-mono text-base font-bold text-[#A1A1AA] tabular-nums">
+          <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2.5">
+            <p className="text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]">Disabled</p>
+            <p className="mt-0.5 text-base font-bold text-[var(--md-on-surface-variant)] tabular-nums">
               {counts.disabled}
             </p>
           </div>
-          <div className="rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA]">Error / Incompatible</p>
-            <p className="mt-0.5 font-mono text-base font-bold text-[#FB7185] tabular-nums">
+          <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2.5">
+            <p className="text-[11px] uppercase tracking-wider text-[var(--md-on-surface-variant)]">Error / Incompatible</p>
+            <p className="mt-0.5 text-base font-bold text-[#BE123C] dark:text-[#FB7185] tabular-nums">
               {counts.error}
             </p>
           </div>
@@ -700,8 +700,8 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
           <div
             className={`mt-4 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
               errorMsg
-                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
-                : 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
+                ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
             {errorMsg ? <XCircle className="h-4 w-4 shrink-0" /> : <CheckCircle2 className="h-4 w-4 shrink-0" />}
@@ -713,23 +713,23 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
       {tab === 'manager' && (
         <>
           {/* Filter + Bulk Controls */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
                 <div className="relative flex-1 min-w-[200px]">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1AA]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--md-on-surface-variant)]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={language === 'id' ? 'Cari plugin, ID, atau #perintah…' : 'Search plugin, ID, or #command…'}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] py-2 pl-9 pr-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:border-[#9333EA] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] py-2 pl-9 pr-3 text-sm text-[var(--md-on-surface)] placeholder-[#71717A] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
                 <select
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value as PluginCategory | 'ALL')}
-                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs font-medium text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs font-medium text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -744,7 +744,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   type="button"
                   disabled={busyId !== null}
                   onClick={() => void handleBulkToggle(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/10 px-3 py-1.5 text-xs font-semibold text-[#C084FC] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--md-primary)] disabled:opacity-50"
                 >
                   <Power className="h-3.5 w-3.5" />
                   <span>{language === 'id' ? 'Aktifkan Semua' : 'Enable All'}</span>
@@ -753,7 +753,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   type="button"
                   disabled={busyId !== null}
                   onClick={() => void handleBulkToggle(false)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#F8FAFC] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs font-semibold text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] disabled:opacity-50"
                 >
                   <PowerOff className="h-3.5 w-3.5" />
                   <span>{language === 'id' ? 'Nonaktifkan Semua' : 'Disable All'}</span>
@@ -762,18 +762,18 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   type="button"
                   disabled={busyId !== null || loading}
                   onClick={() => void handleReload()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#A855F7]/60 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs font-semibold text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 disabled:opacity-50"
                 >
-                  <RefreshCw className={`h-3.5 w-3.5 text-[#C084FC] ${loading ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`h-3.5 w-3.5 text-[var(--md-primary)] ${loading ? 'animate-spin' : ''}`} />
                   <span>Reload plugins/</span>
                 </button>
               </div>
             </div>
 
             {/* Plugin List */}
-            <div className="mt-5 divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
+            <div className="mt-5 divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
               {filteredPlugins.length === 0 ? (
-                <div className="p-6 text-center text-sm text-[#A1A1AA]">
+                <div className="p-6 text-center text-sm text-[var(--md-on-surface-variant)]">
                   {language === 'id' ? 'Tidak ada plugin yang cocok.' : 'No matching plugins found.'}
                 </div>
               ) : (
@@ -781,17 +781,17 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   <div key={plugin.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
+                        <h3 className="font-display text-sm font-bold text-[var(--md-on-surface)]">
                           {plugin.displayName || plugin.name}
                         </h3>
-                        <span className="font-mono text-[11px] text-[#A1A1AA]">
+                        <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                           {plugin.id} · v{plugin.version}
                         </span>
-                        <span className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                        <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-0.5 font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                           {plugin.category}
                         </span>
                         <span
-                          className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${getStatusBadge(
+                          className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${getStatusBadge(
                             plugin.status
                           )}`}
                         >
@@ -799,7 +799,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                         </span>
                         {plugin.trustLevel && (
                           <span
-                            className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${getTrustBadge(
+                            className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${getTrustBadge(
                               plugin.trustLevel
                             )}`}
                           >
@@ -807,59 +807,59 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           </span>
                         )}
                         {!plugin.isBuiltIn && (
-                          <span className="rounded border border-[#A855F7]/40 bg-[#A855F7]/10 px-2 py-0.5 font-mono text-[10px] text-[#C084FC]">
+                          <span className="rounded border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-2 py-0.5 font-mono text-[11px] text-[var(--md-primary)]">
                             {plugin.pluginSourceType === 'SINGLE_FILE'
                               ? 'SINGLE FILE plugins/*.js'
                               : 'FOLDER plugins/'}
                           </span>
                         )}
                         {plugin.access === 'OWNER' && (
-                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[10px] text-[#FBBF24]">
+                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
                             OWNER ONLY
                           </span>
                         )}
                         {!plugin.isBuiltIn && plugin.pluginFormat === 'CJS_LEGACY' && (
-                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[10px] text-[#FBBF24]">
+                          <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
                             LEGACY CJS ADAPTER
                           </span>
                         )}
                       </div>
 
-                      <p className="text-xs text-[#A1A1AA]">{plugin.description}</p>
+                      <p className="text-xs text-[var(--md-on-surface-variant)]">{plugin.description}</p>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#A1A1AA]">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--md-on-surface-variant)]">
                         <span>Author: {plugin.author || plugin.developer}</span>
                         <span>Compat: {plugin.compatibility || `>=${plugin.minCuyaraVersion}`}</span>
                         {plugin.codeSha256 && (
-                          <span className="font-mono text-[10px] text-[#A1A1AA]">
+                          <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                             SHA-256: {plugin.codeSha256.slice(0, 12)}
                           </span>
                         )}
                         {plugin.commands.length > 0 && (
-                          <span className="font-mono text-[#C084FC]">
+                          <span className="font-mono text-[var(--md-primary)]">
                             Cmd: {plugin.commands.map((c) => `#${c}`).join(', ')}
                           </span>
                         )}
                         {plugin.dependencies.length > 0 && (
                           <span className="font-mono">Deps: {plugin.dependencies.join(', ')}</span>
                         )}
-                        <span className="font-mono text-[#F8FAFC]">
+                        <span className="font-mono text-[var(--md-on-surface)]">
                           Sandbox: {plugin.execCount ?? 0} exec · {plugin.timeoutCount ?? 0} timeout · avg {plugin.avgDurationMs ?? 0}ms (limit {plugin.executionTimeoutMs ?? 8000}ms)
                         </span>
                       </div>
 
                       {plugin.permissions && (
                         <div className="flex flex-wrap items-center gap-1">
-                          <span className="font-mono text-[10px] text-[#A1A1AA]">Permissions:</span>
+                          <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">Permissions:</span>
                           {plugin.permissions.length === 0 ? (
-                            <span className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#FB7185]">
+                            <span className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-1.5 py-0.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]">
                               NONE (FAIL-CLOSED)
                             </span>
                           ) : (
                             plugin.permissions.map((perm) => (
                               <span
                                 key={`${plugin.id}-${perm}`}
-                                className="rounded border border-white/[0.08] bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]"
+                                className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)]"
                               >
                                 {perm}
                               </span>
@@ -869,20 +869,20 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                       )}
 
                       {plugin.compatibilityOk === false && plugin.compatibilityIssues && plugin.compatibilityIssues.length > 0 && (
-                        <div className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#FBBF24]">
+                        <div className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#B45309] dark:text-[#FBBF24]">
                           Compatibility Diagnostic: {plugin.compatibilityIssues.join(' · ')}
                         </div>
                       )}
 
                       {plugin.lastError && (
-                        <div className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#FB7185]">
+                        <div className="rounded border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#BE123C] dark:text-[#FB7185]">
                           Last Error ({plugin.errorCount}x): {plugin.lastError}
                         </div>
                       )}
 
                       {plugin.recentLogs && plugin.recentLogs.length > 0 && (
-                        <div className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 font-mono text-[10px] text-[#A1A1AA] space-y-0.5">
-                          <p className="text-[10px] font-semibold text-[#F8FAFC]">Log Terbaru Plugin:</p>
+                        <div className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--md-on-surface-variant)] space-y-0.5">
+                          <p className="text-[11px] font-semibold text-[var(--md-on-surface)]">Log Terbaru Plugin:</p>
                           {plugin.recentLogs.slice(0, 3).map((entry, idx) => (
                             <p key={`${plugin.id}-log-${idx}`} className="truncate">
                               {typeof entry === 'string' ? entry : `[${entry.level}] ${entry.message}`}
@@ -896,9 +896,9 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                       <button
                         type="button"
                         onClick={() => void handleOpenReadme(plugin)}
-                        className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC] hover:border-[#9333EA]/50"
+                        className="inline-flex items-center gap-1 rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/50"
                       >
-                        <BookOpen className="h-3.5 w-3.5 text-[#A1A1AA]" />
+                        <BookOpen className="h-3.5 w-3.5 text-[var(--md-on-surface-variant)]" />
                         <span>README</span>
                       </button>
 
@@ -909,9 +909,9 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           setConfigJsonDraft(JSON.stringify(plugin.config ?? {}, null, 2));
                           void loadEditingPluginBackups(plugin.id);
                         }}
-                        className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC] hover:border-[#A855F7]/50"
+                        className="inline-flex items-center gap-1 rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/50"
                       >
-                        <Settings2 className="h-3.5 w-3.5 text-[#C084FC]" />
+                        <Settings2 className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                         <span>Config</span>
                       </button>
 
@@ -923,7 +923,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                             setApproveRiskPlugin(plugin);
                             setApproveRiskChecked(false);
                           }}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/55 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-semibold text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-45"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/55 bg-[#F59E0B]/15 px-2.5 py-1.5 text-xs font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/25 disabled:opacity-45"
                         >
                           <ShieldAlert className="h-3.5 w-3.5" />
                           <span>{language === 'id' ? 'Setujui Risiko' : 'Approve Risk'}</span>
@@ -935,7 +935,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           type="button"
                           disabled={busyId === plugin.id}
                           onClick={() => void handleRevokeTrust(plugin)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs font-semibold text-[#FB7185] hover:bg-[#F43F5E]/20 disabled:opacity-45"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#F43F5E]/20 disabled:opacity-45"
                         >
                           <span>{language === 'id' ? 'Cabut Trust' : 'Revoke Trust'}</span>
                         </button>
@@ -951,8 +951,8 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                         onClick={() => void handleToggle(plugin)}
                         className={`inline-flex min-w-[90px] items-center justify-center rounded-md px-3 py-1.5 text-xs font-semibold disabled:opacity-45 ${
                           plugin.enabled
-                            ? 'bg-[#9333EA]/15 text-[#C084FC] border border-[#9333EA]/45'
-                            : 'bg-[#13121A] text-[#A1A1AA] border border-white/[0.08] hover:text-[#F8FAFC]'
+                            ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)] border border-[var(--md-primary)]/45'
+                            : 'bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] border border-black/[0.08] dark:border-white/[0.08] hover:text-[var(--md-on-surface)]'
                         }`}
                       >
                         {plugin.enabled
@@ -970,9 +970,9 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                             type="button"
                             disabled={busyId === plugin.id}
                             onClick={() => void handleEditExternalSource(plugin)}
-                            className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC] hover:border-[#A855F7]/50"
+                            className="inline-flex items-center gap-1 rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/50"
                           >
-                            <Code2 className="h-3.5 w-3.5 text-[#C084FC]" />
+                            <Code2 className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                             <span>Edit</span>
                           </button>
                           <button
@@ -980,7 +980,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                             disabled={busyId === plugin.id}
                             onClick={() => void handleDeleteCustom(plugin)}
                             aria-label={`Delete ${plugin.name}`}
-                            className="inline-flex items-center justify-center rounded-md border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1.5 text-[#FB7185]"
+                            className="inline-flex items-center justify-center rounded-md border border-[#F43F5E]/40 bg-[#F43F5E]/10 p-1.5 text-[#BE123C] dark:text-[#FB7185]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -995,9 +995,9 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
           {/* Config Editor Drawer */}
           {editingPlugin && (
-            <section className="rounded-xl border border-[#9333EA]/50 bg-[#0D0D12] p-5 space-y-4">
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-                <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+            <section className="rounded-xl border border-[var(--md-primary)]/50 bg-[var(--md-surface-container)] p-5 space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
+                <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
                   Edit Config JSON · {editingPlugin.name} ({editingPlugin.id})
                 </h3>
                 <div className="flex items-center gap-2">
@@ -1006,7 +1006,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                       type="button"
                       disabled={busyId === editingPlugin.id}
                       onClick={() => void handleCreatePluginSnapshot()}
-                      className="rounded-md border border-[#A855F7]/45 bg-[#A855F7]/10 px-2.5 py-1 text-[11px] font-semibold text-[#C084FC] disabled:opacity-50"
+                      className="rounded-md border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--md-primary)] disabled:opacity-50"
                     >
                       + Create Snapshot
                     </button>
@@ -1014,7 +1014,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setEditingPlugin(null)}
-                    className="text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
+                    className="text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                   >
                     {language === 'id' ? 'Tutup' : 'Close'}
                   </button>
@@ -1024,13 +1024,13 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                 rows={7}
                 value={configJsonDraft}
                 onChange={(e) => setConfigJsonDraft(e.target.value)}
-                className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-3 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
               />
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setEditingPlugin(null)}
-                  className="rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-4 py-2 text-xs font-medium text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                 >
                   {language === 'id' ? 'Batal' : 'Cancel'}
                 </button>
@@ -1038,28 +1038,28 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   type="button"
                   disabled={busyId === editingPlugin.id || userRole !== 'ADMIN'}
                   onClick={() => void handleSavePluginConfig()}
-                  className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                  className="rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
                 >
                   {language === 'id' ? 'Simpan Config Plugin' : 'Save Plugin Config'}
                 </button>
               </div>
 
-              <div className="border-t border-white/[0.08] pt-3 space-y-2">
-                <p className="text-xs font-semibold text-[#F8FAFC]">
+              <div className="border-t border-black/[0.08] dark:border-white/[0.08] pt-3 space-y-2">
+                <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                   Backup Snapshot & Rollback Config ({editingPluginBackups.length})
                 </p>
                 {editingPluginBackups.length === 0 ? (
-                  <p className="text-[11px] text-[#A1A1AA]">
+                  <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                     Belum ada snapshot tersimpan untuk plugin ini. Perubahan config akan otomatis membuat snapshot sebelum disimpan.
                   </p>
                 ) : (
-                  <div className="max-h-40 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303] px-3 text-xs">
+                  <div className="max-h-40 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 text-xs">
                     {editingPluginBackups.map((bk) => (
                       <div key={bk.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                         <div className="min-w-0">
-                          <span className="font-mono text-[10px] text-[#C084FC]">{bk.id}</span>{' '}
-                          <span className="text-[#F8FAFC]">{bk.reason}</span>{' '}
-                          <span className="font-mono text-[10px] text-[#A1A1AA]">
+                          <span className="font-mono text-[11px] text-[var(--md-primary)]">{bk.id}</span>{' '}
+                          <span className="text-[var(--md-on-surface)]">{bk.reason}</span>{' '}
+                          <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                             ({formatIndonesianTimeOnly(bk.createdAtMs)})
                           </span>
                         </div>
@@ -1068,7 +1068,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                             type="button"
                             disabled={busyId === editingPlugin.id}
                             onClick={() => void handleRollbackPluginBackup(bk.id)}
-                            className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-semibold text-[#FBBF24] hover:bg-[#F59E0B]/20 disabled:opacity-50"
+                            className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-2.5 py-1 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24] hover:bg-[#F59E0B]/20 disabled:opacity-50"
                           >
                             Rollback
                           </button>
@@ -1082,24 +1082,24 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
           )}
 
           {/* Plugin Lifecycle History */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
-            <div className="flex items-center gap-2 pb-3 border-b border-white/[0.08]">
-              <History className="h-4 w-4 text-[#C084FC]" />
-              <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
+            <div className="flex items-center gap-2 pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <History className="h-4 w-4 text-[var(--md-primary)]" />
+              <h3 className="font-display text-sm font-bold text-[var(--md-on-surface)]">
                 {language === 'id' ? 'Riwayat Aktivitas Plugin' : 'Plugin Lifecycle History'}
               </h3>
             </div>
-            <div className="mt-3 max-h-60 overflow-y-auto divide-y divide-white/[0.056] text-xs">
+            <div className="mt-3 max-h-60 overflow-y-auto divide-y divide-black/[0.06] dark:divide-white/[0.056] text-xs">
               {(snapshot?.history ?? []).slice(0, 25).map((h) => (
                 <div key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono text-[10px] rounded border border-white/[0.08] bg-[#030303] px-1.5 py-0.5 text-[#C084FC]">
+                    <span className="font-mono text-[11px] rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-1.5 py-0.5 text-[var(--md-primary)]">
                       {h.action}
                     </span>
-                    <span className="font-mono text-[#F8FAFC]">{h.pluginId}</span>
-                    <span className="text-[#A1A1AA] truncate">{h.detail}</span>
+                    <span className="font-mono text-[var(--md-on-surface)]">{h.pluginId}</span>
+                    <span className="text-[var(--md-on-surface-variant)] truncate">{h.detail}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#A1A1AA] tabular-nums">
+                  <span className="text-[11px] text-[var(--md-on-surface-variant)] tabular-nums">
                     {formatIndonesianTimeOnly(h.timestampMs)}
                   </span>
                 </div>
@@ -1110,20 +1110,20 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
       )}
 
       {tab === 'catalog' && (
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
             <div>
-              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+              <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
                 CUYARA Official Plugins Store
               </h3>
-              <p className="text-xs text-[#A1A1AA]">
-                Pasang, update, nonaktifkan, atau uninstall plugin terverifikasi ke folder terbuka <code className="font-mono text-[#C084FC]">plugins/</code>.
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
+                Pasang, update, nonaktifkan, atau uninstall plugin terverifikasi ke folder terbuka <code className="font-mono text-[var(--md-primary)]">plugins/</code>.
               </p>
             </div>
             <select
               value={storeCategory}
               onChange={(e) => setStoreCategory(e.target.value as PluginStoreCategory | 'ALL')}
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs text-[#F8FAFC]"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs text-[var(--md-on-surface)]"
             >
               {STORE_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -1134,7 +1134,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
           </div>
 
           {storeSnapshot?.securityNotice && (
-            <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-3.5 py-2.5 text-xs text-[#FBBF24]">
+            <div className="flex items-start gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{storeSnapshot.securityNotice}</span>
             </div>
@@ -1146,29 +1146,29 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
               .map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3"
+                  className="flex flex-col justify-between rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-3"
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="font-display text-sm font-bold text-[#F8FAFC]">{item.name}</h4>
-                        <span className="font-mono text-[11px] text-[#C084FC]">v{item.version}</span>
-                        <span className="rounded border border-white/[0.08] bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                        <h4 className="font-display text-sm font-bold text-[var(--md-on-surface)]">{item.name}</h4>
+                        <span className="font-mono text-[11px] text-[var(--md-primary)]">v{item.version}</span>
+                        <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                           {item.category}
                         </span>
                       </div>
                       {item.updateAvailable && (
-                        <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FBBF24]">
+                        <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-2 py-0.5 text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">
                           <ArrowUpCircle className="h-3 w-3" />
                           <span>Update dari v{item.installedVersion}</span>
                         </span>
                       )}
                       {item.installed && !item.updateAvailable && (
                         <span
-                          className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                          className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${
                             item.enabled
-                              ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
-                              : 'border-white/[0.08] bg-[#0D0D12] text-[#A1A1AA]'
+                              ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                              : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] text-[var(--md-on-surface-variant)]'
                           }`}
                         >
                           {item.enabled ? 'TERPASANG · AKTIF' : 'TERPASANG · NONAKTIF'}
@@ -1176,23 +1176,23 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                       )}
                     </div>
 
-                    <p className="text-xs text-[#A1A1AA]">{item.description}</p>
+                    <p className="text-xs text-[var(--md-on-surface-variant)]">{item.description}</p>
 
-                    <div className="space-y-1 text-[11px] text-[#A1A1AA]">
+                    <div className="space-y-1 text-[11px] text-[var(--md-on-surface-variant)]">
                       <p>
-                        Author: <span className="text-[#F8FAFC]">{item.author}</span> · Min Core: v{item.minCuyaraVersion}
+                        Author: <span className="text-[var(--md-on-surface)]">{item.author}</span> · Min Core: v{item.minCuyaraVersion}
                       </p>
                       <p className="font-mono">
                         Perintah: {item.commands.map((c) => `#${c}`).join(', ')}
                       </p>
-                      <p className="font-mono text-[10px]">
+                      <p className="font-mono text-[11px]">
                         Izin: {item.permissions.join(', ')}
                       </p>
-                      <p className="text-[11px] text-[#A1A1AA]/90">Changelog: {item.changelog}</p>
+                      <p className="text-[11px] text-[var(--md-on-surface-variant)]/90">Changelog: {item.changelog}</p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-3">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
                     <button
                       type="button"
                       onClick={() =>
@@ -1201,9 +1201,9 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           body: item.readme,
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+                      className="inline-flex items-center gap-1 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                     >
-                      <BookOpen className="h-3.5 w-3.5 text-[#A1A1AA]" />
+                      <BookOpen className="h-3.5 w-3.5 text-[var(--md-on-surface-variant)]" />
                       <span>Docs</span>
                     </button>
 
@@ -1212,7 +1212,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                         type="button"
                         disabled={busyId === item.id}
                         onClick={() => void handleInstallStorePlugin(item)}
-                        className="inline-flex items-center gap-1.5 rounded bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded bg-[var(--md-primary-container)] px-3 py-1.5 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
                       >
                         <Download className="h-3.5 w-3.5" />
                         <span>{item.updateAvailable ? 'Update Plugin' : 'Install'}</span>
@@ -1225,8 +1225,8 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           onClick={() => void handleToggleStorePlugin(item)}
                           className={`rounded border px-3 py-1.5 text-xs font-semibold ${
                             item.enabled
-                              ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
-                              : 'border-white/[0.08] bg-[#0D0D12] text-[#F8FAFC]'
+                              ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                              : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] text-[var(--md-on-surface)]'
                           }`}
                         >
                           {item.enabled ? 'Nonaktifkan' : 'Aktifkan'}
@@ -1235,7 +1235,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                           type="button"
                           disabled={busyId === item.id}
                           onClick={() => setConfirmUninstallItem(item)}
-                          className="ml-auto inline-flex items-center gap-1 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#FB7185]"
+                          className="ml-auto inline-flex items-center gap-1 rounded border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-2.5 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           <span>Uninstall</span>
@@ -1252,10 +1252,10 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
       {tab === 'store' && (
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Install Custom Plugin Form */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
-            <div className="flex items-center gap-2 pb-3 border-b border-white/[0.08]">
-              <FolderPlus className="h-4 w-4 text-[#C084FC]" />
-              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
+            <div className="flex items-center gap-2 pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <FolderPlus className="h-4 w-4 text-[var(--md-primary)]" />
+              <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
                 {language === 'id' ? 'Pasang Plugin Kustom ke plugins/' : 'Install Custom Plugin to plugins/'}
               </h3>
             </div>
@@ -1263,64 +1263,64 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
             <form onSubmit={(e) => void handleInstallCustom(e)} className="mt-4 space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-[#A1A1AA]">Plugin ID (slug)</label>
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)]">Plugin ID (slug)</label>
                   <input
                     type="text"
                     required
                     value={customId}
                     onChange={(e) => setCustomId(e.target.value)}
                     placeholder="custom-ping"
-                    className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#A1A1AA]">Version</label>
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)]">Version</label>
                   <input
                     type="text"
                     value={customVersion}
                     onChange={(e) => setCustomVersion(e.target.value)}
                     placeholder="1.0.0"
-                    className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-[#A1A1AA]">Plugin Name</label>
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)]">Plugin Name</label>
                   <input
                     type="text"
                     required
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#A1A1AA]">Commands (comma)</label>
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)]">Commands (comma)</label>
                   <input
                     type="text"
                     value={customCommands}
                     onChange={(e) => setCustomCommands(e.target.value)}
                     placeholder="pingcustom, cek"
-                    className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#A1A1AA]">Description</label>
+                <label className="block text-xs font-medium text-[var(--md-on-surface-variant)]">Description</label>
                 <input
                   type="text"
                   value={customDescription}
                   onChange={(e) => setCustomDescription(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-medium text-[#A1A1AA]">
+                  <label className="block text-xs font-medium text-[var(--md-on-surface-variant)]">
                     index.js (ES Module — export default function initPlugin(api))
                   </label>
                   <button
@@ -1329,7 +1329,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                       setCustomCode(DEFAULT_CUSTOM_PLUGIN_CODE);
                       setValidationResult(null);
                     }}
-                    className="text-[11px] font-medium text-[#C084FC] hover:underline"
+                    className="text-[11px] font-medium text-[var(--md-primary)] hover:underline"
                   >
                     Reset Template ESM
                   </button>
@@ -1342,7 +1342,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                     setCustomCode(e.target.value);
                     setValidationResult(null);
                   }}
-                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] p-3 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
               </div>
 
@@ -1350,8 +1350,8 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                 <div
                   className={`rounded-lg border px-3 py-2 text-xs space-y-1 ${
                     validationResult.valid
-                      ? 'border-[#9333EA]/45 bg-[#9333EA]/10 text-[#C084FC]'
-                      : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#FB7185]'
+                      ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                      : 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
                   }`}
                 >
                   <p className="font-mono font-semibold">
@@ -1363,7 +1363,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                     <p key={idx}>{err}</p>
                   ))}
                   {validationResult.warnings.map((w, idx) => (
-                    <p key={idx} className="text-[#FBBF24]">
+                    <p key={idx} className="text-[#B45309] dark:text-[#FBBF24]">
                       {w}
                     </p>
                   ))}
@@ -1371,21 +1371,21 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
               )}
 
               <div>
-                <label className="block text-xs font-medium text-[#A1A1AA]">config.json</label>
+                <label className="block text-xs font-medium text-[var(--md-on-surface-variant)]">config.json</label>
                 <textarea
                   rows={3}
                   value={customConfigJson}
                   onChange={(e) => setCustomConfigJson(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] p-3 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FBBF24] cursor-pointer">
+              <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={acceptCustomRisk}
                   onChange={(e) => setAcceptCustomRisk(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#9333EA]"
+                  className="mt-0.5 h-4 w-4 accent-[var(--md-primary)]"
                 />
                 <span>
                   {language === 'id'
@@ -1399,14 +1399,14 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   type="button"
                   disabled={busyId !== null}
                   onClick={() => void handleValidateCustom()}
-                  className="rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#A855F7]/60 disabled:opacity-50"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-4 py-2.5 text-xs font-semibold text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 disabled:opacity-50"
                 >
                   {language === 'id' ? 'Validasi Kode' : 'Validate Code'}
                 </button>
                 <button
                   type="submit"
                   disabled={busyId !== null || !acceptCustomRisk}
-                  className="flex-1 rounded-lg bg-[#9333EA] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-[var(--md-primary-container)] px-4 py-2.5 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
                 >
                   {language === 'id' ? 'Pasang & Muat Plugin ke Runtime' : 'Install & Load Plugin'}
                 </button>
@@ -1415,14 +1415,14 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
           </section>
 
           {/* Developer Documentation */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
-            <div className="flex items-center gap-2 pb-3 border-b border-white/[0.08]">
-              <BookOpen className="h-4 w-4 text-[#C084FC]" />
-              <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
+            <div className="flex items-center gap-2 pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <BookOpen className="h-4 w-4 text-[var(--md-primary)]" />
+              <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
                 docs/PLUGIN_DEVELOPER_GUIDE.md
               </h3>
             </div>
-            <pre className="mt-4 max-h-[480px] overflow-y-auto whitespace-pre-wrap rounded-lg border border-white/[0.08] bg-[#030303] p-4 font-mono text-[11px] leading-relaxed text-[#A1A1AA]">
+            <pre className="mt-4 max-h-[480px] overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 font-mono text-[11px] leading-relaxed text-[var(--md-on-surface-variant)]">
               {devGuideText || 'Memuat dokumentasi developer plugin...'}
             </pre>
           </section>
@@ -1431,27 +1431,27 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
       {/* Uninstall Store Plugin Confirmation */}
       {confirmUninstallItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-xl border border-[#F43F5E]/50 bg-[#0D0D12] p-5 space-y-4">
-            <h4 className="font-display text-base font-bold text-[#F8FAFC]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--md-surface-dim)]/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md rounded-xl border border-[#F43F5E]/50 bg-[var(--md-surface-container)] p-5 space-y-4">
+            <h4 className="font-display text-base font-bold text-[var(--md-on-surface)]">
               Uninstall "{confirmUninstallItem.name}"?
             </h4>
-            <p className="text-xs text-[#A1A1AA]">
+            <p className="text-xs text-[var(--md-on-surface-variant)]">
               Plugin akan dinonaktifkan, command-nya dilepas dari Command Router, dan direktori{' '}
-              <code className="font-mono text-[#C084FC]">plugins/{confirmUninstallItem.id}/</code> akan dihapus.
+              <code className="font-mono text-[var(--md-primary)]">plugins/{confirmUninstallItem.id}/</code> akan dihapus.
             </p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmUninstallItem(null)}
-                className="rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-4 py-2 text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={() => void handleConfirmUninstallStore()}
-                className="rounded-lg bg-[#F43F5E] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#FB7185] hover:text-[#030303]"
+                className="rounded-lg bg-[#F43F5E] px-4 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:bg-[#FB7185] hover:text-[var(--md-surface-dim)]"
               >
                 Ya, Uninstall
               </button>
@@ -1462,27 +1462,27 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
       {/* Owner Risk Approval Modal for UNTRUSTED External Plugins */}
       {approveRiskPlugin && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-xl border border-[#F59E0B]/50 bg-[#0D0D12] p-5 space-y-4">
-            <h4 className="font-display text-base font-bold text-[#F8FAFC]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--md-surface-dim)]/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md rounded-xl border border-[#F59E0B]/50 bg-[var(--md-surface-container)] p-5 space-y-4">
+            <h4 className="font-display text-base font-bold text-[var(--md-on-surface)]">
               {language === 'id'
                 ? `Setujui Eksekusi Plugin "${approveRiskPlugin.name}"?`
                 : `Approve External Plugin "${approveRiskPlugin.name}"?`}
             </h4>
-            <p className="text-xs text-[#A1A1AA]">
-              Plugin ini berstatus <code className="font-mono text-[#FB7185]">UNTRUSTED</code> (kode lokal atau pihak ketiga tidak cocok dengan katalog resmi CUYARA Store). Karena <code className="font-mono text-[#C084FC]">node:vm</code> dan <code className="font-mono text-[#C084FC]">import()</code> berjalan di dalam proses host yang sama, hanya setujui plugin yang kodenya telah Anda audit.
+            <p className="text-xs text-[var(--md-on-surface-variant)]">
+              Plugin ini berstatus <code className="font-mono text-[#BE123C] dark:text-[#FB7185]">UNTRUSTED</code> (kode lokal atau pihak ketiga tidak cocok dengan katalog resmi CUYARA Store). Karena <code className="font-mono text-[var(--md-primary)]">node:vm</code> dan <code className="font-mono text-[var(--md-primary)]">import()</code> berjalan di dalam proses host yang sama, hanya setujui plugin yang kodenya telah Anda audit.
             </p>
             {approveRiskPlugin.codeSha256 && (
-              <p className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-[10px] text-[#C084FC] break-all">
+              <p className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--md-primary)] break-all">
                 SHA-256: {approveRiskPlugin.codeSha256}
               </p>
             )}
-            <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#FBBF24] cursor-pointer">
+            <label className="flex items-start gap-2.5 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3 text-xs text-[#B45309] dark:text-[#FBBF24] cursor-pointer">
               <input
                 type="checkbox"
                 checked={approveRiskChecked}
                 onChange={(e) => setApproveRiskChecked(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#9333EA]"
+                className="mt-0.5 h-4 w-4 accent-[var(--md-primary)]"
               />
               <span>
                 {language === 'id'
@@ -1497,7 +1497,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                   setApproveRiskPlugin(null);
                   setApproveRiskChecked(false);
                 }}
-                className="rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-4 py-2 text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
               >
                 {language === 'id' ? 'Batal' : 'Cancel'}
               </button>
@@ -1505,7 +1505,7 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
                 type="button"
                 disabled={!approveRiskChecked || busyId === approveRiskPlugin.id}
                 onClick={() => void handleConfirmApproveTrust()}
-                className="rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[#030303] hover:bg-[#FBBF24] disabled:opacity-45"
+                className="rounded-lg bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[var(--md-surface-dim)] hover:bg-[#FBBF24] disabled:opacity-45"
               >
                 {language === 'id' ? 'Setujui & Aktifkan' : 'Approve & Enable'}
               </button>
@@ -1516,19 +1516,19 @@ export const PluginEcosystemView: React.FC<PluginEcosystemViewProps> = ({
 
       {/* README Modal */}
       {readmeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/80 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xl rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-              <h4 className="font-display text-base font-bold text-[#F8FAFC]">{readmeModal.title}</h4>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--md-surface-dim)]/80 backdrop-blur-sm p-4">
+          <div className="w-full max-w-xl rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
+            <div className="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+              <h4 className="font-display text-base font-bold text-[var(--md-on-surface)]">{readmeModal.title}</h4>
               <button
                 type="button"
                 onClick={() => setReadmeModal(null)}
-                className="rounded-md border border-white/[0.08] bg-[#13121A] px-2.5 py-1 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
+                className="rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1 text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
               >
                 {language === 'id' ? 'Tutup' : 'Close'}
               </button>
             </div>
-            <pre className="mt-3 max-h-[60vh] overflow-y-auto whitespace-pre-wrap rounded-lg border border-white/[0.08] bg-[#030303] p-3.5 font-mono text-xs text-[#A1A1AA]">
+            <pre className="mt-3 max-h-[60vh] overflow-y-auto whitespace-pre-wrap rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 font-mono text-xs text-[var(--md-on-surface-variant)]">
               {readmeModal.body}
             </pre>
           </div>

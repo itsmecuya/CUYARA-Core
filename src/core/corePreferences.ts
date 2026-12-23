@@ -4,11 +4,23 @@
  * Never stores WhatsApp sessions, pairing keys, passphrases, or API tokens.
  */
 
+import type { MaterialYouSeedId } from './designTokens';
+
 export type ExperienceMode = 'BEGINNER' | 'ADVANCED';
+export type ThemeMode = 'light' | 'dark';
 export type TechnicalDrawerTab = 'runtime' | 'whatsapp' | 'plugins' | 'bridge' | 'reliability';
+
+const VALID_MATERIAL_YOU_SEEDS: ReadonlySet<string> = new Set([
+  'lavender',
+  'ocean',
+  'sage',
+  'peach',
+  'monochrome',
+]);
 
 export interface CoreUiPreferences {
   experienceMode: ExperienceMode;
+  themeMode: ThemeMode;
   compactDensity: boolean;
   confirmRiskyActions: boolean;
   dashboardAutoRefresh: boolean;
@@ -17,12 +29,25 @@ export interface CoreUiPreferences {
   notifyDisconnect: boolean;
   notifyPluginError: boolean;
   technicalDrawerDefaultTab: TechnicalDrawerTab;
+  materialYouSeed: MaterialYouSeedId;
+  glassBlurIntensity: number;
+  ambientLightingIntensity: number;
 }
 
 export const CORE_PREFERENCES_STORAGE_KEY = 'cuyara_core_ui_preferences_v1';
 
+export const GLASS_INTENSITY_MIN = 0;
+export const GLASS_INTENSITY_MAX = 150;
+
+export function clampGlassIntensity(value: unknown, fallback: number): number {
+  const num = typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN;
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(GLASS_INTENSITY_MAX, Math.max(GLASS_INTENSITY_MIN, Math.round(num)));
+}
+
 export const DEFAULT_CORE_PREFERENCES: CoreUiPreferences = {
   experienceMode: 'BEGINNER',
+  themeMode: 'light',
   compactDensity: false,
   confirmRiskyActions: true,
   dashboardAutoRefresh: true,
@@ -31,6 +56,9 @@ export const DEFAULT_CORE_PREFERENCES: CoreUiPreferences = {
   notifyDisconnect: true,
   notifyPluginError: true,
   technicalDrawerDefaultTab: 'runtime',
+  materialYouSeed: 'lavender',
+  glassBlurIntensity: 100,
+  ambientLightingIntensity: 100,
 };
 
 export function sanitizeCorePreferences(raw: unknown): CoreUiPreferences {
@@ -54,8 +82,15 @@ export function sanitizeCorePreferences(raw: unknown): CoreUiPreferences {
       ? drawerTab
       : DEFAULT_CORE_PREFERENCES.technicalDrawerDefaultTab;
 
+  const rawSeed = obj.materialYouSeed;
+  const normalizedSeed: MaterialYouSeedId =
+    typeof rawSeed === 'string' && VALID_MATERIAL_YOU_SEEDS.has(rawSeed)
+      ? (rawSeed as MaterialYouSeedId)
+      : DEFAULT_CORE_PREFERENCES.materialYouSeed;
+
   return {
     experienceMode: obj.experienceMode === 'ADVANCED' ? 'ADVANCED' : 'BEGINNER',
+    themeMode: obj.themeMode === 'dark' ? 'dark' : 'light',
     compactDensity:
       typeof obj.compactDensity === 'boolean'
         ? obj.compactDensity
@@ -82,6 +117,15 @@ export function sanitizeCorePreferences(raw: unknown): CoreUiPreferences {
         ? obj.notifyPluginError
         : DEFAULT_CORE_PREFERENCES.notifyPluginError,
     technicalDrawerDefaultTab: normalizedTab,
+    materialYouSeed: normalizedSeed,
+    glassBlurIntensity: clampGlassIntensity(
+      obj.glassBlurIntensity,
+      DEFAULT_CORE_PREFERENCES.glassBlurIntensity
+    ),
+    ambientLightingIntensity: clampGlassIntensity(
+      obj.ambientLightingIntensity,
+      DEFAULT_CORE_PREFERENCES.ambientLightingIntensity
+    ),
   };
 }
 

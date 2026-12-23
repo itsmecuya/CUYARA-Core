@@ -590,11 +590,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             : 'Setup Awal Akun & Keamanan Owner Lokal';
 
   return (
-    <div className="min-h-screen bg-[#030303] text-[#F8FAFC] flex items-center justify-center p-4 sm:p-8">
+    <div className="min-h-screen bg-[var(--md-surface-dim)] text-[var(--md-on-surface)] flex items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-4xl grid gap-6 lg:grid-cols-12">
         {/* Left Auth Card */}
-        <section className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 sm:p-8 shadow-2xl space-y-5">
-          <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+        <section className="lg:col-span-7 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 sm:p-8 shadow-2xl space-y-5">
+          <div className="flex items-center justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
             <div className="flex items-center gap-3">
               <AppMark
                 size={34}
@@ -603,18 +603,18 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               />
               <div>
                 <h1 className="font-display text-xl font-extrabold tracking-tight">
-                  CUYARA <span className="text-[#C084FC]">Core</span>
+                  CUYARA <span className="text-[var(--md-primary)]">Core</span>
                 </h1>
-                <p className="text-xs text-[#A1A1AA]">{subtitle}</p>
+                <p className="text-xs text-[var(--md-on-surface-variant)]">{subtitle}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => void onRefreshStatus()}
               title="Periksa ulang status runtime lokal"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[11px] font-medium text-[#A1A1AA] hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
             >
-              <RefreshCw className={`h-3.5 w-3.5 text-[#C084FC] ${checking ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-[var(--md-primary)] ${checking ? 'animate-spin' : ''}`} />
               <span>Segarkan</span>
             </button>
           </div>
@@ -637,8 +637,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <div
                 className={`rounded-xl border p-4 text-xs space-y-2.5 ${
                   lcState === 'ERROR' || lcState === 'UNAVAILABLE'
-                    ? 'border-[#FB7185]/45 bg-[#F43F5E]/10 text-[#FB7185]'
-                    : 'border-[#FBBF24]/45 bg-[#F59E0B]/10 text-[#FBBF24]'
+                    ? 'border-[#FB7185]/45 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FB7185]'
+                    : 'border-[#FBBF24]/45 bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -654,15 +654,15 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             : 'Backend Node.js Lokal Belum Merespons'}
                     </span>
                   </div>
-                  <span className="rounded border border-current/30 px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                  <span className="rounded border border-current/30 px-1.5 py-0.5 font-mono text-[11px] uppercase">
                     {localRuntimeStatus?.state || reliabilitySnap?.lifecycleState || lcState}
                   </span>
                 </div>
                 {localRuntimeStatus?.lastError || diag?.message ? (
-                  <div className="rounded-lg border border-current/25 bg-[#030303]/70 px-3 py-2 space-y-1 font-mono text-[11px] text-[#F8FAFC] break-words">
+                  <div className="rounded-lg border border-current/25 bg-[var(--md-surface-dim)]/70 px-3 py-2 space-y-1 font-mono text-[11px] text-[var(--md-on-surface)] break-words">
                     <p>{localRuntimeStatus?.lastError || diag?.message}</p>
                     {diag && (
-                      <p className="text-[10px] text-[#A1A1AA]">
+                      <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                         [{diag.localTime}] {diag.category}
                         {diag.endpoint ? ` · ${diag.endpoint}` : ''}
                         {diag.correlationId ? ` · id:${diag.correlationId}` : ''}
@@ -670,7 +670,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     )}
                   </div>
                 ) : (
-                  <p className="text-[#A1A1AA] leading-relaxed">
+                  <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                     {isTransitional
                       ? 'CUYARA Core berjalan mandiri langsung di HP Anda melalui 127.0.0.1 tanpa VPS. Layanan sedang disiapkan dan akan terhubung otomatis dalam beberapa detik.'
                       : 'Pemeriksaan kesiapan backend belum menerima respons. Ketuk Coba Lagi atau Restart Runtime Lokal di bawah ini.'}
@@ -681,18 +681,18 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     type="button"
                     onClick={() => void onRefreshStatus()}
                     disabled={checking}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-current/45 bg-[#030303]/80 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#13121A] disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-current/45 bg-[var(--md-surface-dim)]/80 px-3 py-1.5 text-[11px] font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)] disabled:opacity-50"
                   >
-                    <RefreshCw className={`h-3 w-3 text-[#C084FC] ${checking ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`h-3 w-3 text-[var(--md-primary)] ${checking ? 'animate-spin' : ''}`} />
                     <span>Coba Lagi</span>
                   </button>
                   {onRestartLocalRuntime && (
                     <button
                       type="button"
                       onClick={onRestartLocalRuntime}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-current/45 bg-[#030303]/80 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#13121A]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-current/45 bg-[var(--md-surface-dim)]/80 px-3 py-1.5 text-[11px] font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-surface-container-high)]"
                     >
-                      <RefreshCw className="h-3 w-3 text-[#C084FC]" />
+                      <RefreshCw className="h-3 w-3 text-[var(--md-primary)]" />
                       <span>Restart Runtime Lokal</span>
                     </button>
                   )}
@@ -702,22 +702,22 @@ export const AuthGate: React.FC<AuthGateProps> = ({
           })()}
 
           {checking ? (
-            <div className="py-10 text-center text-xs text-[#A1A1AA]">
+            <div className="py-10 text-center text-xs text-[var(--md-on-surface-variant)]">
               Memeriksa kesiapan backend lokal, akun, dan keamanan runtime...
             </div>
           ) : isLanTokenGate ? (
             <div className="space-y-4 text-xs">
               <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-4 space-y-1.5">
-                <p className="font-semibold text-[#FBBF24] flex items-center gap-2">
+                <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-2">
                   <Wifi className="h-4 w-4 shrink-0" />
                   <span>Token Local Web Dashboard Diperlukan / Kedaluwarsa</span>
                 </p>
-                <p className="text-[#A1A1AA] leading-relaxed">
+                <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                   {lanTokenError ||
                     'Buka tautan lengkap yang dikirim bot saat Owner mengetik #DASBOR di WhatsApp, tempel token akses, atau klaim kode pairing 6 karakter dari HP host.'}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/[0.08] bg-[#030303] p-1">
+              <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -726,8 +726,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   }}
                   className={`rounded-lg py-2 font-semibold transition-colors ${
                     lanGateMode === 'token'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   Token / URL #DASBOR
@@ -740,36 +740,36 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   }}
                   className={`rounded-lg py-2 font-semibold transition-colors ${
                     lanGateMode === 'pairing'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   Kode Pairing 6 Karakter
                 </button>
               </div>
               {errorMsg && (
-                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#FB7185]">
+                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               )}
               {lanGateMode === 'token' ? (
                 <form onSubmit={(e) => void handleApplyLanToken(e)} className="space-y-3">
                   <div>
-                    <label className="block text-[#A1A1AA] mb-1">
-                      Token atau URL <code className="font-mono text-[#C084FC]">#DASBOR</code>
+                    <label className="block text-[var(--md-on-surface-variant)] mb-1">
+                      Token atau URL <code className="font-mono text-[var(--md-primary)]">#DASBOR</code>
                     </label>
                     <input
                       type="password"
                       value={manualLanToken}
                       onChange={(e) => setManualLanToken(e.target.value)}
                       placeholder="cyd_... atau tempel URL http://192.168.x.x:port/?dt=..."
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
                   >
                     <KeyRound className="h-4 w-4" />
                     <span>Masuk ke Dashboard LAN</span>
@@ -778,31 +778,31 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               ) : (
                 <form onSubmit={(e) => void handleClaimLanPairing(e)} className="space-y-3">
                   <div>
-                    <label className="block text-[#A1A1AA] mb-1">Kode Pairing LAN (6 Karakter)</label>
+                    <label className="block text-[var(--md-on-surface-variant)] mb-1">Kode Pairing LAN (6 Karakter)</label>
                     <input
                       type="text"
                       value={lanPairingCode}
                       onChange={(e) => setLanPairingCode(e.target.value.toUpperCase())}
                       placeholder="Misal: A7K9M2"
                       maxLength={8}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm font-mono tracking-widest uppercase text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm font-mono tracking-widest uppercase text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[#A1A1AA] mb-1">Label Perangkat (Opsional)</label>
+                    <label className="block text-[var(--md-on-surface-variant)] mb-1">Label Perangkat (Opsional)</label>
                     <input
                       type="text"
                       value={lanDeviceLabel}
                       onChange={(e) => setLanDeviceLabel(e.target.value)}
                       placeholder="Laptop / Tablet Kasir"
                       maxLength={60}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
                   >
                     <Wifi className="h-4 w-4" />
                     <span>{busy ? 'Memverifikasi Kode...' : 'Klaim Kode & Masuk Dashboard LAN'}</span>
@@ -812,17 +812,17 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             </div>
           ) : isRemoteTokenGate ? (
             <div className="space-y-4 text-xs">
-              <div className="rounded-xl border border-[#A855F7]/45 bg-[#A855F7]/10 p-4 space-y-1.5">
-                <p className="font-semibold text-[#C084FC] flex items-center gap-2">
+              <div className="rounded-xl border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 p-4 space-y-1.5">
+                <p className="font-semibold text-[var(--md-primary)] flex items-center gap-2">
                   <Globe className="h-4 w-4 shrink-0" />
                   <span>Verifikasi Perangkat Remote Internet Diperlukan</span>
                 </p>
-                <p className="text-[#A1A1AA] leading-relaxed">
+                <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                   {remoteTokenError ||
                     'Pindai QR atau masukkan Kode Pairing 8 karakter yang dibuat dari HP server CUYARA Core untuk mengakses dashboard dari jaringan berbeda.'}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/[0.08] bg-[#030303] p-1">
+              <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -831,8 +831,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   }}
                   className={`rounded-lg py-2 font-semibold transition-colors ${
                     remoteGateMode === 'pairing'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   Kode Pairing (8 Karakter)
@@ -845,27 +845,27 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   }}
                   className={`rounded-lg py-2 font-semibold transition-colors ${
                     remoteGateMode === 'token'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   Token Manual (cyr_...)
                 </button>
               </div>
               {errorMsg && (
-                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#FB7185]">
+                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               )}
               {infoMsg && (
-                <div className="rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/10 px-3 py-2 text-xs text-[#C084FC]">
+                <div className="rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 px-3 py-2 text-xs text-[var(--md-primary)]">
                   {infoMsg}
                 </div>
               )}
               {remoteGateMode === 'pairing' ? (
                 <form onSubmit={(e) => void handleClaimRemotePairing(e)} className="space-y-3">
                   <div>
-                    <label className="block text-[#A1A1AA] mb-1">
+                    <label className="block text-[var(--md-on-surface-variant)] mb-1">
                       Kode Pairing Remote (8 Karakter)
                     </label>
                     <input
@@ -874,11 +874,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       onChange={(e) => setRemotePairingCode(e.target.value.toUpperCase())}
                       placeholder="ABCD-EFGH"
                       maxLength={12}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm font-mono tracking-widest uppercase text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm font-mono tracking-widest uppercase text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[#A1A1AA] mb-1">
+                    <label className="block text-[var(--md-on-surface-variant)] mb-1">
                       Identitas Perangkat Ini
                     </label>
                     <input
@@ -887,13 +887,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       onChange={(e) => setRemoteDeviceName(e.target.value)}
                       placeholder="Misal: HP B Seluler / Laptop Kerja"
                       maxLength={60}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={busy || !backendOnline}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
                   >
                     <Globe className="h-4 w-4" />
                     <span>{busy ? 'Memverifikasi Pairing...' : 'Verifikasi & Hubungkan Remote'}</span>
@@ -902,21 +902,21 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               ) : (
                 <form onSubmit={(e) => void handleApplyRemoteToken(e)} className="space-y-3">
                   <div>
-                    <label className="block text-[#A1A1AA] mb-1">
-                      Token Perangkat Remote (<code className="font-mono text-[#C084FC]">cyr_...</code>)
+                    <label className="block text-[var(--md-on-surface-variant)] mb-1">
+                      Token Perangkat Remote (<code className="font-mono text-[var(--md-primary)]">cyr_...</code>)
                     </label>
                     <input
                       type="password"
                       value={manualRemoteToken}
                       onChange={(e) => setManualRemoteToken(e.target.value)}
                       placeholder="cyr_... atau tempel URL pairing"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
                   >
                     <KeyRound className="h-4 w-4" />
                     <span>Masuk dengan Token Remote</span>
@@ -926,23 +926,23 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             </div>
           ) : generatedCodes ? (
             <div className="space-y-4 text-xs">
-              <div className="rounded-xl border border-[#9333EA]/45 bg-[#9333EA]/10 p-4 space-y-1.5">
-                <p className="font-semibold text-[#C084FC] flex items-center gap-2">
+              <div className="rounded-xl border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 p-4 space-y-1.5">
+                <p className="font-semibold text-[var(--md-primary)] flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 shrink-0" />
                   <span>PIN Owner Lokal & Kode Pemulihan Siap</span>
                 </p>
-                <p className="text-[#A1A1AA] leading-relaxed">
+                <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                   Simpan 6 kode pemulihan sekali pakai di bawah ini di tempat aman (offline). Kode
                   ini digunakan untuk pemulihan PIN Owner dan reset kata sandi akun lokal jika Anda
                   lupa.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/[0.08] bg-[#030303] p-4 font-mono text-sm text-[#F8FAFC]">
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 font-mono text-sm text-[var(--md-on-surface)]">
                 {generatedCodes.map((code) => (
                   <div
                     key={code}
-                    className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-center tracking-wider"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-center tracking-wider"
                   >
                     {code}
                   </div>
@@ -952,22 +952,22 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <button
                 type="button"
                 onClick={() => void handleCopyRecoveryCodes()}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:border-[var(--md-primary)]"
               >
-                <Copy className="h-3.5 w-3.5 text-[#C084FC]" />
+                <Copy className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                 <span>{copiedCodes ? 'Tersalin ke Clipboard!' : 'Salin Semua Kode Pemulihan'}</span>
               </button>
 
-              <label className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3 cursor-pointer">
+              <label className="flex items-start gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={savedCodesConfirmed}
                   onChange={(e) => setSavedCodesConfirmed(e.target.checked)}
-                  className="mt-0.5 accent-[#9333EA]"
+                  className="mt-0.5 accent-[var(--md-primary)]"
                 />
-                <span className="text-[#A1A1AA]">
+                <span className="text-[var(--md-on-surface-variant)]">
                   Saya sudah mencatat / menyimpan kode pemulihan ini dengan aman dan paham bahwa saya
-                  juga bisa mengetik <code className="font-mono text-[#C084FC]">#pinreset</code> dari
+                  juga bisa mengetik <code className="font-mono text-[var(--md-primary)]">#pinreset</code> dari
                   WhatsApp Owner di HP host.
                 </span>
               </label>
@@ -985,7 +985,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     onOwnerUnlocked();
                   }
                 }}
-                className="w-full rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                className="w-full rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
               >
                 Lanjut ke CUYARA Core
               </button>
@@ -994,7 +994,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             <div className="space-y-4">
               {keystoreFailed && (
                 <div className="rounded-xl border border-[#F43F5E]/55 bg-[#F43F5E]/12 p-3.5 text-xs space-y-1.5">
-                  <p className="font-semibold text-[#FB7185] flex items-center gap-2">
+                  <p className="font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 shrink-0" />
                     <span>
                       Android Keystore Tidak Tersedia / Gagal
@@ -1003,7 +1003,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                         : ''}
                     </span>
                   </p>
-                  <p className="text-[#A1A1AA] leading-relaxed">
+                  <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                     {ownerSecurity?.keystoreWarning ||
                       'Master key hardware Keystore tidak dapat dibuka. Operasi sensitif dan penyimpanan rahasia diblokir secara aman tanpa fallback plaintext.'}
                   </p>
@@ -1012,34 +1012,34 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
               {keystoreLocalFileWarning && (
                 <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1">
-                  <p className="font-semibold text-[#FBBF24] flex items-center gap-2">
+                  <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-2">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     <span>Mode Kunci File Lokal (Non-Keystore)</span>
                   </p>
-                  <p className="text-[#A1A1AA] leading-relaxed">{ownerSecurity?.keystoreWarning}</p>
+                  <p className="text-[var(--md-on-surface-variant)] leading-relaxed">{ownerSecurity?.keystoreWarning}</p>
                 </div>
               )}
 
               {isLanClient && hasLocalPin && (
-                <div className="rounded-xl border border-[#C084FC]/35 bg-[#C084FC]/10 p-3 text-xs space-y-1">
-                  <p className="font-semibold text-[#C084FC] flex items-center gap-2">
+                <div className="rounded-xl border border-[var(--md-primary)]/35 bg-[var(--md-primary)]/10 p-3 text-xs space-y-1">
+                  <p className="font-semibold text-[var(--md-primary)] flex items-center gap-2">
                     <Lock className="h-4 w-4 shrink-0" />
                     <span>Verifikasi PIN Owner Diperlukan untuk Sesi LAN (#DASBOR)</span>
                   </p>
-                  <p className="text-[#A1A1AA] leading-relaxed">
+                  <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                     Token LAN telah tervalidasi, tetapi akses dashboard tetap memerlukan verifikasi PIN Owner lokal.
                   </p>
                 </div>
               )}
 
               {isRemoteClient && hasLocalPin && (
-                <div className="rounded-xl border border-[#A855F7]/40 bg-[#A855F7]/10 p-3 text-xs space-y-1">
-                  <p className="font-semibold text-[#C084FC] flex items-center gap-2">
+                <div className="rounded-xl border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 p-3 text-xs space-y-1">
+                  <p className="font-semibold text-[var(--md-primary)] flex items-center gap-2">
                     <Globe className="h-4 w-4 shrink-0" />
                     <span>Verifikasi PIN Owner Diperlukan untuk Sesi Remote Internet</span>
                   </p>
-                  <p className="text-[#A1A1AA] leading-relaxed">
-                    Perangkat remote <strong className="text-[#F8FAFC]">{ownerSecurity?.remoteDeviceName || 'Terpercaya'}</strong> terhubung ({ownerSecurity?.remoteScope || 'OPERATOR'}). Masukkan PIN Owner untuk membuka kontrol dashboard.
+                  <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
+                    Perangkat remote <strong className="text-[var(--md-on-surface)]">{ownerSecurity?.remoteDeviceName || 'Terpercaya'}</strong> terhubung ({ownerSecurity?.remoteScope || 'OPERATOR'}). Masukkan PIN Owner untuk membuka kontrol dashboard.
                   </p>
                 </div>
               )}
@@ -1049,10 +1049,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 !authStatus?.user &&
                 hasExistingAccount && (
                   <div className="rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 p-3 text-xs space-y-1">
-                    <p className="font-semibold text-[#FBBF24]">
+                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
                       PIN Owner Terverifikasi — Sesi Akun Diperlukan
                     </p>
-                    <p className="text-[#A1A1AA] leading-relaxed">
+                    <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                       Cookie sesi akun tidak terbaca pada permintaan berikutnya (periksa apakah
                       proxy mengizinkan cookie HttpOnly), atau silakan masuk menggunakan{' '}
                       <strong>Username &amp; Sandi</strong> akun Owner.
@@ -1062,11 +1062,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
               {lockFileUnreadable && (
                 <div className="rounded-xl border border-[#F43F5E]/45 bg-[#F43F5E]/10 p-3.5 text-xs space-y-1.5">
-                  <p className="font-semibold text-[#FB7185] flex items-center gap-2">
+                  <p className="font-semibold text-[#BE123C] dark:text-[#FB7185] flex items-center gap-2">
                     <ShieldAlert className="h-4 w-4 shrink-0" />
                     <span>File PIN Terenkripsi Tidak Dapat Dibuka (Data Tetap Disimpan)</span>
                   </p>
-                  <p className="text-[#A1A1AA] leading-relaxed">
+                  <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                     {ownerSecurity?.lockFileError ||
                       'Kunci dekripsi PIN Owner gagal dibaca. CUYARA Core TIDAK menghapus akun atau sesi WhatsApp Anda.'}
                   </p>
@@ -1074,14 +1074,14 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               )}
 
               {/* Primary Navigation Tabs */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-xl border border-white/[0.08] bg-[#030303] p-1 text-[11px]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1 text-[11px]">
                 <button
                   type="button"
                   onClick={() => switchTab('login')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 font-semibold transition-colors ${
                     activeTab === 'login'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   <LogIn className="h-3.5 w-3.5 shrink-0" />
@@ -1092,8 +1092,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   onClick={() => switchTab('register')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 font-semibold transition-colors ${
                     activeTab === 'register'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   <UserPlus className="h-3.5 w-3.5 shrink-0" />
@@ -1104,8 +1104,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   onClick={() => switchTab('forgot')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 font-semibold transition-colors ${
                     activeTab === 'forgot'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   <HelpCircle className="h-3.5 w-3.5 shrink-0" />
@@ -1116,8 +1116,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   onClick={() => switchTab('recovery')}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 font-semibold transition-colors ${
                     activeTab === 'recovery'
-                      ? 'bg-[#9333EA] text-[#F8FAFC]'
-                      : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                      ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                      : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                   }`}
                 >
                   <LifeBuoy className="h-3.5 w-3.5 shrink-0" />
@@ -1126,12 +1126,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               </div>
 
               {errorMsg && (
-                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#FB7185]">
+                <div className="rounded-lg border border-[#F43F5E]/45 bg-[#F43F5E]/10 px-3 py-2 text-xs text-[#BE123C] dark:text-[#FB7185]">
                   {errorMsg}
                 </div>
               )}
               {infoMsg && (
-                <div className="rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/10 px-3 py-2 text-xs text-[#C084FC]">
+                <div className="rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 px-3 py-2 text-xs text-[var(--md-primary)]">
                   {infoMsg}
                 </div>
               )}
@@ -1141,15 +1141,15 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 <div className="space-y-4 text-xs">
                   {!hasExistingAccount && !hasLocalPin ? (
                     <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-4 space-y-2.5">
-                      <p className="font-semibold text-[#FBBF24]">Belum Ada Akun atau PIN Owner</p>
-                      <p className="text-[#A1A1AA] leading-relaxed">
+                      <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">Belum Ada Akun atau PIN Owner</p>
+                      <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                         Perangkat ini belum memiliki akun Owner atau PIN lokal. Silakan buat akun
                         Owner terlebih dahulu lewat menu <strong>Daftar Akun</strong>.
                       </p>
                       <button
                         type="button"
                         onClick={() => switchTab('register')}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-3 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--md-primary-container)] px-3 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                       >
                         <UserPlus className="h-3.5 w-3.5" />
                         <span>Buka Daftar Akun Baru</span>
@@ -1158,7 +1158,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   ) : (
                     <>
                       {hasExistingAccount && hasLocalPin && (
-                        <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#030303] p-1 text-xs">
+                        <div className="inline-flex rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1 text-xs">
                           <button
                             type="button"
                             onClick={() => {
@@ -1168,8 +1168,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             }}
                             className={`rounded-md px-3 py-1.5 font-semibold ${
                               loginMethod === 'password'
-                                ? 'bg-[#9333EA] text-[#F8FAFC]'
-                                : 'text-[#A1A1AA]'
+                                ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                                : 'text-[var(--md-on-surface-variant)]'
                             }`}
                           >
                             Username & Sandi
@@ -1183,8 +1183,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             }}
                             className={`rounded-md px-3 py-1.5 font-semibold ${
                               loginMethod === 'pin'
-                                ? 'bg-[#9333EA] text-[#F8FAFC]'
-                                : 'text-[#A1A1AA]'
+                                ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                                : 'text-[var(--md-on-surface-variant)]'
                             }`}
                           >
                             PIN Owner Lokal
@@ -1195,18 +1195,18 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       {hasExistingAccount && (loginMethod === 'password' || !hasLocalPin) ? (
                         <form onSubmit={(e) => void handlePasswordLogin(e)} className="space-y-3.5">
                           {authStatus?.primaryOwnerDisplayName && (
-                            <div className="rounded-xl border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 flex items-center justify-between">
+                            <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2.5 flex items-center justify-between">
                               <div>
-                                <p className="text-[11px] text-[#A1A1AA]">Akun Terdaftar</p>
-                                <p className="font-semibold text-sm text-[#F8FAFC]">
+                                <p className="text-[11px] text-[var(--md-on-surface-variant)]">Akun Terdaftar</p>
+                                <p className="font-semibold text-sm text-[var(--md-on-surface)]">
                                   {authStatus.primaryOwnerDisplayName}
                                 </p>
                               </div>
-                              <Lock className="h-4 w-4 text-[#C084FC]" />
+                              <Lock className="h-4 w-4 text-[var(--md-primary)]" />
                             </div>
                           )}
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">Username</label>
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">Username</label>
                             <input
                               type="text"
                               required
@@ -1214,11 +1214,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={username}
                               onChange={(e) => setUsername(e.target.value)}
                               placeholder="username akun owner"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">Kata Sandi</label>
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">Kata Sandi</label>
                             <input
                               type="password"
                               required
@@ -1226,13 +1226,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
                               placeholder="Masukkan kata sandi akun"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <button
                             type="submit"
                             disabled={busy || !backendOnline}
-                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 transition-all"
+                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45 transition-all"
                           >
                             <KeyRound className="h-4 w-4" />
                             <span>{busy ? 'Memverifikasi...' : 'Masuk ke Akun Owner'}</span>
@@ -1240,19 +1240,19 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                         </form>
                       ) : (
                         <form onSubmit={(e) => void handlePinLogin(e)} className="space-y-3.5">
-                          <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 flex items-center justify-between">
+                          <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 flex items-center justify-between">
                             <div>
-                              <p className="text-[11px] text-[#A1A1AA]">Owner Lokal Terdaftar</p>
-                              <p className="font-semibold text-sm text-[#F8FAFC]">
+                              <p className="text-[11px] text-[var(--md-on-surface-variant)]">Owner Lokal Terdaftar</p>
+                              <p className="font-semibold text-sm text-[var(--md-on-surface)]">
                                 {ownerSecurity?.displayName ||
                                   authStatus?.primaryOwnerDisplayName ||
                                   'Owner CUYARA'}
                               </p>
                             </div>
-                            <Lock className="h-5 w-5 text-[#C084FC]" />
+                            <Lock className="h-5 w-5 text-[var(--md-primary)]" />
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">
                               PIN / Kata Sandi Owner Lokal
                             </label>
                             <input
@@ -1263,13 +1263,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={pin}
                               onChange={(e) => setPin(e.target.value)}
                               placeholder="Masukkan PIN Owner lokal Anda"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <button
                             type="submit"
                             disabled={busy || !backendOnline}
-                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                           >
                             <KeyRound className="h-4 w-4" />
                             <span>{busy ? 'Memverifikasi PIN...' : 'Masuk dengan PIN Owner'}</span>
@@ -1277,18 +1277,18 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                         </form>
                       )}
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#A1A1AA]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[var(--md-on-surface-variant)]">
                         <button
                           type="button"
                           onClick={() => switchTab('forgot')}
-                          className="text-[#C084FC] hover:underline"
+                          className="text-[var(--md-primary)] hover:underline"
                         >
                           Lupa password?
                         </button>
                         <button
                           type="button"
                           onClick={() => switchTab('recovery')}
-                          className="text-[#A1A1AA] hover:text-[#F8FAFC] hover:underline"
+                          className="text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:underline"
                         >
                           Pemulihan akun & #pinreset
                         </button>
@@ -1302,11 +1302,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               {activeTab === 'register' && (
                 <div className="space-y-4 text-xs">
                   {hasExistingAccount && !canSelfRegister ? (
-                    <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-3">
-                      <p className="font-semibold text-[#F8FAFC]">
+                    <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-3">
+                      <p className="font-semibold text-[var(--md-on-surface)]">
                         Akun Owner Sudah Terdaftar ({authStatus?.primaryOwnerDisplayName || 'Owner'})
                       </p>
-                      <p className="text-[#A1A1AA] leading-relaxed">
+                      <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                         Pendaftaran akun baru otomatis ditutup karena akun Owner sudah ada di
                         perangkat ini dan pendaftaran publik dinonaktifkan. CUYARA Core menjaga
                         akun dan sesi WhatsApp Anda agar tidak tertimpa saat restart.
@@ -1315,14 +1315,14 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                         <button
                           type="button"
                           onClick={() => switchTab('login')}
-                          className="rounded-lg bg-[#9333EA] px-3 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                          className="rounded-lg bg-[var(--md-primary-container)] px-3 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                         >
                           Masuk ke Akun Owner
                         </button>
                         <button
                           type="button"
                           onClick={() => switchTab('forgot')}
-                          className="rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-semibold text-[#A1A1AA] hover:text-[#F8FAFC]"
+                          className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 font-semibold text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                         >
                           Lupa Password
                         </button>
@@ -1331,7 +1331,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   ) : (
                     <>
                       {!hasExistingAccount && !hasLocalPin && (
-                        <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#030303] p-1 text-xs">
+                        <div className="inline-flex rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1 text-xs">
                           <button
                             type="button"
                             onClick={() => {
@@ -1340,8 +1340,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             }}
                             className={`rounded-md px-3 py-1.5 font-semibold ${
                               registerFlavor === 'account'
-                                ? 'bg-[#9333EA] text-[#F8FAFC]'
-                                : 'text-[#A1A1AA]'
+                                ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                                : 'text-[var(--md-on-surface-variant)]'
                             }`}
                           >
                             Akun Owner + PIN
@@ -1354,8 +1354,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             }}
                             className={`rounded-md px-3 py-1.5 font-semibold ${
                               registerFlavor === 'pinOnly'
-                                ? 'bg-[#9333EA] text-[#F8FAFC]'
-                                : 'text-[#A1A1AA]'
+                                ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                                : 'text-[var(--md-on-surface-variant)]'
                             }`}
                           >
                             PIN Owner Lokal Saja
@@ -1365,12 +1365,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
                       {!hasExistingAccount && registerFlavor === 'pinOnly' && !hasLocalPin ? (
                         <form onSubmit={(e) => void handleRegisterSubmit(e)} className="space-y-3.5">
-                          <div className="rounded-xl border border-[#9333EA]/40 bg-[#9333EA]/10 p-3.5 space-y-1">
-                            <p className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-                              <ShieldCheck className="h-4 w-4 text-[#C084FC]" />
+                          <div className="rounded-xl border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 p-3.5 space-y-1">
+                            <p className="font-semibold text-[var(--md-on-surface)] flex items-center gap-1.5">
+                              <ShieldCheck className="h-4 w-4 text-[var(--md-primary)]" />
                               <span>Buat PIN Owner Lokal (Tanpa Akun Username)</span>
                             </p>
-                            <p className="text-[#A1A1AA] leading-relaxed">
+                            <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                               PIN disimpan terenkripsi di perangkat ini{' '}
                               {ownerSecurity?.keystoreBacked
                                 ? '(dilindungi Android Keystore)'
@@ -1379,18 +1379,18 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             </p>
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">Nama Owner</label>
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">Nama Owner</label>
                             <input
                               type="text"
                               value={ownerName}
                               onChange={(e) => setOwnerName(e.target.value)}
                               placeholder="Owner CUYARA"
                               maxLength={48}
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">
                               PIN / Kata Sandi Lokal (min. 6 karakter)
                             </label>
                             <input
@@ -1402,11 +1402,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={pin}
                               onChange={(e) => setPin(e.target.value)}
                               placeholder="Minimal 6 digit/karakter"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">
                               Konfirmasi PIN / Kata Sandi
                             </label>
                             <input
@@ -1418,13 +1418,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={confirmPin}
                               onChange={(e) => setConfirmPin(e.target.value)}
                               placeholder="Ulangi PIN / kata sandi"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <button
                             type="submit"
                             disabled={busy || !backendOnline}
-                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                           >
                             <ShieldCheck className="h-4 w-4" />
                             <span>
@@ -1434,23 +1434,23 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                         </form>
                       ) : (
                         <form onSubmit={(e) => void handleRegisterSubmit(e)} className="space-y-3.5">
-                          <div className="rounded-xl border border-[#9333EA]/40 bg-[#9333EA]/10 p-3.5 space-y-1">
-                            <p className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-                              <UserPlus className="h-4 w-4 text-[#C084FC]" />
+                          <div className="rounded-xl border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 p-3.5 space-y-1">
+                            <p className="font-semibold text-[var(--md-on-surface)] flex items-center gap-1.5">
+                              <UserPlus className="h-4 w-4 text-[var(--md-primary)]" />
                               <span>
                                 {!hasExistingAccount
                                   ? 'Buat Akun Owner Utama'
                                   : 'Daftar Akun Pengguna Baru'}
                               </span>
                             </p>
-                            <p className="text-[#A1A1AA] leading-relaxed">
+                            <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                               {!hasExistingAccount
                                 ? 'Setelah akun dibuat, aplikasi akan selalu meminta login dan tidak akan memaksa daftar ulang saat restart.'
                                 : 'Akun baru akan masuk sebagai user standar.'}
                             </p>
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">Username</label>
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">Username</label>
                             <input
                               type="text"
                               required
@@ -1458,21 +1458,21 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={username}
                               onChange={(e) => setUsername(e.target.value)}
                               placeholder={!hasExistingAccount ? 'owner.cuya' : 'username baru'}
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">Nama Tampilan</label>
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">Nama Tampilan</label>
                             <input
                               type="text"
                               value={displayName}
                               onChange={(e) => setDisplayName(e.target.value)}
                               placeholder="Owner CUYARA"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">
                               Kata Sandi Akun (min. 8 karakter)
                             </label>
                             <input
@@ -1483,11 +1483,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
                               placeholder="Minimal 8 karakter"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                           <div>
-                            <label className="block text-[#A1A1AA] mb-1">Ulangi Kata Sandi</label>
+                            <label className="block text-[var(--md-on-surface-variant)] mb-1">Ulangi Kata Sandi</label>
                             <input
                               type="password"
                               required
@@ -1496,18 +1496,18 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={confirmPassword}
                               onChange={(e) => setConfirmPassword(e.target.value)}
                               placeholder="Ulangi kata sandi"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
 
                           {!hasExistingAccount && !hasLocalPin && !isLanClient && (
-                            <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 space-y-2.5">
-                              <p className="font-semibold text-[#F8FAFC]">
+                            <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 space-y-2.5">
+                              <p className="font-semibold text-[var(--md-on-surface)]">
                                 PIN Owner Lokal (Opsional, Disarankan untuk Login Cepat & Pemulihan)
                               </p>
                               <div className="grid sm:grid-cols-2 gap-2.5">
                                 <div>
-                                  <label className="block text-[#A1A1AA] mb-1">
+                                  <label className="block text-[var(--md-on-surface-variant)] mb-1">
                                     PIN Lokal (min. 6 karakter)
                                   </label>
                                   <input
@@ -1518,11 +1518,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                                     value={optionalPin}
                                     onChange={(e) => setOptionalPin(e.target.value)}
                                     placeholder="Opsional (mis. 6 digit)"
-                                    className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                                   />
                                 </div>
                                 <div>
-                                  <label className="block text-[#A1A1AA] mb-1">Ulangi PIN</label>
+                                  <label className="block text-[var(--md-on-surface-variant)] mb-1">Ulangi PIN</label>
                                   <input
                                     type="password"
                                     minLength={6}
@@ -1531,7 +1531,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                                     value={confirmOptionalPin}
                                     onChange={(e) => setConfirmOptionalPin(e.target.value)}
                                     placeholder="Ulangi PIN jika diisi"
-                                    className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                                   />
                                 </div>
                               </div>
@@ -1541,7 +1541,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           <button
                             type="submit"
                             disabled={busy || !backendOnline}
-                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45 transition-all"
+                            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45 transition-all"
                           >
                             <ShieldCheck className="h-4 w-4" />
                             <span>
@@ -1562,42 +1562,42 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               {/* TAB 3: LUPA PASSWORD */}
               {activeTab === 'forgot' && (
                 <div className="space-y-4 text-xs">
-                  <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[#A1A1AA] leading-relaxed space-y-1">
-                    <p className="font-semibold text-[#FBBF24]">
+                  <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[var(--md-on-surface-variant)] leading-relaxed space-y-1">
+                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
                       Reset Kata Sandi Offline / Lokal (Tanpa Email Server)
                     </p>
                     <p>
                       CUYARA Core berjalan mandiri 100% lokal di HP Anda tanpa server email
                       eksternal. Reset kata sandi hanya dapat dilakukan dari HP host (
-                      <code className="font-mono text-[#F8FAFC]">127.0.0.1</code>) dengan bukti
+                      <code className="font-mono text-[var(--md-on-surface)]">127.0.0.1</code>) dengan bukti
                       kepemilikan: <strong>Kode Pemulihan (CYR-XXXX-XXXX)</strong>,{' '}
                       <strong>OTP WhatsApp (#pinreset)</strong>, atau <strong>PIN Owner Lokal</strong>.
                     </p>
                   </div>
 
                   {!hasExistingAccount ? (
-                    <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-4 space-y-2.5">
-                      <p className="font-semibold text-[#F8FAFC]">
+                    <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-2.5">
+                      <p className="font-semibold text-[var(--md-on-surface)]">
                         Belum Ada Akun Username / Password yang Terdaftar
                       </p>
-                      <p className="text-[#A1A1AA]">
+                      <p className="text-[var(--md-on-surface-variant)]">
                         Jika Anda hanya memakai PIN Owner Lokal dan lupa PIN, gunakan tab{' '}
                         <strong>Pemulihan Akun</strong>.
                       </p>
                       <button
                         type="button"
                         onClick={() => switchTab(hasLocalPin ? 'recovery' : 'register')}
-                        className="rounded-lg bg-[#9333EA] px-3 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                        className="rounded-lg bg-[var(--md-primary-container)] px-3 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                       >
                         {hasLocalPin ? 'Buka Pemulihan PIN Owner' : 'Buat Akun Owner'}
                       </button>
                     </div>
                   ) : !hasLocalPin ? (
                     <div className="rounded-xl border border-[#F43F5E]/35 bg-[#F43F5E]/10 p-4 space-y-2">
-                      <p className="font-semibold text-[#FB7185]">
+                      <p className="font-semibold text-[#BE123C] dark:text-[#FB7185]">
                         Metode Pemulihan Lokal Belum Aktif
                       </p>
-                      <p className="text-[#A1A1AA] leading-relaxed">
+                      <p className="text-[var(--md-on-surface-variant)] leading-relaxed">
                         Akun ini dibuat tanpa mengaktifkan PIN Owner Lokal & Kode Pemulihan. Karena
                         tidak ada email reset pada runtime offline, sistem tidak mengizinkan reset
                         kata sandi tanpa verifikasi kepemilikan. Silakan masuk dengan kata sandi
@@ -1605,14 +1605,14 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       </p>
                     </div>
                   ) : isLanClient ? (
-                    <div className="rounded-xl border border-[#F43F5E]/35 bg-[#F43F5E]/10 p-4 text-[#A1A1AA]">
+                    <div className="rounded-xl border border-[#F43F5E]/35 bg-[#F43F5E]/10 p-4 text-[var(--md-on-surface-variant)]">
                       Demi keamanan, reset kata sandi hanya dapat dijalankan langsung dari aplikasi
-                      CUYARA Core di HP host (<code className="font-mono text-[#F8FAFC]">127.0.0.1</code>
+                      CUYARA Core di HP host (<code className="font-mono text-[var(--md-on-surface)]">127.0.0.1</code>
                       ), bukan melalui browser LAN.
                     </div>
                   ) : (
                     <form onSubmit={(e) => void handleForgotPasswordSubmit(e)} className="space-y-3.5">
-                      <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#030303] p-1 text-xs">
+                      <div className="inline-flex rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1 text-xs">
                         <button
                           type="button"
                           onClick={() => {
@@ -1621,8 +1621,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           }}
                           className={`rounded-md px-3 py-1.5 font-semibold ${
                             forgotVerifyMethod === 'code'
-                              ? 'bg-[#9333EA] text-[#F8FAFC]'
-                              : 'text-[#A1A1AA]'
+                              ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                              : 'text-[var(--md-on-surface-variant)]'
                           }`}
                         >
                           Kode Pemulihan / #pinreset
@@ -1635,8 +1635,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           }}
                           className={`rounded-md px-3 py-1.5 font-semibold ${
                             forgotVerifyMethod === 'pin'
-                              ? 'bg-[#9333EA] text-[#F8FAFC]'
-                              : 'text-[#A1A1AA]'
+                              ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                              : 'text-[var(--md-on-surface-variant)]'
                           }`}
                         >
                           Verifikasi PIN Owner
@@ -1645,7 +1645,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
                       {forgotVerifyMethod === 'code' ? (
                         <div>
-                          <label className="block text-[#A1A1AA] mb-1">
+                          <label className="block text-[var(--md-on-surface-variant)] mb-1">
                             Kode Pemulihan (CYR-XXXX-XXXX) atau OTP #pinreset
                           </label>
                           <input
@@ -1654,12 +1654,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             value={recoveryCodeInput}
                             onChange={(e) => setRecoveryCodeInput(e.target.value.toUpperCase())}
                             placeholder="CYR-XXXX-XXXX"
-                            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                            className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                           />
                         </div>
                       ) : (
                         <div>
-                          <label className="block text-[#A1A1AA] mb-1">
+                          <label className="block text-[var(--md-on-surface-variant)] mb-1">
                             PIN Owner Lokal Saat Ini
                           </label>
                           <input
@@ -1668,13 +1668,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                             value={verifyPinInput}
                             onChange={(e) => setVerifyPinInput(e.target.value)}
                             placeholder="Masukkan PIN Owner lokal Anda"
-                            className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                            className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                           />
                         </div>
                       )}
 
                       <div>
-                        <label className="block text-[#A1A1AA] mb-1">
+                        <label className="block text-[var(--md-on-surface-variant)] mb-1">
                           Kata Sandi Baru (min. 8 karakter)
                         </label>
                         <input
@@ -1685,11 +1685,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           value={newRecoveryPassword}
                           onChange={(e) => setNewRecoveryPassword(e.target.value)}
                           placeholder="Masukkan kata sandi baru"
-                          className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                          className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[#A1A1AA] mb-1">
+                        <label className="block text-[var(--md-on-surface-variant)] mb-1">
                           Konfirmasi Kata Sandi Baru
                         </label>
                         <input
@@ -1700,13 +1700,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           value={confirmNewRecoveryPassword}
                           onChange={(e) => setConfirmNewRecoveryPassword(e.target.value)}
                           placeholder="Ulangi kata sandi baru"
-                          className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                          className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                         />
                       </div>
 
                       {forgotVerifyMethod === 'code' && (
-                        <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3 space-y-2">
-                          <p className="text-[#A1A1AA]">
+                        <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 space-y-2">
+                          <p className="text-[var(--md-on-surface-variant)]">
                             Opsional: isi jika sekalian ingin mengganti PIN Owner Lokal
                           </p>
                           <div className="grid sm:grid-cols-2 gap-2">
@@ -1717,7 +1717,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={newRecoveryPin}
                               onChange={(e) => setNewRecoveryPin(e.target.value)}
                               placeholder="PIN baru (opsional)"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                             <input
                               type="password"
@@ -1726,7 +1726,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                               value={confirmRecoveryPin}
                               onChange={(e) => setConfirmRecoveryPin(e.target.value)}
                               placeholder="Ulangi PIN baru"
-                              className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                             />
                           </div>
                         </div>
@@ -1735,7 +1735,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                       <button
                         type="submit"
                         disabled={busy || !backendOnline}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                       >
                         <ShieldCheck className="h-4 w-4" />
                         <span>{busy ? 'Memverifikasi & Mereset...' : 'Reset Kata Sandi & Masuk'}</span>
@@ -1748,54 +1748,54 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               {/* TAB 4: PEMULIHAN AKUN & #PINRESET */}
               {activeTab === 'recovery' && (
                 <div className="space-y-4 text-xs">
-                  <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 space-y-2">
-                    <p className="font-semibold text-[#F8FAFC]">Status Keamanan Lokal</p>
-                    <div className="grid grid-cols-2 gap-2 text-[11px] text-[#A1A1AA]">
+                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 space-y-2">
+                    <p className="font-semibold text-[var(--md-on-surface)]">Status Keamanan Lokal</p>
+                    <div className="grid grid-cols-2 gap-2 text-[11px] text-[var(--md-on-surface-variant)]">
                       <div>
                         Akun Owner:{' '}
-                        <strong className="text-[#F8FAFC]">
+                        <strong className="text-[var(--md-on-surface)]">
                           {hasExistingAccount ? 'Terdaftar' : 'Belum ada'}
                         </strong>
                       </div>
                       <div>
                         PIN Lokal:{' '}
-                        <strong className="text-[#F8FAFC]">
+                        <strong className="text-[var(--md-on-surface)]">
                           {hasLocalPin ? 'Aktif' : 'Belum aktif'}
                         </strong>
                       </div>
                       <div>
                         Kode Pemulihan:{' '}
-                        <strong className="text-[#F8FAFC]">
+                        <strong className="text-[var(--md-on-surface)]">
                           {ownerSecurity?.remainingRecoveryCodes ?? 0} tersisa
                         </strong>
                       </div>
                       <div>
                         Enkripsi:{' '}
-                        <strong className="text-[#F8FAFC]">
+                        <strong className="text-[var(--md-on-surface)]">
                           {ownerSecurity?.keystoreBacked ? 'Android Keystore' : 'AES-256-GCM'}
                         </strong>
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[#A1A1AA] leading-relaxed space-y-1.5">
-                    <p className="font-semibold text-[#FBBF24]">Cara Pemulihan Resmi (Offline / Host)</p>
+                  <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-[var(--md-on-surface-variant)] leading-relaxed space-y-1.5">
+                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">Cara Pemulihan Resmi (Offline / Host)</p>
                     <p>
-                      1. Masukkan salah satu <strong className="text-[#F8FAFC]">Kode Pemulihan</strong>{' '}
-                      (<code className="font-mono text-[#C084FC]">CYR-XXXX-XXXX</code>), atau
+                      1. Masukkan salah satu <strong className="text-[var(--md-on-surface)]">Kode Pemulihan</strong>{' '}
+                      (<code className="font-mono text-[var(--md-primary)]">CYR-XXXX-XXXX</code>), atau
                     </p>
                     <p>
-                      2. Kirim perintah <code className="font-mono text-[#C084FC]">#pinreset</code>{' '}
+                      2. Kirim perintah <code className="font-mono text-[var(--md-primary)]">#pinreset</code>{' '}
                       dari nomor WhatsApp Owner (hanya Owner yang diizinkan) untuk mendapat OTP 5
                       menit.{' '}
                       {ownerSecurity?.whatsappRecoveryPending && (
-                        <span className="text-[#C084FC] font-semibold">
+                        <span className="text-[var(--md-primary)] font-semibold">
                           OTP WhatsApp aktif terdeteksi!
                         </span>
                       )}
                     </p>
                     <p>
-                      Pemulihan hanya diterima dari HP host (<code className="font-mono text-[#F8FAFC]">127.0.0.1</code>
+                      Pemulihan hanya diterima dari HP host (<code className="font-mono text-[var(--md-on-surface)]">127.0.0.1</code>
                       ) dan tidak pernah menghapus session WhatsApp maupun konfigurasi bot.
                     </p>
                   </div>
@@ -1803,7 +1803,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   {hasLocalPin ? (
                     <form onSubmit={(e) => void handleRecoverPinSubmit(e)} className="space-y-3">
                       <div>
-                        <label className="block text-[#A1A1AA] mb-1">
+                        <label className="block text-[var(--md-on-surface-variant)] mb-1">
                           Kode Pemulihan / OTP #pinreset
                         </label>
                         <input
@@ -1812,11 +1812,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           value={recoveryCodeInput}
                           onChange={(e) => setRecoveryCodeInput(e.target.value.toUpperCase())}
                           placeholder="CYR-XXXX-XXXX"
-                          className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                          className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[#A1A1AA] mb-1">
+                        <label className="block text-[var(--md-on-surface-variant)] mb-1">
                           PIN Owner Baru (min. 6 karakter)
                         </label>
                         <input
@@ -1827,11 +1827,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           value={newRecoveryPin}
                           onChange={(e) => setNewRecoveryPin(e.target.value)}
                           placeholder="Masukkan PIN baru"
-                          className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                          className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-[#A1A1AA] mb-1">Ulangi PIN Owner Baru</label>
+                        <label className="block text-[var(--md-on-surface-variant)] mb-1">Ulangi PIN Owner Baru</label>
                         <input
                           type="password"
                           required
@@ -1840,24 +1840,24 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                           value={confirmRecoveryPin}
                           onChange={(e) => setConfirmRecoveryPin(e.target.value)}
                           placeholder="Ulangi PIN baru"
-                          className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                          className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                         />
                       </div>
                       <button
                         type="submit"
                         disabled={busy || !backendOnline}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-3 text-sm font-bold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-45"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-3 text-sm font-bold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-45"
                       >
                         <ShieldCheck className="h-4 w-4" />
                         <span>{busy ? 'Memulihkan PIN...' : 'Reset PIN Owner'}</span>
                       </button>
                     </form>
                   ) : (
-                    <div className="rounded-xl border border-white/[0.08] bg-[#030303] p-3.5 text-[#A1A1AA]">
+                    <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 text-[var(--md-on-surface-variant)]">
                       PIN Owner Lokal belum diaktifkan pada perangkat ini. Jika Anda sudah punya akun
                       username/password, masuk lewat tab <strong>Masuk</strong> lalu aktifkan PIN
                       Owner di menu Keamanan agar kode pemulihan &{' '}
-                      <code className="font-mono text-[#C084FC]">#pinreset</code> tersedia.
+                      <code className="font-mono text-[var(--md-primary)]">#pinreset</code> tersedia.
                     </div>
                   )}
 
@@ -1865,7 +1865,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     <button
                       type="button"
                       onClick={() => switchTab('forgot')}
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-semibold text-[#C084FC] hover:border-[#9333EA]"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-semibold text-[var(--md-primary)] hover:border-[var(--md-primary)]"
                     >
                       Butuh reset kata sandi akun? Buka Lupa Password →
                     </button>
@@ -1877,42 +1877,42 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         </section>
 
         {/* Right Quick Guide */}
-        <aside className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#0D0D12]/90 p-6 space-y-4 text-xs">
-          <h2 className="font-display text-base font-bold text-[#F8FAFC] flex items-center gap-2">
-            <Smartphone className="h-4 w-4 text-[#C084FC]" />
+        <aside className="lg:col-span-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)]/90 p-6 space-y-4 text-xs">
+          <h2 className="font-display text-base font-bold text-[var(--md-on-surface)] flex items-center gap-2">
+            <Smartphone className="h-4 w-4 text-[var(--md-primary)]" />
             <span>Runtime Lokal Mandiri</span>
           </h2>
-          <ol className="space-y-3 text-[#A1A1AA]">
+          <ol className="space-y-3 text-[var(--md-on-surface-variant)]">
             <li className="flex gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#C084FC] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)] shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#F8FAFC]">1. Tanpa VPS & Server Eksternal:</strong> Setiap
+                <strong className="text-[var(--md-on-surface)]">1. Tanpa VPS & Server Eksternal:</strong> Setiap
                 HP menjalankan Node.js & Baileys secara lokal lewat{' '}
-                <code className="font-mono text-[#F8FAFC]">127.0.0.1</code> dengan token internal
+                <code className="font-mono text-[var(--md-on-surface)]">127.0.0.1</code> dengan token internal
                 runtime.
               </span>
             </li>
             <li className="flex gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#C084FC] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)] shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#F8FAFC]">2. Persistensi Akun & PIN:</strong> Akun Owner
+                <strong className="text-[var(--md-on-surface)]">2. Persistensi Akun & PIN:</strong> Akun Owner
                 dan PIN lokal disimpan persisten. Restart aplikasi akan selalu mengarahkan ke halaman{' '}
                 <strong>Masuk</strong>, bukan pendaftaran ulang.
               </span>
             </li>
             <li className="flex gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#C084FC] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)] shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#F8FAFC]">3. Local Web Dashboard (#DASBOR):</strong> Ketik{' '}
-                <code className="font-mono text-[#C084FC]">#DASBOR</code> di WhatsApp Owner untuk
+                <strong className="text-[var(--md-on-surface)]">3. Local Web Dashboard (#DASBOR):</strong> Ketik{' '}
+                <code className="font-mono text-[var(--md-primary)]">#DASBOR</code> di WhatsApp Owner untuk
                 membuka dashboard di Wi-Fi yang sama dengan token bertempo.
               </span>
             </li>
             <li className="flex gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#C084FC] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)] shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#F8FAFC]">4. Pemulihan Aman (Offline):</strong> Simpan 6
-                kode pemulihan atau ketik <code className="font-mono text-[#C084FC]">#pinreset</code>{' '}
+                <strong className="text-[var(--md-on-surface)]">4. Pemulihan Aman (Offline):</strong> Simpan 6
+                kode pemulihan atau ketik <code className="font-mono text-[var(--md-primary)]">#pinreset</code>{' '}
                 dari WhatsApp Owner (hanya berlaku di HP host).
               </span>
             </li>

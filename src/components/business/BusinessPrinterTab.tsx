@@ -371,26 +371,26 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
   return (
     <div className="space-y-4">
       {/* Hardware Bridge & Capabilities Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
         <div className="space-y-1">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <Printer className="h-4 w-4 text-[#C084FC]" />
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+            <Printer className="h-4 w-4 text-[var(--md-primary)]" />
             Printer Thermal ESC/POS &amp; Invoice A4 — {activeStore?.name}
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[var(--md-on-surface-variant)]">
             Mendukung printer Bluetooth Classic SPP (Android), LAN/WiFi ESC/POS (TCP 9100), serta Invoice A4 PDF via dialog cetak sistem.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {nativeCaps?.isAndroidNative ? (
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-emerald-700 dark:text-emerald-300">
               <Bluetooth className="h-3.5 w-3.5" />
               Bridge Bluetooth Android Aktif
               {!nativeCaps.bluetoothEnabled && ' (BT Mati)'}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-cyan-300">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-cyan-700 dark:text-cyan-300">
               <Network className="h-3.5 w-3.5" />
               Mode Web/LAN: TCP 9100 &amp; PDF A4 Aktif
             </span>
@@ -398,9 +398,9 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
           <button
             type="button"
             onClick={resetPrinterForm}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 hover:border-[#9333EA]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs text-[var(--md-on-surface)] hover:border-[var(--md-primary)]"
           >
-            <Plus className="h-3.5 w-3.5 text-[#C084FC]" />
+            <Plus className="h-3.5 w-3.5 text-[var(--md-primary)]" />
             Printer Baru
           </button>
         </div>
@@ -410,14 +410,14 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <form
           onSubmit={handleSavePrinter}
-          className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-6"
+          className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-6"
         >
           <div className="flex items-center justify-between">
-            <h4 className="text-sm font-semibold text-white">
+            <h4 className="text-sm font-semibold text-[var(--md-on-surface)]">
               {editingId ? 'Edit Profil Printer' : 'Tambah Profil Printer'}
             </h4>
             {!canManage && (
-              <span className="text-[11px] text-amber-300">
+              <span className="text-[11px] text-amber-700 dark:text-amber-300">
                 Peran {activeRole} hanya dapat melihat/mencetak.
               </span>
             )}
@@ -430,12 +430,12 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
               value={printerName}
               onChange={(e) => setPrinterName(e.target.value)}
               placeholder="Nama printer (mis. Kasir 58mm)"
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
             />
             <select
               value={connType}
               onChange={(e) => setConnType(e.target.value as PrinterConnectionType)}
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
             >
               <option value="TCP_LAN">LAN / WiFi ESC/POS (TCP 9100)</option>
               <option value="BLUETOOTH_SPP">Bluetooth Classic SPP (Android)</option>
@@ -444,20 +444,20 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
           </div>
 
           {connType === 'TCP_LAN' && (
-            <div className="grid grid-cols-3 gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
+            <div className="grid grid-cols-3 gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
               <div className="col-span-2">
-                <label className="mb-1 block text-[11px] text-slate-400">IP / Host Printer LAN</label>
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">IP / Host Printer LAN</label>
                 <input
                   type="text"
                   required
                   value={tcpHost}
                   onChange={(e) => setTcpHost(e.target.value)}
                   placeholder="192.168.1.100"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">Port TCP</label>
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">Port TCP</label>
                 <input
                   type="number"
                   required
@@ -466,23 +466,23 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                   value={tcpPort}
                   onChange={(e) => setTcpPort(e.target.value)}
                   placeholder="9100"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                 />
               </div>
             </div>
           )}
 
           {connType === 'BLUETOOTH_SPP' && (
-            <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
+            <div className="space-y-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] text-slate-300">
+                <span className="text-[11px] text-[var(--md-on-surface-variant)]">
                   Pilih perangkat Bluetooth Classic yang sudah dipair di Android:
                 </span>
                 <button
                   type="button"
                   disabled={scanningBt}
                   onClick={handleScanPairedBluetooth}
-                  className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-medium text-cyan-300 hover:bg-cyan-500/20 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-medium text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 disabled:opacity-40"
                 >
                   <Bluetooth className="h-3 w-3" />
                   {scanningBt ? 'Memindai...' : 'Pindai Bluetooth Terpasang'}
@@ -504,8 +504,8 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                       }}
                       className={`rounded border px-2 py-1 text-[11px] ${
                         btAddress === dev.address
-                          ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
-                          : 'border-white/[0.08] bg-[#030303] text-slate-300'
+                          ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                          : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
                       }`}
                     >
                       {dev.name} ({dev.address})
@@ -521,31 +521,31 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                   value={btAddress}
                   onChange={(e) => setBtAddress(e.target.value.toUpperCase())}
                   placeholder="MAC Address (XX:XX:XX:XX:XX:XX)"
-                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 font-mono text-xs text-white"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 font-mono text-xs text-[var(--md-on-surface)]"
                 />
                 <input
                   type="text"
                   value={btName}
                   onChange={(e) => setBtName(e.target.value)}
                   placeholder="Nama perangkat BT (opsional)"
-                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                 />
               </div>
             </div>
           )}
 
           {/* Paper & ESC/POS Template Settings */}
-          <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
-            <div className="text-xs font-semibold text-slate-200">Template Kertas &amp; Layout</div>
+          <div className="space-y-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
+            <div className="text-xs font-semibold text-[var(--md-on-surface)]">Template Kertas &amp; Layout</div>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">Ukuran Kertas</label>
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">Ukuran Kertas</label>
                 <select
                   value={template.paperSize}
                   onChange={(e) =>
                     setTemplate((t) => ({ ...t, paperSize: e.target.value as PrinterPaperSize }))
                   }
-                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-xs text-white"
+                  className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1.5 text-xs text-[var(--md-on-surface)]"
                 >
                   <option value="58MM">58mm (32 kol)</option>
                   <option value="80MM">80mm (48 kol)</option>
@@ -554,7 +554,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">Kolom Custom</label>
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">Kolom Custom</label>
                 <input
                   type="number"
                   min={20}
@@ -564,11 +564,11 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                   onChange={(e) =>
                     setTemplate((t) => ({ ...t, customColumns: Number(e.target.value || 32) }))
                   }
-                  className="w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-xs text-white disabled:opacity-40"
+                  className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1.5 text-xs text-[var(--md-on-surface)] disabled:opacity-40"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">Margin / Feed</label>
+                <label className="mb-1 block text-[11px] text-[var(--md-on-surface-variant)]">Margin / Feed</label>
                 <div className="grid grid-cols-2 gap-1">
                   <input
                     type="number"
@@ -579,7 +579,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                       setTemplate((t) => ({ ...t, marginCols: Number(e.target.value || 0) }))
                     }
                     title="Margin kiri (spasi)"
-                    className="w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-xs text-white"
+                    className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1.5 text-xs text-[var(--md-on-surface)]"
                   />
                   <input
                     type="number"
@@ -590,7 +590,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                       setTemplate((t) => ({ ...t, feedLinesAfter: Number(e.target.value || 3) }))
                     }
                     title="Baris feed setelah struk"
-                    className="w-full rounded border border-white/[0.08] bg-[#030303] px-2 py-1.5 text-xs text-white"
+                    className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1.5 text-xs text-[var(--md-on-surface)]"
                   />
                 </div>
               </div>
@@ -602,25 +602,25 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                 value={template.headerTitle ?? ''}
                 onChange={(e) => setTemplate((t) => ({ ...t, headerTitle: e.target.value }))}
                 placeholder="Judul Header Struk (default nama toko)"
-                className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+                className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={template.headerSubtitle ?? ''}
                 onChange={(e) => setTemplate((t) => ({ ...t, headerSubtitle: e.target.value }))}
                 placeholder="Subjudul / Tagline"
-                className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+                className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
               />
               <input
                 type="text"
                 value={template.footerText ?? ''}
                 onChange={(e) => setTemplate((t) => ({ ...t, footerText: e.target.value }))}
                 placeholder="Teks footer struk"
-                className="col-span-2 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+                className="col-span-2 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-300 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 text-[11px] text-[var(--md-on-surface-variant)] sm:grid-cols-3">
               <label className="flex items-center gap-1.5">
                 <input
                   type="checkbox"
@@ -673,7 +673,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <label className="flex items-center gap-2 text-xs text-slate-300">
+            <label className="flex items-center gap-2 text-xs text-[var(--md-on-surface-variant)]">
               <input
                 type="checkbox"
                 checked={enabled}
@@ -684,7 +684,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
             <button
               type="submit"
               disabled={busy || !canManage}
-              className="rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] hover:bg-[#A855F7] disabled:opacity-40"
+              className="rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-surface-dim)] hover:brightness-110 disabled:opacity-40"
             >
               {editingId ? 'Simpan Perubahan Printer' : 'Simpan Profil Printer'}
             </button>
@@ -692,12 +692,12 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
         </form>
 
         {/* Right: Configured Printers List */}
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-6">
-          <h4 className="text-sm font-semibold text-white">
+        <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-6">
+          <h4 className="text-sm font-semibold text-[var(--md-on-surface)]">
             Daftar Printer Toko ({storePrinters.length})
           </h4>
           {storePrinters.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-white/[0.08] p-6 text-center text-xs text-slate-400">
+            <div className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] p-6 text-center text-xs text-[var(--md-on-surface-variant)]">
               Belum ada profil printer di toko ini. Tambahkan printer Bluetooth, TCP/LAN 9100, atau PDF A4 di sebelah kiri.
             </div>
           ) : (
@@ -705,30 +705,30 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
               {storePrinters.map((p) => (
                 <div
                   key={p.id}
-                  className="rounded-xl border border-white/[0.08] bg-[#13121A] p-3 text-xs"
+                  className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3 text-xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-2 font-semibold text-white">
+                      <div className="flex items-center gap-2 font-semibold text-[var(--md-on-surface)]">
                         <span>{p.name}</span>
                         {p.isDefault && (
-                          <span className="rounded border border-[#9333EA]/40 bg-[#9333EA]/15 px-1.5 py-0.5 text-[10px] text-[#C084FC]">
+                          <span className="rounded border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/15 px-1.5 py-0.5 text-[11px] text-[var(--md-primary)]">
                             DEFAULT
                           </span>
                         )}
                         <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] ${
+                          className={`rounded border px-1.5 py-0.5 text-[11px] ${
                             p.status === 'ONLINE'
-                              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                               : p.status === 'ERROR' || p.status === 'OFFLINE'
-                                ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
-                                : 'border-slate-600 bg-slate-800 text-slate-300'
+                                ? 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                                : 'border-black/[0.1] bg-black/[0.04] dark:border-slate-600 dark:bg-slate-800 text-[var(--md-on-surface-variant)]'
                           }`}
                         >
                           {p.status}
                         </span>
                       </div>
-                      <div className="mt-1 text-[11px] text-slate-400">
+                      <div className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
                         {p.connectionType === 'TCP_LAN'
                           ? `TCP LAN: ${p.tcpHost}:${p.tcpPort ?? 9100}`
                           : p.connectionType === 'BLUETOOTH_SPP'
@@ -737,7 +737,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                         {' · '}Kertas {p.template.paperSize}
                       </div>
                       {p.lastError && (
-                        <div className="mt-1 text-[11px] text-rose-300">{p.lastError}</div>
+                        <div className="mt-1 text-[11px] text-rose-700 dark:text-rose-300">{p.lastError}</div>
                       )}
                     </div>
 
@@ -746,7 +746,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                         type="button"
                         disabled={busy}
                         onClick={() => handleTestConnection(p)}
-                        className="inline-flex items-center gap-1 rounded border border-cyan-500/40 bg-cyan-500/10 px-2 py-1 text-[11px] text-cyan-300 hover:bg-cyan-500/20"
+                        className="inline-flex items-center gap-1 rounded border border-cyan-500/40 bg-cyan-500/10 px-2 py-1 text-[11px] text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20"
                       >
                         <Wifi className="h-3 w-3" /> Uji
                       </button>
@@ -755,7 +755,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                           type="button"
                           disabled={busy}
                           onClick={() => handleTestPrint(p)}
-                          className="inline-flex items-center gap-1 rounded border border-[#9333EA]/40 bg-[#9333EA]/10 px-2 py-1 text-[11px] text-[#C084FC] hover:bg-[#9333EA]/20"
+                          className="inline-flex items-center gap-1 rounded border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-2 py-1 text-[11px] text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/20"
                         >
                           <Printer className="h-3 w-3" /> Test Print
                         </button>
@@ -765,7 +765,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                           <button
                             type="button"
                             onClick={() => loadPrinterForm(p)}
-                            className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 text-[11px] text-slate-300 hover:text-white"
+                            className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1 text-[11px] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                           >
                             Edit
                           </button>
@@ -787,7 +787,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                                 },
                               })
                             }
-                            className="rounded border border-rose-500/30 bg-rose-500/10 p-1 text-rose-300"
+                            className="rounded border border-rose-500/30 bg-rose-500/10 p-1 text-rose-700 dark:text-rose-300"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -804,10 +804,10 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
 
       {/* Preview & Quick Order Print Panel */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-6">
+        <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Eye className="h-4 w-4 text-[#A855F7]" />
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+              <Eye className="h-4 w-4 text-[var(--md-primary)]" />
               Pratinjau &amp; Cetak Struk / Invoice Order
             </h4>
             <div className="flex gap-1">
@@ -816,8 +816,8 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                 onClick={() => setPreviewMode('THERMAL')}
                 className={`rounded border px-2 py-1 text-[11px] ${
                   previewMode === 'THERMAL'
-                    ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
-                    : 'border-white/[0.08] bg-[#13121A] text-slate-300'
+                    ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]'
                 }`}
               >
                 Thermal Struk
@@ -827,8 +827,8 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                 onClick={() => setPreviewMode('A4')}
                 className={`rounded border px-2 py-1 text-[11px] ${
                   previewMode === 'A4'
-                    ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
-                    : 'border-white/[0.08] bg-[#13121A] text-slate-300'
+                    ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]'
                 }`}
               >
                 Invoice A4
@@ -840,7 +840,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
             <select
               value={selectedOrderCode}
               onChange={(e) => setSelectedOrderCode(e.target.value)}
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-white"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface)]"
             >
               {storeOrders.length === 0 ? (
                 <option value="">Belum ada order</option>
@@ -856,7 +856,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
             <select
               value={selectedPrinterId}
               onChange={(e) => setSelectedPrinterId(e.target.value)}
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-white"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface)]"
             >
               <option value="">Printer Default Toko</option>
               {storePrinters.map((p) => (
@@ -869,7 +869,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
             <select
               value={previewPaper}
               onChange={(e) => setPreviewPaper(e.target.value as PrinterPaperSize)}
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-white"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface)]"
             >
               <option value="58MM">58mm (32 kol)</option>
               <option value="80MM">80mm (48 kol)</option>
@@ -879,7 +879,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="flex items-center gap-2 text-xs text-slate-300">
+            <label className="flex items-center gap-2 text-xs text-[var(--md-on-surface-variant)]">
               <input
                 type="checkbox"
                 checked={previewReprint}
@@ -893,15 +893,15 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                 type="button"
                 disabled={busy || !selectedOrderCode}
                 onClick={handleGeneratePreview}
-                className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 hover:border-cyan-400 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs text-[var(--md-on-surface)] hover:border-cyan-400 disabled:opacity-40"
               >
-                <Eye className="h-3.5 w-3.5 text-[#A855F7]" /> Render Preview
+                <Eye className="h-3.5 w-3.5 text-[var(--md-primary)]" /> Render Preview
               </button>
               <button
                 type="button"
                 disabled={busy || !selectedOrderCode || !canPrint}
                 onClick={handlePrintSelectedOrder}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#9333EA] px-3 py-1.5 text-xs font-semibold text-[#030303] hover:bg-[#A855F7] disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--md-primary-container)] px-3 py-1.5 text-xs font-semibold text-[var(--md-surface-dim)] hover:brightness-110 disabled:opacity-40"
               >
                 <Printer className="h-3.5 w-3.5" /> Cetak ke Printer
               </button>
@@ -911,14 +911,14 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
           {previewData ? (
             <div className="space-y-2">
               {previewMode === 'THERMAL' ? (
-                <pre className="max-h-72 overflow-auto rounded-lg border border-white/[0.08] bg-[#030303] p-3 font-mono text-xs leading-relaxed text-emerald-200">
+                <pre className="max-h-72 overflow-auto rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 font-mono text-xs leading-relaxed text-emerald-800 dark:text-emerald-200">
                   {previewData.receiptText}
                 </pre>
               ) : (
                 <iframe
                   title="Invoice A4 Preview"
                   srcDoc={previewData.a4Html}
-                  className="h-72 w-full rounded-lg border border-white/[0.08] bg-white"
+                  className="h-72 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-white"
                 />
               )}
               <div className="flex flex-wrap justify-end gap-2">
@@ -931,31 +931,31 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                       'text/html;charset=utf-8'
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1 text-[11px] text-slate-200"
+                  className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1 text-[11px] text-[var(--md-on-surface)]"
                 >
-                  <FileText className="h-3 w-3 text-[#A855F7]" /> Unduh HTML A4
+                  <FileText className="h-3 w-3 text-[var(--md-primary)]" /> Unduh HTML A4
                 </button>
                 <button
                   type="button"
                   onClick={() => void printHtmlViaHiddenIframe(previewData.a4Html)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#9333EA]/40 bg-[#9333EA]/10 px-2.5 py-1 text-[11px] text-[#C084FC]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-2.5 py-1 text-[11px] text-[var(--md-primary)]"
                 >
                   <Printer className="h-3 w-3" /> Cetak PDF / A4 Sistem
                 </button>
               </div>
             </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-white/[0.08] p-6 text-center text-xs text-slate-400">
+            <div className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] p-6 text-center text-xs text-[var(--md-on-surface-variant)]">
               Klik &ldquo;Render Preview&rdquo; untuk melihat hasil struk 58mm/80mm atau Invoice A4 sebelum mencetak.
             </div>
           )}
         </div>
 
         {/* Right: Print Queue History */}
-        <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-6">
+        <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-6">
           <div className="flex items-center justify-between">
-            <h4 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+              <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)]" />
               Antrean &amp; Riwayat Cetak ({storeJobs.length})
             </h4>
             <button
@@ -964,14 +964,14 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                 const snap = await controlApiClient.getBusinessSnapshot(activeStore?.id);
                 onSnapshotUpdated(snap);
               }}
-              className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-white"
+              className="inline-flex items-center gap-1 text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
             >
               <RefreshCw className="h-3.5 w-3.5" /> Muat Ulang
             </button>
           </div>
 
           {storeJobs.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-white/[0.08] p-6 text-center text-xs text-slate-400">
+            <div className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] p-6 text-center text-xs text-[var(--md-on-surface-variant)]">
               Belum ada riwayat antrean cetak untuk toko ini.
             </div>
           ) : (
@@ -979,36 +979,36 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
               {storeJobs.slice(0, 40).map((job) => (
                 <div
                   key={job.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3 text-xs"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-1.5 font-semibold text-white">
+                    <div className="flex flex-wrap items-center gap-1.5 font-semibold text-[var(--md-on-surface)]">
                       <span>{job.printerName}</span>
-                      <span className="text-slate-400">· {job.kind}</span>
-                      {job.orderCode && <span className="text-cyan-300">· {job.orderCode}</span>}
+                      <span className="text-[var(--md-on-surface-variant)]">· {job.kind}</span>
+                      {job.orderCode && <span className="text-cyan-700 dark:text-cyan-300">· {job.orderCode}</span>}
                       {job.isReprint && (
-                        <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">
+                        <span className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[11px] text-amber-700 dark:text-amber-300">
                           REPRINT
                         </span>
                       )}
                       <span
-                        className={`rounded border px-1.5 py-0.5 text-[10px] ${
+                        className={`rounded border px-1.5 py-0.5 text-[11px] ${
                           job.status === 'PRINTED' || job.status === 'SENT_TO_DEVICE'
-                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                             : job.status === 'FAILED'
-                              ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
-                              : 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+                              ? 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                              : 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
                         }`}
                       >
                         {job.status}
                       </span>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-slate-400">
+                    <div className="mt-0.5 text-[11px] text-[var(--md-on-surface-variant)]">
                       {job.paperSize} · Percobaan ke-{job.attemptCount} · {job.actor} ·{' '}
                       {formatDateTimeId(job.updatedAtMs)}
                     </div>
                     {job.lastError && (
-                      <div className="mt-0.5 text-[11px] text-rose-300">{job.lastError}</div>
+                      <div className="mt-0.5 text-[11px] text-rose-700 dark:text-rose-300">{job.lastError}</div>
                     )}
                   </div>
 
@@ -1017,7 +1017,7 @@ export const BusinessPrinterTab: React.FC<BusinessPrinterTabProps> = ({
                       type="button"
                       disabled={busy}
                       onClick={() => handleRetryJob(job)}
-                      className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 text-[11px] text-cyan-300 hover:border-cyan-400 disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1 text-[11px] text-cyan-700 dark:text-cyan-300 hover:border-cyan-400 disabled:opacity-40"
                     >
                       <RotateCcw className="h-3 w-3" /> Cetak Ulang
                     </button>

@@ -3,10 +3,11 @@ import { ChevronDown, RefreshCw, X } from 'lucide-react';
 import { CORE_TONE_CLASSES, type CoreThemeTone } from '../core/designTokens';
 
 /**
- * CUYARA Core — Liquid Glass Reusable Design System Primitives
+ * CUYARA Core — Liquid Glass × Material You Design System Primitives
  *
- * Built for AMOLED Black (#030303) + Purple (#9333EA / #A855F7 / #C084FC)
- * with graceful backdrop-filter fallbacks and GPU-friendly transitions.
+ * Pairs dynamic Material 3 Expressive tonal palettes (--md-*) with optical
+ * frosted glass surfaces, rounded pill actions, specular rims, and
+ * graceful backdrop-filter fallbacks.
  */
 
 export interface GlassCardProps {
@@ -33,7 +34,7 @@ export function GlassCard({
       : 'lg-surface';
   return (
     <Tag
-      className={`rounded-2xl ${surfaceClass} ${compact ? 'p-4' : 'p-5 sm:p-6'} ${className}`}
+      className={`rounded-[24px] ${surfaceClass} ${compact ? 'p-4' : 'p-5 sm:p-6'} ${className}`}
     >
       {children}
     </Tag>
@@ -47,7 +48,7 @@ export interface GlassPanelProps {
 
 export function GlassPanel({ children, className = '' }: GlassPanelProps) {
   return (
-    <div className={`rounded-xl lg-surface-subtle p-4 ${className}`}>
+    <div className={`rounded-[18px] lg-surface-subtle p-4 ${className}`}>
       {children}
     </div>
   );
@@ -92,27 +93,27 @@ export function GlassButton({
 }: GlassButtonProps) {
   const variantCls =
     variant === 'primary'
-      ? 'border-[#A855F7]/50 bg-[#9333EA] text-[#F8FAFC] font-semibold hover:bg-[#A855F7]'
+      ? 'border-transparent bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold hover:brightness-105'
       : variant === 'danger'
-        ? 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#FB7185] font-medium hover:bg-[#F43F5E]/25'
+        ? 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185] font-medium hover:bg-[#F43F5E]/25'
         : variant === 'outline'
-          ? 'border-[#A855F7]/35 bg-[#9333EA]/10 text-[#C084FC] font-medium hover:bg-[#9333EA]/20'
+          ? 'border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] font-medium hover:brightness-110'
           : variant === 'ghost'
-            ? 'border-transparent bg-transparent text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#F8FAFC]'
-            : 'border-white/[0.08] bg-[#13121A]/85 text-[#F8FAFC] font-medium hover:border-white/[0.16] hover:bg-[#191724]';
+            ? 'border-transparent bg-transparent text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)]'
+            : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/85 text-[var(--md-on-surface)] font-medium hover:border-[var(--md-outline)] hover:bg-[var(--md-surface-container-highest)]';
 
   const sizeCls =
     size === 'sm'
-      ? 'min-h-[36px] px-3 py-1.5 text-xs gap-1.5'
+      ? 'min-h-[36px] px-3.5 py-1.5 text-xs gap-1.5'
       : size === 'lg'
-        ? 'min-h-[44px] px-5 py-2.5 text-sm gap-2'
-        : 'min-h-[40px] px-4 py-2 text-xs sm:text-sm gap-2';
+        ? 'min-h-[44px] px-6 py-2.5 text-sm gap-2'
+        : 'min-h-[40px] px-5 py-2 text-xs sm:text-sm gap-2';
 
   return (
     <button
       type={type}
       disabled={disabled || loading}
-      className={`cuyara-btn-interactive inline-flex items-center justify-center rounded-xl border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]/70 disabled:opacity-45 ${variantCls} ${sizeCls} ${className}`}
+      className={`cuyara-btn-interactive inline-flex items-center justify-center rounded-full border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 disabled:opacity-45 ${variantCls} ${sizeCls} ${className}`}
       {...rest}
     >
       {loading ? <RefreshCw className="h-3.5 w-3.5 animate-spin shrink-0" /> : icon}
@@ -140,10 +141,10 @@ export function GlassIconButton({
       type={type}
       aria-label={label}
       title={rest.title ?? label}
-      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]/70 disabled:opacity-45 ${
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/75 disabled:opacity-45 ${
         active
-          ? 'border-[#A855F7]/45 bg-[#9333EA]/15 text-[#C084FC]'
-          : 'border-white/[0.08] bg-[#13121A]/80 text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F8FAFC]'
+          ? 'border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)]'
+          : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/75 text-[var(--md-on-surface-variant)] hover:border-[var(--md-outline)] hover:text-[var(--md-on-surface)]'
       } ${className}`}
       {...rest}
     >
@@ -335,7 +336,7 @@ export function GlassModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030303]/80 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-[6px]"
       role="presentation"
       onClick={closeOnBackdrop ? onClose : undefined}
     >
@@ -346,16 +347,16 @@ export function GlassModal({
         aria-labelledby={titleId}
         aria-describedby={subtitleId}
         tabIndex={-1}
-        className={`flex max-h-[calc(100dvh-2rem)] w-full ${maxWidthClass} flex-col rounded-2xl lg-modal-glass overflow-hidden focus:outline-none`}
+        className={`flex max-h-[calc(100dvh-2rem)] w-full ${maxWidthClass} flex-col rounded-[28px] lg-modal-glass overflow-hidden focus:outline-none`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.08] px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--md-outline-variant)] px-6 py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="font-display text-base font-bold text-[#F8FAFC]">
+            <h2 id={titleId} className="font-display text-base font-bold text-[var(--md-on-surface)]">
               {title}
             </h2>
             {subtitle ? (
-              <p id={subtitleId} className="mt-0.5 text-xs text-[#A1A1AA]">
+              <p id={subtitleId} className="mt-0.5 text-xs text-[var(--md-on-surface-variant)]">
                 {subtitle}
               </p>
             ) : null}
@@ -364,7 +365,7 @@ export function GlassModal({
             <X className="h-4 w-4" aria-hidden="true" />
           </GlassIconButton>
         </div>
-        <div className="overflow-y-auto p-5">{children}</div>
+        <div className="overflow-y-auto p-6">{children}</div>
       </div>
     </div>
   );
@@ -407,7 +408,7 @@ export function GlassDrawer({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex ${side === 'left' ? 'justify-start' : 'justify-end'} bg-[#030303]/80 backdrop-blur-xs`}
+      className={`fixed inset-0 z-50 flex ${side === 'left' ? 'justify-start' : 'justify-end'} bg-black/65 backdrop-blur-[6px]`}
       role="presentation"
       onClick={closeOnBackdrop ? onClose : undefined}
     >
@@ -419,8 +420,8 @@ export function GlassDrawer({
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={`flex h-dvh max-h-dvh w-full ${widthClass} flex-col lg-modal-glass focus:outline-none ${
-          side === 'left' ? 'border-r border-l-0' : 'border-l border-r-0'
-        } border-white/[0.08]`}
+          side === 'left' ? 'rounded-r-[28px] border-r border-l-0' : 'rounded-l-[28px] border-l border-r-0'
+        } border-[var(--md-outline-variant)]`}
       >
         {children}
       </aside>
@@ -433,7 +434,7 @@ export type GlassInputProps = React.InputHTMLAttributes<HTMLInputElement>;
 export function GlassInput({ className = '', ...rest }: GlassInputProps) {
   return (
     <input
-      className={`w-full min-h-[40px] rounded-xl border border-white/[0.08] bg-[#08080C] px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-[#71717A] transition-colors focus:border-[#A855F7]/70 focus:outline-none focus:ring-2 focus:ring-[#9333EA]/25 disabled:opacity-50 ${className}`}
+      className={`w-full min-h-[40px] rounded-[16px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-3.5 py-2 text-sm text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] transition-colors focus:border-[var(--md-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]/25 disabled:opacity-50 ${className}`}
       {...rest}
     />
   );
@@ -444,7 +445,7 @@ export type GlassSelectProps = React.SelectHTMLAttributes<HTMLSelectElement>;
 export function GlassSelect({ className = '', children, ...rest }: GlassSelectProps) {
   return (
     <select
-      className={`min-h-[40px] rounded-xl border border-white/[0.08] bg-[#08080C] px-3 py-2 text-sm text-[#F8FAFC] transition-colors focus:border-[#A855F7]/70 focus:outline-none focus:ring-2 focus:ring-[#9333EA]/25 disabled:opacity-50 ${className}`}
+      className={`min-h-[40px] rounded-[16px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)] px-3.5 py-2 text-sm text-[var(--md-on-surface)] transition-colors focus:border-[var(--md-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--md-primary)]/25 disabled:opacity-50 ${className}`}
       {...rest}
     >
       {children}
@@ -477,7 +478,7 @@ export function GlassTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#08080C]/90 p-1 ${className}`}
+      className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/90 p-1 ${className}`}
     >
       {items.map((item) => {
         const active = item.id === value;
@@ -488,10 +489,10 @@ export function GlassTabs<T extends string>({
             type="button"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]/60 ${
+            className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/65 ${
               active
-                ? 'bg-[#9333EA] text-[#F8FAFC] font-semibold'
-                : 'text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
+                ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold'
+                : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)] hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
             }`}
           >
             {item.icon}
@@ -538,7 +539,7 @@ export function GlassTooltip({ content, children }: GlassTooltipProps) {
       {children}
       <span
         role="tooltip"
-        className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/[0.12] bg-[#13121A] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 -translate-x-1/2 whitespace-nowrap rounded-xl border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-highest)] px-2.5 py-1 text-[11px] font-medium text-[var(--md-on-surface)] opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
       >
         {content}
       </span>
@@ -585,12 +586,12 @@ export function GlassDropdown({ label, options, icon }: GlassDropdownProps) {
         aria-haspopup="menu"
       >
         <span>{label}</span>
-        <ChevronDown className="h-3.5 w-3.5 text-[#A1A1AA]" aria-hidden="true" />
+        <ChevronDown className="h-3.5 w-3.5 text-[var(--md-on-surface-variant)]" aria-hidden="true" />
       </GlassButton>
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-40 mt-2 min-w-[180px] rounded-xl lg-modal-glass p-1.5"
+          className="absolute right-0 z-40 mt-2 min-w-[180px] rounded-[20px] lg-modal-glass p-1.5"
         >
           {options.map((opt) => (
             <button
@@ -601,7 +602,7 @@ export function GlassDropdown({ label, options, icon }: GlassDropdownProps) {
                 setOpen(false);
                 opt.onSelect();
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-[#F8FAFC] hover:bg-[#9333EA]/15 hover:text-[#C084FC]"
+              className="flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-xs font-medium text-[var(--md-on-surface)] hover:bg-[var(--md-secondary-container)] hover:text-[var(--md-on-secondary-container)]"
             >
               {opt.icon}
               <span className="truncate">{opt.label}</span>
@@ -629,11 +630,11 @@ export function GlassSectionHeader({
   return (
     <div className={`flex flex-wrap items-start justify-between gap-3 ${className}`}>
       <div className="min-w-0">
-        <h2 className="font-display text-base font-semibold tracking-tight text-[#F8FAFC] sm:text-lg [text-wrap:balance]">
+        <h2 className="font-display text-base font-semibold tracking-tight text-[var(--md-on-surface)] sm:text-lg [text-wrap:balance]">
           {title}
         </h2>
         {subtitle ? (
-          <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
+          <p className="mt-1 text-xs leading-relaxed text-[var(--md-on-surface-variant)] sm:text-sm">
             {subtitle}
           </p>
         ) : null}
@@ -658,17 +659,17 @@ export function GlassLoadingState({
     <div
       role="status"
       aria-live="polite"
-      className={`rounded-2xl lg-surface p-6 space-y-3 ${className}`}
+      className={`rounded-[24px] lg-surface p-6 space-y-3 ${className}`}
     >
-      <div className="flex items-center gap-2.5 text-xs text-[#A1A1AA]">
-        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#A855F7]/25 border-t-[#A855F7]" />
+      <div className="flex items-center gap-2.5 text-xs text-[var(--md-on-surface-variant)]">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--md-primary)]/25 border-t-[var(--md-primary)]" />
         <span>{label}</span>
       </div>
       <div className="space-y-2">
         {Array.from({ length: rows }).map((_, idx) => (
           <div
             key={idx}
-            className="h-3 rounded-lg bg-white/[0.05]"
+            className="h-3 rounded-full bg-black/[0.04] dark:bg-white/[0.06]"
             style={{ width: `${Math.max(45, 95 - idx * 14)}%` }}
           />
         ))}

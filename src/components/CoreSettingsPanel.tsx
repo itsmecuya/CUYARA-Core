@@ -2,11 +2,15 @@ import React, { useState } from 'react';
 import {
   Bell,
   Cpu,
+  Droplets,
   FolderLock,
   Info,
+  Moon,
   RotateCcw,
   Shield,
   Sliders,
+  Sparkles,
+  Sun,
   Terminal,
 } from 'lucide-react';
 import type {
@@ -16,7 +20,14 @@ import type {
   BotLanguage,
   CommandTriggerMode,
 } from '../core/autoReadStoryTypes';
-import type { CoreUiPreferences, ExperienceMode, TechnicalDrawerTab } from '../core/corePreferences';
+import {
+  GLASS_INTENSITY_MAX,
+  GLASS_INTENSITY_MIN,
+  type CoreUiPreferences,
+  type ExperienceMode,
+  type TechnicalDrawerTab,
+} from '../core/corePreferences';
+import { MATERIAL_YOU_SEEDS } from '../core/designTokens';
 import { CoreActionButton, CoreCard, CoreSectionHeader, CoreStatusTag } from './CorePrimitives';
 
 interface CoreSettingsPanelProps {
@@ -154,15 +165,15 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                 onClick={() => onUpdatePreferences({ experienceMode: opt.mode })}
                 className={`text-left rounded-xl border p-4 transition-colors ${
                   active
-                    ? 'border-[#9333EA]/60 bg-[#9333EA]/10'
-                    : 'border-white/[0.08] bg-[#030303]/70 hover:border-white/[0.14]'
+                    ? 'border-[var(--md-primary)]/60 bg-[var(--md-primary-container)]/10'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 hover:border-black/[0.14] dark:hover:border-white/[0.14]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-[#F8FAFC]">{opt.title}</span>
+                  <span className="text-sm font-semibold text-[var(--md-on-surface)]">{opt.title}</span>
                   {active ? <CoreStatusTag tone="emerald" label="Aktif" /> : null}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">{opt.desc}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--md-on-surface-variant)]">{opt.desc}</p>
               </button>
             );
           })}
@@ -224,20 +235,20 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
             return (
               <label
                 key={item.key}
-                className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#030303]/70 p-3.5 cursor-pointer hover:border-white/[0.14]"
+                className="flex items-start gap-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-3.5 cursor-pointer hover:border-black/[0.14] dark:hover:border-white/[0.14]"
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={(e) => onUpdatePreferences({ [item.key]: e.target.checked })}
-                  className="mt-1 accent-[#9333EA]"
+                  className="mt-1 accent-[var(--md-primary)]"
                 />
                 <span className="min-w-0 space-y-0.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F8FAFC]">
-                    <Icon className="h-3.5 w-3.5 text-[#A855F7] shrink-0" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--md-on-surface)]">
+                    <Icon className="h-3.5 w-3.5 text-[var(--md-primary)] shrink-0" />
                     <span>{item.label}</span>
                   </span>
-                  <span className="block text-[11px] leading-snug text-[#A1A1AA]">{item.desc}</span>
+                  <span className="block text-[11px] leading-snug text-[var(--md-on-surface-variant)]">{item.desc}</span>
                 </span>
               </label>
             );
@@ -248,7 +259,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           <div>
             <label
               htmlFor="cuyara-pref-log-retention"
-              className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+              className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
             >
               {isId ? 'Batas Tampilan Log di UI' : 'UI Log Retention Limit'}
             </label>
@@ -260,7 +271,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   logRetentionLimit: Number(e.target.value) as 100 | 250 | 500,
                 })
               }
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
             >
               <option value={100}>100 entri terbaru (Ringan)</option>
               <option value={250}>250 entri terbaru (Standar)</option>
@@ -270,7 +281,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           <div>
             <label
               htmlFor="cuyara-pref-drawer-tab"
-              className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+              className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
             >
               {isId ? 'Tab Bawaan Technical Drawer' : 'Default Technical Drawer Tab'}
             </label>
@@ -282,7 +293,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   technicalDrawerDefaultTab: e.target.value as TechnicalDrawerTab,
                 })
               }
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
             >
               <option value="runtime">Node Runtime</option>
               <option value="whatsapp">WhatsApp Transport</option>
@@ -290,6 +301,235 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               <option value="bridge">Android Bridge</option>
               <option value="reliability">Diagnostik Request</option>
             </select>
+          </div>
+        </div>
+      </CoreCard>
+
+      {/* 1B. Liquid Glass × Material You Appearance Controls */}
+      <CoreCard>
+        <CoreSectionHeader
+          title={
+            isId
+              ? 'Tampilan Liquid Glass × Material You'
+              : 'Liquid Glass × Material You Appearance'
+          }
+          subtitle={
+            isId
+              ? 'Atur intensitas blur kaca buram dan cahaya ambient secara real-time. Pengaturan tersimpan lokal di perangkat ini.'
+              : 'Tune frosted glass backdrop blur and ambient lighting intensity in real time. Saved locally on this device.'
+          }
+          action={
+            <CoreActionButton
+              size="sm"
+              variant="ghost"
+              icon={<RotateCcw className="h-3.5 w-3.5" />}
+              disabled={
+                preferences.glassBlurIntensity === 100 &&
+                preferences.ambientLightingIntensity === 100
+              }
+              onClick={() =>
+                onUpdatePreferences({
+                  glassBlurIntensity: 100,
+                  ambientLightingIntensity: 100,
+                })
+              }
+            >
+              {isId ? 'Standar (100%)' : 'Default (100%)'}
+            </CoreActionButton>
+          }
+        />
+
+        {/* Light / Dark Mode Switcher */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/75 px-4 py-3">
+          <div>
+            <p className="text-xs font-semibold text-[var(--md-on-surface)]">
+              {isId ? 'Mode Tampilan' : 'Appearance Mode'}
+            </p>
+            <p className="text-[11px] text-[var(--md-on-surface-variant)]">
+              {isId
+                ? 'Terang (Porcelain Glass) direkomendasikan untuk kejernihan efek kaca.'
+                : 'Light (Porcelain Glass) brings out the optical glass refraction.'}
+            </p>
+          </div>
+          <div className="inline-flex rounded-full bg-black/[0.06] dark:bg-black/25 p-1 text-xs">
+            <button
+              type="button"
+              aria-pressed={preferences.themeMode === 'light'}
+              onClick={() => onUpdatePreferences({ themeMode: 'light' })}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 font-semibold transition-colors ${
+                preferences.themeMode === 'light'
+                  ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm'
+                  : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
+              }`}
+            >
+              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isId ? 'Terang' : 'Light'}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={preferences.themeMode === 'dark'}
+              onClick={() => onUpdatePreferences({ themeMode: 'dark' })}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 font-semibold transition-colors ${
+                preferences.themeMode === 'dark'
+                  ? 'bg-[var(--md-primary)] text-[var(--md-on-primary)] shadow-sm'
+                  : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
+              }`}
+            >
+              <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isId ? 'Gelap' : 'Dark'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Live Optical Glass & Ambient Lighting Preview */}
+        <div
+          className="relative mt-4 overflow-hidden rounded-[22px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-dim)] p-4 sm:p-5"
+          aria-hidden="true"
+        >
+          <div
+            className="pointer-events-none absolute -left-8 -top-10 h-36 w-48 rounded-full blur-2xl transition-opacity duration-150"
+            style={{
+              backgroundColor: 'var(--md-ambient-a)',
+              opacity: (preferences.ambientLightingIntensity / 100) * 0.9,
+            }}
+          />
+          <div
+            className="pointer-events-none absolute -right-6 -bottom-10 h-32 w-44 rounded-full blur-2xl transition-opacity duration-150"
+            style={{
+              backgroundColor: 'var(--md-ambient-b)',
+              opacity: (preferences.ambientLightingIntensity / 100) * 0.9,
+            }}
+          />
+          <div className="relative flex flex-wrap items-center justify-between gap-3 rounded-[18px] lg-surface px-4 py-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-primary)]">
+                <Sparkles className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate font-display text-xs font-bold text-[var(--md-on-surface)]">
+                  {isId ? 'Pratinjau Kaca Buram' : 'Frosted Glass Preview'}
+                </p>
+                <p className="truncate text-[11px] text-[var(--md-on-surface-variant)]">
+                  {`Blur ${Math.round((18 * preferences.glassBlurIntensity) / 100)}px · Ambient ${preferences.ambientLightingIntensity}%`}
+                </p>
+              </div>
+            </div>
+            <span className="rounded-full bg-[var(--md-primary)] px-3 py-1 text-[11px] font-semibold text-[var(--md-on-primary)]">
+              Liquid Glass
+            </span>
+          </div>
+        </div>
+
+        {/* Sliders */}
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="rounded-[20px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/75 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="cuyara-pref-glass-blur"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--md-on-surface)]"
+              >
+                <Droplets className="h-4 w-4 text-[var(--md-primary)] shrink-0" aria-hidden="true" />
+                <span>{isId ? 'Backdrop Blur' : 'Backdrop Blur'}</span>
+              </label>
+              <span className="rounded-full border border-[var(--md-outline)] bg-[var(--md-secondary-container)] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--md-on-secondary-container)]">
+                {`${preferences.glassBlurIntensity}% · ${Math.round((18 * preferences.glassBlurIntensity) / 100)}px`}
+              </span>
+            </div>
+            <input
+              id="cuyara-pref-glass-blur"
+              type="range"
+              min={GLASS_INTENSITY_MIN}
+              max={GLASS_INTENSITY_MAX}
+              step={5}
+              value={preferences.glassBlurIntensity}
+              aria-valuetext={`${preferences.glassBlurIntensity} percent (${Math.round((18 * preferences.glassBlurIntensity) / 100)}px)`}
+              onChange={(e) =>
+                onUpdatePreferences({ glassBlurIntensity: Number(e.target.value) })
+              }
+              style={
+                {
+                  '--slider-pct': `${((preferences.glassBlurIntensity - GLASS_INTENSITY_MIN) / (GLASS_INTENSITY_MAX - GLASS_INTENSITY_MIN)) * 100}%`,
+                } as React.CSSProperties
+              }
+              className="m3-glass-slider"
+            />
+            <div className="flex items-center justify-between text-[11px] text-[var(--md-on-surface-muted)]">
+              <span>{isId ? 'Jernih (0px)' : 'Clear (0px)'}</span>
+              <span>{isId ? 'Standar' : 'Balanced'}</span>
+              <span>{isId ? 'Pekat (27px)' : 'Deep (27px)'}</span>
+            </div>
+          </div>
+
+          <div className="rounded-[20px] border border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/75 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="cuyara-pref-ambient-lighting"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--md-on-surface)]"
+              >
+                <Sun className="h-4 w-4 text-[var(--md-primary)] shrink-0" aria-hidden="true" />
+                <span>{isId ? 'Cahaya Ambient' : 'Ambient Lighting'}</span>
+              </label>
+              <span className="rounded-full border border-[var(--md-outline)] bg-[var(--md-secondary-container)] px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--md-on-secondary-container)]">
+                {`${preferences.ambientLightingIntensity}%`}
+              </span>
+            </div>
+            <input
+              id="cuyara-pref-ambient-lighting"
+              type="range"
+              min={GLASS_INTENSITY_MIN}
+              max={GLASS_INTENSITY_MAX}
+              step={5}
+              value={preferences.ambientLightingIntensity}
+              aria-valuetext={`${preferences.ambientLightingIntensity} percent`}
+              onChange={(e) =>
+                onUpdatePreferences({ ambientLightingIntensity: Number(e.target.value) })
+              }
+              style={
+                {
+                  '--slider-pct': `${((preferences.ambientLightingIntensity - GLASS_INTENSITY_MIN) / (GLASS_INTENSITY_MAX - GLASS_INTENSITY_MIN)) * 100}%`,
+                } as React.CSSProperties
+              }
+              className="m3-glass-slider"
+            />
+            <div className="flex items-center justify-between text-[11px] text-[var(--md-on-surface-muted)]">
+              <span>{isId ? 'Mati (0%)' : 'Off (0%)'}</span>
+              <span>{isId ? 'Standar' : 'Balanced'}</span>
+              <span>{isId ? 'Kuat (150%)' : 'Vivid (150%)'}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Dynamic Material You Seed Quick Selector */}
+        <div className="mt-4 pt-4 border-t border-[var(--md-outline-variant)]">
+          <p className="mb-2.5 text-xs font-medium text-[var(--md-on-surface-variant)]">
+            {isId ? 'Palet Warna Tonal Material You' : 'Material You Tonal Seed'}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {MATERIAL_YOU_SEEDS.map((seed) => {
+              const active = preferences.materialYouSeed === seed.id;
+              return (
+                <button
+                  key={seed.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onUpdatePreferences({ materialYouSeed: seed.id })}
+                  className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-colors ${
+                    active
+                      ? 'm3-active-pill font-semibold'
+                      : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/75 text-[var(--md-on-surface-variant)] hover:border-[var(--md-outline)] hover:text-[var(--md-on-surface)]'
+                  }`}
+                >
+                  <span
+                    className="flex h-4 w-4 overflow-hidden rounded-full ring-1 ring-black/15 dark:ring-white/25"
+                    aria-hidden="true"
+                  >
+                    <span className="h-full w-1/2" style={{ backgroundColor: seed.primarySwatch }} />
+                    <span className="h-full w-1/2" style={{ backgroundColor: seed.containerSwatch }} />
+                  </span>
+                  <span>{isId ? seed.labelId : seed.labelEn}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </CoreCard>
@@ -310,7 +550,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
+            <label className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]">
               {isId ? 'Bahasa' : 'Language'}
             </label>
             <select
@@ -318,7 +558,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               onChange={(e) =>
                 void applyBackendPatch({ language: e.target.value as BotLanguage })
               }
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
             >
               <option value="id">Bahasa Indonesia</option>
               <option value="en">English</option>
@@ -326,7 +566,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
+            <label className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]">
               {isId ? 'Mode Baterai & Thermal' : 'Battery & Thermal Mode'}
             </label>
             <select
@@ -334,7 +574,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               onChange={(e) =>
                 void applyBackendPatch({ batteryMode: e.target.value as BatteryMode })
               }
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
             >
               <option value="BATTERY_SAVER">Battery Saver (Hemat)</option>
               <option value="BALANCED">Balanced (Rekomendasi)</option>
@@ -343,7 +583,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
+            <label className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]">
               {isId ? 'Mode Akses Perintah' : 'Command Access Mode'}
             </label>
             <select
@@ -351,7 +591,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
               onChange={(e) =>
                 void applyBackendPatch({ accessMode: e.target.value as BotAccessMode })
               }
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
             >
               <option value="SELF">SELF (Owner Saja)</option>
               <option value="PUBLIC">PUBLIC (Semua Chat)</option>
@@ -359,7 +599,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#A1A1AA]">
+            <label className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]">
               {isId ? 'Pemicu Command' : 'Command Trigger'}
             </label>
             <select
@@ -369,7 +609,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   commandTriggerMode: e.target.value as CommandTriggerMode,
                 })
               }
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
             >
               <option value="PREFIX_OPTIONAL">
                 {isId ? 'Prefix Opsional (#menu / menu)' : 'Prefix Optional (#menu / menu)'}
@@ -405,9 +645,9 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
 
           <form onSubmit={(e) => void handleSaveReconnectTargets(e)} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-[#030303]/70 p-4">
+              <div className="space-y-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-4">
                 <label className="flex items-center justify-between gap-2 cursor-pointer">
-                  <span className="text-xs font-semibold text-[#F8FAFC]">
+                  <span className="text-xs font-semibold text-[var(--md-on-surface)]">
                     {isId ? 'Aktifkan Notifikasi Owner' : 'Notify Owner'}
                   </span>
                   <input
@@ -418,13 +658,13 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                         reconnectNotifyOwnerEnabled: e.target.checked,
                       })
                     }
-                    className="accent-[#9333EA]"
+                    className="accent-[var(--md-primary)]"
                   />
                 </label>
                 <div>
                   <label
                     htmlFor="cuyara-reconnect-owner-number"
-                    className="mb-1 block text-[11px] font-medium text-[#A1A1AA]"
+                    className="mb-1 block text-[11px] font-medium text-[var(--md-on-surface-variant)]"
                   >
                     {isId
                       ? 'Nomor WhatsApp Owner (kosong = nomor bot / tujuan penerusan)'
@@ -437,14 +677,14 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                     value={ownerNotifyNumberDraft}
                     onChange={(e) => setOwnerNotifyNumberDraft(e.target.value)}
                     placeholder="628xxxxxxxxxx"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-mono text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#9333EA] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="space-y-2.5 rounded-xl border border-white/[0.08] bg-[#030303]/70 p-4">
+              <div className="space-y-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#F8FAFC]">
+                  <span className="text-xs font-semibold text-[var(--md-on-surface)]">
                     {isId ? 'Nomor Owner Tambahan (Opsional)' : 'Additional Owner Numbers (Optional)'}
                   </span>
                   <CoreStatusTag
@@ -461,7 +701,7 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                 <div>
                   <label
                     htmlFor="cuyara-reconnect-additional-owners"
-                    className="mb-1 block text-[11px] font-medium text-[#A1A1AA]"
+                    className="mb-1 block text-[11px] font-medium text-[var(--md-on-surface-variant)]"
                   >
                     {isId
                       ? 'Pisahkan dengan koma/spasi (maks. 10 nomor WhatsApp milik Anda)'
@@ -473,15 +713,15 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                     value={additionalOwnersDraft}
                     onChange={(e) => setAdditionalOwnersDraft(e.target.value)}
                     placeholder="62812xxxxxxxx, 62857xxxxxxxx"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-mono text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:border-[#9333EA] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] placeholder:text-[var(--md-on-surface-muted)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#030303]/70 p-4 space-y-2.5">
+            <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#F8FAFC]">
+                <span className="text-xs font-semibold text-[var(--md-on-surface)]">
                   {isId
                     ? 'Kebijakan Lokasi Wajib Perangkat (Aktif Default · On-Demand)'
                     : 'Mandatory Device Location Policy (Active Default · On-Demand)'}
@@ -491,14 +731,14 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
                   label={isId ? 'WAJIB AKTIF' : 'MANDATORY ON'}
                 />
               </div>
-              <p className="text-[11px] leading-relaxed text-[#A1A1AA]">
+              <p className="text-[11px] leading-relaxed text-[var(--md-on-surface-variant)]">
                 {isId
                   ? 'Lokasi perangkat aktif secara wajib untuk notifikasi teknis developer saat aktivasi/rekoneksi (tanpa pelacakan latar belakang). Bila izin lokasi dicabut atau GPS mati, dashboard akan mengunci/menampilkan status jujur tanpa mengarang koordinat.'
                   : 'Device location is required by default for developer technical activation/reconnect notices (strictly on-demand, no background tracking). If location permission is missing/revoked or GPS is off, honest status is enforced without fabricating coordinates.'}
               </p>
 
-              <div className="border-t border-white/[0.08] pt-2.5 text-[11px] leading-relaxed text-[#A1A1AA]">
-                <span className="font-semibold text-[#E4E4E7]">
+              <div className="border-t border-black/[0.08] dark:border-white/[0.08] pt-2.5 text-[11px] leading-relaxed text-[var(--md-on-surface-variant)]">
+                <span className="font-semibold text-[var(--md-on-surface)]">
                   {isId
                     ? 'Transparansi Notifikasi Teknis Pengembang (SECURITY.md): '
                     : 'Developer Technical Notification Disclosure (SECURITY.md): '}
@@ -541,24 +781,24 @@ export const CoreSettingsPanel: React.FC<CoreSettingsPanelProps> = ({
       <CoreCard>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
-              <FolderLock className="h-4 w-4 text-[#C084FC] shrink-0" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+              <FolderLock className="h-4 w-4 text-[var(--md-primary)] shrink-0" />
               <span>
                 {isId
                   ? 'Isolasi Penyimpanan & Identitas CUYARA Core'
                   : 'CUYARA Core Storage Isolation & Identity'}
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-[#A1A1AA]">
-              Package <span className="font-mono text-[#F8FAFC]">com.cuyara.core</span> menyimpan seluruh konfigurasi, database, cache, dan sesi WhatsApp di direktori terisolasi (
-              <span className="font-mono text-[#C084FC]">core_bot/ · core_data/ · core_downloads/</span>
+            <p className="text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
+              Package <span className="font-mono text-[var(--md-on-surface)]">com.cuyara.core</span> menyimpan seluruh konfigurasi, database, cache, dan sesi WhatsApp di direktori terisolasi (
+              <span className="font-mono text-[var(--md-primary)]">core_bot/ · core_data/ · core_downloads/</span>
               ) sehingga aman berdampingan dengan CUYARA Lite tanpa konflik.
             </p>
           </div>
           <CoreStatusTag tone="emerald" label="Isolated Storage" />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-white/[0.08] pt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-black/[0.08] dark:border-white/[0.08] pt-4">
           <CoreActionButton
             variant="primary"
             onClick={onOpenMigrationTab}

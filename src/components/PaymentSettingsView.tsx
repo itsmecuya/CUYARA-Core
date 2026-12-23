@@ -300,11 +300,11 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
 
   if (isMock) {
     return (
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6">
-        <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6">
+        <h2 className="font-display text-lg font-bold text-[var(--md-on-surface)]">
           Payment Settings & QRIS (Backend Diperlukan)
         </h2>
-        <p className="mt-2 text-sm text-[#A1A1AA]">
+        <p className="mt-2 text-sm text-[var(--md-on-surface-variant)]">
           Pengelolaan Rekening Bank, E-Wallet, Static QRIS, Dynamic QRIS, dan enkripsi secret payment gateway berjalan di backend Node.js.
         </p>
       </section>
@@ -317,26 +317,26 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Clarity Banner (#qris vs #qr) */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <CreditCard className="h-5 w-5 text-[#C084FC]" />
-              <h2 className="font-display text-xl font-extrabold text-[#F8FAFC]">
+              <CreditCard className="h-5 w-5 text-[var(--md-primary)]" />
+              <h2 className="font-display text-xl font-extrabold text-[var(--md-on-surface)]">
                 {language === 'id' ? 'Pengaturan Pembayaran & QRIS' : 'Payments & QRIS Settings'}
               </h2>
             </div>
-            <p className="mt-1 text-xs text-[#A1A1AA]">
+            <p className="mt-1 text-xs text-[var(--md-on-surface-variant)]">
               Rekening Bank, E-Wallet, Static QRIS Upload, Dynamic QRIS Lokal (EMVCo tanpa gateway), dan Gateway API (Midtrans / Xendit / Custom) terenkripsi AES-256-GCM.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#C084FC]">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--md-primary)]">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>{dynamicProvider === 'LOCAL_EMVCO' ? 'Konfirmasi Manual Pemilik' : 'Webhook Fail-Closed Verification'}</span>
           </span>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#FBBF24]">
+        <div className="flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#B45309] dark:text-[#FBBF24]">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
             <strong>Pemisahan Perintah WA:</strong>{' '}
@@ -349,8 +349,8 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
           <div
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
-                : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
             {errorMsg ? <XCircle className="h-4 w-4 shrink-0" /> : <CheckCircle2 className="h-4 w-4 shrink-0" />}
@@ -361,10 +361,10 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
 
       {/* Bank, E-Wallet & Static QRIS */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-7 space-y-4">
-          <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
-            <Building2 className="h-4 w-4 text-[#C084FC]" />
-            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-7 space-y-4">
+          <div className="flex items-center gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+            <Building2 className="h-4 w-4 text-[var(--md-primary)]" />
+            <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
               Transfer Bank, E-Wallet & Catatan Pembayaran
             </h3>
           </div>
@@ -372,11 +372,11 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
           <form onSubmit={(e) => void handleSaveGeneral(e)} className="space-y-4 text-xs">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-[#A1A1AA]">Cakupan Bot Pembayaran</label>
+                <label className="block text-[var(--md-on-surface-variant)]">Cakupan Bot Pembayaran</label>
                 <select
                   value={botScope}
                   onChange={(e) => setBotScope(e.target.value as BotAssignmentScope)}
-                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                 >
                   <option value="GLOBAL">GLOBAL (Semua Bot)</option>
                   <option value="SPECIFIC">SPECIFIC (Satu Bot)</option>
@@ -384,11 +384,11 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
               </div>
               {botScope === 'SPECIFIC' && (
                 <div>
-                  <label className="block text-[#A1A1AA]">Bot Pembayaran</label>
+                  <label className="block text-[var(--md-on-surface-variant)]">Bot Pembayaran</label>
                   <select
                     value={assignedBotId}
                     onChange={(e) => setAssignedBotId(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   >
                     {bots.length === 0 ? (
                       <option value="default">default</option>
@@ -405,9 +405,9 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
             </div>
 
             {/* Bank Accounts */}
-            <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+            <div className="space-y-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#F8FAFC]">Rekening Bank ({banks.length})</span>
+                <span className="font-semibold text-[var(--md-on-surface)]">Rekening Bank ({banks.length})</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -422,7 +422,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       },
                     ])
                   }
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#C084FC]"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--md-primary)]"
                 >
                   <Plus className="h-3 w-3" />
                   <span>Tambah Bank</span>
@@ -439,7 +439,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       )
                     }
                     placeholder="BCA / BRI"
-                    className="col-span-3 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[#F8FAFC]"
+                    className="col-span-3 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 text-[var(--md-on-surface)]"
                   />
                   <input
                     type="text"
@@ -452,7 +452,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       )
                     }
                     placeholder="No. Rekening"
-                    className="col-span-4 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 font-mono text-[#F8FAFC]"
+                    className="col-span-4 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[var(--md-on-surface)]"
                   />
                   <input
                     type="text"
@@ -465,7 +465,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       )
                     }
                     placeholder="Atas Nama"
-                    className="col-span-3 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[#F8FAFC]"
+                    className="col-span-3 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 text-[var(--md-on-surface)]"
                   />
                   <input
                     type="checkbox"
@@ -475,12 +475,12 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                         prev.map((item, i) => (i === idx ? { ...item, enabled: e.target.checked } : item))
                       )
                     }
-                    className="col-span-1 mx-auto accent-[#9333EA]"
+                    className="col-span-1 mx-auto accent-[var(--md-primary)]"
                   />
                   <button
                     type="button"
                     onClick={() => setBanks((prev) => prev.filter((_, i) => i !== idx))}
-                    className="col-span-1 flex justify-center text-[#FB7185]"
+                    className="col-span-1 flex justify-center text-[#BE123C] dark:text-[#FB7185]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -489,10 +489,10 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
             </div>
 
             {/* E-Wallets */}
-            <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+            <div className="space-y-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#F8FAFC]">
-                  <Wallet className="h-3.5 w-3.5 text-[#C084FC]" />
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--md-on-surface)]">
+                  <Wallet className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                   <span>E-Wallet ({ewallets.length})</span>
                 </span>
                 <button
@@ -509,7 +509,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       },
                     ])
                   }
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#C084FC]"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--md-primary)]"
                 >
                   <Plus className="h-3 w-3" />
                   <span>Tambah E-Wallet</span>
@@ -526,7 +526,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       )
                     }
                     placeholder="DANA/OVO/GoPay"
-                    className="col-span-3 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[#F8FAFC]"
+                    className="col-span-3 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 text-[var(--md-on-surface)]"
                   />
                   <input
                     type="text"
@@ -537,7 +537,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       )
                     }
                     placeholder="08xxx"
-                    className="col-span-4 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 font-mono text-[#F8FAFC]"
+                    className="col-span-4 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[var(--md-on-surface)]"
                   />
                   <input
                     type="text"
@@ -548,7 +548,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                       )
                     }
                     placeholder="Atas Nama"
-                    className="col-span-3 rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 text-[#F8FAFC]"
+                    className="col-span-3 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 text-[var(--md-on-surface)]"
                   />
                   <input
                     type="checkbox"
@@ -558,12 +558,12 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                         prev.map((item, i) => (i === idx ? { ...item, enabled: e.target.checked } : item))
                       )
                     }
-                    className="col-span-1 mx-auto accent-[#9333EA]"
+                    className="col-span-1 mx-auto accent-[var(--md-primary)]"
                   />
                   <button
                     type="button"
                     onClick={() => setEwallets((prev) => prev.filter((_, i) => i !== idx))}
-                    className="col-span-1 flex justify-center text-[#FB7185]"
+                    className="col-span-1 flex justify-center text-[#BE123C] dark:text-[#FB7185]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -572,19 +572,19 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-[#A1A1AA]">Catatan Instruksi Pembayaran (`#bayar` / `#qris`)</label>
+              <label className="block text-[var(--md-on-surface-variant)]">Catatan Instruksi Pembayaran (`#bayar` / `#qris`)</label>
               <textarea
                 rows={2}
                 value={paymentNote}
                 onChange={(e) => setPaymentNote(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 text-[#F8FAFC]"
+                className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5 text-[var(--md-on-surface)]"
               />
             </div>
 
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+              className="rounded-lg bg-[var(--md-primary-container)] px-4 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
             >
               Simpan Rekening & Pengaturan Umum
             </button>
@@ -592,29 +592,29 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
         </section>
 
         {/* Static QRIS Upload */}
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
             <div className="flex items-center gap-2">
-              <QrCode className="h-4 w-4 text-[#C084FC]" />
-              <h3 className="font-display text-base font-bold text-[#F8FAFC]">Static QRIS Image</h3>
+              <QrCode className="h-4 w-4 text-[var(--md-primary)]" />
+              <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">Static QRIS Image</h3>
             </div>
-            <label className="flex items-center gap-1.5 text-xs text-[#F8FAFC]">
+            <label className="flex items-center gap-1.5 text-xs text-[var(--md-on-surface)]">
               <input
                 type="checkbox"
                 checked={staticQrisEnabled}
                 onChange={(e) => setStaticQrisEnabled(e.target.checked)}
-                className="accent-[#9333EA]"
+                className="accent-[var(--md-primary)]"
               />
               <span>Aktif</span>
             </label>
           </div>
 
-          <p className="text-xs text-[#A1A1AA]">
-            Unggah gambar Static QRIS merchant Anda (PNG/JPEG/WebP, maks 4 MB). Akan dikirim ketika pengguna mengirim <code className="font-mono text-[#C084FC]">#qris</code> tanpa nominal.
+          <p className="text-xs text-[var(--md-on-surface-variant)]">
+            Unggah gambar Static QRIS merchant Anda (PNG/JPEG/WebP, maks 4 MB). Akan dikirim ketika pengguna mengirim <code className="font-mono text-[var(--md-primary)]">#qris</code> tanpa nominal.
           </p>
 
           {settings?.staticQrisUploaded ? (
-            <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-4 space-y-3 text-center">
+            <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 space-y-3 text-center">
               <img
                 src={buildAuthenticatedMediaUrl(
                   `/api/bot/payments/static-qris/file?v=${settings.staticQrisUpdatedAtMs ?? 0}`
@@ -623,8 +623,8 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                 className="mx-auto max-h-56 rounded bg-white p-2 object-contain"
               />
               <div className="flex items-center justify-center gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 text-xs text-[#F8FAFC]">
-                  <Upload className="h-3.5 w-3.5 text-[#C084FC]" />
+                <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-1.5 text-xs text-[var(--md-on-surface)]">
+                  <Upload className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                   <span>Ganti Gambar</span>
                   <input
                     type="file"
@@ -637,7 +637,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => setPendingConfirm({ type: 'remove_qris' })}
-                  className="inline-flex items-center gap-1 rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-1.5 text-xs text-[#FB7185]"
+                  className="inline-flex items-center gap-1 rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-1.5 text-xs text-[#BE123C] dark:text-[#FB7185]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Hapus</span>
@@ -645,8 +645,8 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
               </div>
             </div>
           ) : (
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-white/[0.08] bg-[#030303] p-8 text-xs text-[#A1A1AA] hover:border-[#9333EA]">
-              <Upload className="h-6 w-6 text-[#C084FC]" />
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-8 text-xs text-[var(--md-on-surface-variant)] hover:border-[var(--md-primary)]">
+              <Upload className="h-6 w-6 text-[var(--md-primary)]" />
               <span>Pilih Gambar Static QRIS (PNG/JPG/WebP)</span>
               <input
                 type="file"
@@ -661,37 +661,37 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
 
       {/* Dynamic QRIS Config & Test Generator */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+            <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
               {dynamicProvider === 'LOCAL_EMVCO'
                 ? 'Dynamic QRIS Lokal (EMVCo Tanpa Gateway)'
                 : 'Dynamic QRIS (Lokal EMVCo / Gateway Terenkripsi)'}
             </h3>
-            <span className="font-mono text-[10px] text-[#C084FC]">
+            <span className="font-mono text-[11px] text-[var(--md-primary)]">
               {dynamicProvider === 'LOCAL_EMVCO' ? 'EMVCo CRC-16' : 'AES-256-GCM'}
             </span>
           </div>
 
           <form onSubmit={(e) => void handleSaveDynamic(e)} className="space-y-3 text-xs">
             <div className={dynamicProvider === 'LOCAL_EMVCO' ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-2 gap-3'}>
-              <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]">
+              <label className="flex items-center justify-between rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]">
                 <span>Aktifkan Dynamic QRIS (#qris &lt;nominal&gt;)</span>
                 <input
                   type="checkbox"
                   checked={dynamicEnabled}
                   onChange={(e) => setDynamicEnabled(e.target.checked)}
-                  className="accent-[#9333EA]"
+                  className="accent-[var(--md-primary)]"
                 />
               </label>
               {dynamicProvider !== 'LOCAL_EMVCO' && (
-                <label className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]">
+                <label className="flex items-center justify-between rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]">
                   <span>Mode Sandbox</span>
                   <input
                     type="checkbox"
                     checked={sandboxMode}
                     onChange={(e) => setSandboxMode(e.target.checked)}
-                    className="accent-[#9333EA]"
+                    className="accent-[var(--md-primary)]"
                   />
                 </label>
               )}
@@ -699,11 +699,11 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[#A1A1AA]">Mode / Provider QRIS</label>
+                <label className="block text-[var(--md-on-surface-variant)]">Mode / Provider QRIS</label>
                 <select
                   value={dynamicProvider}
                   onChange={(e) => setDynamicProvider(e.target.value as DynamicQrisProvider)}
-                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                 >
                   <option value="NONE">NONE (Nonaktif)</option>
                   <option value="LOCAL_EMVCO">LOCAL_EMVCO (Lokal Tanpa Gateway — Konfirmasi Manual)</option>
@@ -713,25 +713,25 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-[#A1A1AA]">Kedaluwarsa (Menit)</label>
+                <label className="block text-[var(--md-on-surface-variant)]">Kedaluwarsa (Menit)</label>
                 <input
                   type="number"
                   min={1}
                   max={1440}
                   value={expiryMinutes}
                   onChange={(e) => setExpiryMinutes(Number(e.target.value) || 15)}
-                  className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
+                  className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)]"
                 />
               </div>
             </div>
 
             {dynamicProvider === 'LOCAL_EMVCO' ? (
-              <div className="space-y-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+              <div className="space-y-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
                 <div className="flex items-center justify-between">
-                  <label className="font-semibold text-[#F8FAFC]">
+                  <label className="font-semibold text-[var(--md-on-surface)]">
                     Payload EMVCo Static QRIS Merchant
                   </label>
-                  <span className="font-mono text-[10px] text-[#C084FC]">
+                  <span className="font-mono text-[11px] text-[var(--md-primary)]">
                     {settings?.staticQrisMerchantName
                       ? `Merchant: ${settings.staticQrisMerchantName}`
                       : settings?.staticQrisPayloadConfigured
@@ -744,16 +744,16 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   value={emvcoPayload}
                   onChange={(e) => setEmvcoPayload(e.target.value)}
                   placeholder="Tempel string EMVCo QRIS merchant (diawali 000201... dan diakhiri checksum 6304XXXX)"
-                  className="w-full rounded border border-white/[0.08] bg-[#0D0D12] p-2.5 font-mono text-[11px] text-[#F8FAFC]"
+                  className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-2.5 font-mono text-[11px] text-[var(--md-on-surface)]"
                 />
                 <input
                   type="text"
                   value={merchantName}
                   onChange={(e) => setMerchantName(e.target.value)}
                   placeholder="Nama Merchant tampilan (opsional, otomatis membaca tag 59 jika kosong)"
-                  className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-3 py-2 text-[#F8FAFC]"
+                  className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 text-[var(--md-on-surface)]"
                 />
-                <div className="flex items-start gap-2 rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-2 text-[11px] text-[#FBBF24]">
+                <div className="flex items-start gap-2 rounded border border-[#FBBF24]/45 bg-[#FBBF24]/10 px-3 py-2 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <p>
                     Mode Lokal mengubah tag EMVCo <code className="font-mono">010211→010212</code>, menyisipkan tag nominal (<code className="font-mono">54</code>), dan menghitung ulang CRC-16 tanpa gateway. Sebagian bank/acquirer membatasi QR dinamis lokal hanya lewat API resmi, dan mutasi tetap harus Anda cek & konfirmasi manual (tidak pernah lunas otomatis dari chat/gambar).
@@ -768,14 +768,14 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                     value={merchantId}
                     onChange={(e) => setMerchantId(e.target.value)}
                     placeholder="Merchant ID (opsional)"
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)]"
                   />
                   <input
                     type="text"
                     value={merchantName}
                     onChange={(e) => setMerchantName(e.target.value)}
                     placeholder="Nama Merchant"
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
                   />
                 </div>
 
@@ -785,23 +785,23 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                     value={customEndpointUrl}
                     onChange={(e) => setCustomEndpointUrl(e.target.value)}
                     placeholder="https://gateway-anda.example/v1/qris (anti-SSRF enforced)"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)]"
                   />
                 )}
 
-                <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
+                <div className="space-y-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#A1A1AA]">
+                    <span className="text-[var(--md-on-surface-variant)]">
                       Server Key:{' '}
-                      <strong className="font-mono text-[#C084FC]">
+                      <strong className="font-mono text-[var(--md-primary)]">
                         {settings?.dynamicServerKeyConfigured
                           ? settings.dynamicServerKeyMasked
                           : 'Belum diisi'}
                       </strong>
                     </span>
-                    <span className="text-[#A1A1AA]">
+                    <span className="text-[var(--md-on-surface-variant)]">
                       Webhook Secret:{' '}
-                      <strong className="font-mono text-[#C084FC]">
+                      <strong className="font-mono text-[var(--md-primary)]">
                         {settings?.dynamicWebhookSecretConfigured
                           ? settings.dynamicWebhookSecretMasked
                           : 'Belum diisi'}
@@ -813,16 +813,16 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                     value={serverKeyInput}
                     onChange={(e) => setServerKeyInput(e.target.value)}
                     placeholder="Masukkan Server Key baru (kosongkan jika tidak diubah)"
-                    className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-mono text-[#F8FAFC]"
+                    className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 font-mono text-[var(--md-on-surface)]"
                   />
                   <input
                     type="password"
                     value={webhookSecretInput}
                     onChange={(e) => setWebhookSecretInput(e.target.value)}
                     placeholder="Masukkan Webhook Secret / Callback Token (wajib untuk verifikasi webhook)"
-                    className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-3 py-2 font-mono text-[#F8FAFC]"
+                    className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-2 font-mono text-[var(--md-on-surface)]"
                   />
-                  <p className="font-mono text-[10px] text-[#A1A1AA]">
+                  <p className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                     Webhook Endpoint: POST /api/bot/payments/webhook
                   </p>
                 </div>
@@ -833,7 +833,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
               <button
                 type="submit"
                 disabled={busy}
-                className="flex-1 rounded-lg bg-[#9333EA] px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                className="flex-1 rounded-lg bg-[var(--md-primary-container)] px-4 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
               >
                 Simpan Dynamic QRIS
               </button>
@@ -842,7 +842,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => setPendingConfirm({ type: 'clear_secrets' })}
-                  className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-2 font-semibold text-[#FB7185]"
+                  className="rounded-lg border border-[#FB7185]/45 bg-[#FB7185]/10 px-3 py-2 font-semibold text-[#BE123C] dark:text-[#FB7185]"
                 >
                   Hapus Key/Secret
                 </button>
@@ -852,8 +852,8 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
         </section>
 
         {/* Test Generate Dynamic QRIS & History */}
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 lg:col-span-6 space-y-4">
-          <h3 className="font-display text-base font-bold text-[#F8FAFC]">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 lg:col-span-6 space-y-4">
+          <h3 className="font-display text-base font-bold text-[var(--md-on-surface)]">
             Uji Generate Dynamic QRIS & Riwayat ({txs.length})
           </h3>
 
@@ -865,26 +865,26 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
               value={testAmount}
               onChange={(e) => setTestAmount(e.target.value)}
               placeholder="Nominal"
-              className="col-span-4 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
+              className="col-span-4 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)]"
             />
             <input
               type="text"
               value={testOrderCode}
               onChange={(e) => setTestOrderCode(e.target.value)}
               placeholder="Kode Order (opsional)"
-              className="col-span-4 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC]"
+              className="col-span-4 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)]"
             />
             <input
               type="text"
               value={testCustomerName}
               onChange={(e) => setTestCustomerName(e.target.value)}
               placeholder="Pelanggan"
-              className="col-span-4 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC]"
+              className="col-span-4 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)]"
             />
             <button
               type="submit"
               disabled={busy}
-              className="col-span-12 rounded-lg border border-[#9333EA]/50 bg-[#9333EA]/15 px-4 py-2 font-semibold text-[#F8FAFC] hover:bg-[#9333EA]/25"
+              className="col-span-12 rounded-lg border border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 px-4 py-2 font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-primary-container)]/25"
             >
               {dynamicProvider === 'LOCAL_EMVCO'
                 ? 'Generate Dynamic QRIS Lokal (EMVCo)'
@@ -893,24 +893,24 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
           </form>
 
           {generatedTx && (
-            <div className="flex flex-wrap items-center gap-4 rounded-lg border border-[#A855F7]/45 bg-[#030303] p-4">
+            <div className="flex flex-wrap items-center gap-4 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-surface-dim)] p-4">
               <img
                 src={generatedTx.qrDataUrl}
                 alt="Dynamic QRIS"
                 className="h-32 w-32 rounded bg-white p-1.5 object-contain"
               />
               <div className="space-y-1 text-xs">
-                <p className="font-mono font-bold text-[#C084FC]">
+                <p className="font-mono font-bold text-[var(--md-primary)]">
                   {generatedTx.transaction.referenceId} ({generatedTx.transaction.provider})
                 </p>
-                <p className="font-mono text-[#F8FAFC]">
+                <p className="font-mono text-[var(--md-on-surface)]">
                   Rp {generatedTx.transaction.amount.toLocaleString('id-ID')} · {generatedTx.transaction.status}
                 </p>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   Kedaluwarsa: {formatIndonesianDateTime(generatedTx.transaction.expiresAtMs)}
                 </p>
                 {generatedTx.transaction.provider === 'LOCAL_EMVCO' && (
-                  <p className="text-[11px] text-[#FBBF24]">
+                  <p className="text-[11px] text-[#B45309] dark:text-[#FBBF24]">
                     Status tetap PENDING sampai Anda mengonfirmasi mutasi masuk secara manual.
                   </p>
                 )}
@@ -918,28 +918,28 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
             </div>
           )}
 
-          <div className="max-h-64 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303] text-xs">
+          <div className="max-h-64 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-xs">
             {txs.length === 0 ? (
-              <p className="p-4 text-[#A1A1AA]">Belum ada transaksi Dynamic QRIS.</p>
+              <p className="p-4 text-[var(--md-on-surface-variant)]">Belum ada transaksi Dynamic QRIS.</p>
             ) : (
               txs.slice(0, 20).map((t) => (
                 <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 p-2.5">
                   <div>
-                    <span className="font-mono text-[#C084FC]">{t.referenceId}</span>{' '}
-                    <span className="text-[#A1A1AA]">({t.provider})</span>
+                    <span className="font-mono text-[var(--md-primary)]">{t.referenceId}</span>{' '}
+                    <span className="text-[var(--md-on-surface-variant)]">({t.provider})</span>
                     {t.orderCode && (
-                      <span className="ml-2 font-mono text-[10px] text-[#F8FAFC]">Order: {t.orderCode}</span>
+                      <span className="ml-2 font-mono text-[11px] text-[var(--md-on-surface)]">Order: {t.orderCode}</span>
                     )}
                   </div>
                   <div className="flex items-center gap-2 text-right font-mono tabular-nums">
-                    <span className="text-[#F8FAFC]">Rp {t.amount.toLocaleString('id-ID')}</span>
+                    <span className="text-[var(--md-on-surface)]">Rp {t.amount.toLocaleString('id-ID')}</span>
                     <span
-                      className={`rounded px-1.5 py-0.5 text-[10px] ${
+                      className={`rounded px-1.5 py-0.5 text-[11px] ${
                         t.status === 'PAID'
-                          ? 'bg-[#A855F7]/15 text-[#C084FC]'
+                          ? 'bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                           : t.status === 'FAILED'
-                          ? 'bg-[#FB7185]/15 text-[#FB7185]'
-                          : 'bg-[#FBBF24]/15 text-[#FBBF24]'
+                          ? 'bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185]'
+                          : 'bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
                       }`}
                     >
                       {t.status}
@@ -957,7 +957,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                               label: `${t.referenceId} · Rp ${t.amount.toLocaleString('id-ID')}`,
                             })
                           }
-                          className="rounded border border-[#A855F7]/45 bg-[#A855F7]/10 px-2 py-0.5 font-sans text-[10px] font-semibold text-[#C084FC] hover:bg-[#A855F7]/20"
+                          className="rounded border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/20"
                         >
                           Konfirmasi Lunas
                         </button>
@@ -972,7 +972,7 @@ export const PaymentSettingsView: React.FC<PaymentSettingsViewProps> = ({
                               label: `${t.referenceId} · Rp ${t.amount.toLocaleString('id-ID')}`,
                             })
                           }
-                          className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-0.5 font-sans text-[10px] font-semibold text-[#FB7185] hover:bg-[#FB7185]/20"
+                          className="rounded border border-[#FB7185]/45 bg-[#FB7185]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#BE123C] dark:text-[#FB7185] hover:bg-[#FB7185]/20"
                         >
                           Gagal
                         </button>

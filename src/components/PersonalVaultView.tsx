@@ -94,23 +94,23 @@ function inferTypeFromMime(mimeType: string): PersonalVaultItemType {
 function renderItemTypeIcon(itemType: PersonalVaultItemType): React.ReactNode {
   switch (itemType) {
     case 'IMAGE':
-      return <ImageIcon className="h-3.5 w-3.5 text-[#C084FC]" />;
+      return <ImageIcon className="h-3.5 w-3.5 text-[var(--md-primary)]" />;
     case 'VIDEO':
-      return <Video className="h-3.5 w-3.5 text-[#C084FC]" />;
+      return <Video className="h-3.5 w-3.5 text-[var(--md-primary)]" />;
     case 'DOCUMENT':
       return <FileText className="h-3.5 w-3.5 text-[#38BDF8]" />;
     case 'AUDIO':
-      return <Music className="h-3.5 w-3.5 text-[#FBBF24]" />;
+      return <Music className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" />;
     case 'VOICE_NOTE':
-      return <Mic className="h-3.5 w-3.5 text-[#C084FC]" />;
+      return <Mic className="h-3.5 w-3.5 text-[var(--md-primary)]" />;
     case 'STICKER':
-      return <StickyNote className="h-3.5 w-3.5 text-[#C084FC]" />;
+      return <StickyNote className="h-3.5 w-3.5 text-[var(--md-primary)]" />;
     case 'LINK':
       return <Link2 className="h-3.5 w-3.5 text-[#38BDF8]" />;
     case 'CONTACT':
-      return <UserCheck className="h-3.5 w-3.5 text-[#C084FC]" />;
+      return <UserCheck className="h-3.5 w-3.5 text-[var(--md-primary)]" />;
     default:
-      return <Archive className="h-3.5 w-3.5 text-[#A1A1AA]" />;
+      return <Archive className="h-3.5 w-3.5 text-[var(--md-on-surface-variant)]" />;
   }
 }
 
@@ -391,11 +391,11 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
 
   if (isMock) {
     return (
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-2">
-        <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 space-y-2">
+        <h2 className="font-display text-lg font-bold text-[var(--md-on-surface)]">
           Personal Vault / Save Anything
         </h2>
-        <p className="text-sm text-[#A1A1AA]">
+        <p className="text-sm text-[var(--md-on-surface-variant)]">
           {language === 'id'
             ? 'Jalankan runtime Node.js lokal untuk menyimpan teks, media asli WhatsApp (#save), link, kontak, dan dokumen secara lokal.'
             : 'Start the local Node.js runtime to store text, original WhatsApp media (#save), links, contacts, and documents locally.'}
@@ -407,19 +407,19 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Storage Stats */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.08] pb-4">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <FolderArchive className="h-4 w-4 text-[#C084FC]" />
-              <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+              <FolderArchive className="h-4 w-4 text-[var(--md-primary)]" />
+              <h2 className="font-display text-lg font-bold text-[var(--md-on-surface)]">
                 Personal Vault / Save Anything
               </h2>
-              <span className="rounded border border-[#A855F7]/40 bg-[#A855F7]/10 px-2 py-0.5 font-mono text-[10px] text-[#C084FC]">
+              <span className="rounded border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-2 py-0.5 font-mono text-[11px] text-[var(--md-primary)]">
                 Penyimpanan Lokal Perangkat · Tanpa Gemini Key
               </span>
             </div>
-            <p className="text-xs text-[#A1A1AA]">
+            <p className="text-xs text-[var(--md-on-surface-variant)]">
               {language === 'id'
                 ? 'Reply pesan atau media di WhatsApp lalu ketik #save untuk mengarsipkan teks, foto, video, dokumen, audio, voice note, stiker, link, dan kontak secara lokal.'
                 : 'Reply to any WhatsApp message or media with #save to archive text, images, videos, documents, audio, voice notes, stickers, links, and contacts locally.'}
@@ -429,7 +429,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
             <button
               type="button"
               onClick={() => setShowAddForm((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--md-primary-container)] px-3.5 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{showAddForm ? 'Tutup Form' : 'Simpan Manual'}</span>
@@ -438,16 +438,16 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
               type="button"
               disabled={mutating || (snapshot?.stats.totalItems ?? 0) === 0}
               onClick={() => void handleExportJson()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 disabled:opacity-50"
             >
-              <Download className="h-3.5 w-3.5 text-[#C084FC]" />
+              <Download className="h-3.5 w-3.5 text-[var(--md-primary)]" />
               <span>Export JSON</span>
             </button>
             <button
               type="button"
               disabled={loading || mutating}
               onClick={() => void loadData()}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
             >
               <RotateCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Muat Ulang</span>
@@ -456,32 +456,32 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
         </div>
 
         {/* Storage Quota & Summary Bar */}
-        <div className="grid gap-3 md:grid-cols-12 items-center rounded-lg border border-white/[0.08] bg-[#030303] p-3.5 text-xs">
+        <div className="grid gap-3 md:grid-cols-12 items-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 text-xs">
           <div className="md:col-span-5 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#F8FAFC]">
-                <HardDrive className="h-3.5 w-3.5 text-[#C084FC]" />
+              <span className="inline-flex items-center gap-1.5 font-medium text-[var(--md-on-surface)]">
+                <HardDrive className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                 Kapasitas Media Vault Lokal
               </span>
-              <span className="font-mono text-[11px] text-[#A1A1AA]">
+              <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                 {formatBytes(totalBytes)} / {formatBytes(quotaBytes)} ({usagePercent}%)
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#13121A]">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--md-surface-container-high)]">
               <div
-                className="h-full bg-[#9333EA] transition-all"
+                className="h-full bg-[var(--md-primary-container)] transition-all"
                 style={{ width: `${Math.max(usagePercent, totalBytes > 0 ? 2 : 0)}%` }}
               />
             </div>
           </div>
-          <div className="md:col-span-5 flex flex-wrap items-center gap-2 text-[11px] text-[#A1A1AA]">
-            <span className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 font-mono text-[#F8FAFC]">
+          <div className="md:col-span-5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--md-on-surface-variant)]">
+            <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[var(--md-on-surface)]">
               Total: {snapshot?.stats.totalItems ?? 0} item
             </span>
-            <span className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 font-mono text-[#FBBF24]">
+            <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono text-[#B45309] dark:text-[#FBBF24]">
               Favorit: {snapshot?.stats.favoritesCount ?? 0}
             </span>
-            <span className="rounded border border-white/[0.08] bg-[#0D0D12] px-2 py-1 font-mono">
+            <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2 py-1 font-mono">
               Kategori: {snapshot?.categories.length ?? 0}
             </span>
           </div>
@@ -496,7 +496,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                     count: snapshot?.stats.totalItems ?? 0,
                   })
                 }
-                className="text-[11px] font-medium text-[#FB7185] hover:underline"
+                className="text-[11px] font-medium text-[#BE123C] dark:text-[#FB7185] hover:underline"
               >
                 Kosongkan Vault
               </button>
@@ -508,8 +508,8 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
           <div
             className={`flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs ${
               errorMsg
-                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
-                : 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
             }`}
           >
             {errorMsg ? (
@@ -522,18 +522,18 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
         )}
 
         {/* WhatsApp Save Usage Bar */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2.5 text-[11px] text-[#A1A1AA]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2.5 text-[11px] text-[var(--md-on-surface-variant)]">
           <span>Perintah WhatsApp:</span>
-          <code className="rounded bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[#C084FC]">
+          <code className="rounded bg-[var(--md-surface-container)] px-1.5 py-0.5 font-mono text-[var(--md-primary)]">
             Reply pesan + #save
           </code>
-          <code className="rounded bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[#C084FC]">
+          <code className="rounded bg-[var(--md-surface-container)] px-1.5 py-0.5 font-mono text-[var(--md-primary)]">
             #save #tag catatan penting
           </code>
-          <code className="rounded bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[#C084FC]">
+          <code className="rounded bg-[var(--md-surface-container)] px-1.5 py-0.5 font-mono text-[var(--md-primary)]">
             #vault cari kata
           </code>
-          <code className="rounded bg-[#0D0D12] px-1.5 py-0.5 font-mono text-[#C084FC]">
+          <code className="rounded bg-[var(--md-surface-container)] px-1.5 py-0.5 font-mono text-[var(--md-primary)]">
             #vault fav
           </code>
         </div>
@@ -541,74 +541,74 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
 
       {/* Manual Save Form */}
       {showAddForm && (
-        <section className="rounded-xl border border-[#9333EA]/40 bg-[#0D0D12] p-5 space-y-4">
+        <section className="rounded-xl border border-[var(--md-primary)]/40 bg-[var(--md-surface-container)] p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-sm font-bold text-[#F8FAFC]">
+            <h3 className="font-display text-sm font-bold text-[var(--md-on-surface)]">
               Simpan Item Baru ke Personal Vault
             </h3>
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="text-[#A1A1AA] hover:text-[#F8FAFC]"
+              className="text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
           <form onSubmit={(e) => void handleSaveManualItem(e)} className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-[#A1A1AA]">Judul (Opsional)</label>
+              <label className="block text-xs text-[var(--md-on-surface-variant)]">Judul (Opsional)</label>
               <input
                 type="text"
                 value={manualTitle}
                 onChange={(e) => setManualTitle(e.target.value)}
                 placeholder="Judul singkat item..."
-                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A1A1AA]">Kategori</label>
+              <label className="block text-xs text-[var(--md-on-surface-variant)]">Kategori</label>
               <input
                 type="text"
                 value={manualCategory}
                 onChange={(e) => setManualCategory(e.target.value)}
                 placeholder="Umum / Kerja / Referensi / Pribadi"
-                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs text-[#A1A1AA]">Isi Teks atau Tautan (URL)</label>
+              <label className="block text-xs text-[var(--md-on-surface-variant)]">Isi Teks atau Tautan (URL)</label>
               <textarea
                 rows={3}
                 value={manualText}
                 onChange={(e) => setManualText(e.target.value)}
                 placeholder="Tempel catatan, alamat web, nomor rekening, atau keterangan file..."
-                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A1A1AA]">Tag (pisahkan dengan koma)</label>
+              <label className="block text-xs text-[var(--md-on-surface-variant)]">Tag (pisahkan dengan koma)</label>
               <input
                 type="text"
                 value={manualTags}
                 onChange={(e) => setManualTags(e.target.value)}
                 placeholder="penting, invoice, referensi"
-                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#A1A1AA]">Catatan Pribadi (Opsional)</label>
+              <label className="block text-xs text-[var(--md-on-surface-variant)]">Catatan Pribadi (Opsional)</label>
               <input
                 type="text"
                 value={manualNote}
                 onChange={(e) => setManualNote(e.target.value)}
                 placeholder="Keterangan tambahan untuk pencarian..."
-                className="mt-1 w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                className="mt-1 w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
               />
             </div>
-            <div className="sm:col-span-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-dashed border-white/[0.08] bg-[#030303] p-3">
+            <div className="sm:col-span-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#0D0D12] px-3 py-1.5 font-medium text-[#F8FAFC] hover:border-[#9333EA]/60">
-                  <Upload className="h-3.5 w-3.5 text-[#C084FC]" />
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-3 py-1.5 font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60">
+                  <Upload className="h-3.5 w-3.5 text-[var(--md-primary)]" />
                   <span>{manualFile ? 'Ganti File' : 'Pilih Media / Dokumen (Maks 15 MB)'}</span>
                   <input
                     type="file"
@@ -617,17 +617,17 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                   />
                 </label>
                 {manualFile && (
-                  <span className="font-mono text-[11px] text-[#C084FC]">
+                  <span className="font-mono text-[11px] text-[var(--md-primary)]">
                     {manualFile.fileName} ({formatBytes(manualFile.sizeBytes)})
                   </span>
                 )}
               </div>
-              <label className="inline-flex items-center gap-2 text-xs text-[#F8FAFC] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-[var(--md-on-surface)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={manualFavorite}
                   onChange={(e) => setManualFavorite(e.target.checked)}
-                  className="accent-[#9333EA]"
+                  className="accent-[var(--md-primary)]"
                 />
                 <span>Tandai sebagai Favorit</span>
               </label>
@@ -636,7 +636,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
               <button
                 type="submit"
                 disabled={mutating}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Simpan ke Vault Lokal</span>
@@ -647,23 +647,23 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
       )}
 
       {/* Search & Filters */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 space-y-3">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 space-y-3">
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-12">
           <div className="relative lg:col-span-4">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#A1A1AA]" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--md-on-surface-variant)]" />
             <input
               type="text"
               value={searchQ}
               onChange={(e) => setSearchQ(e.target.value)}
               placeholder="Cari teks, catatan, link, nama file, pengirim..."
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] pl-8 pr-3 py-2 text-xs text-[#F8FAFC]"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] pl-8 pr-3 py-2 text-xs text-[var(--md-on-surface)]"
             />
           </div>
           <div className="lg:col-span-2">
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value as PersonalVaultItemType | 'ALL')}
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface)]"
             >
               {ITEM_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -676,7 +676,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface)]"
             >
               <option value="ALL">Semua Kategori</option>
               {(snapshot?.categories ?? []).map((cat) => (
@@ -692,7 +692,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
               value={filterTag}
               onChange={(e) => setFilterTag(e.target.value)}
               placeholder="Filter tag..."
-              className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
+              className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface)]"
             />
           </div>
           <div className="lg:col-span-2 flex items-center gap-1.5">
@@ -701,8 +701,8 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
               onClick={() => setFavoriteOnly((v) => !v)}
               className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium ${
                 favoriteOnly
-                  ? 'border-[#FBBF24]/60 bg-[#FBBF24]/15 text-[#FBBF24]'
-                  : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
+                  ? 'border-[#FBBF24]/60 bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                  : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
               }`}
             >
               <Star className={`h-3.5 w-3.5 ${favoriteOnly ? 'fill-[#FBBF24]' : ''}`} />
@@ -717,22 +717,22 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
             value={filterSender}
             onChange={(e) => setFilterSender(e.target.value)}
             placeholder="Filter pengirim / nomor..."
-            className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+            className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
           />
-          <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+          <div className="flex items-center gap-1.5 text-[11px] text-[var(--md-on-surface-variant)]">
             <span>Dari:</span>
             <input
               type="date"
               value={dateFromYmd}
               onChange={(e) => setDateFromYmd(e.target.value)}
-              className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 font-mono text-[11px] text-[#F8FAFC]"
+              className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1 font-mono text-[11px] text-[var(--md-on-surface)]"
             />
             <span>s/d</span>
             <input
               type="date"
               value={dateToYmd}
               onChange={(e) => setDateToYmd(e.target.value)}
-              className="rounded border border-white/[0.08] bg-[#030303] px-2 py-1 font-mono text-[11px] text-[#F8FAFC]"
+              className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2 py-1 font-mono text-[11px] text-[var(--md-on-surface)]"
             />
           </div>
           {(searchQ ||
@@ -746,7 +746,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="text-[11px] text-[#C084FC] hover:underline"
+              className="text-[11px] text-[var(--md-primary)] hover:underline"
             >
               Reset Filter
             </button>
@@ -756,19 +756,19 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
 
       {/* Vault Items List */}
       {loading ? (
-        <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5 text-xs text-[#A1A1AA]">
-          <Loader2 className="h-4 w-4 animate-spin text-[#C084FC]" />
+        <div className="flex items-center gap-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5 text-xs text-[var(--md-on-surface-variant)]">
+          <Loader2 className="h-4 w-4 animate-spin text-[var(--md-primary)]" />
           <span>Memuat item Personal Vault...</span>
         </div>
       ) : (snapshot?.items ?? []).length === 0 ? (
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-8 text-center space-y-2">
-          <FolderArchive className="mx-auto h-7 w-7 text-[#A1A1AA]" />
-          <p className="text-sm font-semibold text-[#F8FAFC]">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-8 text-center space-y-2">
+          <FolderArchive className="mx-auto h-7 w-7 text-[var(--md-on-surface-variant)]" />
+          <p className="text-sm font-semibold text-[var(--md-on-surface)]">
             Belum ada item tersimpan yang cocok
           </p>
-          <p className="text-xs text-[#A1A1AA]">
+          <p className="text-xs text-[var(--md-on-surface-variant)]">
             Reply pesan/media apa pun di WhatsApp lalu ketik{' '}
-            <code className="font-mono text-[#C084FC]">#save</code>, atau tekan tombol{' '}
+            <code className="font-mono text-[var(--md-primary)]">#save</code>, atau tekan tombol{' '}
             <strong>Simpan Manual</strong> di atas.
           </p>
         </section>
@@ -784,17 +784,17 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
             return (
               <article
                 key={item.id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {renderItemTypeIcon(item.itemType)}
-                        <span className="rounded border border-white/[0.08] bg-[#030303] px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC]">
+                        <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)]">
                           {item.itemType}
                         </span>
-                        <span className="rounded border border-white/[0.08] bg-[#030303] px-1.5 py-0.5 text-[10px] text-[#A1A1AA]">
+                        <span className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-1.5 py-0.5 text-[11px] text-[var(--md-on-surface-variant)]">
                           {item.category}
                         </span>
                         {item.tags.map((tag) => (
@@ -802,13 +802,13 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                             key={tag}
                             type="button"
                             onClick={() => setFilterTag(tag)}
-                            className="rounded bg-[#9333EA]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#C084FC] hover:bg-[#9333EA]/25"
+                            className="rounded bg-[var(--md-primary-container)]/15 px-1.5 py-0.5 font-mono text-[11px] text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/25"
                           >
                             #{tag}
                           </button>
                         ))}
                       </div>
-                      <h4 className="font-display text-sm font-bold text-[#F8FAFC] break-words">
+                      <h4 className="font-display text-sm font-bold text-[var(--md-on-surface)] break-words">
                         {item.title}
                       </h4>
                     </div>
@@ -818,11 +818,11 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                         disabled={mutating}
                         onClick={() => void handleToggleFavorite(item)}
                         aria-label="Toggle favorit"
-                        className="p-1 text-[#A1A1AA] hover:text-[#FBBF24]"
+                        className="p-1 text-[var(--md-on-surface-variant)] hover:text-[#92400E] dark:hover:text-[#FBBF24]"
                       >
                         <Star
                           className={`h-4 w-4 ${
-                            item.favorite ? 'fill-[#FBBF24] text-[#FBBF24]' : ''
+                            item.favorite ? 'fill-[#FBBF24] text-[#B45309] dark:text-[#FBBF24]' : ''
                           }`}
                         />
                       </button>
@@ -831,7 +831,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                         disabled={mutating}
                         onClick={() => (isEditing ? setEditingItemId(null) : startEditItem(item))}
                         aria-label="Edit item"
-                        className="p-1 text-[#A1A1AA] hover:text-[#F8FAFC]"
+                        className="p-1 text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -846,7 +846,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                           })
                         }
                         aria-label="Hapus item"
-                        className="p-1 text-[#FB7185] hover:text-[#FB7185]/80"
+                        className="p-1 text-[#BE123C] dark:text-[#FB7185] hover:text-[#FB7185]/80"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -854,13 +854,13 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                   </div>
 
                   {isEditing ? (
-                    <div className="space-y-2 rounded-lg border border-[#9333EA]/40 bg-[#030303] p-3 text-xs">
+                    <div className="space-y-2 rounded-lg border border-[var(--md-primary)]/40 bg-[var(--md-surface-dim)] p-3 text-xs">
                       <input
                         type="text"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
                         placeholder="Judul"
-                        className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+                        className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                       />
                       <div className="grid grid-cols-2 gap-2">
                         <input
@@ -868,14 +868,14 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                           value={editCategory}
                           onChange={(e) => setEditCategory(e.target.value)}
                           placeholder="Kategori"
-                          className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+                          className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                         />
                         <input
                           type="text"
                           value={editTags}
                           onChange={(e) => setEditTags(e.target.value)}
                           placeholder="Tag (koma)"
-                          className="rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+                          className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                         />
                       </div>
                       <input
@@ -883,13 +883,13 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                         value={editNote}
                         onChange={(e) => setEditNote(e.target.value)}
                         placeholder="Catatan pribadi..."
-                        className="w-full rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1.5 text-xs text-[#F8FAFC]"
+                        className="w-full rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
                       />
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => setEditingItemId(null)}
-                          className="rounded border border-white/[0.08] px-2.5 py-1 text-[11px] text-[#A1A1AA]"
+                          className="rounded border border-black/[0.08] dark:border-white/[0.08] px-2.5 py-1 text-[11px] text-[var(--md-on-surface-variant)]"
                         >
                           Batal
                         </button>
@@ -897,7 +897,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                           type="button"
                           disabled={mutating}
                           onClick={() => void handleSaveEditItem(item.id)}
-                          className="rounded bg-[#9333EA] px-3 py-1 text-[11px] font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                          className="rounded bg-[var(--md-primary-container)] px-3 py-1 text-[11px] font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                         >
                           Simpan
                         </button>
@@ -906,12 +906,12 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                   ) : (
                     <>
                       {item.textContent && (
-                        <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-xs text-[#F8FAFC] whitespace-pre-wrap break-words max-h-40 overflow-y-auto">
+                        <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-xs text-[var(--md-on-surface)] whitespace-pre-wrap break-words max-h-40 overflow-y-auto">
                           {item.textContent}
                         </div>
                       )}
                       {item.note && (
-                        <p className="rounded bg-[#030303] px-2.5 py-1.5 text-[11px] text-[#FBBF24]">
+                        <p className="rounded bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-[11px] text-[#B45309] dark:text-[#FBBF24]">
                           Catatan: {item.note}
                         </p>
                       )}
@@ -923,7 +923,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                       {item.links.map((url) => (
                         <div
                           key={url}
-                          className="flex items-center justify-between gap-2 rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-[11px]"
+                          className="flex items-center justify-between gap-2 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-[11px]"
                         >
                           <a
                             href={url}
@@ -937,7 +937,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                           <button
                             type="button"
                             onClick={() => void handleCopyText(url, 'Link')}
-                            className="shrink-0 text-[#A1A1AA] hover:text-[#F8FAFC]"
+                            className="shrink-0 text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                             aria-label="Salin URL"
                           >
                             <Copy className="h-3 w-3" />
@@ -948,11 +948,11 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                   )}
 
                   {item.contactInfo && (
-                    <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 text-xs space-y-1">
-                      <p className="font-semibold text-[#C084FC]">
+                    <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5 text-xs space-y-1">
+                      <p className="font-semibold text-[var(--md-primary)]">
                         Kontak: {item.contactInfo.displayName}
                       </p>
-                      <p className="font-mono text-[11px] text-[#A1A1AA]">
+                      <p className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                         {item.contactInfo.phoneNumbers.length > 0
                           ? item.contactInfo.phoneNumbers
                               .map((p) => formatPhoneWithSensor(p, sensorNomor))
@@ -963,7 +963,7 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                   )}
 
                   {item.media && (
-                    <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#030303] p-2.5">
+                    <div className="space-y-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5">
                       {(item.itemType === 'IMAGE' || item.itemType === 'STICKER') && (
                         <img
                           src={mediaUrl}
@@ -985,15 +985,15 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                       )}
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                         <div className="min-w-0">
-                          <p className="truncate font-mono text-[#F8FAFC]">{item.media.fileName}</p>
-                          <p className="font-mono text-[10px] text-[#A1A1AA]">
+                          <p className="truncate font-mono text-[var(--md-on-surface)]">{item.media.fileName}</p>
+                          <p className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                             {item.media.mimeType} · {formatBytes(item.media.sizeBytes)}
                           </p>
                         </div>
                         <a
                           href={downloadUrl}
                           download={item.media.fileName}
-                          className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#0D0D12] px-2.5 py-1 font-medium text-[#C084FC] hover:border-[#A855F7]/60"
+                          className="inline-flex items-center gap-1 rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-1 font-medium text-[var(--md-primary)] hover:border-[var(--md-primary)]/60"
                         >
                           <Download className="h-3 w-3" />
                           <span>Unduh Asli</span>
@@ -1003,9 +1003,9 @@ export const PersonalVaultView: React.FC<PersonalVaultViewProps> = ({
                   )}
                 </div>
 
-                <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5 text-[10px] text-[#A1A1AA]">
+                <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.08] dark:border-white/[0.08] pt-2.5 text-[11px] text-[var(--md-on-surface-variant)]">
                   <span>
-                    Dari: <strong className="text-[#F8FAFC]">{item.senderName}</strong>
+                    Dari: <strong className="text-[var(--md-on-surface)]">{item.senderName}</strong>
                     {item.senderNumber
                       ? ` (${formatPhoneWithSensor(item.senderNumber, sensorNomor)})`
                       : ''}

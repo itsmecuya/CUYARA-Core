@@ -593,7 +593,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
   return (
     <div className="space-y-5 sm:space-y-6">
       {/* Category Group Filter Tabs */}
-      <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-2.5 sm:p-3">
+      <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-2.5 sm:p-3">
         <div className="flex flex-wrap gap-1.5">
           {groupTabs.map((tab) => {
             const isActive = activeGroup === tab.id;
@@ -604,8 +604,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 onClick={() => setActiveGroup(tab.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#9333EA] text-[#F8FAFC]'
-                    : 'bg-[#030303] text-[#A1A1AA] border border-white/[0.08] hover:text-white hover:border-[#9333EA]/50'
+                    ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                    : 'bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)] border border-black/[0.08] dark:border-white/[0.08] hover:text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/50'
                 }`}
               >
                 {lang === 'id' ? tab.labelId : tab.labelEn}
@@ -623,29 +623,29 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
       {/* Core Feature Toggles + Language */}
       {showCoreGrid && (
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 sm:p-6 lg:col-span-7 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 sm:p-6 lg:col-span-7 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
             <div>
-              <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+              <h2 className="font-display text-lg font-semibold text-[var(--md-on-surface)]">
                 {lang === 'id'
                   ? 'Pengaturan Fitur CUYARA Core'
                   : 'CUYARA Core Feature Controls'}
               </h2>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
                 {lang === 'id'
                   ? 'Seluruh flag konfigurasi config.json dikirim ke runtime melalui updateBotConfig().'
                   : 'All config.json flags dispatched to the bot runtime via updateBotConfig().'}
               </p>
             </div>
-            <div className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#030303] p-1 text-xs">
-              <Languages className="ml-1.5 h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1 text-xs">
+              <Languages className="ml-1.5 h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
               <button
                 type="button"
                 onClick={() => handleLanguageSwitch('id')}
                 className={`rounded-md px-2.5 py-1 font-semibold ${
                   lang === 'id'
-                    ? 'bg-[#9333EA] text-[#F8FAFC]'
-                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 Indonesia (id)
@@ -655,8 +655,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 onClick={() => handleLanguageSwitch('en')}
                 className={`rounded-md px-2.5 py-1 font-semibold ${
                   lang === 'en'
-                    ? 'bg-[#9333EA] text-[#F8FAFC]'
-                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                    : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 English (en)
@@ -665,29 +665,29 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
           </div>
 
           {/* Mode Akses Bot (SELF / PUBLIC) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#030303] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5">
             <div className="min-w-0 space-y-0.5">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-semibold text-[#F8FAFC]">
+                <p className="text-sm font-semibold text-[var(--md-on-surface)]">
                   {lang === 'id' ? 'Mode Akses Perintah Bot' : 'Bot Command Access Mode'}
                 </p>
                 <span
-                  className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                  className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                     (config.accessMode ?? 'SELF') === 'SELF'
-                      ? 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#FBBF24]'
-                      : 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]'
+                      ? 'border-[#FBBF24]/50 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
+                      : 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                   }`}
                 >
                   {config.accessMode ?? 'SELF'}
                 </span>
               </div>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
                 {lang === 'id'
                   ? 'SELF = hanya akun bot terhubung & device ter-pair. PUBLIC = semua chat dapat menjalankan command non-owner. Bisa diubah via #self / #public.'
                   : 'SELF = paired bot account & linked devices only. PUBLIC = anyone can invoke public commands. Also toggleable via #self / #public.'}
               </p>
             </div>
-            <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#0D0D12] p-1 text-xs shrink-0">
+            <div className="inline-flex rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-1 text-xs shrink-0">
               {(['SELF', 'PUBLIC'] as const).map((mode) => {
                 const active = (config.accessMode ?? 'SELF') === mode;
                 return (
@@ -698,9 +698,9 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     className={`rounded-md px-3 py-1.5 font-mono font-semibold transition-colors ${
                       active
                         ? mode === 'SELF'
-                          ? 'bg-[#FBBF24] text-[#030303]'
-                          : 'bg-[#A855F7] text-[#030303]'
-                        : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                          ? 'bg-[#FBBF24] text-[var(--md-surface-dim)]'
+                          : 'bg-[var(--md-primary-container)] text-[var(--md-surface-dim)]'
+                        : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                     }`}
                   >
                     {mode}
@@ -710,7 +710,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             </div>
           </div>
 
-          <div className="divide-y divide-white/[0.08]">
+          <div className="divide-y divide-black/[0.08] dark:divide-white/[0.08]">
             {visibleFeatureRows.map((item) => {
               const Icon = item.icon;
               const enabled = Boolean(config[item.key] ?? item.defaultVal);
@@ -720,19 +720,19 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   className="flex items-center justify-between gap-4 py-3.5"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#030303] text-[#C084FC]">
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-primary)]">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-sm font-semibold text-[#F8FAFC]">
+                        <p className="text-sm font-semibold text-[var(--md-on-surface)]">
                           {lang === 'id' ? item.titleId : item.titleEn}
                         </p>
-                        <span className="font-mono text-[11px] text-[#A1A1AA]">
+                        <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                           {item.configKey}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-[#A1A1AA]">
+                      <p className="mt-0.5 text-xs text-[var(--md-on-surface-variant)]">
                         {lang === 'id' ? item.descId : item.descEn}
                       </p>
                     </div>
@@ -746,8 +746,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     onClick={() => void onUpdateConfig({ [item.key]: !enabled })}
                     className={`inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                       enabled
-                        ? 'border-[#A855F7]/45 bg-[#A855F7]/15 text-[#C084FC]'
-                        : 'border-white/[0.08] bg-[#13121A] text-[#A1A1AA] hover:text-[#F8FAFC]'
+                        ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                        : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                     }`}
                   >
                     <PulseStatusDot active={enabled} tone={enabled ? 'success' : 'muted'} />
@@ -759,20 +759,20 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
           </div>
 
           {/* Isolated Experimental Opt-In: Native Quick Reply (#testbutton) */}
-          <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3.5 space-y-2.5">
+          <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-0.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-semibold text-[#F8FAFC]">
+                  <p className="text-sm font-semibold text-[var(--md-on-surface)]">
                     {lang === 'id'
                       ? 'Eksperimen Native Quick Reply (#testbutton)'
                       : 'Native Quick Reply Experiment (#testbutton)'}
                   </p>
-                  <span className="rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FBBF24]">
+                  <span className="rounded border border-[#FBBF24]/40 bg-[#FBBF24]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#B45309] dark:text-[#FBBF24]">
                     OPT-IN
                   </span>
                 </div>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'Default nonaktif (false). Mengaktifkan uji coba terisolasi #testbutton khusus private chat memakai komponen native_flow terpadu yang sama dengan #menu dan #fitur.'
                     : 'Off by default (false). Enables isolated private-chat #testbutton testing using the same unified native_flow engine as #menu and #fitur.'}
@@ -797,8 +797,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 }}
                 className={`inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   config.nativeQuickReplyTestEnabled === true
-                    ? 'border-[#A855F7]/45 bg-[#A855F7]/15 text-[#C084FC]'
-                    : 'border-white/[0.08] bg-[#13121A] text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 <PulseStatusDot
@@ -808,19 +808,19 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 <span>{config.nativeQuickReplyTestEnabled === true ? 'ON' : 'OFF'}</span>
               </button>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-white/[0.064] pt-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-black/[0.07] dark:border-white/[0.064] pt-3">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-semibold text-[#F8FAFC]">
+                  <p className="text-sm font-semibold text-[var(--md-on-surface)]">
                     {lang === 'id'
                       ? 'Mode Native Polls (#menu & #fitur)'
                       : 'Native Polls Mode (#menu & #fitur)'}
                   </p>
-                  <span className="rounded border border-[#C084FC]/40 bg-[#C084FC]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C084FC]">
+                  <span className="rounded border border-[var(--md-primary)]/40 bg-[var(--md-primary)]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--md-primary)]">
                     TAP-TO-SELECT
                   </span>
                 </div>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'Default nonaktif (menu teks bernomor tetap default & fallback). Saat aktif, #menu dan #fitur dikirim sebagai WhatsApp Native Poll (1 pilihan per pengguna).'
                     : 'Off by default (numbered text menu remains default & fallback). When enabled, #menu and #fitur are sent as a single-select WhatsApp Native Poll.'}
@@ -845,8 +845,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 }}
                 className={`inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   config.nativePollMenuEnabled === true
-                    ? 'border-[#A855F7]/45 bg-[#A855F7]/15 text-[#C084FC]'
-                    : 'border-white/[0.08] bg-[#13121A] text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 <PulseStatusDot
@@ -856,15 +856,15 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 <span>{config.nativePollMenuEnabled === true ? 'ON' : 'OFF'}</span>
               </button>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[0.064] pt-2 font-mono text-[11px] text-[#A1A1AA]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-black/[0.07] dark:border-white/[0.064] pt-2 font-mono text-[11px] text-[var(--md-on-surface-variant)]">
               <span>
                 nativeQuickReplyTestEnabled:{' '}
                 <strong
                   className={
                     (configDiag?.nativeQuickReplyTestEnabled ??
                       config.nativeQuickReplyTestEnabled === true)
-                      ? 'text-[#C084FC]'
-                      : 'text-[#F8FAFC]'
+                      ? 'text-[var(--md-primary)]'
+                      : 'text-[var(--md-on-surface)]'
                   }
                 >
                   {String(
@@ -875,7 +875,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               </span>
               <span>
                 nativeInteractiveEnabled:{' '}
-                <strong className="text-[#F8FAFC]">
+                <strong className="text-[var(--md-on-surface)]">
                   {String(
                     configDiag?.nativeInteractiveEnabled ??
                       config.nativeInteractiveEnabled === true
@@ -884,7 +884,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               </span>
               <span>
                 source:{' '}
-                <strong className="text-[#C084FC]">
+                <strong className="text-[var(--md-primary)]">
                   {configDiag
                     ? `${configDiag.configSource} (${configDiag.configFileLabel})`
                     : 'config.json'}
@@ -897,19 +897,19 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
         {/* Right Column: Tujuan Penerusan + Emoji Auto-Like + Prefix */}
         <div className="lg:col-span-5 space-y-6">
           {/* Global Forwarding Target (#tujuan) */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-4">
-            <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3.5">
               <div>
-                <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+                <h2 className="font-display text-lg font-semibold text-[var(--md-on-surface)]">
                   {lang === 'id' ? 'Tujuan Penerusan (#tujuan)' : 'Forwarding Target (#tujuan)'}
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'Mengatur tujuan untuk Story, View Once, Anti-Delete, Anti-Edit & Prioritas.'
                     : 'Routes Story, View Once, Anti-Delete, Anti-Edit & Priority forwards.'}
                 </p>
               </div>
-              <Forward className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+              <Forward className="h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
             </div>
 
             <form onSubmit={(e) => void handleSaveForwardTarget(e)} className="space-y-3">
@@ -939,8 +939,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     }}
                     className={`rounded-lg border px-2.5 py-2 font-semibold transition-colors ${
                       targetMode === item.mode
-                        ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#F8FAFC]'
-                        : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA] hover:text-[#F8FAFC]'
+                        ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-on-surface)]'
+                        : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                     }`}
                   >
                     {lang === 'id' ? item.labelId : item.labelEn}
@@ -958,11 +958,11 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                       targetMode === 'GROUP' ? '120363xxxxxx@g.us' : '6281234567890'
                     }
                     aria-label="Forward target number or group JID"
-                    className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="min-w-0 flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-lg bg-[#9333EA] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-lg bg-[var(--md-primary-container)] px-3.5 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                   >
                     {lang === 'id' ? 'Simpan' : 'Save'}
                   </button>
@@ -972,17 +972,17 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               {(forwardError || forwardSavedNote) && (
                 <p
                   className={`text-[11px] font-medium ${
-                    forwardError ? 'text-[#FB7185]' : 'text-[#C084FC]'
+                    forwardError ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[var(--md-primary)]'
                   }`}
                 >
                   {forwardError || forwardSavedNote}
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#A1A1AA]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--md-on-surface-variant)]">
                 <span className="font-mono break-all">
                   {lang === 'id' ? 'Aktif:' : 'Active:'}{' '}
-                  <strong className="text-[#C084FC]">
+                  <strong className="text-[var(--md-primary)]">
                     {config.forwardTargetMode ?? 'OWNER'}
                     {config.forwardTargetMode &&
                     config.forwardTargetMode !== 'OWNER' &&
@@ -997,7 +997,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     setCommandInput('#tujuan listgrup');
                     void handleRunCommand('#tujuan listgrup');
                   }}
-                  className="font-mono text-[#C084FC] hover:underline"
+                  className="font-mono text-[var(--md-primary)] hover:underline"
                 >
                   #tujuan listgrup
                 </button>
@@ -1006,29 +1006,29 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
           </section>
 
           {/* Emoji Auto-Like Settings */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-5">
-            <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 space-y-5">
+            <div className="flex items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
               <div>
-                <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+                <h2 className="font-display text-lg font-semibold text-[var(--md-on-surface)]">
                   {lang === 'id' ? 'Pengaturan Emoji Auto-Like' : 'Auto-Like Emoji Settings'}
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'Array emojis[] di config.json yang dipakai acak/berurutan saat Auto Like Status aktif.'
                     : 'Array emojis[] in config.json used when Auto Like Status reacts to stories.'}
                 </p>
               </div>
-              <Sparkles className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#A1A1AA]">
+              <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">
                 {lang === 'id'
                   ? `Emoji Aktif (${config.emojis.length})`
                   : `Active Emojis (${config.emojis.length})`}
               </p>
               {config.emojis.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-white/[0.08] bg-[#030303] px-3 py-4 text-center text-xs text-[#FBBF24]">
+                <p className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-4 text-center text-xs text-[#B45309] dark:text-[#FBBF24]">
                   {lang === 'id'
                     ? 'Daftar emoji kosong. Tambahkan minimal 1 emoji agar Auto Like Status bekerja.'
                     : 'Emoji list is empty. Add at least 1 emoji for Auto Like Status.'}
@@ -1038,14 +1038,14 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   {config.emojis.map((emoji) => (
                     <span
                       key={emoji}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#9333EA]/40 bg-[#030303] px-2.5 py-1.5 text-sm"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/40 bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-sm"
                     >
                       <span>{emoji}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveEmoji(emoji)}
                         aria-label={`Remove emoji ${emoji}`}
-                        className="rounded p-0.5 text-[#A1A1AA] hover:text-[#FB7185]"
+                        className="rounded p-0.5 text-[var(--md-on-surface-variant)] hover:text-[#9F1239] dark:hover:text-[#FB7185]"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -1056,7 +1056,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#A1A1AA]">
+              <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">
                 {lang === 'id' ? 'Tambah Cepat dari Preset' : 'Quick-Add Presets'}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -1068,7 +1068,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                       type="button"
                       disabled={already}
                       onClick={() => handleAddEmoji(preset)}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#030303] text-base hover:border-[#9333EA] disabled:opacity-35"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-base hover:border-[var(--md-primary)] disabled:opacity-35"
                     >
                       {preset}
                     </button>
@@ -1090,11 +1090,11 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 onChange={(e) => setCustomEmoji(e.target.value)}
                 placeholder={lang === 'id' ? 'Emoji kustom (mis. 🥳)' : 'Custom emoji (e.g. 🥳)'}
                 aria-label="Custom emoji"
-                className="flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                className="flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#9333EA] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[var(--md-primary-container)] px-3.5 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{lang === 'id' ? 'Tambah' : 'Add'}</span>
@@ -1102,9 +1102,9 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             </form>
 
             {/* Command Prefixes, Trigger Mode & Download Folder Settings */}
-            <div className="border-t border-white/[0.08] pt-4 space-y-4">
+            <div className="border-t border-black/[0.08] dark:border-white/[0.08] pt-4 space-y-4">
               <div className="space-y-2">
-                <p className="text-xs font-medium text-[#A1A1AA]">
+                <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">
                   {lang === 'id' ? 'Mode Pemicu Perintah (Phase 9)' : 'Command Trigger Mode (Phase 9)'}
                 </p>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -1130,8 +1130,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                         onClick={() => void onUpdateConfig({ commandTriggerMode: item.mode })}
                         className={`rounded-lg border px-2.5 py-2 font-semibold transition-colors ${
                           active
-                            ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#F8FAFC]'
-                            : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA] hover:text-[#F8FAFC]'
+                            ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-on-surface)]'
+                            : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                         }`}
                       >
                         {lang === 'id' ? item.labelId : item.labelEn}
@@ -1139,19 +1139,19 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     );
                   })}
                 </div>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'Saat Prefix Opsional aktif, "menu", "Menu", "help", "bantuan", "stiker", "jadwal" di awal pesan dikenali tanpa memicu obrolan biasa.'
                     : 'With Prefix Optional, leading tokens like "menu", "help", "bantuan", "sticker", "schedule" trigger without false-triggering chat sentences.'}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2.5">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2.5">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#F8FAFC]">
+                  <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                     {lang === 'id' ? 'Case-Insensitive Command' : 'Case-Insensitive Command'}
                   </p>
-                  <p className="text-[11px] text-[#A1A1AA]">
+                  <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                     {lang === 'id'
                       ? 'Aktif = Menu, MENU, MeNu, #MENU tetap berjalan.'
                       : 'Enabled = Menu, MENU, MeNu, #MENU all match cleanly.'}
@@ -1168,8 +1168,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   }
                   className={`inline-flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                     config.commandCaseInsensitive !== false
-                      ? 'border-[#A855F7]/45 bg-[#A855F7]/15 text-[#C084FC]'
-                      : 'border-white/[0.08] bg-[#0D0D12] text-[#A1A1AA]'
+                      ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                      : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] text-[var(--md-on-surface-variant)]'
                   }`}
                 >
                   <span>{config.commandCaseInsensitive !== false ? 'ON' : 'OFF'}</span>
@@ -1177,7 +1177,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-medium text-[#A1A1AA]">
+                <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">
                   {lang === 'id' ? 'Prefix Command Bot Aktif' : 'Active Bot Command Prefixes'}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -1198,8 +1198,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                         }}
                         className={`inline-flex h-9 min-w-[44px] items-center justify-center rounded-lg border font-mono text-xs font-bold ${
                           enabled
-                            ? 'border-[#A855F7]/50 bg-[#A855F7]/15 text-[#C084FC]'
-                            : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA] hover:text-[#F8FAFC]'
+                            ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                            : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                         }`}
                       >
                         {prefix}
@@ -1212,7 +1212,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="custom-prefix-input"
-                  className="block text-xs font-medium text-[#A1A1AA]"
+                  className="block text-xs font-medium text-[var(--md-on-surface-variant)]"
                 >
                   {lang === 'id' ? 'Custom Prefix Tambahan (Opsional)' : 'Additional Custom Prefix (Optional)'}
                 </label>
@@ -1224,7 +1224,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     value={customPrefixInput}
                     onChange={(e) => setCustomPrefixInput(e.target.value)}
                     placeholder={lang === 'id' ? 'Mis. @ atau bot!' : 'e.g. @ or bot!'}
-                    className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="min-w-0 flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1242,20 +1242,20 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                         );
                       });
                     }}
-                    className="rounded-lg bg-[#9333EA] px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                    className="rounded-lg bg-[var(--md-primary-container)] px-3 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                   >
                     {lang === 'id' ? 'Simpan' : 'Save'}
                   </button>
                 </div>
                 {customPrefixNote && (
-                  <p className="text-[11px] text-[#C084FC]">{customPrefixNote}</p>
+                  <p className="text-[11px] text-[var(--md-primary)]">{customPrefixNote}</p>
                 )}
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="download-folder-input"
-                  className="block text-xs font-medium text-[#A1A1AA]"
+                  className="block text-xs font-medium text-[var(--md-on-surface-variant)]"
                 >
                   {lang === 'id' ? 'Subfolder Penyimpanan Media' : 'Media Download Subfolder'}
                 </label>
@@ -1264,23 +1264,23 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   type="text"
                   value={config.downloadFolder ?? 'status_media'}
                   onChange={(e) => void onUpdateConfig({ downloadFolder: e.target.value })}
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
               </div>
             </div>
           </section>
 
           {/* Auto Follow WhatsApp Channel Status & Custom Links */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3.5">
               <div>
-                <h2 className="font-display text-base font-semibold text-[#F8FAFC] flex items-center gap-2">
-                  <Radio className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+                <h2 className="font-display text-base font-semibold text-[var(--md-on-surface)] flex items-center gap-2">
+                  <Radio className="h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
                   <span>
                     {lang === 'id' ? 'Status Auto Follow Channel' : 'Channel Auto-Follow Status'}
                   </span>
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[var(--md-on-surface-variant)]">
                   {newsletterSnapshot
                     ? `${newsletterSnapshot.summary.completed}/${newsletterSnapshot.summary.total} COMPLETED · ${newsletterSnapshot.summary.failed} FAILED · ${newsletterSnapshot.summary.pending} PENDING`
                     : lang === 'id'
@@ -1292,7 +1292,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 type="button"
                 disabled={newsletterBusy}
                 onClick={() => void handleRunNewsletterNow()}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#A855F7]/50 bg-[#A855F7]/15 px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#A855F7]/25 disabled:opacity-50"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/25 disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${newsletterBusy ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>{lang === 'id' ? 'Follow Sekarang' : 'Run Now'}</span>
@@ -1306,12 +1306,12 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 onChange={(e) => setNewsletterTargetInput(e.target.value)}
                 placeholder="https://whatsapp.com/channel/... atau ID channel"
                 aria-label="WhatsApp Channel invite URL or JID"
-                className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={newsletterBusy || !newsletterTargetInput.trim()}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#9333EA] px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7] disabled:opacity-50"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[var(--md-primary-container)] px-3 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110 disabled:opacity-50"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{lang === 'id' ? 'Tambah' : 'Add'}</span>
@@ -1319,21 +1319,21 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             </form>
 
             {newsletterFeedback && (
-              <p className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]">
+              <p className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]">
                 {newsletterFeedback}
               </p>
             )}
 
             {newsletterSnapshot && newsletterSnapshot.channels.length > 0 && (
-              <ul className="max-h-56 overflow-y-auto divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
+              <ul className="max-h-56 overflow-y-auto divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
                 {newsletterSnapshot.channels.map((ch) => (
                   <li key={ch.id} className="flex items-start justify-between gap-2 px-3 py-2 text-xs">
                     <div className="min-w-0 space-y-0.5">
-                      <p className="font-mono text-[11px] font-semibold text-[#F8FAFC] truncate">
+                      <p className="font-mono text-[11px] font-semibold text-[var(--md-on-surface)] truncate">
                         {ch.name ? `${ch.name} · ` : ''}
                         {ch.jid || ch.inviteUrl || ch.id}
                       </p>
-                      <p className="text-[11px] text-[#A1A1AA] truncate">
+                      <p className="text-[11px] text-[var(--md-on-surface-variant)] truncate">
                         {ch.role ? `Role: ${ch.role}` : ch.isPermanent ? 'Channel Permanen' : 'Channel Kustom'}
                         {ch.lastCheckedAtMs
                           ? ` · ${formatIndonesianDateTime(ch.lastCheckedAtMs)}`
@@ -1343,12 +1343,12 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <span
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
                           ch.status === 'COMPLETED'
-                            ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
+                            ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                             : ch.status === 'FAILED'
-                              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#FB7185]'
-                              : 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#FBBF24]'
+                              ? 'border-[#FB7185]/45 bg-[#FB7185]/10 text-[#BE123C] dark:text-[#FB7185]'
+                              : 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
                         }`}
                       >
                         {ch.status}
@@ -1364,7 +1364,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                             })
                           }
                           aria-label={`Remove channel ${ch.id}`}
-                          className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185]"
+                          className="rounded p-1 text-[var(--md-on-surface-variant)] hover:text-[#9F1239] dark:hover:text-[#FB7185]"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -1381,17 +1381,17 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
 
       {/* Phase 11: WhatsApp Privacy Compatibility Panel */}
       {showPrivacyPanel && (
-        <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+        <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-3.5">
             <div className="flex items-start gap-2.5">
-              <ShieldCheck className="mt-0.5 h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
               <div>
-                <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+                <h2 className="font-display text-lg font-semibold text-[var(--md-on-surface)]">
                   {lang === 'id'
                     ? 'Kompatibilitas Privasi WhatsApp (Phase 11)'
                     : 'WhatsApp Privacy Compatibility (Phase 11)'}
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'Kontrol resmi Baileys/WhatsApp untuk presence online, last seen, centang biru (read receipts), foto profil, dan status.'
                     : 'Native Baileys/WhatsApp privacy controls for online presence, last seen, read receipts (blue ticks), profile photo, and status.'}
@@ -1401,12 +1401,12 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               {privacySnapshot && (
                 <span
-                  className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                  className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                     privacySnapshot.pendingSyncToServer
-                      ? 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#FBBF24]'
+                      ? 'border-[#FBBF24]/45 bg-[#FBBF24]/10 text-[#B45309] dark:text-[#FBBF24]'
                       : privacySnapshot.connected
-                      ? 'border-[#A855F7]/45 bg-[#A855F7]/10 text-[#C084FC]'
-                      : 'border-white/[0.08] bg-[#030303] text-[#A1A1AA]'
+                      ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                      : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] text-[var(--md-on-surface-variant)]'
                   }`}
                 >
                   {privacySnapshot.pendingSyncToServer
@@ -1420,7 +1420,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 type="button"
                 disabled={privacyBusy}
                 onClick={() => void handleSyncPrivacy()}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/15 px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#A855F7]/25 disabled:opacity-50"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/25 disabled:opacity-50"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${privacyBusy ? 'animate-spin' : ''}`}
@@ -1433,12 +1433,12 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {/* Mark Online on Connect */}
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#030303] p-3.5">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#F8FAFC]">
+                <p className="text-sm font-semibold text-[var(--md-on-surface)]">
                   {lang === 'id' ? 'Tampil Online Saat Terhubung' : 'Mark Online On Connect'}
                 </p>
-                <p className="mt-0.5 text-xs text-[#A1A1AA]">
+                <p className="mt-0.5 text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'OFF (disarankan) = socket menjaga presence "unavailable" dan tidak memunculkan status Online terus-menerus.'
                     : 'OFF (recommended) = keeps socket presence unavailable so bot does not advertise Online constantly.'}
@@ -1456,8 +1456,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 }
                 className={`inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
                   effectivePrivacy.markOnlineOnConnect
-                    ? 'border-[#FBBF24]/45 bg-[#FBBF24]/15 text-[#FBBF24]'
-                    : 'border-[#A855F7]/45 bg-[#A855F7]/15 text-[#C084FC]'
+                    ? 'border-[#FBBF24]/45 bg-[#FBBF24]/15 text-[#B45309] dark:text-[#FBBF24]'
+                    : 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
                 }`}
               >
                 <span>{effectivePrivacy.markOnlineOnConnect ? 'ONLINE' : 'OFF (STEALTH)'}</span>
@@ -1465,12 +1465,12 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             </div>
 
             {/* Read Receipts (Blue Ticks) */}
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#030303] p-3.5">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3.5">
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#F8FAFC]">
+                <p className="text-sm font-semibold text-[var(--md-on-surface)]">
                   {lang === 'id' ? 'Centang Biru (Read Receipts)' : 'Blue Ticks (Read Receipts)'}
                 </p>
-                <p className="mt-0.5 text-xs text-[#A1A1AA]">
+                <p className="mt-0.5 text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id'
                     ? 'Matikan ("none") untuk menonaktifkan laporan dibaca (centang biru).'
                     : 'Set to "none" to disable blue read receipts via WhatsApp privacy settings.'}
@@ -1489,8 +1489,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                 }
                 className={`inline-flex min-h-[36px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
                   effectivePrivacy.readReceiptsPrivacy === 'none'
-                    ? 'border-[#A855F7]/45 bg-[#A855F7]/15 text-[#C084FC]'
-                    : 'border-white/[0.08] bg-[#0D0D12] text-[#F8FAFC]'
+                    ? 'border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] text-[var(--md-on-surface)]'
                 }`}
               >
                 <span>
@@ -1503,8 +1503,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-            <label className="space-y-1.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
-              <span className="block font-medium text-[#A1A1AA]">Last Seen Privacy</span>
+            <label className="space-y-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
+              <span className="block font-medium text-[var(--md-on-surface-variant)]">Last Seen Privacy</span>
               <select
                 disabled={privacyBusy}
                 value={effectivePrivacy.lastSeenPrivacy}
@@ -1513,7 +1513,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     lastSeenPrivacy: e.target.value as WhatsAppPrivacyAudience,
                   })
                 }
-                className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
               >
                 <option value="none">none (Tidak Ada)</option>
                 <option value="contacts">contacts (Kontak)</option>
@@ -1522,8 +1522,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               </select>
             </label>
 
-            <label className="space-y-1.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
-              <span className="block font-medium text-[#A1A1AA]">Online Visibility</span>
+            <label className="space-y-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
+              <span className="block font-medium text-[var(--md-on-surface-variant)]">Online Visibility</span>
               <select
                 disabled={privacyBusy}
                 value={effectivePrivacy.onlinePrivacy}
@@ -1532,15 +1532,15 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     onlinePrivacy: e.target.value as WhatsAppOnlinePrivacyAudience,
                   })
                 }
-                className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
               >
                 <option value="match_last_seen">match_last_seen</option>
                 <option value="all">all (Semua)</option>
               </select>
             </label>
 
-            <label className="space-y-1.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
-              <span className="block font-medium text-[#A1A1AA]">Profile Photo Privacy</span>
+            <label className="space-y-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
+              <span className="block font-medium text-[var(--md-on-surface-variant)]">Profile Photo Privacy</span>
               <select
                 disabled={privacyBusy}
                 value={effectivePrivacy.profilePicturePrivacy}
@@ -1549,7 +1549,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     profilePicturePrivacy: e.target.value as WhatsAppPrivacyAudience,
                   })
                 }
-                className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
               >
                 <option value="all">all (Semua)</option>
                 <option value="contacts">contacts (Kontak)</option>
@@ -1558,8 +1558,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               </select>
             </label>
 
-            <label className="space-y-1.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3">
-              <span className="block font-medium text-[#A1A1AA]">Status / Story Privacy</span>
+            <label className="space-y-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3">
+              <span className="block font-medium text-[var(--md-on-surface-variant)]">Status / Story Privacy</span>
               <select
                 disabled={privacyBusy}
                 value={effectivePrivacy.statusPrivacy}
@@ -1568,7 +1568,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     statusPrivacy: e.target.value as WhatsAppPrivacyAudience,
                   })
                 }
-                className="w-full rounded-lg border border-white/[0.08] bg-[#0D0D12] px-2.5 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] px-2.5 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
               >
                 <option value="contacts">contacts (Kontak)</option>
                 <option value="contact_blacklist">contact_blacklist</option>
@@ -1579,20 +1579,20 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
           </div>
 
           {privacyFeedback && (
-            <p className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]">
+            <p className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]">
               {privacyFeedback}
             </p>
           )}
 
-          <div className="flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[#F8FAFC]">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 rounded-lg border border-[#FBBF24]/35 bg-[#FBBF24]/10 px-3.5 py-2.5 text-xs text-[var(--md-on-surface)]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
             <div className="space-y-1">
-              <p className="font-semibold text-[#FBBF24]">
+              <p className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
                 {lang === 'id'
                   ? 'Batasan Protokol WhatsApp (Delivery Receipt / Centang Dua Abu-Abu)'
                   : 'WhatsApp Protocol Boundary (Delivery Receipts / Double Grey Tick)'}
               </p>
-              <p className="text-[11px] leading-relaxed text-[#A1A1AA]">
+              <p className="text-[11px] leading-relaxed text-[var(--md-on-surface-variant)]">
                 {privacySnapshot?.deliveryReceiptLimitationNote ??
                   'Centang biru (Read Receipts) dapat dimatikan via privasi resmi WhatsApp, namun Delivery Receipt (centang dua abu-abu) tetap dikirim protokol WhatsApp saat socket aktif menerima pesan dan tidak dapat dipaksa menjadi centang satu tanpa memutus koneksi.'}
               </p>
@@ -1618,17 +1618,17 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
       {showAutomation && plugins && onUpsertAutoResponder && onDeleteAutoResponder && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Auto-Responder */}
-          <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-4">
-            <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
+          <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3.5">
               <div className="flex items-center gap-2">
-                <Bot className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+                <Bot className="h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
                 <div>
-                  <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
+                  <h2 className="font-display text-base font-semibold text-[var(--md-on-surface)]">
                     {lang === 'id'
                       ? `Auto-Responder Backend (${plugins.autoResponders.length})`
                       : `Backend Auto-Responders (${plugins.autoResponders.length})`}
                   </h2>
-                  <p className="text-xs text-[#A1A1AA]">
+                  <p className="text-xs text-[var(--md-on-surface-variant)]">
                     {lang === 'id'
                       ? 'Mendukung variabel {pengirim}, {jam}, {hari}, {tanggal} & perintah #responder.'
                       : 'Supports {pengirim}, {jam}, {hari}, {tanggal} variables & #responder command.'}
@@ -1644,12 +1644,12 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   value={ruleName}
                   onChange={(e) => setRuleName(e.target.value)}
                   placeholder={lang === 'id' ? 'Nama rule (opsional)' : 'Rule name'}
-                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
                 <select
                   value={ruleMatchMode}
                   onChange={(e) => setRuleMatchMode(e.target.value as ServerAutoResponderMatchMode)}
-                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 >
                   <option value="CONTAINS">CONTAINS</option>
                   <option value="EXACT">EXACT</option>
@@ -1662,7 +1662,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   value={rulePattern}
                   onChange={(e) => setRulePattern(e.target.value)}
                   placeholder={lang === 'id' ? 'Kata kunci (mis. halo)' : 'Keyword (e.g. hello)'}
-                  className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
               </div>
               <div className="flex gap-2">
@@ -1676,11 +1676,11 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                       ? 'Balasan otomatis (mis. Halo {pengirim}, pesan diterima jam {jam})'
                       : 'Auto reply (e.g. Hi {pengirim}, received at {jam})'
                   }
-                  className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-[#9333EA] px-3.5 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-[var(--md-primary-container)] px-3.5 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{lang === 'id' ? 'Tambah' : 'Add'}</span>
@@ -1689,23 +1689,23 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             </form>
 
             {plugins.autoResponders.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-white/[0.08] bg-[#030303] py-5 text-center text-xs text-[#A1A1AA]">
+              <p className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] py-5 text-center text-xs text-[var(--md-on-surface-variant)]">
                 {lang === 'id'
                   ? 'Belum ada aturan Auto-Responder aktif.'
                   : 'No Auto-Responder rules yet.'}
               </p>
             ) : (
-              <ul className="divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
+              <ul className="divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
                 {plugins.autoResponders.map((rule) => (
                   <li key={rule.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#F8FAFC] truncate">
+                      <p className="font-semibold text-[var(--md-on-surface)] truncate">
                         {rule.name}{' '}
-                        <span className="font-mono text-[11px] text-[#C084FC]">
+                        <span className="font-mono text-[11px] text-[var(--md-primary)]">
                           [{rule.matchMode}] &ldquo;{rule.pattern}&rdquo;
                         </span>
                       </p>
-                      <p className="text-[#A1A1AA] truncate">
+                      <p className="text-[var(--md-on-surface-variant)] truncate">
                         → {rule.replyText} ({rule.hitCount}x)
                       </p>
                     </div>
@@ -1727,8 +1727,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                         }
                         className={`rounded border px-2 py-0.5 font-mono text-[11px] ${
                           rule.enabled
-                            ? 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]'
-                            : 'border-white/[0.08] text-[#A1A1AA]'
+                            ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                            : 'border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]'
                         }`}
                       >
                         {rule.enabled ? 'ON' : 'OFF'}
@@ -1743,7 +1743,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                           })
                         }
                         aria-label={`Delete rule ${rule.name}`}
-                        className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185]"
+                        className="rounded p-1 text-[var(--md-on-surface-variant)] hover:text-[#9F1239] dark:hover:text-[#FB7185]"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -1756,17 +1756,17 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
 
           {/* Scheduled Tasks */}
           {onUpsertScheduledTask && onDeleteScheduledTask && (
-            <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-6 space-y-4">
-              <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3.5">
+            <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3.5">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+                  <Clock className="h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
                   <div>
-                    <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
+                    <h2 className="font-display text-base font-semibold text-[var(--md-on-surface)]">
                       {lang === 'id'
                         ? `Jadwal Otomatis (${plugins.scheduledTasks.length})`
                         : `Scheduled Broadcasts (${plugins.scheduledTasks.length})`}
                     </h2>
-                    <p className="text-xs text-[#A1A1AA]">
+                    <p className="text-xs text-[var(--md-on-surface-variant)]">
                       {lang === 'id'
                         ? 'Kirim story (status@broadcast) atau pesan chat berkala dengan jam tenang.'
                         : 'Periodic story (status@broadcast) or chat message tasks with quiet hours.'}
@@ -1782,14 +1782,14 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     value={taskTitle}
                     onChange={(e) => setTaskTitle(e.target.value)}
                     placeholder={lang === 'id' ? 'Judul jadwal' : 'Task title'}
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                   <input
                     type="text"
                     value={taskTargetJid}
                     onChange={(e) => setTaskTargetJid(e.target.value)}
                     placeholder="status@broadcast"
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                   <input
                     type="number"
@@ -1798,7 +1798,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     value={taskIntervalMinutes}
                     onChange={(e) => setTaskIntervalMinutes(Number(e.target.value))}
                     placeholder="Menit"
-                    className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
                 <div className="flex gap-2">
@@ -1808,11 +1808,11 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                     value={taskMessagePayload}
                     onChange={(e) => setTaskMessagePayload(e.target.value)}
                     placeholder={lang === 'id' ? 'Isi pesan terjadwal…' : 'Scheduled message text…'}
-                    className="min-w-0 flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="min-w-0 flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-[#9333EA] px-3.5 py-2 font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+                    className="inline-flex min-h-[38px] items-center gap-1 rounded-lg bg-[var(--md-primary-container)] px-3.5 py-2 font-semibold text-[var(--md-on-surface)] hover:brightness-110"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{lang === 'id' ? 'Tambah' : 'Add'}</span>
@@ -1821,21 +1821,21 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
               </form>
 
               {plugins.scheduledTasks.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-white/[0.08] bg-[#030303] py-5 text-center text-xs text-[#A1A1AA]">
+                <p className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] py-5 text-center text-xs text-[var(--md-on-surface-variant)]">
                   {lang === 'id' ? 'Belum ada jadwal aktif.' : 'No scheduled tasks yet.'}
                 </p>
               ) : (
-                <ul className="divide-y divide-white/[0.08] rounded-lg border border-white/[0.08] bg-[#030303]">
+                <ul className="divide-y divide-black/[0.08] dark:divide-white/[0.08] rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]">
                   {plugins.scheduledTasks.map((task) => (
                     <li key={task.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#F8FAFC] truncate">
+                        <p className="font-semibold text-[var(--md-on-surface)] truncate">
                           {task.title}{' '}
-                          <span className="font-mono text-[11px] text-[#C084FC]">
+                          <span className="font-mono text-[11px] text-[var(--md-primary)]">
                             /{task.intervalMinutes}m → {task.targetJid}
                           </span>
                         </p>
-                        <p className="text-[#A1A1AA] truncate">{task.messagePayload}</p>
+                        <p className="text-[var(--md-on-surface-variant)] truncate">{task.messagePayload}</p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <button
@@ -1855,8 +1855,8 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                           }
                           className={`rounded border px-2 py-0.5 font-mono text-[11px] ${
                             task.enabled
-                              ? 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]'
-                              : 'border-white/[0.08] text-[#A1A1AA]'
+                              ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                              : 'border-black/[0.08] dark:border-white/[0.08] text-[var(--md-on-surface-variant)]'
                           }`}
                         >
                           {task.enabled ? 'ON' : 'OFF'}
@@ -1871,7 +1871,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                             })
                           }
                           aria-label={`Delete task ${task.title}`}
-                          className="rounded p-1 text-[#A1A1AA] hover:text-[#FB7185]"
+                          className="rounded p-1 text-[var(--md-on-surface-variant)] hover:text-[#9F1239] dark:hover:text-[#FB7185]"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -1887,17 +1887,17 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
 
       {/* Bot Command Console */}
       {showCommands && (
-      <section className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 sm:p-6 space-y-4">
-        <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 sm:p-6 space-y-4">
+        <div className="flex flex-col gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <Terminal className="h-4 w-4 text-[#C084FC]" aria-hidden="true" />
+            <Terminal className="h-4 w-4 text-[var(--md-primary)]" aria-hidden="true" />
             <div>
-              <h2 className="font-display text-lg font-semibold text-[#F8FAFC]">
+              <h2 className="font-display text-lg font-semibold text-[var(--md-on-surface)]">
                 {lang === 'id'
                   ? 'Command Manager CUYARA Core'
                   : 'CUYARA Core Command Manager'}
               </h2>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
                 {lang === 'id'
                   ? 'Uji perintah bot dengan atau tanpa prefix (#menu, menu, help, bantuan, stiker, jadwal, #status, #afk).'
                   : 'Test bot commands with or without prefixes (#menu, menu, help, bantuan, sticker, schedule, #status, #afk).'}
@@ -1928,7 +1928,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
                   setCommandInput(cmd);
                   void handleRunCommand(cmd);
                 }}
-                className="rounded-md border border-white/[0.08] bg-[#030303] px-2.5 py-1 font-mono text-xs text-[#C084FC] hover:border-[#9333EA] cursor-pointer"
+                className="rounded-md border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1 font-mono text-xs text-[var(--md-primary)] hover:border-[var(--md-primary)] cursor-pointer"
               >
                 {cmd}
               </button>
@@ -1949,11 +1949,11 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
             onChange={(e) => setCommandInput(e.target.value)}
             placeholder="#menu"
             aria-label="Bot command input"
-            className="flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 font-mono text-xs text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+            className="flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#A855F7]"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:brightness-110"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{lang === 'id' ? 'Jalankan Perintah' : 'Run Command'}</span>
@@ -1961,7 +1961,7 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
         </form>
 
         {commandResult && (
-          <pre className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#030303] p-4 font-mono text-xs leading-relaxed text-[#F8FAFC]">
+          <pre className="overflow-x-auto rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-4 font-mono text-xs leading-relaxed text-[var(--md-on-surface)]">
             <code>{commandResult.output}</code>
           </pre>
         )}
@@ -2090,10 +2090,10 @@ export const BotFeaturesView: React.FC<BotFeaturesViewProps> = ({
           ].map((item) => (
             <div
               key={item.cmd}
-              className="rounded-lg border border-white/[0.08] bg-[#030303]/80 p-3 space-y-1"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/80 p-3 space-y-1"
             >
-              <p className="font-mono font-semibold text-[#C084FC]">{item.cmd}</p>
-              <p className="text-[11px] leading-relaxed text-[#A1A1AA]">{item.desc}</p>
+              <p className="font-mono font-semibold text-[var(--md-primary)]">{item.cmd}</p>
+              <p className="text-[11px] leading-relaxed text-[var(--md-on-surface-variant)]">{item.desc}</p>
             </div>
           ))}
         </div>

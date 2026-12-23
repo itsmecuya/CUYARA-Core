@@ -18,40 +18,40 @@ export const GitHubRepoPreview: React.FC<{
   return (
     <section
       aria-labelledby="github-repo-preview-heading"
-      className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#13121A]/90 via-[#0D0D12] to-[#0D0D12] p-6 backdrop-blur-sm"
+      className="relative overflow-hidden rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-gradient-to-br from-[var(--md-surface-container-high)]/90 via-[var(--md-surface-container)] to-[var(--md-surface-container)] p-6 backdrop-blur-sm"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9333EA]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--md-primary)]/35 to-transparent"
       />
-      <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-5 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="space-y-2 min-w-0">
-          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#A1A1AA]">
-            <GitHubGlyph className="h-4 w-4 shrink-0 text-[#F8FAFC]" />
-            <span className="font-medium text-[#A1A1AA]">GITHUB</span>
+          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--md-on-surface-variant)]">
+            <GitHubGlyph className="h-4 w-4 shrink-0 text-[var(--md-on-surface)]" />
+            <span className="font-medium text-[var(--md-on-surface-variant)]">GITHUB</span>
             <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 text-[#C084FC]">
+            <span className="inline-flex items-center gap-1 text-[var(--md-primary)]">
               <Globe className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Public</span>
             </span>
             <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 font-mono text-[#F8FAFC]">
-              <GitBranch className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 font-mono text-[var(--md-on-surface)]">
+              <GitBranch className="h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
               <span>main</span>
             </span>
           </div>
 
           <h2
             id="github-repo-preview-heading"
-            className="font-display text-lg font-bold text-[#F8FAFC] break-all sm:break-normal"
+            className="font-display text-lg font-bold text-[var(--md-on-surface)] break-all sm:break-normal"
           >
             itsmecuya/CUYARA-Core
           </h2>
 
-          <p className="text-sm text-[#F8FAFC]">
+          <p className="text-sm text-[var(--md-on-surface)]">
             Aplikasi BOT WA Android On-Device (@ITSME.CUYA).
           </p>
-          <p className="text-xs leading-relaxed text-[#A1A1AA]">
+          <p className="text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
             Tempat distribusi release, APK, changelog, dan dokumentasi publik CUYARA Core.
           </p>
         </div>
@@ -61,9 +61,9 @@ export const GitHubRepoPreview: React.FC<{
             <button
               type="button"
               onClick={onOpenReadme}
-              className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#9333EA]/50 bg-[#13121A] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#C084FC] whitespace-nowrap"
+              className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[var(--md-primary)]/50 bg-[var(--md-surface-container-high)] px-3.5 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:border-[var(--md-primary)] whitespace-nowrap"
             >
-              <GitHubGlyph className="h-3.5 w-3.5 text-[#C084FC]" />
+              <GitHubGlyph className="h-3.5 w-3.5 text-[var(--md-primary)]" />
               <span>Baca README</span>
             </button>
           )}
@@ -71,7 +71,7 @@ export const GitHubRepoPreview: React.FC<{
             href={CUYARA_PUBLIC_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#F8FAFC] shadow-[0_0_20px_rgba(147,51,234,0.22)] hover:bg-[#A855F7] whitespace-nowrap"
+            className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-on-surface)] shadow-[0_0_20px_rgba(147,51,234,0.22)] hover:brightness-110 whitespace-nowrap"
           >
             <span>{primaryButtonLabel}</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -80,35 +80,35 @@ export const GitHubRepoPreview: React.FC<{
             href={CUYARA_RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/60 whitespace-nowrap"
+            className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3.5 py-2 text-xs font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 whitespace-nowrap"
           >
-            <Package className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
+            <Package className="h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
             <span>Releases</span>
           </a>
           <a
             href={CUYARA_ISSUES_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] hover:border-[#9333EA]/60 whitespace-nowrap"
+            className="cuyara-btn-interactive inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3.5 py-2 text-xs font-medium text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 whitespace-nowrap"
           >
-            <CircleDot className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
+            <CircleDot className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
             <span>Issues</span>
           </a>
         </div>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-3">
-        <div className="rounded-lg border border-white/[0.08] bg-[#030303]/90 p-3.5">
-          <p className="text-[#A1A1AA]">Repository URL</p>
-          <p className="mt-1 truncate font-mono text-[#F8FAFC]">{CUYARA_PUBLIC_REPO_URL}</p>
+        <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/90 p-3.5">
+          <p className="text-[var(--md-on-surface-variant)]">Repository URL</p>
+          <p className="mt-1 truncate font-mono text-[var(--md-on-surface)]">{CUYARA_PUBLIC_REPO_URL}</p>
         </div>
-        <div className="rounded-lg border border-white/[0.08] bg-[#030303]/90 p-3.5">
-          <p className="text-[#A1A1AA]">Visibility &amp; Branch</p>
-          <p className="mt-1 font-mono text-[#F8FAFC]">Public · main</p>
+        <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/90 p-3.5">
+          <p className="text-[var(--md-on-surface-variant)]">Visibility &amp; Branch</p>
+          <p className="mt-1 font-mono text-[var(--md-on-surface)]">Public · main</p>
         </div>
-        <div className="rounded-lg border border-white/[0.08] bg-[#030303]/90 p-3.5">
-          <p className="text-[#A1A1AA]">Preview Mode</p>
-          <p className="mt-1 text-[#F8FAFC]">
+        <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/90 p-3.5">
+          <p className="text-[var(--md-on-surface-variant)]">Preview Mode</p>
+          <p className="mt-1 text-[var(--md-on-surface)]">
             Native preview card (GitHub blocks iframe embedding)
           </p>
         </div>

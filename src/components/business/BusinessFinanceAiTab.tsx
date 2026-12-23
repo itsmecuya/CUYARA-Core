@@ -184,15 +184,15 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-3">
         <div className="flex gap-1.5">
           <button
             type="button"
             onClick={() => setSubTab('finance')}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               subTab === 'finance'
-                ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
-                : 'border-white/[0.08] bg-[#13121A] text-slate-300'
+                ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]'
             }`}
           >
             Laporan Laba Rugi & Biaya
@@ -202,8 +202,8 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
             onClick={() => setSubTab('ai')}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
               subTab === 'ai'
-                ? 'border-[#A855F7] bg-[#A855F7]/15 text-[#A855F7]'
-                : 'border-white/[0.08] bg-[#13121A] text-slate-300'
+                ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)]'
             }`}
           >
             AI Business Assistant
@@ -220,7 +220,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                   reportStoreScope
                 )
               }
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
             >
               <option value="DAILY">Hari Ini</option>
               <option value="WEEKLY">7 Hari Terakhir</option>
@@ -231,7 +231,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
               onChange={(e) =>
                 onChangeReportFilter(reportPeriod, e.target.value as 'ACTIVE' | 'ALL')
               }
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs text-white"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs text-[var(--md-on-surface)]"
             >
               <option value="ACTIVE">Toko Aktif ({activeStore?.name})</option>
               <option value="ALL">Konsolidasi Semua Toko</option>
@@ -239,9 +239,9 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
             <button
               type="button"
               onClick={handleExportReportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 hover:border-[#A855F7]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs text-[var(--md-on-surface)] hover:border-[var(--md-primary)]"
             >
-              <Download className="h-3.5 w-3.5 text-[#A855F7]" /> Export CSV
+              <Download className="h-3.5 w-3.5 text-[var(--md-primary)]" /> Export CSV
             </button>
           </div>
         )}
@@ -250,63 +250,63 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
       {subTab === 'finance' && (
         <>
           {!canReadFinance ? (
-            <div className="flex items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-200">
+            <div className="flex items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-800 dark:text-rose-200">
               <ShieldAlert className="h-5 w-5 shrink-0" />
               Akses Laporan Keuangan ditolak untuk peran {activeRole} (memerlukan izin finance:read).
             </div>
           ) : (
             <div className="space-y-4">
               {report && !report.hasCompleteCostData && report.orderCount > 0 && (
-                <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
+                <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-800 dark:text-amber-200">
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
                   Sebagian item terjual ({report.missingCostItemCount} baris) belum memiliki harga modal (HPP &gt; 0). Laba bersih ditahan agar tidak menampilkan angka keuntungan palsu.
                 </div>
               )}
 
               {report && (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-                    <div className="text-xs text-slate-400">Omzet Bersih</div>
-                    <div className="mt-1 text-lg font-bold text-white">
+                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+                    <div className="text-xs text-[var(--md-on-surface-variant)]">Omzet Bersih</div>
+                    <div className="mt-1 text-lg font-bold text-[var(--md-on-surface)]">
                       {formatRp(report.netRevenue)}
                     </div>
-                    <div className="mt-1 text-[11px] text-slate-400">
+                    <div className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
                       Bruto {formatRp(report.grossSales)} · Diskon {formatRp(report.discountsTotal)}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-                    <div className="text-xs text-slate-400">HPP / Modal Terjual</div>
-                    <div className="mt-1 text-lg font-bold text-cyan-300">
+                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+                    <div className="text-xs text-[var(--md-on-surface-variant)]">HPP / Modal Terjual</div>
+                    <div className="mt-1 text-lg font-bold text-cyan-700 dark:text-cyan-300">
                       {formatRp(report.cogsTotal)}
                     </div>
-                    <div className="mt-1 text-[11px] text-slate-400">
+                    <div className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
                       Belanja Stok: {formatRp(report.purchaseSpendTotal)}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-                    <div className="text-xs text-slate-400">Laba Kotor</div>
-                    <div className="mt-1 text-lg font-bold text-[#C084FC]">
+                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+                    <div className="text-xs text-[var(--md-on-surface-variant)]">Laba Kotor</div>
+                    <div className="mt-1 text-lg font-bold text-[var(--md-primary)]">
                       {formatRp(report.grossProfit)}
                     </div>
-                    <div className="mt-1 text-[11px] text-slate-400">
+                    <div className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
                       Margin Kotor: {report.grossMarginPercent}%
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-                    <div className="text-xs text-slate-400">Biaya Operasional</div>
-                    <div className="mt-1 text-lg font-bold text-amber-300">
+                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+                    <div className="text-xs text-[var(--md-on-surface-variant)]">Biaya Operasional</div>
+                    <div className="mt-1 text-lg font-bold text-amber-700 dark:text-amber-300">
                       {formatRp(report.operationalExpensesTotal)}
                     </div>
-                    <div className="mt-1 text-[11px] text-slate-400">
+                    <div className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
                       Refund Tercatat: {formatRp(report.refundsTotal)}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
-                    <div className="text-xs text-slate-400">Laba Bersih (Net Profit)</div>
-                    <div className="mt-1 text-lg font-bold text-white">
+                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
+                    <div className="text-xs text-[var(--md-on-surface-variant)]">Laba Bersih (Net Profit)</div>
+                    <div className="mt-1 text-lg font-bold text-[var(--md-on-surface)]">
                       {report.netProfit !== null ? formatRp(report.netProfit) : 'Data HPP Belum Lengkap'}
                     </div>
-                    <div className="mt-1 text-[11px] text-slate-400">
+                    <div className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
                       Tunai {formatRp(report.cashCollected)} · Non-Tunai {formatRp(report.nonCashCollected)}
                     </div>
                   </div>
@@ -315,9 +315,9 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 {/* Operational Expenses */}
-                <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-5">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <Plus className="h-4 w-4 text-[#C084FC]" />
+                <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-5">
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+                    <Plus className="h-4 w-4 text-[var(--md-primary)]" />
                     Catat Biaya Operasional
                   </h3>
                   <form onSubmit={handleRecordExpense} className="space-y-2">
@@ -325,7 +325,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       <select
                         value={expCat}
                         onChange={(e) => setExpCat(e.target.value as ExpenseCategory)}
-                        className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                        className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                       >
                         <option value="RENT">RENT (Sewa)</option>
                         <option value="UTILITIES">UTILITIES (Listrik/Internet)</option>
@@ -342,7 +342,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         value={expAmount}
                         onChange={(e) => setExpAmount(e.target.value)}
                         placeholder="Nominal (Rp) *"
-                        className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                        className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                       />
                     </div>
                     <input
@@ -351,40 +351,40 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                       value={expTitle}
                       onChange={(e) => setExpTitle(e.target.value)}
                       placeholder="Judul biaya (mis. Listrik Toko Mei) *"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                     />
                     <input
                       type="text"
                       value={expNote}
                       onChange={(e) => setExpNote(e.target.value)}
                       placeholder="Catatan tambahan"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                     />
                     <button
                       type="submit"
                       disabled={busy || !canWriteFinance}
-                      className="w-full rounded-lg bg-[#9333EA] px-4 py-2 text-xs font-semibold text-[#030303] disabled:opacity-40"
+                      className="w-full rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-surface-dim)] disabled:opacity-40"
                     >
                       Simpan Biaya Operasional
                     </button>
                   </form>
 
-                  <div className="max-h-48 space-y-1.5 overflow-y-auto border-t border-white/[0.08] pt-3">
+                  <div className="max-h-48 space-y-1.5 overflow-y-auto border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
                     {storeExpenses.map((ex) => (
                       <div
                         key={ex.id}
-                        className="flex items-center justify-between rounded border border-white/[0.08] bg-[#13121A] px-2.5 py-1.5 text-xs"
+                        className="flex items-center justify-between rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1.5 text-xs"
                       >
                         <div>
-                          <div className="font-medium text-white">
+                          <div className="font-medium text-[var(--md-on-surface)]">
                             [{ex.category}] {ex.title}
                           </div>
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[var(--md-on-surface-variant)]">
                             {formatDateTimeId(ex.incurredAtMs)}
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-amber-300">{formatRp(ex.amount)}</span>
+                          <span className="font-semibold text-amber-700 dark:text-amber-300">{formatRp(ex.amount)}</span>
                           {canWriteFinance && (
                             <button
                               type="button"
@@ -415,20 +415,20 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                 </div>
 
                 {/* Breakdowns */}
-                <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 lg:col-span-7">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <BarChart3 className="h-4 w-4 text-[#A855F7]" />
+                <div className="space-y-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 lg:col-span-7">
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+                    <BarChart3 className="h-4 w-4 text-[var(--md-primary)]" />
                     Breakdown Multi-Dimensi (Kategori, Toko, Metode Bayar)
                   </h3>
                   {report && (
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
-                        <div className="mb-2 text-xs font-semibold text-slate-300">Per Toko</div>
+                      <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
+                        <div className="mb-2 text-xs font-semibold text-[var(--md-on-surface-variant)]">Per Toko</div>
                         <div className="space-y-1.5 text-xs">
                           {report.byStore.map((s) => (
                             <div key={s.storeId} className="flex justify-between">
-                              <span className="text-slate-200">{s.storeName}</span>
-                              <span className="font-semibold text-[#C084FC]">
+                              <span className="text-[var(--md-on-surface)]">{s.storeName}</span>
+                              <span className="font-semibold text-[var(--md-primary)]">
                                 {formatRp(s.revenue)}
                               </span>
                             </div>
@@ -436,20 +436,20 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         </div>
                       </div>
 
-                      <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3">
-                        <div className="mb-2 text-xs font-semibold text-slate-300">
+                      <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3">
+                        <div className="mb-2 text-xs font-semibold text-[var(--md-on-surface-variant)]">
                           Metode Pembayaran
                         </div>
                         <div className="space-y-1.5 text-xs">
                           {Object.entries(report.byPaymentMethod).length === 0 ? (
-                            <div className="text-slate-400">Belum ada pembayaran tercatat.</div>
+                            <div className="text-[var(--md-on-surface-variant)]">Belum ada pembayaran tercatat.</div>
                           ) : (
                             Object.entries(report.byPaymentMethod).map(([m, info]) => (
                               <div key={m} className="flex justify-between">
-                                <span className="text-slate-200">
+                                <span className="text-[var(--md-on-surface)]">
                                   {m} ({info.count}x)
                                 </span>
-                                <span className="font-semibold text-cyan-300">
+                                <span className="font-semibold text-cyan-700 dark:text-cyan-300">
                                   {formatRp(info.amount)}
                                 </span>
                               </div>
@@ -458,19 +458,19 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         </div>
                       </div>
 
-                      <div className="rounded-lg border border-white/[0.08] bg-[#13121A] p-3 sm:col-span-2">
-                        <div className="mb-2 text-xs font-semibold text-slate-300">
+                      <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3 sm:col-span-2">
+                        <div className="mb-2 text-xs font-semibold text-[var(--md-on-surface-variant)]">
                           Laba Kotor per Kategori
                         </div>
                         <div className="space-y-1.5 text-xs">
                           {report.byCategory.map((c) => (
                             <div key={c.category} className="flex justify-between">
-                              <span className="text-slate-200">
+                              <span className="text-[var(--md-on-surface)]">
                                 {c.category} ({c.qty} unit)
                               </span>
-                              <span className="text-slate-300">
+                              <span className="text-[var(--md-on-surface-variant)]">
                                 Omzet {formatRp(c.revenue)} · Laba{' '}
-                                <span className="font-semibold text-[#C084FC]">
+                                <span className="font-semibold text-[var(--md-primary)]">
                                   {formatRp(c.grossProfit)}
                                 </span>
                               </span>
@@ -490,18 +490,18 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
       {subTab === 'ai' && (
         <div className="space-y-4">
           {!canQueryAi ? (
-            <div className="flex items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-200">
+            <div className="flex items-center gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-800 dark:text-rose-200">
               <ShieldAlert className="h-5 w-5 shrink-0" />
               AI Business Assistant membutuhkan izin ai:query (peran saat ini: {activeRole}).
             </div>
           ) : (
-            <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
+            <div className="space-y-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
               <div>
-                <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Bot className="h-4 w-4 text-[#A855F7]" />
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--md-on-surface)]">
+                  <Bot className="h-4 w-4 text-[var(--md-primary)]" />
                   AI Business Assistant — Terhubung Data Aktual {activeStore?.name}
                 </h3>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[var(--md-on-surface-variant)]">
                   Menganalisis produk terlaris, stok reorder, laba rugi aktual, dan menyiapkan draft rekomendasi yang memerlukan persetujuan eksplisit sebelum dijalankan.
                 </p>
               </div>
@@ -517,7 +517,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                     key={preset}
                     type="button"
                     onClick={() => setAiQuestion(preset)}
-                    className="rounded-lg border border-white/[0.08] bg-[#13121A] px-2.5 py-1 text-[11px] text-slate-300 hover:border-[#A855F7]"
+                    className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-2.5 py-1 text-[11px] text-[var(--md-on-surface-variant)] hover:border-[var(--md-primary)]"
                   >
                     {preset}
                   </button>
@@ -530,30 +530,30 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                   value={aiQuestion}
                   onChange={(e) => setAiQuestion(e.target.value)}
                   placeholder="Tanyakan analisis bisnis aktual..."
-                  className="flex-1 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-white"
+                  className="flex-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#A855F7] px-4 py-2 text-xs font-semibold text-[#030303]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--md-primary-container)] px-4 py-2 text-xs font-semibold text-[var(--md-surface-dim)]"
                 >
                   <Send className="h-3.5 w-3.5" /> Tanya AI
                 </button>
               </form>
 
               {aiResponse && (
-                <div className="space-y-3 border-t border-white/[0.08] pt-3">
+                <div className="space-y-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
                   {aiResponse.warnings.map((w, idx) => (
                     <div
                       key={idx}
-                      className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200"
+                      className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200"
                     >
                       {w}
                     </div>
                   ))}
 
-                  <div className="rounded-xl border border-white/[0.08] bg-[#13121A] p-4">
-                    <div className="mb-2 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-4">
+                    <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--md-on-surface-variant)]">
                       <span>Jawaban AI Business Assistant</span>
                       <span>
                         Sumber:{' '}
@@ -562,17 +562,17 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                           : 'Analitik Lokal Deterministik'}
                       </span>
                     </div>
-                    <div className="whitespace-pre-wrap text-xs leading-relaxed text-slate-100">
+                    <div className="whitespace-pre-wrap text-xs leading-relaxed text-[var(--md-on-surface)]">
                       {aiResponse.answer}
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {aiResponse.citations.map((c, i) => (
                         <div
                           key={i}
-                          className="rounded border border-white/[0.08] bg-[#030303] px-2.5 py-1 text-[11px]"
+                          className="rounded border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1 text-[11px]"
                         >
-                          <span className="text-slate-400">{c.label}: </span>
-                          <span className="font-semibold text-[#C084FC]">{c.value}</span>
+                          <span className="text-[var(--md-on-surface-variant)]">{c.label}: </span>
+                          <span className="font-semibold text-[var(--md-primary)]">{c.value}</span>
                         </div>
                       ))}
                     </div>
@@ -580,7 +580,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
 
                   {aiResponse.suggestedActions.length > 0 && (
                     <div className="space-y-2">
-                      <div className="text-xs font-semibold text-slate-300">
+                      <div className="text-xs font-semibold text-[var(--md-on-surface-variant)]">
                         Draft Aksi (Memerlukan Persetujuan User)
                       </div>
                       {aiResponse.suggestedActions.map((act) => {
@@ -588,14 +588,14 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                         return (
                           <div
                             key={act.id}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] p-3 text-xs"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] p-3 text-xs"
                           >
                             <div>
-                              <div className="font-semibold text-white">{act.title}</div>
-                              <div className="text-[11px] text-slate-400">{act.description}</div>
+                              <div className="font-semibold text-[var(--md-on-surface)]">{act.title}</div>
+                              <div className="text-[11px] text-[var(--md-on-surface-variant)]">{act.description}</div>
                             </div>
                             {done ? (
-                              <span className="inline-flex items-center gap-1 text-emerald-300">
+                              <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
                                 <CheckCircle2 className="h-4 w-4" /> Diterapkan
                               </span>
                             ) : (
@@ -603,7 +603,7 @@ export const BusinessFinanceAiTab: React.FC<BusinessFinanceAiTabProps> = ({
                                 type="button"
                                 disabled={busy || !canExecuteAi}
                                 onClick={() => handleApplyDraftAction(act)}
-                                className="rounded-lg bg-[#9333EA] px-3 py-1.5 text-[11px] font-semibold text-[#030303] disabled:opacity-40"
+                                className="rounded-lg bg-[var(--md-primary-container)] px-3 py-1.5 text-[11px] font-semibold text-[var(--md-surface-dim)] disabled:opacity-40"
                               >
                                 Setujui & Terapkan Draft
                               </button>

@@ -892,15 +892,15 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
           }
         />
 
-        <div className="mt-4 rounded-xl border border-[#A855F7]/30 bg-[#A855F7]/8 p-3.5 text-xs text-[#E4E4E7] flex items-start gap-2.5">
-          <ShieldCheck className="h-4 w-4 text-[#C084FC] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="mt-4 rounded-xl border border-[var(--md-primary)]/30 bg-[var(--md-primary-container)]/8 p-3.5 text-xs text-[var(--md-on-surface)] flex items-start gap-2.5">
+          <ShieldCheck className="h-4 w-4 text-[var(--md-primary)] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
-            <p className="font-semibold text-[#C084FC]">
+            <p className="font-semibold text-[var(--md-primary)]">
               {isId
                 ? 'Pemisahan Tegas: Migrasi Konfigurasi ≠ Transfer Sesi WhatsApp'
                 : 'Strict Separation: Config Migration ≠ WhatsApp Session Transfer'}
             </p>
-            <p className="leading-relaxed text-[#A1A1AA]">
+            <p className="leading-relaxed text-[var(--md-on-surface-variant)]">
               {isId
                 ? 'Bundel .cuyara.mig.enc TIDAK PERNAH berisi sesi WhatsApp (auth_info_baileys), token lokal, hash PIN Owner, atau API key. Untuk pindah HP tanpa pairing ulang (jika diizinkan protokol WhatsApp), gunakan tab khusus Transfer Sesi WhatsApp (.cuyara.session.enc) yang terenkripsi terpisah.'
                 : '.cuyara.mig.enc bundles NEVER include WhatsApp auth sessions, local tokens, Owner PIN hashes, or API keys. Use the dedicated WhatsApp Session Transfer tab (.cuyara.session.enc) when explicitly moving phones.'}
@@ -909,14 +909,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
         </div>
 
         {/* Mode Switcher */}
-        <div className="mt-4 flex flex-wrap gap-1 rounded-lg border border-white/[0.08] bg-[#030303] p-1 text-xs w-fit">
+        <div className="mt-4 flex flex-wrap gap-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-1 text-xs w-fit">
           <button
             type="button"
             onClick={() => setSubMode('full')}
             className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-semibold whitespace-nowrap transition-colors ${
               subMode === 'full'
                 ? 'bg-[#8B5CF6] text-white'
-                : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
             }`}
           >
             <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -927,8 +927,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
             onClick={() => setSubMode('export')}
             className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-semibold whitespace-nowrap transition-colors ${
               subMode === 'export'
-                ? 'bg-[#9333EA] text-[#F8FAFC]'
-                : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
             }`}
           >
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -939,8 +939,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
             onClick={() => setSubMode('import')}
             className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-semibold whitespace-nowrap transition-colors ${
               subMode === 'import'
-                ? 'bg-[#A855F7] text-[#F8FAFC]'
-                : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                ? 'bg-[var(--md-primary-container)] text-[var(--md-on-surface)]'
+                : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
             }`}
           >
             <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -952,7 +952,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
             className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 font-semibold whitespace-nowrap transition-colors ${
               subMode === 'session'
                 ? 'bg-[#F59E0B] text-[#271502]'
-                : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                : 'text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
             }`}
           >
             <KeyRound className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -974,12 +974,12 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               }
             />
             <form onSubmit={handleFullExportSubmit} className="mt-4 space-y-4">
-              <label className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-xs text-[#E4E4E7] cursor-pointer">
+              <label className="flex items-start gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-xs text-[var(--md-on-surface)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={fullExportConfirmed}
                   onChange={(e) => setFullExportConfirmed(e.target.checked)}
-                  className="mt-0.5 rounded border-white/[0.14]"
+                  className="mt-0.5 rounded border-black/[0.14] dark:border-white/[0.14]"
                 />
                 <span>
                   {isId
@@ -990,7 +990,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-[#E4E4E7]">
+                  <label className="block text-xs font-medium text-[var(--md-on-surface)]">
                     {isId ? 'Passphrase Enkripsi' : 'Encryption Passphrase'}
                   </label>
                   <input
@@ -998,11 +998,11 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     value={fullExportPass}
                     onChange={(e) => setFullExportPass(e.target.value)}
                     placeholder={isId ? 'Minimal 8 karakter...' : 'At least 8 characters...'}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-[#E4E4E7]">
+                  <label className="block text-xs font-medium text-[var(--md-on-surface)]">
                     {isId ? 'Konfirmasi Passphrase' : 'Confirm Passphrase'}
                   </label>
                   <input
@@ -1010,7 +1010,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     value={fullExportConfirmPass}
                     onChange={(e) => setFullExportConfirmPass(e.target.value)}
                     placeholder={isId ? 'Ulangi passphrase...' : 'Repeat passphrase...'}
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                   />
                 </div>
               </div>
@@ -1022,13 +1022,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 />
               )}
               {fullSaveNotice && (
-                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#34D399]">
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2 text-xs text-[#047857] dark:text-[#34D399]">
                   {fullSaveNotice}
                 </div>
               )}
               {fullExportResult && (
-                <div className="rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-xs text-[#A1A1AA] space-y-1">
-                  <p className="font-semibold text-[#F8FAFC]">{fullExportResult.fileName}</p>
+                <div className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-xs text-[var(--md-on-surface-variant)] space-y-1">
+                  <p className="font-semibold text-[var(--md-on-surface)]">{fullExportResult.fileName}</p>
                   <p>
                     {isId
                       ? `${fullExportResult.botCount} bot · ${fullExportResult.sessionsIncludedCount} sesi WhatsApp termasuk`
@@ -1086,11 +1086,11 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     type="file"
                     accept=".enc,.json,application/json,application/octet-stream"
                     onChange={handleFullFileSelected}
-                    className="text-xs text-[#E4E4E7]"
+                    className="text-xs text-[var(--md-on-surface)]"
                   />
                 )}
                 {fullFileName && (
-                  <span className="text-xs text-[#C084FC] font-mono">
+                  <span className="text-xs text-[var(--md-primary)] font-mono">
                     {fullFileName}
                     {fullFileSizeBytes != null ? ` (${formatBytesLabel(fullFileSizeBytes)})` : ''}
                   </span>
@@ -1098,7 +1098,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-[#E4E4E7]">
+                <label className="block text-xs font-medium text-[var(--md-on-surface)]">
                   {isId ? 'Passphrase Arsip' : 'Archive Passphrase'}
                 </label>
                 <input
@@ -1106,16 +1106,16 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   value={fullImportPass}
                   onChange={(e) => setFullImportPass(e.target.value)}
                   placeholder={isId ? 'Masukkan passphrase arsip...' : 'Enter archive passphrase...'}
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs text-[#F8FAFC]"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs text-[var(--md-on-surface)]"
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-xs text-[#E4E4E7] cursor-pointer">
+              <label className="flex items-start gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-xs text-[var(--md-on-surface)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={fullImportConfirmed}
                   onChange={(e) => setFullImportConfirmed(e.target.checked)}
-                  className="mt-0.5 rounded border-white/[0.14]"
+                  className="mt-0.5 rounded border-black/[0.14] dark:border-white/[0.14]"
                 />
                 <span>
                   {isId
@@ -1132,8 +1132,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               )}
 
               {fullPreviewReport && (
-                <div className="rounded-lg border border-[#A855F7]/40 bg-[#A855F7]/8 p-3 text-xs text-[#E4E4E7] space-y-1.5">
-                  <p className="font-semibold text-[#C084FC]">
+                <div className="rounded-lg border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/8 p-3 text-xs text-[var(--md-on-surface)] space-y-1.5">
+                  <p className="font-semibold text-[var(--md-primary)]">
                     {isId ? 'Pratinjau Arsip Tervalidasi' : 'Validated Archive Preview'} (v
                     {fullPreviewReport.schemaVersion})
                   </p>
@@ -1141,7 +1141,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     App {fullPreviewReport.appVersion} · Baileys {fullPreviewReport.baileysVersion} ·{' '}
                     {fullPreviewReport.botCount} bot ({fullPreviewReport.sessionsIncludedCount} sesi WA)
                   </p>
-                  <ul className="space-y-1 font-mono text-[11px] text-[#A1A1AA]">
+                  <ul className="space-y-1 font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                     {fullPreviewReport.bots.map((b) => (
                       <li key={b.botId}>
                         • {b.botId} ({b.label}) —{' '}
@@ -1155,7 +1155,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               )}
 
               {fullRestoreResult && (
-                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#34D399] space-y-1.5">
+                <div className="rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 p-3 text-xs text-[#047857] dark:text-[#34D399] space-y-1.5">
                   <p className="font-semibold">
                     {isId
                       ? `Restore Selesai: ${fullRestoreResult.restoredBotsCount} bot, ${fullRestoreResult.restoredSessionsCount} sesi dipulihkan`
@@ -1213,14 +1213,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
       {subMode === 'export' && (
         <CoreCard>
           <form onSubmit={(e) => void handleExportSubmit(e)} className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
               <div>
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                   {isId
                     ? '1. Pilih Bagian Konfigurasi Yang Akan Diekspor'
                     : '1. Select Sections to Export'}
                 </h3>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="text-xs text-[var(--md-on-surface-variant)]">
                   {exportSections.length} / {MIGRATION_SECTION_CATALOG.length}{' '}
                   {isId ? 'bagian dipilih' : 'sections selected'}
                 </p>
@@ -1258,21 +1258,21 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     key={item.id}
                     className={`flex items-start gap-2.5 rounded-lg border p-3 cursor-pointer transition-colors ${
                       checked
-                        ? 'border-[#9333EA]/50 bg-[#9333EA]/8'
-                        : 'border-white/[0.08] bg-[#030303]/70 hover:border-white/[0.14]'
+                        ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/8'
+                        : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 hover:border-black/[0.14] dark:hover:border-white/[0.14]'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleExportSection(item.id)}
-                      className="mt-0.5 accent-[#9333EA]"
+                      className="mt-0.5 accent-[var(--md-primary)]"
                     />
                     <span className="min-w-0 space-y-0.5">
-                      <span className="block text-xs font-semibold text-[#F8FAFC]">
+                      <span className="block text-xs font-semibold text-[var(--md-on-surface)]">
                         {isId ? item.labelId : item.labelEn}
                       </span>
-                      <span className="block text-[11px] leading-snug text-[#A1A1AA]">
+                      <span className="block text-[11px] leading-snug text-[var(--md-on-surface-variant)]">
                         {isId ? item.descriptionId : item.descriptionEn}
                       </span>
                     </span>
@@ -1281,9 +1281,9 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               })}
             </div>
 
-            <div className="border-t border-white/[0.08] pt-4 space-y-4">
+            <div className="border-t border-black/[0.08] dark:border-white/[0.08] pt-4 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                   {isId
                     ? '2. Tetapkan Passphrase Enkripsi (Minimal 8 Karakter)'
                     : '2. Set Encryption Passphrase (Min 8 Characters)'}
@@ -1291,7 +1291,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 <button
                   type="button"
                   onClick={() => setShowExportPass((v) => !v)}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
+                  className="inline-flex items-center gap-1.5 text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                 >
                   {showExportPass ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   <span>{showExportPass ? 'Sembunyikan' : 'Tampilkan'}</span>
@@ -1302,7 +1302,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 <div>
                   <label
                     htmlFor="cuyara-mig-export-pass"
-                    className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                    className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
                   >
                     Passphrase Enkripsi
                   </label>
@@ -1315,13 +1315,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     value={exportPassphrase}
                     onChange={(e) => setExportPassphrase(e.target.value)}
                     placeholder="Minimal 8 karakter unik"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="cuyara-mig-export-confirm"
-                    className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                    className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
                   >
                     Ulangi Passphrase
                   </label>
@@ -1334,7 +1334,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     value={exportConfirmPassphrase}
                     onChange={(e) => setExportConfirmPassphrase(e.target.value)}
                     placeholder="Ketik ulang passphrase"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#9333EA] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -1347,9 +1347,9 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               ) : null}
 
               {exportResult ? (
-                <div className="rounded-xl border border-[#9333EA]/35 bg-[#9333EA]/10 p-4 space-y-3 text-xs">
+                <div className="rounded-xl border border-[var(--md-primary)]/35 bg-[var(--md-primary-container)]/10 p-4 space-y-3 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 font-semibold text-[#C084FC]">
+                    <span className="inline-flex items-center gap-2 font-semibold text-[var(--md-primary)]">
                       <CheckCircle2 className="h-4 w-4 shrink-0" />
                       <span>
                         {isId
@@ -1358,12 +1358,12 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                         <span className="font-mono">{exportResult.fileName}</span>
                       </span>
                     </span>
-                    <span className="font-mono text-[11px] text-[#A1A1AA]">
+                    <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                       {exportResult.envelope.format}
                     </span>
                   </div>
                   {exportSaveNotice ? (
-                    <p className="text-[11px] text-[#E4E4E7]">{exportSaveNotice}</p>
+                    <p className="text-[11px] text-[var(--md-on-surface)]">{exportSaveNotice}</p>
                   ) : null}
                   <div className="flex flex-wrap items-center gap-2">
                     <CoreActionButton
@@ -1429,10 +1429,10 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 key={step.step}
                 className={`rounded-lg border px-3 py-2 text-xs font-semibold flex items-center gap-2 ${
                   step.done
-                    ? 'border-[#9333EA]/50 bg-[#9333EA]/10 text-[#C084FC]'
+                    ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
                     : step.active
-                      ? 'border-[#A855F7]/50 bg-[#A855F7]/10 text-[#C084FC]'
-                      : 'border-white/[0.08] bg-[#030303]/70 text-[#71717A]'
+                      ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]'
+                      : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 text-[var(--md-on-surface-muted)]'
                 }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
@@ -1443,14 +1443,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
 
           <CoreCard>
             <form onSubmit={(e) => void handlePreviewSubmit(e)} className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                  <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                     {isId
                       ? '1. Muat Berkas Migrasi (.cuyara.mig.enc / .cuyara.enc)'
                       : '1. Load Migration Bundle (.cuyara.mig.enc / .cuyara.enc)'}
                   </h3>
-                  <p className="text-xs text-[#A1A1AA]">
+                  <p className="text-xs text-[var(--md-on-surface-variant)]">
                     {isId
                       ? 'Pilih berkas langsung melalui Android Storage Access Framework atau tempel konten JSON untuk diperiksa sebelum diterapkan.'
                       : 'Choose file via Android Storage Access Framework or paste JSON directly to inspect contents and conflicts before importing.'}
@@ -1468,7 +1468,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     {isId ? 'Pilih Berkas...' : 'Choose File...'}
                   </CoreActionButton>
                 ) : (
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/15 px-3.5 py-2 text-xs font-semibold text-[#C084FC] hover:bg-[#A855F7]/25 whitespace-nowrap">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 px-3.5 py-2 text-xs font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/25 whitespace-nowrap">
                     <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{isId ? 'Pilih Berkas...' : 'Choose File...'}</span>
                     <input
@@ -1485,11 +1485,11 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               </div>
 
               {uploadedFileName ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#A855F7]/30 bg-[#A855F7]/10 px-3 py-2 text-xs">
-                  <span className="font-mono text-[#C084FC] truncate">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--md-primary)]/30 bg-[var(--md-primary-container)]/10 px-3 py-2 text-xs">
+                  <span className="font-mono text-[var(--md-primary)] truncate">
                     File terpilih: {uploadedFileName}
                   </span>
-                  <span className="font-mono text-[#A1A1AA] shrink-0">
+                  <span className="font-mono text-[var(--md-on-surface-variant)] shrink-0">
                     {formatBytesLabel(uploadedFileSizeBytes)}
                   </span>
                 </div>
@@ -1498,7 +1498,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
               <div>
                 <label
                   htmlFor="cuyara-mig-import-json"
-                  className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                  className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
                 >
                   Konten Amplop Migrasi (JSON)
                 </label>
@@ -1513,7 +1513,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     setImportErrorState(null);
                   }}
                   placeholder='{"format":"CUYARA_CORE_CONFIG_MIGRATION_V1",...}'
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-3 font-mono text-xs text-[#F8FAFC] focus:border-[#A855F7] focus:outline-none"
+                  className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 font-mono text-xs text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                 />
               </div>
 
@@ -1522,14 +1522,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   <div className="mb-1 flex items-center justify-between">
                     <label
                       htmlFor="cuyara-mig-import-pass"
-                      className="text-xs font-medium text-[#A1A1AA]"
+                      className="text-xs font-medium text-[var(--md-on-surface-variant)]"
                     >
                       Passphrase Dekripsi
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowImportPass((v) => !v)}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#A1A1AA] hover:text-[#F8FAFC]"
+                      className="inline-flex items-center gap-1 text-[11px] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                     >
                       {showImportPass ? (
                         <EyeOff className="h-3 w-3" />
@@ -1545,7 +1545,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     value={importPassphrase}
                     onChange={(e) => setImportPassphrase(e.target.value)}
                     placeholder="Masukkan passphrase berkas terenkripsi"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#A855F7] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[var(--md-primary)] focus:outline-none"
                   />
                 </div>
 
@@ -1572,16 +1572,16 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
           {previewReport && previewSummary ? (
             <CoreCard elevated>
               <div className="space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
                   <div>
-                    <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                    <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                       {isId
                         ? '2. Hasil Dekripsi & Pratinjau Konflik'
                         : '2. Decryption Report & Conflict Preview'}
                     </h3>
-                    <p className="mt-1 text-xs text-[#A1A1AA]">
-                      Sumber: <strong className="text-[#F8FAFC]">{previewReport.sourceProduct}</strong>{' '}
-                      · Format: <span className="font-mono text-[#C084FC]">{previewReport.sourceFormat}</span>{' '}
+                    <p className="mt-1 text-xs text-[var(--md-on-surface-variant)]">
+                      Sumber: <strong className="text-[var(--md-on-surface)]">{previewReport.sourceProduct}</strong>{' '}
+                      · Format: <span className="font-mono text-[var(--md-primary)]">{previewReport.sourceFormat}</span>{' '}
                       {previewReport.exportedAtMs
                         ? `· ${new Date(previewReport.exportedAtMs).toLocaleString()}`
                         : ''}
@@ -1617,11 +1617,11 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
 
                 {previewReport.warnings.length > 0 ? (
                   <div className="rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3.5 text-xs space-y-1">
-                    <p className="font-semibold text-[#FBBF24] flex items-center gap-1.5">
+                    <p className="font-semibold text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5">
                       <AlertTriangle className="h-4 w-4 shrink-0" />
                       <span>{isId ? 'Peringatan Pratinjau' : 'Preview Warnings'}</span>
                     </p>
-                    <ul className="list-disc pl-5 text-[#E4E4E7] space-y-0.5">
+                    <ul className="list-disc pl-5 text-[var(--md-on-surface)] space-y-0.5">
                       {previewReport.warnings.map((w, idx) => (
                         <li key={idx}>{w}</li>
                       ))}
@@ -1632,7 +1632,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 {/* Sections Checkboxes */}
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#F8FAFC]">
+                    <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                       {isId ? 'Pilih Bagian Untuk Diimpor:' : 'Select Sections to Import:'}
                     </p>
                     <div className="flex items-center gap-2">
@@ -1665,8 +1665,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                           key={sec.section}
                           className={`flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 cursor-pointer ${
                             active
-                              ? 'border-[#A855F7]/50 bg-[#A855F7]/10'
-                              : 'border-white/[0.08] bg-[#030303]/70'
+                              ? 'border-[var(--md-primary)]/50 bg-[var(--md-primary-container)]/10'
+                              : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -1674,13 +1674,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                               type="checkbox"
                               checked={active}
                               onChange={() => toggleImportSection(sec.section)}
-                              className="accent-[#A855F7]"
+                              className="accent-[var(--md-primary)]"
                             />
-                            <span className="text-xs font-medium text-[#F8FAFC] truncate">
+                            <span className="text-xs font-medium text-[var(--md-on-surface)] truncate">
                               {sec.label}
                             </span>
                           </span>
-                          <span className="font-mono text-[11px] text-[#A1A1AA] shrink-0 tabular-nums">
+                          <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)] shrink-0 tabular-nums">
                             +{sec.incomingCount} (saat ini {sec.currentCount}
                             {sec.conflictCount > 0 ? ` · ${sec.conflictCount} bentrok` : ''})
                           </span>
@@ -1693,26 +1693,26 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 {/* Conflicts Table */}
                 {previewReport.conflicts.length > 0 ? (
                   <div className="space-y-2">
-                    <p className="text-xs font-semibold text-[#FBBF24]">
+                    <p className="text-xs font-semibold text-[#B45309] dark:text-[#FBBF24]">
                       {isId
                         ? `Daftar Konflik (${previewReport.conflicts.length})`
                         : `Conflict Details (${previewReport.conflicts.length})`}
                     </p>
-                    <div className="max-h-56 overflow-y-auto rounded-lg border border-white/[0.08] bg-[#030303] divide-y divide-white/[0.08]">
+                    <div className="max-h-56 overflow-y-auto rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] divide-y divide-black/[0.08] dark:divide-white/[0.08]">
                       {previewReport.conflicts.map((c, idx) => (
                         <div key={`${c.section}-${c.key}-${idx}`} className="p-3 text-xs space-y-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-semibold text-[#F8FAFC]">
+                            <span className="font-semibold text-[var(--md-on-surface)]">
                               {c.sectionLabel} · {c.label}
                             </span>
-                            <span className="font-mono text-[10px] text-[#71717A]">{c.key}</span>
+                            <span className="font-mono text-[11px] text-[var(--md-on-surface-muted)]">{c.key}</span>
                           </div>
                           <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 text-[11px]">
-                            <p className="text-[#A1A1AA]">
-                              Saat ini: <span className="text-[#E4E4E7]">{c.currentSummary}</span>
+                            <p className="text-[var(--md-on-surface-variant)]">
+                              Saat ini: <span className="text-[var(--md-on-surface)]">{c.currentSummary}</span>
                             </p>
-                            <p className="text-[#C084FC]">
-                              Masuk: <span className="text-[#F8FAFC]">{c.incomingSummary}</span>
+                            <p className="text-[var(--md-primary)]">
+                              Masuk: <span className="text-[var(--md-on-surface)]">{c.incomingSummary}</span>
                             </p>
                           </div>
                         </div>
@@ -1722,8 +1722,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 ) : null}
 
                 {/* Conflict Strategy Selector */}
-                <div className="space-y-2.5 border-t border-white/[0.08] pt-4">
-                  <p className="text-xs font-semibold text-[#F8FAFC]">
+                <div className="space-y-2.5 border-t border-black/[0.08] dark:border-white/[0.08] pt-4">
+                  <p className="text-xs font-semibold text-[var(--md-on-surface)]">
                     {isId ? '3. Strategi Penanganan Konflik' : '3. Conflict Resolution Strategy'}
                   </p>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -1736,8 +1736,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                             selected
                               ? strategy.caution
                                 ? 'border-[#F59E0B]/60 bg-[#F59E0B]/10'
-                                : 'border-[#9333EA]/60 bg-[#9333EA]/10'
-                              : 'border-white/[0.08] bg-[#030303]/70'
+                                : 'border-[var(--md-primary)]/60 bg-[var(--md-primary-container)]/10'
+                              : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70'
                           }`}
                         >
                           <input
@@ -1745,13 +1745,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                             name="cuyara-conflict-strategy"
                             checked={selected}
                             onChange={() => setConflictStrategy(strategy.id)}
-                            className="mt-0.5 accent-[#9333EA]"
+                            className="mt-0.5 accent-[var(--md-primary)]"
                           />
                           <span className="space-y-0.5">
-                            <span className="block text-xs font-semibold text-[#F8FAFC]">
+                            <span className="block text-xs font-semibold text-[var(--md-on-surface)]">
                               {isId ? strategy.labelId : strategy.labelEn}
                             </span>
-                            <span className="block text-[11px] leading-snug text-[#A1A1AA]">
+                            <span className="block text-[11px] leading-snug text-[var(--md-on-surface-variant)]">
                               {isId ? strategy.summaryId : strategy.summaryEn}
                             </span>
                           </span>
@@ -1761,7 +1761,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] pt-4">
+                <div className="flex flex-wrap items-center justify-end gap-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-4">
                   <CoreActionButton
                     variant="secondary"
                     onClick={() => {
@@ -1784,10 +1784,10 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
           ) : null}
 
           {applySummary ? (
-            <CoreCard className="border-[#9333EA]/45 bg-[#9333EA]/10">
+            <CoreCard className="border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/10">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#C084FC]">
+                  <p className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--md-primary)]">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>
                       {isId
@@ -1795,7 +1795,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                         : 'Configuration Migration Applied & Saved'}
                     </span>
                   </p>
-                  <span className="font-mono text-xs text-[#A1A1AA]">
+                  <span className="font-mono text-xs text-[var(--md-on-surface-variant)]">
                     Strategi: {applySummary.strategy}
                   </span>
                 </div>
@@ -1821,14 +1821,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
         <div className="space-y-5">
           <CoreCard className="border-[#F59E0B]/35 bg-[#F59E0B]/5">
             <div className="flex items-start gap-3 text-xs">
-              <ShieldAlert className="h-5 w-5 text-[#FBBF24] shrink-0 mt-0.5" />
-              <div className="space-y-1.5 text-[#E4E4E7]">
-                <p className="text-sm font-semibold text-[#FBBF24]">
+              <ShieldAlert className="h-5 w-5 text-[#B45309] dark:text-[#FBBF24] shrink-0 mt-0.5" />
+              <div className="space-y-1.5 text-[var(--md-on-surface)]">
+                <p className="text-sm font-semibold text-[#B45309] dark:text-[#FBBF24]">
                   {isId
                     ? 'Alur Khusus Transfer Sesi WhatsApp Terenkripsi (.cuyara.session.enc)'
                     : 'Dedicated Encrypted WhatsApp Session Transfer (.cuyara.session.enc)'}
                 </p>
-                <ul className="list-disc pl-4 space-y-1 text-[#A1A1AA] leading-relaxed">
+                <ul className="list-disc pl-4 space-y-1 text-[var(--md-on-surface-variant)] leading-relaxed">
                   <li>
                     {isId
                       ? 'Hanya mengekspor kredensial sesi pendamping Baileys (creds.json & kunci Signal) untuk pindah HP atau instal ulang tanpa pairing ulang bila protokol mengizinkan.'
@@ -1858,17 +1858,17 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
             {/* Export Session Card */}
             <CoreCard>
               <form onSubmit={(e) => void handleSessionExportSubmit(e)} className="space-y-4">
-                <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+                <div className="flex items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <Smartphone className="h-4 w-4 text-[#FBBF24]" />
-                    <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                    <Smartphone className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />
+                    <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                       {isId ? 'Ekspor Sesi Perangkat Ini' : 'Export This Device Session'}
                     </h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowSessionExportPass((v) => !v)}
-                    className="inline-flex items-center gap-1 text-xs text-[#A1A1AA] hover:text-[#F8FAFC]"
+                    className="inline-flex items-center gap-1 text-xs text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                   >
                     {showSessionExportPass ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                     <span>{showSessionExportPass ? 'Tutup' : 'Lihat'}</span>
@@ -1879,7 +1879,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   <div>
                     <label
                       htmlFor="cuyara-session-export-pass"
-                      className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                      className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
                     >
                       Passphrase Transfer Sesi (Min. 8 karakter)
                     </label>
@@ -1892,13 +1892,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                       value={sessionExportPass}
                       onChange={(e) => setSessionExportPass(e.target.value)}
                       placeholder="Gunakan passphrase berbeda dari konfigurasi"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[#F59E0B] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="cuyara-session-export-confirm"
-                      className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                      className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
                     >
                       Ulangi Passphrase
                     </label>
@@ -1911,11 +1911,11 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                       value={sessionExportConfirmPass}
                       onChange={(e) => setSessionExportConfirmPass(e.target.value)}
                       placeholder="Ketik ulang passphrase sesi"
-                      className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none"
+                      className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[#F59E0B] focus:outline-none"
                     />
                   </div>
 
-                  <label className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303]/70 p-3 text-xs text-[#E4E4E7] cursor-pointer">
+                  <label className="flex items-start gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-3 text-xs text-[var(--md-on-surface)] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={sessionExportConfirmed}
@@ -1938,13 +1938,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 ) : null}
 
                 {sessionExportResult ? (
-                  <div className="rounded-lg border border-[#9333EA]/35 bg-[#9333EA]/10 p-3 text-xs space-y-2">
-                    <p className="font-semibold text-[#C084FC]">
+                  <div className="rounded-lg border border-[var(--md-primary)]/35 bg-[var(--md-primary-container)]/10 p-3 text-xs space-y-2">
+                    <p className="font-semibold text-[var(--md-primary)]">
                       Sesi diekspor: <span className="font-mono">{sessionExportResult.fileName}</span> (
                       {sessionExportResult.keyFilesCount} berkas kunci
                       {sessionExportResult.meIdMasked ? ` · ${sessionExportResult.meIdMasked}` : ''})
                     </p>
-                    {sessionSaveNotice ? <p className="text-[#E4E4E7]">{sessionSaveNotice}</p> : null}
+                    {sessionSaveNotice ? <p className="text-[var(--md-on-surface)]">{sessionSaveNotice}</p> : null}
                     <CoreActionButton
                       size="sm"
                       variant="secondary"
@@ -1977,8 +1977,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
             {/* Import Session Card */}
             <CoreCard>
               <form onSubmit={(e) => void handleSessionImportSubmit(e)} className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
-                  <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+                  <h3 className="text-sm font-semibold text-[var(--md-on-surface)]">
                     {isId ? 'Impor Sesi Ke Perangkat Ini' : 'Import Session Into This Device'}
                   </h3>
                   {useNativePicker ? (
@@ -1993,7 +1993,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                       {isId ? 'Pilih .session.enc...' : 'Pick .session.enc...'}
                     </CoreActionButton>
                   ) : (
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#A855F7]/45 bg-[#A855F7]/15 px-3 py-1.5 text-xs font-semibold text-[#C084FC] hover:bg-[#A855F7]/25">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--md-primary)] hover:bg-[var(--md-primary-container)]/25">
                       <Upload className="h-3.5 w-3.5" />
                       <span>{isId ? 'Pilih Berkas...' : 'Choose File...'}</span>
                       <input
@@ -2011,8 +2011,8 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
 
                 {sessionFileName ? (
                   <div className="flex items-center justify-between gap-2 rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-3 py-2 text-xs">
-                    <span className="font-mono text-[#FBBF24] truncate">{sessionFileName}</span>
-                    <span className="font-mono text-[#A1A1AA] shrink-0">
+                    <span className="font-mono text-[#B45309] dark:text-[#FBBF24] truncate">{sessionFileName}</span>
+                    <span className="font-mono text-[var(--md-on-surface-variant)] shrink-0">
                       {formatBytesLabel(sessionFileSizeBytes)}
                     </span>
                   </div>
@@ -2021,7 +2021,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 <div>
                   <label
                     htmlFor="cuyara-session-import-json"
-                    className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                    className="mb-1 block text-xs font-medium text-[var(--md-on-surface-variant)]"
                   >
                     Konten Amplop Sesi (.cuyara.session.enc)
                   </label>
@@ -2035,7 +2035,7 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                       setSessionImportError(null);
                     }}
                     placeholder='{"format":"CUYARA_CORE_WA_SESSION_TRANSFER_V1",...}'
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] p-2.5 font-mono text-xs text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-2.5 font-mono text-xs text-[var(--md-on-surface)] focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
 
@@ -2043,14 +2043,14 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                   <div className="mb-1 flex items-center justify-between">
                     <label
                       htmlFor="cuyara-session-import-pass"
-                      className="text-xs font-medium text-[#A1A1AA]"
+                      className="text-xs font-medium text-[var(--md-on-surface-variant)]"
                     >
                       Passphrase Dekripsi Sesi
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowSessionImportPass((v) => !v)}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#A1A1AA] hover:text-[#F8FAFC]"
+                      className="inline-flex items-center gap-1 text-[11px] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]"
                     >
                       {showSessionImportPass ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
                       <span>{showSessionImportPass ? 'Tutup' : 'Lihat'}</span>
@@ -2062,11 +2062,11 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                     value={sessionImportPass}
                     onChange={(e) => setSessionImportPass(e.target.value)}
                     placeholder="Passphrase berkas .cuyara.session.enc"
-                    className="w-full rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#F59E0B] focus:outline-none"
+                    className="w-full rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-sm text-[var(--md-on-surface)] focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
 
-                <label className="flex items-start gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303]/70 p-3 text-xs text-[#E4E4E7] cursor-pointer">
+                <label className="flex items-start gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)]/70 p-3 text-xs text-[var(--md-on-surface)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={sessionImportConfirmed}
@@ -2088,13 +2088,13 @@ export const EncryptedConfigMigrationPanel: React.FC<EncryptedConfigMigrationPan
                 ) : null}
 
                 {sessionImportResult ? (
-                  <div className="rounded-lg border border-[#9333EA]/35 bg-[#9333EA]/10 p-3 text-xs space-y-1.5">
-                    <p className="font-semibold text-[#C084FC]">
+                  <div className="rounded-lg border border-[var(--md-primary)]/35 bg-[var(--md-primary-container)]/10 p-3 text-xs space-y-1.5">
+                    <p className="font-semibold text-[var(--md-primary)]">
                       Sesi berhasil dipasang ({sessionImportResult.appliedFilesCount} berkas
                       {sessionImportResult.meIdMasked ? ` · ${sessionImportResult.meIdMasked}` : ''}).
                     </p>
-                    <p className="text-[#E4E4E7]">{sessionImportResult.oldSessionPreservedWarning}</p>
-                    <p className="text-[#FBBF24]">
+                    <p className="text-[var(--md-on-surface)]">{sessionImportResult.oldSessionPreservedWarning}</p>
+                    <p className="text-[#B45309] dark:text-[#FBBF24]">
                       {isId
                         ? 'Langkah selanjutnya: buka tab Status / Pairing lalu tekan Mulai / Reconnect Bot untuk menguji koneksi dengan server WhatsApp.'
                         : 'Next step: open Status / Pairing and tap Start / Reconnect Bot to test connection.'}

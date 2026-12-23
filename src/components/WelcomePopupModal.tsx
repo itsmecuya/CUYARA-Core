@@ -86,7 +86,7 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0.05 : 0.22 }}
-          className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black/82 p-3 sm:p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black/45 dark:bg-black/65 p-3 sm:p-4 backdrop-blur-[6px]"
           onClick={onClose}
         >
           <motion.div
@@ -98,10 +98,10 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
               ease: [0.16, 1, 0.3, 1],
             }}
             onClick={(e) => e.stopPropagation()}
-            className="relative my-auto max-h-[92dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-[#9333EA]/35 bg-[#0D0D12] shadow-[0_24px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(147,51,234,0.14)]"
+            className="relative my-auto max-h-[92dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-[28px] lg-modal-glass"
           >
             {/* Hero Visual Banner (16:9) */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#030303]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--md-surface-dim)]">
               {activeImageSrc && imgStage !== 'bundled' ? (
                 <img
                   src={activeImageSrc}
@@ -113,7 +113,7 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
               ) : (
                 <div
                   aria-hidden="true"
-                  className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#030303] via-[#0B1926] to-[#064E3B]"
+                  className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--md-surface-dim)] via-[#0B1926] to-[#064E3B]"
                 >
                   <AppMark size={72} glow />
                 </div>
@@ -122,12 +122,12 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
               {/* Contrast Scrim */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D12] via-[#0D0D12]/40 to-[#030303]/50"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--md-surface-container)] via-[var(--md-surface-container)]/40 to-[var(--md-surface-dim)]/50"
               />
 
               {/* Top Overlay Controls */}
               <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#9333EA]/40 bg-[#030303]/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C084FC] backdrop-blur-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--md-primary)]/40 bg-[var(--md-surface-dim)]/85 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--md-primary)] backdrop-blur-sm">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
                   <span>{config.badge}</span>
                 </span>
@@ -136,7 +136,7 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="Tutup jendela sambutan"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-[#030303]/85 text-[#F8FAFC] backdrop-blur-sm transition-colors hover:border-[#9333EA] hover:text-[#C084FC]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-black/[0.14] dark:border-white/[0.14] bg-[var(--md-surface-dim)]/85 text-[var(--md-on-surface)] backdrop-blur-sm transition-colors hover:border-[var(--md-primary)] hover:text-[var(--md-primary)]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -145,11 +145,11 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
               {/* Bottom Emblem Overlap */}
               <div className="absolute bottom-3 left-5 right-5 flex items-center gap-3">
                 <AppMark size={42} glow />
-                <div className="min-w-0 text-[11px] font-mono text-[#E4E4E7]">
-                  <p className="font-display text-xs font-bold tracking-wide text-[#F8FAFC]">
-                    CUYARA <span className="text-[#C084FC]">Core</span>
+                <div className="min-w-0 text-[11px] font-mono text-[var(--md-on-surface)]">
+                  <p className="font-display text-xs font-bold tracking-wide text-[var(--md-on-surface)]">
+                    CUYARA <span className="text-[var(--md-primary)]">Core</span>
                   </p>
-                  <p className="truncate text-[#A1A1AA]">
+                  <p className="truncate text-[var(--md-on-surface-variant)]">
                     {formatInstalledVersionLabel(installedInfo)}
                     {isPrerelease ? ` · ${releaseChannel}` : ''} · {installedInfo.packageName}
                   </p>
@@ -162,20 +162,20 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
               <div className="space-y-2.5">
                 <h2
                   id="cuyara-welcome-title"
-                  className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#F8FAFC]"
+                  className="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--md-on-surface)]"
                 >
                   {config.title}
                 </h2>
-                <p className="text-sm leading-relaxed text-[#E4E4E7]">{config.message}</p>
-                <p className="text-xs leading-relaxed text-[#A1A1AA]">
+                <p className="text-sm leading-relaxed text-[var(--md-on-surface)]">{config.message}</p>
+                <p className="text-xs leading-relaxed text-[var(--md-on-surface-variant)]">
                   Jalankan bot WhatsApp langsung dari HP Android tanpa Termux atau VPS: tautkan via QR atau Pairing Code, gunakan command fleksibel (dengan atau tanpa prefix), Private Chat Forwarder, Personal Tools, migrasi konfigurasi terenkripsi, hingga kendali LAN lewat #DASBOR.
                 </p>
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-[11px] text-[#E4E4E7]">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#F8FAFC]">
-                    <User className="h-3.5 w-3.5 text-[#C084FC]" aria-hidden="true" />
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-[11px] text-[var(--md-on-surface)]">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[var(--md-on-surface)]">
+                    <User className="h-3.5 w-3.5 text-[var(--md-primary)]" aria-hidden="true" />
                     <span>Developer: SURYA ALFARIZKY · @ITSME.CUYA</span>
                   </span>
-                  <span className="font-mono text-[10px] text-[#A1A1AA]">
+                  <span className="font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                     Android 8–16 · arm64-v8a
                   </span>
                 </div>
@@ -183,21 +183,21 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
 
               {hasAppUpdate && latestAppVersion && (
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/10 px-4 py-3 text-xs">
-                  <div className="flex items-center gap-2.5 text-[#F8FAFC]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
+                  <div className="flex items-center gap-2.5 text-[var(--md-on-surface)]">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
                     <span>
-                      Versi terbaru <strong className="text-[#FBBF24]">{latestAppVersion}</strong>{' '}
+                      Versi terbaru <strong className="text-[#B45309] dark:text-[#FBBF24]">{latestAppVersion}</strong>{' '}
                       telah tersedia. Segera perbarui aplikasi untuk fitur &amp; stabilitas optimal.
                     </span>
                   </div>
                 </div>
               )}
 
-              <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-4">
+              <div className="flex flex-col gap-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-4">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="cuyara-btn-interactive inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#9333EA] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] shadow-[0_0_24px_rgba(147,51,234,0.28)] hover:bg-[#A855F7]"
+                  className="cuyara-btn-interactive inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--md-primary-container)] px-4 py-2.5 text-xs font-semibold text-[var(--md-on-surface)] shadow-[0_0_24px_rgba(147,51,234,0.28)] hover:brightness-110"
                 >
                   <span>Lanjutkan ke Control Center</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -208,7 +208,7 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
                     href={COMMUNITY_WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#A855F7]/45 bg-[#A855F7]/12 px-4 py-2 text-xs font-semibold text-[#C084FC] transition-colors hover:bg-[#A855F7]/20"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/12 px-4 py-2 text-xs font-semibold text-[var(--md-primary)] transition-colors hover:bg-[var(--md-primary-container)]/20"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Gabung Komunitas</span>
@@ -220,7 +220,7 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#9333EA]/60"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-4 py-2 text-xs font-semibold text-[var(--md-on-surface)] transition-colors hover:border-[var(--md-primary)]/60"
                   >
                     <span>
                       {hasAppUpdate && latestAppVersion
@@ -235,7 +235,7 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onDismissForever(dismissalId)}
-                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#030303] px-3.5 py-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#9333EA]/40 hover:text-[#F8FAFC]"
+                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3.5 py-2 text-xs font-medium text-[var(--md-on-surface-variant)] transition-colors hover:border-[var(--md-primary)]/40 hover:text-[var(--md-on-surface)]"
                   >
                     <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Jangan tampilkan lagi</span>
@@ -244,7 +244,7 @@ export const WelcomePopupModal: React.FC<WelcomePopupModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-white/[0.08] bg-[#13121A] px-4 py-2 text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#9333EA]/50"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-4 py-2 text-xs font-medium text-[var(--md-on-surface)] transition-colors hover:border-[var(--md-primary)]/50"
                   >
                     Tutup
                   </button>

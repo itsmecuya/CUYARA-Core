@@ -175,11 +175,11 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
 
   if (isMock) {
     return (
-      <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-6 text-slate-300">
-        <h2 className="text-lg font-semibold text-white">
+      <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-6 text-[var(--md-on-surface-variant)]">
+        <h2 className="text-lg font-semibold text-[var(--md-on-surface)]">
           CUYARA Business Center (Backend Diperlukan)
         </h2>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-[var(--md-on-surface-variant)]">
           Business Center menggunakan penyimpanan persisten server Node.js/Android agar POS, stok, transaksi multi-toko, laporan keuangan, dan sinkronisasi WhatsApp berjalan nyata tanpa data simulasi.
         </p>
       </div>
@@ -193,17 +193,17 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Unified Header */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-4">
+      <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#9333EA]/30 bg-[#9333EA]/10 text-[#C084FC]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--md-primary)]/30 bg-[var(--md-primary-container)]/10 text-[var(--md-primary)]">
               <Store className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-[var(--md-on-surface)]">
                 CUYARA All-in-One Business Center
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
                 POS Kasir, Katalog &amp; HPP, Multi-Toko, WhatsApp Commerce, CRM, Reseller, Laba Rugi &amp; AI Assistant
               </p>
             </div>
@@ -219,7 +219,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
                   handleSnapshotUpdated(snap);
                   setNoticeMsg('Toko aktif diperbarui.');
                 }}
-                className="rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-1.5 text-xs font-medium text-white"
+                className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-1.5 text-xs font-medium text-[var(--md-on-surface)]"
               >
                 {snapshot.stores
                   .filter((s) => s.status === 'ACTIVE')
@@ -235,7 +235,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
             <select
               value={activeRole}
               onChange={(e) => void handleRoleChange(e.target.value as BusinessRole)}
-              className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-1.5 text-xs font-semibold text-[#C084FC]"
+              className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-1.5 text-xs font-semibold text-[var(--md-primary)]"
               title="Peran RBAC"
             >
               {ALL_BUSINESS_ROLES.map((r) => (
@@ -249,7 +249,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
               type="button"
               onClick={() => void loadData(activeStore?.id)}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-1.5 text-xs text-slate-200 hover:border-[#9333EA]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-1.5 text-xs text-[var(--md-on-surface)] hover:border-[var(--md-primary)]"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${busy ? 'animate-spin' : ''}`} />
               Refresh
@@ -258,7 +258,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-3">
+        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.08] dark:border-white/[0.08] pt-3">
           {(
             [
               { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -284,8 +284,8 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
                 onClick={() => setActiveTab(t.id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                   active
-                    ? 'border-[#9333EA] bg-[#9333EA]/15 text-[#C084FC]'
-                    : 'border-white/[0.08] bg-[#13121A] text-slate-300 hover:text-white'
+                    ? 'border-[var(--md-primary)] bg-[var(--md-primary-container)]/15 text-[var(--md-primary)]'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] text-[var(--md-on-surface-variant)] hover:text-[var(--md-on-surface)]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -298,7 +298,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
 
       {/* Global Alerts */}
       {errorMsg && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-800 dark:text-rose-200">
           <span className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
             {errorMsg}
@@ -306,7 +306,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
           <button
             type="button"
             onClick={() => setErrorMsg(null)}
-            className="text-rose-300 hover:text-white"
+            className="text-rose-700 dark:text-rose-300 hover:text-[var(--md-on-surface)]"
           >
             Tutup
           </button>
@@ -314,7 +314,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
       )}
 
       {noticeMsg && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-200">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-800 dark:text-emerald-200">
           <span className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             {noticeMsg}
@@ -322,7 +322,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
           <button
             type="button"
             onClick={() => setNoticeMsg(null)}
-            className="text-emerald-300 hover:text-white"
+            className="text-emerald-700 dark:text-emerald-300 hover:text-[var(--md-on-surface)]"
           >
             Tutup
           </button>
@@ -469,7 +469,7 @@ export const BusinessStoreView: React.FC<BusinessStoreViewProps> = ({
           )}
         </>
       ) : (
-        <div className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-8 text-center text-xs text-slate-400">
+        <div className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-8 text-center text-xs text-[var(--md-on-surface-variant)]">
           Memuat CUYARA All-in-One Business Center...
         </div>
       )}

@@ -19,7 +19,7 @@ export function CoreCard({
 }: CoreCardProps) {
   return (
     <Tag
-      className={`rounded-2xl ${
+      className={`rounded-[24px] ${
         elevated ? 'lg-surface-elevated' : 'lg-surface'
       } ${compact ? 'p-4' : 'p-5'} ${className}`}
     >
@@ -44,11 +44,11 @@ export function CoreSectionHeader({
   return (
     <div className={`flex flex-wrap items-start justify-between gap-3 ${className}`}>
       <div className="min-w-0">
-        <h2 className="font-display text-base font-semibold tracking-tight text-[#F8FAFC] sm:text-lg [text-wrap:balance]">
+        <h2 className="font-display text-base font-semibold tracking-tight text-[var(--md-on-surface)] sm:text-lg [text-wrap:balance]">
           {title}
         </h2>
         {subtitle ? (
-          <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
+          <p className="mt-1 text-xs leading-relaxed text-[var(--md-on-surface-variant)] sm:text-sm">
             {subtitle}
           </p>
         ) : null}
@@ -71,21 +71,21 @@ export function CoreStatTile({
   value,
   detail,
   tone = 'neutral',
-  mono = true,
+  mono = false,
 }: CoreStatTileProps) {
   const toneCls = CORE_TONE_CLASSES[tone];
   return (
-    <div className="rounded-xl lg-surface-subtle px-3.5 py-3">
-      <p className="text-xs font-medium text-[#A1A1AA]">{label}</p>
+    <div className="rounded-[18px] lg-surface-subtle px-3.5 py-3">
+      <p className="text-xs font-medium text-[var(--md-on-surface-variant)]">{label}</p>
       <p
-        className={`mt-1 text-base font-semibold sm:text-lg ${
+        className={`mt-1 text-base font-semibold tracking-tight sm:text-lg ${
           mono ? 'font-mono tabular-nums' : 'font-display tabular-nums'
-        } ${tone === 'neutral' ? 'text-[#F8FAFC]' : toneCls.text}`}
+        } ${tone === 'neutral' ? 'text-[var(--md-on-surface)]' : toneCls.text}`}
       >
         {value}
       </p>
       {detail ? (
-        <p className="mt-1 text-[11px] leading-snug text-[#71717A]">{detail}</p>
+        <p className="mt-1 text-[11px] leading-snug text-[var(--md-on-surface-muted)]">{detail}</p>
       ) : null}
     </div>
   );
@@ -145,23 +145,23 @@ export function CoreActionButton({
 }: CoreActionButtonProps) {
   const variantClasses =
     variant === 'primary'
-      ? 'border-[#A855F7]/50 bg-[#9333EA] text-[#F8FAFC] font-semibold hover:bg-[#A855F7]'
+      ? 'border-transparent bg-[var(--md-primary)] text-[var(--md-on-primary)] font-semibold hover:brightness-105'
       : variant === 'telemetry'
-        ? 'border-[#A855F7]/35 bg-[#A855F7]/12 text-[#C084FC] font-medium hover:bg-[#A855F7]/22'
+        ? 'border-[var(--md-outline)] bg-[var(--md-secondary-container)] text-[var(--md-on-secondary-container)] font-medium hover:brightness-110'
         : variant === 'danger'
-          ? 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#FB7185] font-medium hover:bg-[#F43F5E]/25'
+          ? 'border-[#F43F5E]/40 bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FB7185] font-medium hover:bg-[#F43F5E]/25'
           : variant === 'ghost'
-            ? 'border-transparent bg-transparent text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#F8FAFC]'
-            : 'border-white/[0.08] bg-[#13121A]/85 text-[#F8FAFC] font-medium hover:border-white/[0.16] hover:bg-[#191724]';
+            ? 'border-transparent bg-transparent text-[var(--md-on-surface-variant)] hover:bg-black/[0.045] dark:hover:bg-white/[0.06] hover:text-[var(--md-on-surface)]'
+            : 'border-[var(--md-outline-variant)] bg-[var(--md-surface-container-high)]/85 text-[var(--md-on-surface)] font-medium hover:border-[var(--md-outline)] hover:bg-[var(--md-surface-container-highest)]';
 
   const sizeClasses =
-    size === 'sm' ? 'min-h-[36px] px-3 py-1.5 text-xs gap-1.5' : 'min-h-[40px] px-4 py-2 text-xs sm:text-sm gap-2';
+    size === 'sm' ? 'min-h-[36px] px-3.5 py-1.5 text-xs gap-1.5' : 'min-h-[40px] px-5 py-2 text-xs sm:text-sm gap-2';
 
   return (
     <button
       type={type}
       disabled={disabled || loading}
-      className={`cuyara-btn-interactive inline-flex items-center justify-center rounded-xl border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7]/65 disabled:opacity-45 ${variantClasses} ${sizeClasses} ${className}`}
+      className={`cuyara-btn-interactive inline-flex items-center justify-center rounded-full border whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]/70 disabled:opacity-45 ${variantClasses} ${sizeClasses} ${className}`}
       {...rest}
     >
       {loading ? <RefreshCw className="h-3.5 w-3.5 animate-spin shrink-0" /> : icon}
@@ -189,7 +189,7 @@ export function CoreErrorBanner({
   return (
     <div
       role="alert"
-      className={`flex flex-wrap items-start justify-between gap-3 rounded-2xl border p-4 ${cls.surface} ${cls.border}`}
+      className={`flex flex-wrap items-start justify-between gap-3 rounded-[20px] border p-4 ${cls.surface} ${cls.border}`}
     >
       <div className="flex items-start gap-3 min-w-0">
         {tone === 'warning' ? (
@@ -199,7 +199,7 @@ export function CoreErrorBanner({
         )}
         <div className="min-w-0">
           <p className={`text-xs font-semibold sm:text-sm ${cls.text}`}>{title}</p>
-          <p className="mt-0.5 text-xs leading-relaxed text-[#E4E4E7] break-words">{message}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-[var(--md-on-surface)] break-words">{message}</p>
         </div>
       </div>
       {actionLabel && onAction ? (
@@ -223,9 +223,9 @@ export interface CoreEmptyStateProps {
 
 export function CoreEmptyState({ title, description, action }: CoreEmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.1] bg-[#08080C]/70 px-6 py-8 text-center">
-      <p className="text-sm font-semibold text-[#F8FAFC]">{title}</p>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#A1A1AA]">{description}</p>
+    <div className="flex flex-col items-center justify-center rounded-[24px] border border-dashed border-[var(--md-outline-variant)] bg-[var(--md-surface-container-low)]/75 px-6 py-8 text-center">
+      <p className="text-sm font-semibold text-[var(--md-on-surface)]">{title}</p>
+      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--md-on-surface-variant)]">{description}</p>
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );

@@ -1581,18 +1581,18 @@ export const StudentWorkspaceView: React.FC<Props> = ({
   return (
     <div className="space-y-5">
       {/* Banner Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0D0D12] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <GraduationCap className="h-5 w-5 text-[#C084FC]" />
-            <h2 className="font-display text-lg font-bold text-[#F8FAFC]">
+            <GraduationCap className="h-5 w-5 text-[var(--md-primary)]" />
+            <h2 className="font-display text-lg font-bold text-[var(--md-on-surface)]">
               Student Workspace &amp; Academic Studio
             </h2>
-            <span className="rounded-md border border-[#A855F7]/35 bg-[#A855F7]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#C084FC]">
+            <span className="rounded-md border border-[var(--md-primary)]/35 bg-[var(--md-primary-container)]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--md-primary)]">
               100% OFFLINE-FIRST
             </span>
           </div>
-          <p className="text-xs text-[#A1A1AA]">
+          <p className="text-xs text-[var(--md-on-surface-variant)]">
             {isId
               ? 'Study planner, Pomodoro, SM-2 flashcard, catatan, alarm tugas native Android, kalkulator ilmiah, IPK, sitasi APA/IEEE/MLA, toolkit teks, keuangan mahasiswa, serta otomasi WhatsApp.'
               : 'Offline study planner, Pomodoro, SM-2 flashcards, smart notes, Android deadline alarms, scientific calculator, GPA, APA/IEEE/MLA citations, text tools, student finance, and WhatsApp productivity.'}
@@ -1603,16 +1603,16 @@ export const StudentWorkspaceView: React.FC<Props> = ({
           type="button"
           disabled={loading || busy}
           onClick={() => void loadSnapshot()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 disabled:opacity-50"
         >
-          <RefreshCw className={`h-3.5 w-3.5 text-[#C084FC] ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-3.5 w-3.5 text-[var(--md-primary)] ${loading ? 'animate-spin' : ''}`} />
           <span>{isId ? 'Refresh' : 'Refresh'}</span>
         </button>
       </div>
 
       {/* Notices & Errors */}
       {notice && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#A855F7]/40 bg-[#A855F7]/10 px-4 py-2.5 text-xs text-[#C084FC]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--md-primary)]/40 bg-[var(--md-primary-container)]/10 px-4 py-2.5 text-xs text-[var(--md-primary)]">
           <span className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{notice}</span>
@@ -1623,7 +1623,7 @@ export const StudentWorkspaceView: React.FC<Props> = ({
         </div>
       )}
       {error && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/10 px-4 py-2.5 text-xs text-[#FB7185]">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#FB7185]/45 bg-[#FB7185]/10 px-4 py-2.5 text-xs text-[#BE123C] dark:text-[#FB7185]">
           <span>{error}</span>
           <button type="button" onClick={() => setError(null)} className="font-mono text-[11px] underline">
             Tutup
@@ -1632,7 +1632,7 @@ export const StudentWorkspaceView: React.FC<Props> = ({
       )}
 
       {/* Horizontal Sub-Navigation Tabs */}
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-2">
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-2">
         {TAB_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -1643,11 +1643,11 @@ export const StudentWorkspaceView: React.FC<Props> = ({
               onClick={() => setActiveTab(item.id)}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                 active
-                  ? 'border border-[#9333EA]/60 bg-[#9333EA]/20 text-[#F8FAFC]'
-                  : 'border border-transparent text-[#A1A1AA] hover:bg-[#13121A] hover:text-[#F8FAFC]'
+                  ? 'border border-[var(--md-primary)]/60 bg-[var(--md-primary-container)]/20 text-[var(--md-on-surface)]'
+                  : 'border border-transparent text-[var(--md-on-surface-variant)] hover:bg-[var(--md-surface-container-high)] hover:text-[var(--md-on-surface)]'
               }`}
             >
-              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#C084FC]' : ''}`} />
+              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[var(--md-primary)]' : ''}`} />
               <span>{isId ? item.labelId : item.labelEn}</span>
             </button>
           );

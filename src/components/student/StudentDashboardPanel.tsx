@@ -70,21 +70,21 @@ export const StudentDashboardPanel: React.FC<Props> = ({
   return (
     <div className="space-y-6">
       {/* Header Actions: Offline Diagnostics & Bundle Export/Import */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-[#A855F7]/35 bg-[#A855F7]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#C084FC]">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--md-primary)]/35 bg-[var(--md-primary-container)]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--md-primary)]">
               OFFLINE-FIRST · v{snapshot.schemaVersion}
             </span>
-            <span className="font-mono text-xs text-[#A1A1AA]">
-              Bot Aktif: <strong className="text-[#F8FAFC]">{snapshot.activeBotId}</strong>
+            <span className="font-mono text-xs text-[var(--md-on-surface-variant)]">
+              Bot Aktif: <strong className="text-[var(--md-on-surface)]">{snapshot.activeBotId}</strong>
             </span>
           </div>
-          <p className="text-xs text-[#A1A1AA] truncate">
+          <p className="text-xs text-[var(--md-on-surface-variant)] truncate">
             {isId ? 'Penyimpanan Lokal:' : 'Local Storage:'} {snapshot.diagnostics.storageDir}
           </p>
           {snapshot.diagnostics.quarantinedFiles.length > 0 && (
-            <p className="text-xs text-[#FBBF24]">
+            <p className="text-xs text-[#B45309] dark:text-[#FBBF24]">
               ⚠️ {snapshot.diagnostics.quarantinedFiles.length}{' '}
               {isId
                 ? 'file korup dikarantina otomatis tanpa menghapus data lain.'
@@ -98,9 +98,9 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             type="button"
             disabled={busy}
             onClick={() => void onExportBundle()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#9333EA]/60 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:border-[var(--md-primary)]/60 disabled:opacity-50"
           >
-            <Download className="h-3.5 w-3.5 text-[#C084FC]" />
+            <Download className="h-3.5 w-3.5 text-[var(--md-primary)]" />
             <span>{isId ? 'Export JSON' : 'Export JSON'}</span>
           </button>
 
@@ -108,7 +108,7 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             aria-label="Import mode"
             value={importMode}
             onChange={(e) => setImportMode(e.target.value as 'MERGE' | 'REPLACE')}
-            className="rounded-lg border border-white/[0.08] bg-[#030303] px-2.5 py-2 text-xs text-[#F8FAFC]"
+            className="rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-2.5 py-2 text-xs text-[var(--md-on-surface)]"
           >
             <option value="MERGE">{isId ? 'Mode: Gabung' : 'Mode: Merge'}</option>
             <option value="REPLACE">{isId ? 'Mode: Timpa' : 'Mode: Replace'}</option>
@@ -129,9 +129,9 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             type="button"
             disabled={busy}
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#9333EA]/45 bg-[#9333EA]/15 px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:bg-[#9333EA]/25 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--md-primary)]/45 bg-[var(--md-primary-container)]/15 px-3 py-2 text-xs font-semibold text-[var(--md-on-surface)] hover:bg-[var(--md-primary-container)]/25 disabled:opacity-50"
           >
-            <Upload className="h-3.5 w-3.5 text-[#C084FC]" />
+            <Upload className="h-3.5 w-3.5 text-[var(--md-primary)]" />
             <span>{isId ? 'Import JSON' : 'Import JSON'}</span>
           </button>
         </div>
@@ -139,7 +139,7 @@ export const StudentDashboardPanel: React.FC<Props> = ({
 
       {/* Schedule Conflict Warning */}
       {snapshot.scheduleConflicts.length > 0 && (
-        <div className="rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-4 text-xs text-[#FBBF24]">
+        <div className="rounded-xl border border-[#FBBF24]/45 bg-[#FBBF24]/10 p-4 text-xs text-[#B45309] dark:text-[#FBBF24]">
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <div className="space-y-1">
@@ -163,14 +163,14 @@ export const StudentDashboardPanel: React.FC<Props> = ({
         <button
           type="button"
           onClick={() => onNavigateTab('planner')}
-          className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 text-left hover:border-[#9333EA]/50 transition"
+          className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 text-left hover:border-[var(--md-primary)]/50 transition"
         >
-          <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]">
             <span>{isId ? 'Kuliah Hari Ini' : 'Today Classes'}</span>
-            <CalendarDays className="h-4 w-4 text-[#C084FC]" />
+            <CalendarDays className="h-4 w-4 text-[var(--md-primary)]" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">{todayClasses.length}</p>
-          <p className="mt-1 text-[11px] text-[#A1A1AA]">
+          <p className="mt-2 font-display text-2xl font-bold text-[var(--md-on-surface)]">{todayClasses.length}</p>
+          <p className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
             {pendingTasks.length} {isId ? 'to-do aktif' : 'active to-dos'}
           </p>
         </button>
@@ -178,16 +178,16 @@ export const StudentDashboardPanel: React.FC<Props> = ({
         <button
           type="button"
           onClick={() => onNavigateTab('assignments')}
-          className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 text-left hover:border-[#9333EA]/50 transition"
+          className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 text-left hover:border-[var(--md-primary)]/50 transition"
         >
-          <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]">
             <span>{isId ? 'Deadline Tugas' : 'Assignments'}</span>
-            <Clock className="h-4 w-4 text-[#FBBF24]" />
+            <Clock className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24]" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
+          <p className="mt-2 font-display text-2xl font-bold text-[var(--md-on-surface)]">
             {snapshot.assignments.activeCount}
           </p>
-          <p className={`mt-1 text-[11px] ${snapshot.assignments.overdueCount > 0 ? 'text-[#FB7185] font-semibold' : 'text-[#A1A1AA]'}`}>
+          <p className={`mt-1 text-[11px] ${snapshot.assignments.overdueCount > 0 ? 'text-[#BE123C] dark:text-[#FB7185] font-semibold' : 'text-[var(--md-on-surface-variant)]'}`}>
             {snapshot.assignments.overdueCount} {isId ? 'terlambat' : 'overdue'}
           </p>
         </button>
@@ -195,16 +195,16 @@ export const StudentDashboardPanel: React.FC<Props> = ({
         <button
           type="button"
           onClick={() => onNavigateTab('focus')}
-          className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 text-left hover:border-[#9333EA]/50 transition"
+          className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 text-left hover:border-[var(--md-primary)]/50 transition"
         >
-          <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]">
             <span>{isId ? 'Fokus Hari Ini' : 'Focus Today'}</span>
-            <Timer className="h-4 w-4 text-[#C084FC]" />
+            <Timer className="h-4 w-4 text-[var(--md-primary)]" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
+          <p className="mt-2 font-display text-2xl font-bold text-[var(--md-on-surface)]">
             {snapshot.focus.todayFocusMinutes}m
           </p>
-          <p className="mt-1 text-[11px] text-[#A1A1AA]">
+          <p className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
             Target {snapshot.planner.goals.dailyFocusTargetMinutes}m · {snapshot.focus.weekFocusMinutes}m/mgg
           </p>
         </button>
@@ -212,16 +212,16 @@ export const StudentDashboardPanel: React.FC<Props> = ({
         <button
           type="button"
           onClick={() => onNavigateTab('flashcards')}
-          className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 text-left hover:border-[#9333EA]/50 transition"
+          className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 text-left hover:border-[var(--md-primary)]/50 transition"
         >
-          <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]">
             <span>{isId ? 'Flashcard Due' : 'Due Cards'}</span>
-            <Layers className="h-4 w-4 text-[#C084FC]" />
+            <Layers className="h-4 w-4 text-[var(--md-primary)]" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
+          <p className="mt-2 font-display text-2xl font-bold text-[var(--md-on-surface)]">
             {snapshot.flashcards.dueCount}
           </p>
-          <p className="mt-1 text-[11px] text-[#A1A1AA]">
+          <p className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
             {snapshot.flashcards.decks.length} deck · {snapshot.flashcards.cards.length} kartu
           </p>
         </button>
@@ -229,31 +229,31 @@ export const StudentDashboardPanel: React.FC<Props> = ({
         <button
           type="button"
           onClick={() => onNavigateTab('gpa')}
-          className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 text-left hover:border-[#9333EA]/50 transition"
+          className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 text-left hover:border-[var(--md-primary)]/50 transition"
         >
-          <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]">
             <span>{isId ? 'IPK / GPA' : 'Current GPA'}</span>
-            <GraduationCap className="h-4 w-4 text-[#C084FC]" />
+            <GraduationCap className="h-4 w-4 text-[var(--md-primary)]" />
           </div>
-          <p className="mt-2 font-display text-2xl font-bold text-[#F8FAFC]">
+          <p className="mt-2 font-display text-2xl font-bold text-[var(--md-on-surface)]">
             {snapshot.gpa.summary.gpa.toFixed(2)}
           </p>
-          <p className="mt-1 text-[11px] text-[#A1A1AA]">{snapshot.gpa.summary.totalCredits} SKS</p>
+          <p className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">{snapshot.gpa.summary.totalCredits} SKS</p>
         </button>
 
         <button
           type="button"
           onClick={() => onNavigateTab('finance')}
-          className="rounded-xl border border-white/[0.08] bg-[#0D0D12] p-4 text-left hover:border-[#9333EA]/50 transition"
+          className="rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-4 text-left hover:border-[var(--md-primary)]/50 transition"
         >
-          <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-xs text-[var(--md-on-surface-variant)]">
             <span>{isId ? 'Saldo Bulan Ini' : 'Month Balance'}</span>
-            <Wallet className="h-4 w-4 text-[#C084FC]" />
+            <Wallet className="h-4 w-4 text-[var(--md-primary)]" />
           </div>
-          <p className="mt-2 font-display text-lg font-bold text-[#F8FAFC] truncate">
+          <p className="mt-2 font-display text-lg font-bold text-[var(--md-on-surface)] truncate">
             {formatRupiah(snapshot.finance.monthSummary.balance)}
           </p>
-          <p className="mt-1 text-[11px] text-[#A1A1AA]">
+          <p className="mt-1 text-[11px] text-[var(--md-on-surface-variant)]">
             {snapshot.finance.monthlyBudget > 0
               ? `${snapshot.finance.monthSummary.budgetUsedPercent}% budget`
               : `${snapshot.finance.transactions.length} transaksi`}
@@ -264,10 +264,10 @@ export const StudentDashboardPanel: React.FC<Props> = ({
       {/* Main Two-Column Overview */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Today's Classes + Active To-Dos */}
-        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
+        <div className="space-y-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
           <div className="flex items-center justify-between">
-            <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F8FAFC]">
-              <CalendarDays className="h-4 w-4 text-[#C084FC]" />
+            <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[var(--md-on-surface)]">
+              <CalendarDays className="h-4 w-4 text-[var(--md-primary)]" />
               <span>
                 {isId
                   ? `Jadwal Hari Ini (${DAY_NAMES_ID[todayDow]})`
@@ -277,13 +277,13 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('planner')}
-              className="text-xs font-semibold text-[#C084FC] hover:underline"
+              className="text-xs font-semibold text-[var(--md-primary)] hover:underline"
             >
               {isId ? 'Kelola Jadwal →' : 'Manage Planner →'}
             </button>
           </div>
           {todayClasses.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-white/[0.08] p-4 text-xs text-[#A1A1AA]">
+            <p className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] p-4 text-xs text-[var(--md-on-surface-variant)]">
               {isId
                 ? 'Tidak ada jadwal kuliah hari ini. Tambahkan jadwal di tab Study Planner atau via #kuliah add.'
                 : 'No classes scheduled today. Add blocks in Study Planner or via #kuliah add.'}
@@ -293,15 +293,15 @@ export const StudentDashboardPanel: React.FC<Props> = ({
               {todayClasses.map((blk) => (
                 <div
                   key={blk.id}
-                  className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-2.5 text-xs"
                 >
                   <div>
-                    <p className="font-semibold text-[#F8FAFC]">{blk.courseName}</p>
-                    <p className="text-[#A1A1AA]">
+                    <p className="font-semibold text-[var(--md-on-surface)]">{blk.courseName}</p>
+                    <p className="text-[var(--md-on-surface-variant)]">
                       {blk.room || '-'} {blk.lecturer ? `· ${blk.lecturer}` : ''}
                     </p>
                   </div>
-                  <span className="font-mono font-semibold text-[#C084FC]">
+                  <span className="font-mono font-semibold text-[var(--md-primary)]">
                     {blk.startTimeHhMm}–{blk.endTimeHhMm}
                   </span>
                 </div>
@@ -309,13 +309,13 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             </div>
           )}
 
-          <div className="border-t border-white/[0.08] pt-4">
-            <h4 className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
-              <Flame className="h-3.5 w-3.5 text-[#FBBF24]" />
+          <div className="border-t border-black/[0.08] dark:border-white/[0.08] pt-4">
+            <h4 className="mb-2 flex items-center gap-2 text-xs font-semibold text-[var(--md-on-surface)]">
+              <Flame className="h-3.5 w-3.5 text-[#B45309] dark:text-[#FBBF24]" />
               <span>{isId ? 'To-Do Belajar Prioritas' : 'Active Study To-Dos'}</span>
             </h4>
             {pendingTasks.length === 0 ? (
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[var(--md-on-surface-variant)]">
                 {isId ? 'Semua to-do selesai.' : 'All study tasks completed.'}
               </p>
             ) : (
@@ -323,18 +323,18 @@ export const StudentDashboardPanel: React.FC<Props> = ({
                 {pendingTasks.slice(0, 5).map((task) => (
                   <label
                     key={task.id}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#030303] px-3 py-2 text-xs cursor-pointer hover:border-[#9333EA]/40"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] px-3 py-2 text-xs cursor-pointer hover:border-[var(--md-primary)]/40"
                   >
                     <span className="flex items-center gap-2 min-w-0">
                       <input
                         type="checkbox"
                         checked={task.status === 'DONE'}
                         onChange={(e) => void onToggleTaskDone(task.id, e.target.checked)}
-                        className="accent-[#9333EA]"
+                        className="accent-[var(--md-primary)]"
                       />
-                      <span className="truncate font-medium text-[#F8FAFC]">{task.title}</span>
+                      <span className="truncate font-medium text-[var(--md-on-surface)]">{task.title}</span>
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] text-[#A1A1AA]">
+                    <span className="shrink-0 font-mono text-[11px] text-[var(--md-on-surface-variant)]">
                       {task.dueDateYmd || task.course || task.priority}
                     </span>
                   </label>
@@ -345,22 +345,22 @@ export const StudentDashboardPanel: React.FC<Props> = ({
         </div>
 
         {/* Upcoming Deadlines + Notes + WA Queue Status */}
-        <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#0D0D12] p-5">
+        <div className="space-y-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container)] p-5">
           <div className="flex items-center justify-between">
-            <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[#F8FAFC]">
-              <CheckCircle2 className="h-4 w-4 text-[#C084FC]" />
+            <h3 className="flex items-center gap-2 font-display text-sm font-bold text-[var(--md-on-surface)]">
+              <CheckCircle2 className="h-4 w-4 text-[var(--md-primary)]" />
               <span>{isId ? 'Deadline Tugas Terdekat' : 'Upcoming Assignment Deadlines'}</span>
             </h3>
             <button
               type="button"
               onClick={() => onNavigateTab('assignments')}
-              className="text-xs font-semibold text-[#C084FC] hover:underline"
+              className="text-xs font-semibold text-[var(--md-primary)] hover:underline"
             >
               {isId ? 'Lihat Semua →' : 'View All →'}
             </button>
           </div>
           {activeAssignments.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-white/[0.08] p-4 text-xs text-[#A1A1AA]">
+            <p className="rounded-lg border border-dashed border-black/[0.08] dark:border-white/[0.08] p-4 text-xs text-[var(--md-on-surface-variant)]">
               {isId
                 ? 'Belum ada tugas aktif. Tambah lewat tab Tugas & Alarm atau #tugas add.'
                 : 'No active assignments yet.'}
@@ -372,15 +372,15 @@ export const StudentDashboardPanel: React.FC<Props> = ({
                 return (
                   <div
                     key={asg.id}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#13121A] px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-container-high)] px-3 py-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#F8FAFC]">{asg.title}</p>
-                      <p className="truncate text-[#A1A1AA]">{asg.course || '-'}</p>
+                      <p className="truncate font-semibold text-[var(--md-on-surface)]">{asg.title}</p>
+                      <p className="truncate text-[var(--md-on-surface-variant)]">{asg.course || '-'}</p>
                     </div>
                     <span
                       className={`shrink-0 font-mono text-[11px] ${
-                        overdue ? 'text-[#FB7185] font-bold' : 'text-[#FBBF24]'
+                        overdue ? 'text-[#BE123C] dark:text-[#FB7185] font-bold' : 'text-[#B45309] dark:text-[#FBBF24]'
                       }`}
                     >
                       {asg.dueDateYmd ? `${asg.dueDateYmd} ${asg.dueTimeHhMm}` : 'No deadline'}
@@ -391,28 +391,28 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-4">
+          <div className="grid grid-cols-2 gap-3 border-t border-black/[0.08] dark:border-white/[0.08] pt-4">
             <button
               type="button"
               onClick={() => onNavigateTab('notes')}
-              className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-left text-xs hover:border-[#9333EA]/45"
+              className="flex items-center gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-left text-xs hover:border-[var(--md-primary)]/45"
             >
-              <BookOpen className="h-4 w-4 text-[#C084FC] shrink-0" />
+              <BookOpen className="h-4 w-4 text-[var(--md-primary)] shrink-0" />
               <div>
-                <p className="font-semibold text-[#F8FAFC]">{snapshot.notes.notes.length} Catatan</p>
-                <p className="text-[11px] text-[#A1A1AA]">Smart Notes Offline</p>
+                <p className="font-semibold text-[var(--md-on-surface)]">{snapshot.notes.notes.length} Catatan</p>
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">Smart Notes Offline</p>
               </div>
             </button>
 
             <button
               type="button"
               onClick={() => onNavigateTab('wa-archive')}
-              className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-left text-xs hover:border-[#9333EA]/45"
+              className="flex items-center gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-left text-xs hover:border-[var(--md-primary)]/45"
             >
-              <Send className="h-4 w-4 text-[#C084FC] shrink-0" />
+              <Send className="h-4 w-4 text-[var(--md-primary)] shrink-0" />
               <div>
-                <p className="font-semibold text-[#F8FAFC]">{pendingWaCount} Antrean WA</p>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="font-semibold text-[var(--md-on-surface)]">{pendingWaCount} Antrean WA</p>
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   {snapshot.botArchive.length} {isId ? 'Arsip Bot' : 'Bot Archives'}
                 </p>
               </div>
@@ -421,12 +421,12 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('calculator')}
-              className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-left text-xs hover:border-[#9333EA]/45"
+              className="flex items-center gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-left text-xs hover:border-[var(--md-primary)]/45"
             >
-              <FileText className="h-4 w-4 text-[#FBBF24] shrink-0" />
+              <FileText className="h-4 w-4 text-[#B45309] dark:text-[#FBBF24] shrink-0" />
               <div>
-                <p className="font-semibold text-[#F8FAFC]">Kalkulator & Sitasi</p>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="font-semibold text-[var(--md-on-surface)]">Kalkulator & Sitasi</p>
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   {snapshot.citations.citations.length} {isId ? 'sitasi tersimpan' : 'saved citations'}
                 </p>
               </div>
@@ -435,12 +435,12 @@ export const StudentDashboardPanel: React.FC<Props> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('text-tools')}
-              className="flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-[#030303] p-3 text-left text-xs hover:border-[#9333EA]/45"
+              className="flex items-center gap-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[var(--md-surface-dim)] p-3 text-left text-xs hover:border-[var(--md-primary)]/45"
             >
-              <Layers className="h-4 w-4 text-[#C084FC] shrink-0" />
+              <Layers className="h-4 w-4 text-[var(--md-primary)] shrink-0" />
               <div>
-                <p className="font-semibold text-[#F8FAFC]">Text Toolkit</p>
-                <p className="text-[11px] text-[#A1A1AA]">
+                <p className="font-semibold text-[var(--md-on-surface)]">Text Toolkit</p>
+                <p className="text-[11px] text-[var(--md-on-surface-variant)]">
                   {snapshot.templates.templates.length} template teks
                 </p>
               </div>
